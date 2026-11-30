@@ -224,7 +224,7 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 	if item:getId() == 26749 then
 		print("WARNING! Player " .. self:getName() .. " moving ancient stone!")
 	end
-	if fromPosition.x == 65535 and fromPosition.y == 10 or (toPosition.x == 65535 and toPosition.y == 10) and item:isPokeball() then 
+	if item:isPokeball() and ((fromPosition.x == 65535 and fromPosition.y == 10) or (toPosition.x == 65535 and toPosition.y == 10)) then 
 		if self:getStorageValue(storageFly) == 1 then
 			self:sendCancelMessage("Sorry, not possible while on fly.")
 			return false
@@ -334,9 +334,44 @@ function Player:onTradeRequest(target, item)
 	return true
 end
 
+-- Tras un intercambio las Pokeballs recibidas acaban en la mochila, donde no se pueden usar ni
+-- mover: se llevan al Trainer Belt si hay hueco y si no al PC.
+local function storeTradedPokeballs(playerId)
+	local player = Player(playerId)
+	if not player then
+		return
+	end
+	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
+	if not backpack or not backpack:isContainer() then
+		return
+	end
+	local inBackpack = backpack:getPokeballs()
+	if #inBackpack == 0 then
+		return
+	end
+	local belt = player:getPokemonBelt()
+	local toPc = 0
+	for i = #inBackpack, 1, -1 do
+		local ball = inBackpack[i]
+		-- (no se mira lo que devuelve moveTo: en este ejecutable puede ser nil aunque se mueva)
+		if belt and belt:getEmptySlots() > 0 then
+			ball:moveTo(belt)
+		elseif pokePcMoveInto and pokePcMoveInto(ball, player:getInbox()) then
+			toPc = toPc + 1
+		end
+	end
+	if toPc > 0 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your Trainer Belt is full: " .. toPc .. " Pokemon sent to the PC.")
+	end
+	player:refreshPokemonBar({}, {})
+end
+
 function Player:onTradeAccept(target, item, targetItem)
 	self:refreshPokemonBar({}, {})
 	target:refreshPokemonBar({}, {})
+	-- el intercambio se hace justo despues de este evento (cuando aceptan los dos)
+	addEvent(storeTradedPokeballs, 100, self:getId())
+	addEvent(storeTradedPokeballs, 100, target:getId())
 	return true
 end
 

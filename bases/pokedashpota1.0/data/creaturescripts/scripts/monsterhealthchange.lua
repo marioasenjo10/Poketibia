@@ -56,6 +56,11 @@ function getTypeEffectiveness(attackerRace, defenderRace, defenderRace2)
 end
 
 function onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	-- mientras evoluciona (unos 4 segundos) no recibe dano: si moria a mitad, la evolucion se quedaba colgada
+	if creature:isMonster() and creature:getMaster() and creature:isEvolving() and primaryType ~= COMBAT_HEALING then
+		return 0, primaryType, 0, secondaryType
+	end
+
 	if attacker then
 		wakePassiveWild(creature, attacker)
 	end

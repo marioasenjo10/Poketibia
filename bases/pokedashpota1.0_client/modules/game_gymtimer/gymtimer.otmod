@@ -1,0 +1,10 @@
+Module
+  name: game_gymtimer
+  description: Cuenta atras del combate contra un lider de gimnasio
+  author: Poketibia
+  autoload: true
+  autoload-priority: 1000
+  scripts: [ gymtimer ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

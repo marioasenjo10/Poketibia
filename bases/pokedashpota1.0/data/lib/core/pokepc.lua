@@ -108,6 +108,8 @@ local function moveInto(item, destination)
 	end
 	return copy
 end
+-- tambien lo usan los intercambios (events/scripts/player.lua) para mandar Pokeballs al PC
+pokePcMoveInto = moveInto
 
 -- saca al primer nivel del PC todo lo que haya dentro de mochilas guardadas (si no, no se veria)
 local function flatten(store, container, depth)
