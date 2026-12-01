@@ -37,6 +37,63 @@ function npcHealPlayer(player)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 end
 
+-- Combate contra un lider de gimnasio: dura como mucho 6 minutos. El retador ve la cuenta atras
+-- (cliente: modules/game_gymtimer, opcode 79) y mientras tanto nadie mas puede retar a ese lider.
+GYM_DUEL_SECONDS = 6 * 60
+OPCODE_GYM_TIMER = 79
+gymDuels = gymDuels or {} -- [id del lider] = {cid = retador, ends = os.time() del final}
+
+function gymDuelStart(npcHandler, player)
+	local npc = Npc()
+	gymDuels[npc:getId()] = {cid = player:getId(), ends = os.time() + GYM_DUEL_SECONDS}
+	-- que el tiempo sin hablar no corte el combate antes que la cuenta atras
+	npcHandler:setMaxIdleTime(GYM_DUEL_SECONDS + 60)
+	player:sendExtendedOpcode(OPCODE_GYM_TIMER, GYM_DUEL_SECONDS .. "|" .. npc:getName())
+end
+
+-- se llama al soltar al jugador (gana, pierde, se va o se acaba el tiempo)
+function gymDuelStop(cid)
+	local npc = Npc()
+	local duel = npc and gymDuels[npc:getId()]
+	if duel and duel.cid == cid then
+		gymDuels[npc:getId()] = nil
+	end
+	local player = Player(cid)
+	if player then
+		player:sendExtendedOpcode(OPCODE_GYM_TIMER, "0")
+	end
+end
+
+-- true si se ha acabado el tiempo: el lider da el combate por perdido y suelta al jugador
+function gymDuelTimeUp(npcHandler)
+	local npc = Npc()
+	local duel = gymDuels[npc:getId()]
+	if not duel or os.time() < duel.ends then
+		return false
+	end
+	gymDuels[npc:getId()] = nil
+	local player = Player(duel.cid)
+	if player then
+		selfSay(T(player, "gym.timeout", player:getName()))
+	end
+	npcHandler:releaseFocus(duel.cid)
+	return true
+end
+
+-- "Espera tu turno" con quien esta retando al lider y cuanto le queda
+function gymWaitMessage(cid)
+	local player = Player(cid)
+	local name = player and player:getName() or ""
+	local duel = gymDuels[Npc():getId()]
+	if not duel then
+		return T(player, "gym.wait_turn", name)
+	end
+	local left = math.max(0, duel.ends - os.time())
+	local challenger = Player(duel.cid)
+	return T(player, "gym.wait_duel", name, challenger and challenger:getName() or "???",
+		string.format("%d:%02d", math.floor(left / 60), left % 60))
+end
+
 function msgcontains(message, keyword)
 	local message, keyword = message:lower(), keyword:lower()
 	if message == keyword then

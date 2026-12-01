@@ -27,7 +27,7 @@ local function creatureGreetCallback(cid, message)
 		return true
 	end
 	if npcHandler:hasFocus() then
-		selfSay(T(Player(cid), "gym.wait_turn", Player(cid):getName()))
+		selfSay(gymWaitMessage(cid))
 		return false
 	end
 	local player = Player(cid)
@@ -52,7 +52,7 @@ local function creatureSayCallback(cid, type, msg)
 			selfSay(T(player, "gym.rematch_start"), cid)
 			rematch[cid] = true
 			npcHandler.topic[cid] = 1
-			npcHandler:setMaxIdleTime(600)
+			gymDuelStart(npcHandler, player)
 			player:setDuelWithNpc()
 		elseif player then
 			selfSay(T(player, "gym.must_win_first"), cid)
@@ -64,7 +64,7 @@ local function creatureSayCallback(cid, type, msg)
 			if player:getStorageValue(storage) <= 0 then
 				selfSay(T(player, "gym.erika.accept"), cid)
 				npcHandler.topic[cid] = 1
-				npcHandler:setMaxIdleTime(600)
+				gymDuelStart(npcHandler, player)
 				player:setDuelWithNpc()
 			else
 				selfSay(T(player, "gym.erika.beaten"), cid)
@@ -76,6 +76,7 @@ end
 
 local function creatureOnReleaseFocusCallback(cid)
 	rematch[cid] = nil
+	gymDuelStop(cid)
 	local npc = Npc()
 	if hasSummons(npc) then
 		local monster = npc:getSummons()[1]
@@ -109,6 +110,10 @@ local function creatureOnDisapearCallback(cid)
 end
 
 local function creatureOnThinkCallback()
+	-- 6 minutos de combate como mucho (cuenta atras en el cliente)
+	if gymDuelTimeUp(npcHandler) then
+		return true
+	end
 	if npcHandler:hasFocus() then
 		local npc = Npc()
 		local npcPosition = npc:getPosition()
@@ -124,6 +129,10 @@ local function creatureOnThinkCallback()
 						selfSay(T(player, "gym.choose", pokemons[duelStatus].name))
 						npcPosition:getNextPosition(npc:getDirection())
 						monster = Game.createMonster(pokemons[duelStatus].name, npcPosition, false, true, pokemons[duelStatus].level, 0)
+						if not monster then
+							print("WARNING! " .. npc:getName() .. " could not create " .. pokemons[duelStatus].name)
+							return true
+						end
 						npcPosition:sendMagicEffect(balls.pokeball.effectRelease)
 						monster:setMaster(npc)
 						local health = math.floor(monster:getTotalHealth() * (pokemons[duelStatus].hp or 10))

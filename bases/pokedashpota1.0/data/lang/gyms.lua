@@ -3,6 +3,10 @@
 
 -- ===================== Comunes a los 8 gimnasios =====================
 i18nAdd("gym.wait_turn", "¡Espera tu turno, %s!", "Espere a sua vez, %s!", "Wait your turn, %s!")
+i18nAdd("gym.wait_duel", "¡Espera tu turno, %s! %s me está retando (quedan %s).",
+	"Espere a sua vez, %s! %s está me desafiando (faltam %s).", "Wait your turn, %s! %s is challenging me (%s left).")
+i18nAdd("trade.belt_full", "Tu cinturón está lleno: %d Pokémon enviados al PC.",
+	"Seu cinto está cheio: %d Pokémon enviados ao PC.", "Your Trainer Belt is full: %d Pokémon sent to the PC.")
 i18nAdd("gym.come_back", "Vuelve cuando estés preparado.", "Volte quando estiver pronto.", "Come back when you're ready.")
 i18nAdd("gym.rematch_start", "Revancha amistosa, sin premio. ¡Veamos si sigues en forma!", "Revanche amistosa, sem prêmio. Vamos ver se você continua em forma!",
 	"A friendly rematch, no prize. Let's see if you're still in shape!")

@@ -8,6 +8,35 @@ function onDeath(player, corpse, killer, mostDamageKiller, unjustified, mostDama
 	end
 
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "death.dead"))
+
+	-- al morir volando, montado o surfeando se baja del Pokemon: si no, al reaparecer en el templo
+	-- seguia volando (con el aspecto del Pokemon) y la Pokeball se quedaba "en uso" sin Pokemon fuera
+	if player:isOnFly() or player:isOnRide() or player:isOnSurf() then
+		if player:isOnFly() then
+			local pos = player:getPosition()
+			clearFlyRing(player)
+			-- el suelo de aire de debajo se quita cuando el jugador ya no esta encima
+			addEvent(function()
+				local tile = Tile(pos)
+				local floor = tile and tile:getCreatureCount() == 0 and tile:getItemById(flyFloor)
+				if floor then floor:remove() end
+			end, 1000)
+		end
+		local ball = player:getUsingBall()
+		if ball and not hasSummons(player) then
+			ball:setSpecialAttribute("isBeingUsed", 0)
+			pauseMoveCooldowns(ball)
+		end
+		player:removeCondition(CONDITION_OUTFIT)
+		player:unregisterEvent("FlyEvent")
+		player:setStorageValue(storageFly, -1)
+		player:setStorageValue(storageRide, -1)
+	end
+	if player:isOnBike() then
+		player:removeCondition(CONDITION_OUTFIT)
+		player:setStorageValue(storageBike, -1)
+	end
+
 	if not deathListEnabled then
 		return
 	end

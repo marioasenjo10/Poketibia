@@ -64,6 +64,10 @@ function getTypeEffectiveness(attackerRace, defenderRace, defenderRace2)
 end
 
 function onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- mientras evoluciona (unos 4 segundos) no recibe dano: si moria a mitad, la evolucion se quedaba colgada
+	if creature:isMonster() and creature:getMaster() and creature:isEvolving() and primaryType ~= COMBAT_HEALING then
+		return 0, primaryType, 0, secondaryType
+	end
 	-- runas de profesion (lib/core/profrunes.lua): la invulnerabilidad del Knight y el golpe del Hunter,
 	-- que quita justo su parte de vida sin pasar por la formula
 	if isRuneShielded and primaryType ~= COMBAT_HEALING and isRuneShielded(creature) then

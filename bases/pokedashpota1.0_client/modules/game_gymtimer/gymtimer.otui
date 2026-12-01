@@ -1,0 +1,30 @@
+GymTimer < UIWidget
+  size: 190 50
+  background-color: #14161bcc
+  border-width: 1
+  border-color: #f2c14e
+  focusable: false
+
+  Label
+    id: leader
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 5
+    height: 14
+    text-align: center
+    font: poppins-semibold-11px
+    color: #f2c14e
+    phantom: true
+
+  Label
+    id: time
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 4
+    height: 22
+    text-align: center
+    font: poppins-bold-16px
+    color: #ffffff
+    phantom: true

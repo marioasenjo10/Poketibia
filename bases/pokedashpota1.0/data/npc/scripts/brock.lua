@@ -117,6 +117,10 @@ local function creatureOnDisapearCallback(cid)
 end
 
 local function creatureOnThinkCallback()
+	-- 6 minutos de combate como mucho (cuenta atras en el cliente)
+	if gymDuelTimeUp(npcHandler) then
+		return true
+	end
 	if npcHandler:hasFocus() then
 		local npc = Npc()
 		local npcPosition = npc:getPosition()
@@ -144,6 +148,10 @@ local function creatureOnThinkCallback()
 						selfSay(T(player, "gym.choose", pokemons[duelStatus].name))
 						npcPosition:getNextPosition(npc:getDirection())
 						monster = Game.createMonster(pokemons[duelStatus].name, npcPosition, false, true, pokemons[duelStatus].level, 0)
+						if not monster then
+							print("WARNING! " .. npc:getName() .. " could not create " .. pokemons[duelStatus].name)
+							return true
+						end
 						npcPosition:sendMagicEffect(balls.pokeball.effectRelease)
 						monster:setMaster(npc)
 						local health = math.floor(monster:getTotalHealth() * (pokemons[duelStatus].hp or 10))
