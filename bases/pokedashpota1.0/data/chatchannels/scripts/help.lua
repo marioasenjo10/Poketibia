@@ -7,12 +7,12 @@ muted:setParameter(CONDITION_PARAM_TICKS, 3600000)
 function onSpeak(player, type, message)
 	local playerAccountType = player:getAccountType()
 	if player:getLevel() == 1 and playerAccountType == ACCOUNT_TYPE_NORMAL then
-		player:sendCancelMessage("You may not speak into channels as long as you are on level 1.")
+		player:sendCancelMessage(T(player, "chat.level_one"))
 		return false
 	end
 
 	if player:getCondition(CONDITION_CHANNELMUTEDTICKS, CONDITIONID_DEFAULT, CHANNEL_HELP) then
-		player:sendCancelMessage("You are muted from the Help channel for using it inappropriately.")
+		player:sendCancelMessage(T(player, "chat.help_muted"))
 		return false
 	end
 
@@ -26,10 +26,10 @@ function onSpeak(player, type, message)
 						target:addCondition(muted)
 						sendChannelMessage(CHANNEL_HELP, TALKTYPE_CHANNEL_R1, target:getName() .. " has been muted by " .. player:getName() .. " for using Help Channel inappropriately.")
 					else
-						player:sendCancelMessage("That player is already muted.")
+						player:sendCancelMessage(T(player, "chat.already_muted"))
 					end
 				else
-					player:sendCancelMessage("You are not authorized to mute that player.")
+					player:sendCancelMessage(T(player, "chat.cant_mute"))
 				end
 			else
 				player:sendCancelMessage(RETURNVALUE_PLAYERWITHTHISNAMEISNOTONLINE)
@@ -44,10 +44,10 @@ function onSpeak(player, type, message)
 						target:removeCondition(CONDITION_CHANNELMUTEDTICKS, CONDITIONID_DEFAULT, CHANNEL_HELP)
 						sendChannelMessage(CHANNEL_HELP, TALKTYPE_CHANNEL_R1, target:getName() .. " has been unmuted by " .. player:getName() .. ".")
 					else
-						player:sendCancelMessage("That player is not muted.")
+						player:sendCancelMessage(T(player, "chat.not_muted"))
 					end
 				else
-					player:sendCancelMessage("You are not authorized to unmute that player.")
+					player:sendCancelMessage(T(player, "chat.cant_unmute"))
 				end
 			else
 				player:sendCancelMessage(RETURNVALUE_PLAYERWITHTHISNAMEISNOTONLINE)

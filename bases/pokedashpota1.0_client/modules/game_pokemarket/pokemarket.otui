@@ -145,7 +145,7 @@ UIWindow
     margin-left: 8
     font: poppins-bold-16px
     color: #ffffff
-    text: Mercado
+    !text: tr('Market')
     text-auto-resize: true
     phantom: true
 
@@ -179,7 +179,7 @@ UIWindow
     anchors.left: parent.left
     margin-top: 12
     margin-left: 14
-    text: Comprar
+    !text: tr('Buy')
     @onClick: modules.game_pokemarket.selectTab('buy')
 
   MarketTab
@@ -187,7 +187,7 @@ UIWindow
     anchors.top: tabBuy.top
     anchors.left: tabBuy.right
     margin-left: 6
-    text: Vender
+    !text: tr('Sell')
     @onClick: modules.game_pokemarket.selectTab('sell')
 
   MarketTab
@@ -195,7 +195,7 @@ UIWindow
     anchors.top: tabBuy.top
     anchors.left: tabSell.right
     margin-left: 6
-    text: Mis ofertas
+    !text: tr('My offers')
     @onClick: modules.game_pokemarket.selectTab('mine')
 
   MarketTab
@@ -204,7 +204,7 @@ UIWindow
     anchors.left: tabMine.right
     margin-left: 6
     width: 140
-    text: Recibidos
+    !text: tr('Received')
     @onClick: modules.game_pokemarket.selectTab('locker')
 
   // ---------- cuerpo comun: categorias a la izquierda (solo en Comprar) y tabla ----------
@@ -237,7 +237,7 @@ UIWindow
     text-offset: 8 5
     font: poppins-12px
     color: #6c7a8d
-    text: Buscar por nombre...
+    !text: tr('Search by name...')
     phantom: true
 
   MarketButton
@@ -249,7 +249,7 @@ UIWindow
     margin-right: 14
     height: 26
     width: 80
-    text: Buscar
+    !text: tr('Search')
     @onClick: modules.game_pokemarket.doSearch()
 
   UIWidget
@@ -310,14 +310,14 @@ UIWindow
       id: firstButton
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      text: << Primera
+      !text: tr('<< First')
       @onClick: modules.game_pokemarket.gotoPage('first')
 
     MarketPageButton
       id: prevButton
       anchors.left: firstButton.right
       anchors.verticalCenter: parent.verticalCenter
-      text: < Anterior
+      !text: tr('< Previous')
       width: 74
       @onClick: modules.game_pokemarket.gotoPage('prev')
 
@@ -334,7 +334,7 @@ UIWindow
       id: nextButton
       anchors.left: pageLabel.right
       anchors.verticalCenter: parent.verticalCenter
-      text: Siguiente >
+      !text: tr('Next >')
       width: 74
       @onClick: modules.game_pokemarket.gotoPage('next')
 
@@ -342,7 +342,7 @@ UIWindow
       id: lastButton
       anchors.left: nextButton.right
       anchors.verticalCenter: parent.verticalCenter
-      text: Ultima >>
+      !text: tr('Last >>')
       @onClick: modules.game_pokemarket.gotoPage('last')
 
     MarketButton
@@ -376,7 +376,7 @@ UIWindow
       margin-right: 6
       font: poppins-12px
       color: #c9d1dc
-      text: Cantidad
+      !text: tr('Amount')
       text-auto-resize: true
 
   // ---------- formulario de venta (pestana Vender, a la derecha de la lista) ----------
@@ -417,7 +417,7 @@ UIWindow
       margin-right: 10
       font: poppins-semibold-13px
       color: #ffffff
-      text: Elige algo de la lista
+      !text: tr('Pick something from the list')
 
     Label
       anchors.top: sellItem.bottom
@@ -426,7 +426,7 @@ UIWindow
       margin-left: 14
       font: poppins-12px
       color: #c9d1dc
-      text: Cantidad
+      !text: tr('Amount')
       text-auto-resize: true
 
     MarketEdit
@@ -446,7 +446,7 @@ UIWindow
       margin-left: 14
       font: poppins-12px
       color: #c9d1dc
-      text: Precio por unidad ($)
+      !text: tr('Price per unit ($)')
       text-auto-resize: true
 
     MarketEdit
@@ -478,7 +478,7 @@ UIWindow
       anchors.left: parent.left
       anchors.right: parent.right
       margin: 14
-      text: Poner a la venta
+      !text: tr('Put up for sale')
       @onClick: modules.game_pokemarket.doSell()
 
   Label

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Pikachu" nameDescription="a pikachu" race="electric" race2="none" experience="32" speed="180" manacost="0">
-	<health now="748" max="748" />
+	<health now="856" max="856" />
 	<look type="928" head="113" body="57" legs="95" feet="113" corpse="26886" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="22" />
 		<flag moveMagicAttackBase="50" />
-		<flag moveMagicDefenseBase="50" />
+		<flag moveMagicDefenseBase="55" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -46,14 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-55" max="-55" />
+		<attack name="melee" interval="2000" min="-60" max="-60" />
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="thunder shock" interval="14000" chance="40"/>
 		<attack name="slam" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="thunder bolt" interval="5000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="40" >
+	<defenses armor="0" defense="45" >
 
 	</defenses>
 	<elements>

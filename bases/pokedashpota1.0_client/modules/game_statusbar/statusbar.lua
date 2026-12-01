@@ -6,7 +6,8 @@
 local MAX_STAMINA = 42 * 60 -- minutos
 local ORB = 84             -- tamano de cada anillo en /images/statusbar/ring (10 por fila)
 
-local healthOrb, levelOrb, staminaLine
+local healthOrb, levelOrb, staminaLine, combatBadge
+local inCombat = false -- mientras el servidor no deja salir del juego
 local visible = true -- se puede ocultar con el boton "Estado del entrenador" de arriba
 local staminaFull = true -- con la stamina llena la linea no se ve (no aporta nada)
 
@@ -32,7 +33,7 @@ function onHealthChange(player, health, maxHealth)
   setRing(healthOrb, percent, healthColor(percent))
   healthOrb:getChildById('value'):setText(percent .. '%')
   healthOrb:getChildById('sub'):setText(tostring(health))
-  healthOrb:setTooltip('Vida: ' .. health .. ' / ' .. maxHealth)
+  healthOrb:setTooltip(tr('HP: %s', health .. ' / ' .. maxHealth))
 end
 
 function onStaminaChange(player, stamina)
@@ -44,18 +45,30 @@ end
 
 function onLevelChange(player, level, percent)
   setRing(levelOrb, percent, '#e0a93a')
-  levelOrb:getChildById('value'):setText('NV ' .. level)
+  levelOrb:getChildById('value'):setText(tr('LV %d', level))
   levelOrb:getChildById('sub'):setText(percent .. '%')
 end
 
 function onExperienceChange(player, experience)
-  levelOrb:setTooltip('Experiencia: ' .. experience)
+  levelOrb:setTooltip(tr('Experience: %s', tostring(experience)))
+end
+
+local function showCombat()
+  combatBadge:setVisible(visible and inCombat and g_game.isOnline())
 end
 
 local function setAllVisible(show)
   healthOrb:setVisible(show)
   levelOrb:setVisible(show)
   staminaLine:setVisible(show and not staminaFull)
+  showCombat()
+end
+
+-- las "espadas" del servidor: encendidas mientras estas en combate o acabas de estarlo (no se puede salir).
+-- El servidor no dice cuanto queda, por eso no hay cuenta atras.
+function onStatesChange(player, states)
+  inCombat = bit32.band(states, bit32.bor(PlayerStates.Swords, PlayerStates.PzBlock)) ~= 0
+  showCombat()
 end
 
 local function refresh()
@@ -65,6 +78,7 @@ local function refresh()
   onStaminaChange(player, player:getStamina())
   onLevelChange(player, player:getLevel(), player:getLevelPercent())
   onExperienceChange(player, player:getExperience())
+  onStatesChange(player, player:getStates())
   setAllVisible(visible)
 end
 
@@ -86,6 +100,7 @@ local function syncButton()
 end
 
 local function onGameEnd()
+  inCombat = false
   setAllVisible(false)
 end
 
@@ -126,6 +141,14 @@ function init()
   staminaLine:setMarginRight(10)
   staminaLine:setMarginBottom(4)
 
+  combatBadge = g_ui.createWidget('CombatBadge', mapPanel)
+  combatBadge:setId('combatBadge')
+  combatBadge:addAnchor(AnchorHorizontalCenter, 'healthOrb', AnchorHorizontalCenter)
+  combatBadge:addAnchor(AnchorBottom, 'healthOrb', AnchorTop)
+  combatBadge:setMarginBottom(6)
+  combatBadge:getChildById('text'):setText(tr('In combat'))
+  combatBadge:setTooltip(tr('You cannot log out until this disappears.'))
+
   setAllVisible(false)
   visible = not g_settings.getBoolean('statusbar_hidden')
   connect(LocalPlayer, {
@@ -133,6 +156,7 @@ function init()
     onStaminaChange = onStaminaChange,
     onLevelChange = onLevelChange,
     onExperienceChange = onExperienceChange,
+    onStatesChange = onStatesChange,
   })
   connect(g_game, { onGameStart = refresh, onGameEnd = onGameEnd })
   closeOldWindows()
@@ -148,9 +172,11 @@ function terminate()
     onStaminaChange = onStaminaChange,
     onLevelChange = onLevelChange,
     onExperienceChange = onExperienceChange,
+    onStatesChange = onStatesChange,
   })
   disconnect(g_game, { onGameStart = refresh, onGameEnd = onGameEnd })
   healthOrb:destroy()
   levelOrb:destroy()
   staminaLine:destroy()
+  combatBadge:destroy()
 end

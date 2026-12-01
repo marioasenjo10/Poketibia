@@ -267,13 +267,13 @@ end
 -- chat normal: las letras escriben
 function enableChat()
   showChat(true)
-  consoleToggleChat:setTooltip(tr('Marca la casilla para andar con WASD (Enter abre el chat)'))
+  consoleToggleChat:setTooltip(tr('Check the box to walk with WASD (Enter opens the chat)'))
 end
 
 -- modo WASD: chat oculto, las letras mueven al personaje
 function disableChat()
   showChat(false)
-  consoleToggleChat:setTooltip(tr('Modo WASD: Enter para escribir. Desmarca la casilla para chat normal'))
+  consoleToggleChat:setTooltip(tr('WASD mode: Enter to type. Uncheck the box for normal chat'))
 end
 
 function terminate()
@@ -865,6 +865,7 @@ function removeFilter(filter)
 end
 
 function sendMessage(message, tab)
+  if modules.client_locales then modules.client_locales.flushLanguage() end
   local tab = tab or getCurrentTab()
   if not tab then return end
 

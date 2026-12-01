@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Wingull" nameDescription="a shiny wingull" race="water" race2="flying" experience="42" speed="256" manacost="0">
-	<health now="1275" max="1275" />
+	<health now="1491" max="1491" />
 	<look type="1769" head="113" body="57" legs="95" feet="113" corpse="28335" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="8" />
 		<flag moveMagicAttackBase="83" />
-		<flag moveMagicDefenseBase="45" />
+		<flag moveMagicDefenseBase="68" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -46,14 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-45" max="-45" />
+		<attack name="melee" interval="2000" min="-75" max="-75" />
 		<attack name="water gun" interval="8000" chance="40"/>
 		<attack name="wing attack" interval="9000" chance="40"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="pursuit" interval="5000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="45" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

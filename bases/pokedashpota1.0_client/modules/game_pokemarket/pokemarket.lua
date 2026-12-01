@@ -6,27 +6,28 @@
 local OPCODE_MARKET = 77
 
 local CATEGORIES = {
-  {id = 'todo', text = 'Todo'},
+  {id = 'todo', text = tr('All')},
   {id = 'pokemon', text = 'Pok\233mon'},
   {id = 'balls', text = 'Pok\233 Balls'},
-  {id = 'stones', text = 'Piedras'},
-  {id = 'potions', text = 'Pociones'},
-  {id = 'runas', text = 'Runas'},
-  {id = 'otros', text = 'Otros'},
+  {id = 'stones', text = tr('Stones')},
+  {id = 'potions', text = tr('Potions')},
+  {id = 'runas', text = tr('Runes')},
+  {id = 'otros', text = tr('Others')},
 }
 
 -- columnas de cada pestana: {titulo, x, ancho, alineacion}
+local ICON = tr('Item') -- columna del icono: no lleva texto en las filas
 local COLUMNS = {
-  buy = {{'#', 8, 30}, {'Objeto', 40, 40}, {'Nombre', 84, 170}, {'Vendedor', 258, 110}, {'Cant.', 372, 50, 'center'},
-    {'Precio', 426, 100, 'right'}, {'Quedan', 536, 70, 'right'}},
-  sell = {{'Objeto', 40, 40}, {'Nombre', 84, 170}, {'Cant.', 258, 50, 'center'}, {'Tipo', 312, 80}},
-  mine = {{'Objeto', 40, 40}, {'Nombre', 84, 170}, {'Cant.', 258, 50, 'center'}, {'Precio', 312, 100, 'right'},
-    {'Caduca en', 420, 80, 'right'}},
-  locker = {{'Objeto', 40, 40}, {'Nombre', 84, 200}, {'Cant.', 288, 40, 'center'}, {'Motivo', 334, 170},
-    {'Fecha', 508, 80, 'right'}},
+  buy = {{'#', 8, 30}, {ICON, 40, 40}, {tr('Name'), 84, 170}, {tr('Seller'), 258, 110}, {tr('Qty.'), 372, 50, 'center'},
+    {tr('Price'), 426, 100, 'right'}, {tr('Time left'), 536, 70, 'right'}},
+  sell = {{ICON, 40, 40}, {tr('Name'), 84, 170}, {tr('Qty.'), 258, 50, 'center'}, {tr('Type'), 312, 80}},
+  mine = {{ICON, 40, 40}, {tr('Name'), 84, 170}, {tr('Qty.'), 258, 50, 'center'}, {tr('Price'), 312, 100, 'right'},
+    {tr('Expires in'), 420, 80, 'right'}},
+  locker = {{ICON, 40, 40}, {tr('Name'), 84, 200}, {tr('Qty.'), 288, 40, 'center'}, {tr('Reason'), 334, 170},
+    {tr('Date'), 508, 80, 'right'}},
 }
 
-local CATEGORY_NAMES = {pokemon = 'Pok\233mon', balls = 'Pok\233 Ball', stones = 'Piedra', potions = 'Poci\243n', runas = 'Runa', otros = 'Otro'}
+local CATEGORY_NAMES = {pokemon = 'Pok\233mon', balls = 'Pok\233 Ball', stones = tr('Stone'), potions = tr('Potion'), runas = tr('Rune'), otros = tr('Other')}
 
 window = nil
 marketButton = nil
@@ -79,13 +80,13 @@ end
 
 local function setBalance(amount)
   if amount then
-    child('balanceLabel'):setText('Banco: ' .. money(amount))
+    child('balanceLabel'):setText(tr('Bank: %s', money(amount)))
   end
 end
 
 local function setLockerCount(n)
   lockerCount = tonumber(n) or lockerCount
-  child('tabLocker'):setText(lockerCount > 0 and ('Recibidos (' .. lockerCount .. ')') or 'Recibidos')
+  child('tabLocker'):setText(lockerCount > 0 and tr('Received (%d)', lockerCount) or tr('Received'))
 end
 
 -- ===================== Tabla =====================
@@ -122,13 +123,20 @@ local function selectRow(row, data)
   end
 end
 
+-- ficha del Pokemon al pasar el raton: el servidor manda las lineas separadas por ";"
+local function setInfo(row, name, info)
+  if info and info ~= '' then
+    row:setTooltip(name .. '\n' .. info:gsub(';', '\n'))
+  end
+end
+
 -- cells: textos en el orden de COLUMNS[tab] (la columna 'Objeto' se salta: es el icono)
 local function addRow(data, cells, clientId, iconName)
   local row = g_ui.createWidget('MarketRow', child('rowList'))
   local columns = COLUMNS[tab]
   local cellIndex = 1
   for _, col in ipairs(columns) do
-    if col[1] ~= 'Objeto' then
+    if col[1] ~= ICON then
       local label = g_ui.createWidget('MarketCell', row)
       label:addAnchor(AnchorLeft, 'parent', AnchorLeft)
       label:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
@@ -187,12 +195,12 @@ local function layoutTab()
   child('rowScroll'):setMarginRight(14 + formSpace)
   child('footer'):setMarginRight(14 + formSpace)
   if tab == 'buy' then
-    child('actionButton'):setText('Comprar')
+    child('actionButton'):setText(tr('Buy'))
   elseif tab == 'mine' then
-    child('actionButton'):setText('Cancelar oferta')
+    child('actionButton'):setText(tr('Cancel offer'))
   elseif tab == 'locker' then
-    child('actionButton'):setText('Recoger todo')
-    child('secondButton'):setText('Recoger')
+    child('actionButton'):setText(tr('Collect all'))
+    child('secondButton'):setText(tr('Collect'))
   end
   buildHeader()
 end
@@ -201,7 +209,7 @@ function selectTab(name)
   tab = name
   layoutTab()
   clearRows()
-  setStatus('Cargando...')
+  setStatus(tr('Loading...'))
   if name == 'buy' then
     request('list ' .. category .. ' ' .. page .. (search ~= '' and (' ' .. search) or ''))
   elseif name == 'sell' then
@@ -249,12 +257,12 @@ end
 
 function doAction()
   if tab == 'buy' then
-    if not selected then return setStatus('Elige una oferta de la lista.', false) end
+    if not selected then return setStatus(tr('Pick an offer from the list.'), false) end
     local count = tonumber(child('countEdit'):getText()) or 1
     request('buy ' .. selected.id .. ' ' .. math.max(1, math.floor(count)) .. ' ' .. category .. ' ' .. page ..
       (search ~= '' and (' ' .. search) or ''))
   elseif tab == 'mine' then
-    if not selected then return setStatus('Elige una de tus ofertas.', false) end
+    if not selected then return setStatus(tr('Pick one of your offers.'), false) end
     request('cancel ' .. selected.id)
   elseif tab == 'locker' then
     request('take all')
@@ -263,7 +271,7 @@ end
 
 function doSecondAction()
   if tab == 'locker' then
-    if not selected then return setStatus('Elige algo de la lista.', false) end
+    if not selected then return setStatus(tr('Pick something from the list.'), false) end
     request('take ' .. selected.id)
   end
 end
@@ -275,7 +283,7 @@ function showSellItem(data)
     itemWidget:setItemId(0)
     pokeWidget:hide()
     itemWidget:show()
-    child('sellName'):setText('Elige algo de la lista')
+    child('sellName'):setText(tr('Pick something from the list'))
     child('sellCount'):setText('1')
     child('sellPrice'):setText('')
     child('sellButton'):setEnabled(false)
@@ -303,27 +311,43 @@ function updateSellInfo()
   if not window then return end
   local info = child('sellInfo')
   if not selected or tab ~= 'sell' then
-    info:setText('La comisi\243n del mercado es del ' .. math.floor(taxRate * 100 + 0.5) .. '%. Lo que no se venda en 7 d\237as vuelve a Recibidos.')
+    info:setText(tr('The market fee is %d%%. Anything not sold within 7 days goes back to Received.', math.floor(taxRate * 100 + 0.5)))
     return
   end
   local count = math.max(1, math.min(selected.count, math.floor(tonumber(child('sellCount'):getText()) or 1)))
   local price = math.floor(tonumber(child('sellPrice'):getText()) or 0)
   if price <= 0 then
-    info:setText('Escribe el precio por unidad.\nComisi\243n: ' .. math.floor(taxRate * 100 + 0.5) .. '%.')
+    info:setText(tr('Type the price per unit.\nFee: %d%%.', math.floor(taxRate * 100 + 0.5)))
     return
   end
   local total = price * count
-  info:setText('Total: ' .. money(total) .. '\nComisi\243n (' .. math.floor(taxRate * 100 + 0.5) .. '%): ' ..
-    money(total - math.floor(total * (1 - taxRate))) .. '\nRecibir\225s: ' .. money(math.floor(total * (1 - taxRate))))
+  info:setText(tr('Total: %s\nFee (%d%%): %s\nYou get: %s', money(total), math.floor(taxRate * 100 + 0.5),
+    money(total - math.floor(total * (1 - taxRate))), money(math.floor(total * (1 - taxRate)))))
 end
 
 function doSell()
-  if not selected then return setStatus('Elige algo de la lista.', false) end
+  if not selected then return setStatus(tr('Pick something from the list.'), false) end
   local count = math.floor(tonumber(child('sellCount'):getText()) or 0)
   local price = math.floor(tonumber(child('sellPrice'):getText()) or 0)
-  if count < 1 or count > selected.count then return setStatus('Cantidad no v\225lida (m\225ximo ' .. selected.count .. ').', false) end
-  if price < 1 then return setStatus('Escribe un precio.', false) end
+  if count < 1 or count > selected.count then return setStatus(tr('Invalid amount (maximum %d).', selected.count), false) end
+  if price < 1 then return setStatus(tr('Type a price.'), false) end
   request('sell ' .. selected.index .. ' ' .. count .. ' ' .. price)
+end
+
+-- ===================== Arrastrar para vender =====================
+-- Soltar en la ventana un objeto de la mochila o una Pokeball del cinturon lo deja elegido en Vender;
+-- solo falta poner el precio. g_game.talk funciona aqui porque se llama al soltar el raton.
+local function onDropToSell(self, dragged, mousePos)
+  local thing = dragged and dragged.currentDragThing
+  if not thing or not thing:isItem() then return false end
+  local pos = thing:getPosition()
+  -- en un contenedor abierto: x = 65535, y = 64 + contenedor, z = casilla
+  if pos.x ~= 65535 or pos.y < 64 then
+    setStatus(tr('Drag it from your backpack or your Pokemon belt.'), false)
+  else
+    request('drag ' .. (pos.y - 64) .. ' ' .. pos.z)
+  end
+  return true
 end
 
 -- ===================== Mensajes del servidor =====================
@@ -336,14 +360,15 @@ local function onList(header, lines)
     tab = 'buy'
     layoutTab()
   end
-  clearRows(category == 'todo' and search == '' and 'Todav\237a no hay nada a la venta.' or 'No hay ofertas con ese filtro.')
+  clearRows(category == 'todo' and search == '' and tr('There is nothing for sale yet.') or tr('No offers match that filter.'))
   for i, line in ipairs(lines) do
     local f = split(line, '|')
     local data = {id = tonumber(f[1]), clientId = tonumber(f[2]), name = f[3], seller = f[4], count = tonumber(f[5]) or 1,
       price = tonumber(f[6]) or 0, category = f[8], icon = f[9], mine = f[10] == '1'}
     local number = (page - 1) * 10 + i
-    local row = addRow(data, {'#' .. number, data.name, data.mine and (data.seller .. ' (t\250)') or data.seller,
+    local row = addRow(data, {'#' .. number, data.name, data.mine and tr('%s (you)', data.seller) or data.seller,
       tostring(data.count), money(data.price), f[7]}, data.clientId, data.icon)
+    setInfo(row, data.name, f[11])
     if data.mine then row:setOpacity(0.75) end
   end
   showEmpty(#lines == 0)
@@ -355,7 +380,7 @@ local function onList(header, lines)
   for _, button in ipairs(child('categoryPanel'):getChildren()) do
     button:setOn(button:getText() == (function() for _, c in ipairs(CATEGORIES) do if c.id == category then return c.text end end end)())
   end
-  setStatus((tonumber(header[5]) or 0) .. ' ofertas')
+  setStatus(tr('%d offers', tonumber(header[5]) or 0))
 end
 
 local function onInventory(header, lines)
@@ -365,15 +390,25 @@ local function onInventory(header, lines)
     tab = 'sell'
     layoutTab()
   end
-  clearRows('No tienes nada que se pueda vender en la mochila.')
+  clearRows(tr('You have nothing sellable in your backpack.'))
   showSellItem(nil)
+  local picked, pickedRow, pickedData = tonumber(header[4]) or 0, nil, nil
   for _, line in ipairs(lines) do
     local f = split(line, '|')
     local data = {index = tonumber(f[1]), clientId = tonumber(f[2]), name = f[3], count = tonumber(f[4]) or 1, category = f[5], icon = f[6]}
-    addRow(data, {data.name, tostring(data.count), CATEGORY_NAMES[data.category] or ''}, data.clientId, data.icon)
+    local row = addRow(data, {data.name, tostring(data.count), CATEGORY_NAMES[data.category] or ''}, data.clientId, data.icon)
+    setInfo(row, data.name, f[7])
+    if data.index == picked then
+      pickedRow, pickedData = row, data
+    end
   end
   showEmpty(#lines == 0)
-  setStatus('Elige qu\233 vender. Los Pok\233mon que tienes fuera no salen en la lista.')
+  setStatus(tr('Pick what to sell or drag it here. Pokemon that are out are not listed.'))
+  if pickedRow then
+    selectRow(pickedRow, pickedData)
+    child('rowList'):ensureChildVisible(pickedRow)
+    child('sellPrice'):focus()
+  end
 end
 
 local function onOwnOffers(header, lines)
@@ -381,14 +416,15 @@ local function onOwnOffers(header, lines)
     tab = 'mine'
     layoutTab()
   end
-  clearRows('No tienes nada a la venta.')
+  clearRows(tr('You have nothing for sale.'))
   for _, line in ipairs(lines) do
     local f = split(line, '|')
     local data = {id = tonumber(f[1]), clientId = tonumber(f[2]), name = f[3], count = tonumber(f[4]) or 1, icon = f[7]}
-    addRow(data, {data.name, tostring(data.count), money(f[5]), f[6]}, data.clientId, data.icon)
+    local row = addRow(data, {data.name, tostring(data.count), money(f[5]), f[6]}, data.clientId, data.icon)
+    setInfo(row, data.name, f[8])
   end
   showEmpty(#lines == 0)
-  setStatus((header[2] or 0) .. ' de ' .. (header[3] or 20) .. ' ofertas')
+  setStatus(tr('%d of %d offers', tonumber(header[2]) or 0, tonumber(header[3]) or 20))
 end
 
 local function onLocker(header, lines)
@@ -397,19 +433,20 @@ local function onLocker(header, lines)
     layoutTab()
   end
   setLockerCount(header[2])
-  clearRows('No tienes nada por recoger.')
+  clearRows(tr('You have nothing to collect.'))
   for _, line in ipairs(lines) do
     local f = split(line, '|')
     local data = {id = tonumber(f[1]), clientId = tonumber(f[2]), name = f[3], count = tonumber(f[4]) or 0}
     local isNote = data.clientId == 0
     local row = addRow(data, {data.name, isNote and '' or tostring(data.count), f[5], f[6]}, data.clientId,
       not isNote and f[3]:match('^(.-) %+%d+$') or (not isNote and f[3]) or nil)
+    setInfo(row, data.name, f[7])
     if isNote then
       row:getChildren()[3]:setColor('#f2c14e')
     end
   end
   showEmpty(#lines == 0)
-  setStatus(#lines > 0 and 'Recoge lo comprado, lo cancelado y lo caducado. Los avisos de ventas se borran al recogerlos.' or '')
+  setStatus(#lines > 0 and tr('Collect what you bought, cancelled or expired. Sale notices disappear when collected.') or '')
 end
 
 function onMarketOpcode(protocol, opcode, buffer)
@@ -462,9 +499,10 @@ end
 function init()
   window = g_ui.displayUI('pokemarket')
   window:hide()
+  window.onDrop = onDropToSell
   buildCategories()
   layoutTab()
-  marketButton = modules.client_topmenu.addRightGameToggleButton('marketButton', 'Mercado',
+  marketButton = modules.client_topmenu.addRightGameToggleButton('marketButton', tr('Market'),
     '/images/topmenu/market', toggle)
   marketButton:setOn(false)
   local edit = child('searchEdit')

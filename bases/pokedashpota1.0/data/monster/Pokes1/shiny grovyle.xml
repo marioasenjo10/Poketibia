@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Grovyle" nameDescription="a shiny grovyle" race="grass" race2="none" experience="62" speed="286" manacost="0">
-	<health now="1598" max="1598" />
+	<health now="1704" max="1704" />
 	<look type="1744" head="113" body="57" legs="95" feet="113" corpse="28310" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="6" />
 		<flag moveMagicAttackBase="128" />
-		<flag moveMagicDefenseBase="98" />
+		<flag moveMagicDefenseBase="106" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -49,7 +49,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-98" max="-98" />
+		<attack name="melee" interval="2000" min="-106" max="-106" />
 		<attack name="pound" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
@@ -59,7 +59,7 @@
 		<attack name="leaf blade" interval="9000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="83" >
 
 	</defenses>
 	<elements>

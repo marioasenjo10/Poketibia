@@ -1,0 +1,230 @@
+// Escenas del gimnasio: presentacion "VS" antes del combate y victoria con la medalla.
+
+GymSceneText < Label
+  height: 20
+  text-align: center
+  phantom: true
+  color: #e8eef7
+  font: poppins-semibold-13px
+
+GymSceneName < GymSceneText
+  height: 56
+  font: poppins-bold-52px
+  color: #ffffff
+
+GymSceneMember < UIWidget
+  size: 96 112
+  phantom: true
+
+  UIWidget
+    id: art
+    size: 92 92
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    image-smooth: true
+    phantom: true
+
+  GymSceneText
+    id: name
+    anchors.top: art.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+GymSceneRow < UIWidget
+  height: 112
+  phantom: true
+  layout:
+    type: horizontalBox
+    spacing: 6
+
+UIWidget
+  id: gymScene
+  anchors.fill: parent
+  background-color: #07090df2
+  focusable: true
+
+  // franjas de color: azul para el retador, marron roca para el lider
+  UIWidget
+    id: leftBand
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    height: 420
+    background-color: #173a63d0
+    phantom: true
+
+  UIWidget
+    id: rightBand
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    height: 420
+    background-color: #5a4127d0
+    phantom: true
+
+  UIWidget
+    id: topLine
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: leftBand.top
+    height: 4
+    background-color: #c9a227
+    phantom: true
+
+  UIWidget
+    id: bottomLine
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: leftBand.bottom
+    height: 4
+    background-color: #c9a227
+    phantom: true
+
+  // el dibujo del lider; el tamano lo pone el codigo segun la ventana
+  UIWidget
+    id: leaderArt
+    anchors.right: parent.right
+    anchors.bottom: bottomLine.top
+    margin-right: 40
+    size: 220 412
+    image-smooth: true
+    phantom: true
+
+  // --- presentacion VS
+  UIWidget
+    id: vsPage
+    anchors.fill: parent
+    phantom: true
+
+    GymSceneText
+      id: challenger
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-top: 4
+
+    GymSceneName
+      id: playerName
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-top: -150
+      font: poppins-bold-26px
+
+    UICreature
+      id: playerOutfit
+      size: 192 192
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.horizontalCenter: playerName.horizontalCenter
+      margin-top: -20
+      phantom: true
+
+    GymSceneRow
+      id: playerTeam
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.horizontalCenter: playerName.horizontalCenter
+      margin-top: 145
+      width: 96
+
+    GymSceneName
+      id: vs
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: -20
+      width: 160
+      height: 70
+      color: #ffd54a
+
+    GymSceneName
+      id: leaderName
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.horizontalCenter
+      margin-left: 90
+      margin-top: -140
+      width: 440
+
+    GymSceneText
+      id: leaderTitle
+      anchors.top: leaderName.bottom
+      anchors.left: leaderName.left
+      anchors.right: leaderName.right
+      color: #ffd54a
+
+    GymSceneText
+      id: leaderQuote
+      anchors.top: leaderTitle.bottom
+      anchors.left: leaderName.left
+      anchors.right: leaderName.right
+      margin-top: 18
+      height: 60
+      text-wrap: true
+
+    GymSceneRow
+      id: leaderTeam
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.horizontalCenter: leaderName.horizontalCenter
+      margin-top: 145
+      width: 96
+
+  // --- victoria
+  UIWidget
+    id: winPage
+    anchors.fill: parent
+    phantom: true
+
+    GymSceneName
+      id: winTitle
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-top: -160
+      width: 900
+      color: #ffd54a
+
+    GymSceneText
+      id: winWords
+      anchors.top: winTitle.bottom
+      anchors.horizontalCenter: winTitle.horizontalCenter
+      margin-top: 12
+      width: 520
+      height: 56
+      text-wrap: true
+
+    UIWidget
+      id: badgeGlow
+      size: 150 150
+      anchors.top: winWords.bottom
+      anchors.horizontalCenter: winTitle.horizontalCenter
+      margin-top: 14
+      background-color: #c9a22730
+      border-width: 3
+      border-color: #c9a227
+      phantom: true
+
+    UIItem
+      id: badge
+      size: 128 128
+      anchors.centerIn: badgeGlow
+      virtual: true
+      phantom: true
+
+    GymSceneText
+      id: badgeName
+      anchors.top: badgeGlow.bottom
+      anchors.horizontalCenter: winTitle.horizontalCenter
+      margin-top: 12
+      width: 520
+      height: 30
+      font: poppins-bold-26px
+      color: #ffffff
+
+    UIButton
+      id: continueButton
+      size: 180 36
+      anchors.top: badgeName.bottom
+      anchors.horizontalCenter: winTitle.horizontalCenter
+      margin-top: 18
+      image-source: /game_pokedex/images/card
+      image-border: 5
+      image-color: #2f6fd6
+      font: poppins-semibold-13px
+      color: #ffffff

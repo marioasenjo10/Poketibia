@@ -13,7 +13,7 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
 function onThink()                          npcHandler:onThink()                        end
 
-local voices = { {text = 'Nao encontro esses itens em lugar algum.'} }
+local voices = { {key = "nate.voice"} }
 npcHandler:addModule(VoiceModule:new(voices))
 
 local function creatureSayCallback(cid, type, msg)
@@ -26,18 +26,18 @@ local function creatureSayCallback(cid, type, msg)
 		return false
 	end
 
-	if msgcontains(msg, "yes") or msgcontains(msg, "sim") or msgcontains(msg, "quest") or msgcontains(msg, "task") or msgcontains(msg, "ajudar") or msgcontains(msg, "ajuda") and npcHandler.topic[cid] == 0 then
+	if msgcontains(msg, "yes") or msgcontains(msg, "sim") or msgcontains(msg, "quest") or msgcontains(msg, "task") or msgcontains(msg, "si") or msgcontains(msg, "ayud") or msgcontains(msg, "help") or msgcontains(msg, "ajudar") or msgcontains(msg, "ajuda") and npcHandler.topic[cid] == 0 then
 		local timeSinceLast = os.time() - player:getStorageValue(storageItemQuestTime)
 		local timeRemaining = timeBetweenQuests - timeSinceLast
 		if (timeSinceLast > timeBetweenQuests) then
-			npcHandler:say("Posso te passar uma missao {facil}, {media} ou {dificil}, mas lembre-se que missoes dificeis geralmente trazem melhores recompensas. Qual prefere?", cid)
+			npcHandler:say(T(player, "nate.choose"), cid)
 			npcHandler.topic[cid] = 1
 		elseif player:getStorageValue(storageItemQuestDay) == 0 then
 			local itemId = player:getStorageValue(storageItemQuestItem)
 			local number =  player:getStorageValue(storageItemQuestNumber)
 
 			if not player:removeItem(itemId, number) then
-				npcHandler:say("Volte com {" .. number .." " .. ItemType(itemId):getName() .. "} ou daqui " .. timeRemaining .. " segundos.", cid)
+				npcHandler:say(T(player, "nate.come_back", number, ItemType(itemId):getName(), timeRemaining), cid)
 				npcHandler:releaseFocus(cid)
 			else
 				local tokens = 1
@@ -49,12 +49,12 @@ local function creatureSayCallback(cid, type, msg)
 					tokens = math.random(3,4)
 				end
 				player:addTokens(tokens)
-				npcHandler:say("Bom trabalho! Pegue " .. tokens .. " tokens como recompensa. Novo saldo: " .. player:getTokens() .. ".", cid)
+				npcHandler:say(T(player, "nate.reward", tokens, player:getTokens()), cid)
 				player:setStorageValue(storageItemQuestDay, -1)
 				npcHandler:releaseFocus(cid)
 			end
 		else
-			npcHandler:say("Ja pegou seu premio de hoje. Retorne daqui " .. timeRemaining .. " segundos." , cid)
+			npcHandler:say(T(player, "nate.already", timeRemaining), cid)
 			npcHandler:releaseFocus(cid)
 		end
 	elseif (msgcontains(msg, "facil") or msgcontains(msg, "easy") or msgcontains(msg, "media") or msgcontains(msg, "medium") or msgcontains(msg, "dificil") or msgcontains(msg, "hard") )and npcHandler.topic[cid] == 1 then
@@ -78,19 +78,19 @@ local function creatureSayCallback(cid, type, msg)
 		local itemType = ItemType(itemName)
 		if not itemType then
 			print("WARNING! Item " .. itemName .. " not found on NPC Nate.")
-			npcHandler:say("Encontramos um problema que ja foi reportado para os GMs.", cid)
+			npcHandler:say(T(player, "nate.problem"), cid)
 			npcHandler:releaseFocus(cid)
 		end
 		player:setStorageValue(storageItemQuestNumber, number)
 		player:setStorageValue(storageItemQuestItem, itemType:getId())
-		npcHandler:say("Sei que voce e bom. Vamos ver se hoje voce consegue me trazer {" .. number .." " .. itemName .. "}.", cid)
+		npcHandler:say(T(player, "nate.today", tonumber(number), itemName), cid)
 		npcHandler:releaseFocus(cid)
 	else
 		if npcHandler.topic[cid] == 0 then
-			npcHandler:say("Nao entendi. Gostaria de me {ajudar} com uma {task}?", cid)
+			npcHandler:say(T(player, "nate.help"), cid)
 			return tue
 		elseif npcHandler.topic[cid] == 1 then
-			npcHandler:say("Nao entendi. Gostaria de uma task {facil}, {media} ou {dificil}?", cid)
+			npcHandler:say(T(player, "nate.help_choose"), cid)
 			return tue
 		end
 
@@ -98,5 +98,7 @@ local function creatureSayCallback(cid, type, msg)
 	return true
 end
 
+npcHandler:localize(MESSAGE_GREET, "nate.greet")
+npcHandler:localize(MESSAGE_DECLINE, "npc.maybe_later")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

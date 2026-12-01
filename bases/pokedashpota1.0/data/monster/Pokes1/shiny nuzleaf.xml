@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Nuzleaf" nameDescription="a shiny nuzleaf" race="grass" race2="dark" experience="53" speed="180" manacost="0">
-	<health now="2227" max="2227" />
+	<health now="2333" max="2333" />
 	<look type="1765" head="113" body="57" legs="95" feet="113" corpse="28331" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="7" />
-		<flag moveMagicAttackBase="90" />
-		<flag moveMagicDefenseBase="60" />
+		<flag moveMagicAttackBase="120" />
+		<flag moveMagicDefenseBase="105" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -41,6 +41,8 @@
 		<move name="leaf blade" interval="9000"/>
 		<move name="dark pulse" interval="17000"/>
 		<move name="torment" interval="20000"/>
+		<move name="bite" interval="3000" isTarget="1" range="1"/>
+		<move name="crunch" interval="7000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -48,16 +50,18 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-105" max="-105" />
+		<attack name="melee" interval="2000" min="-135" max="-135" />
 		<attack name="pound" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="leaf blade" interval="9000" chance="40"/>
 		<attack name="dark pulse" interval="17000" chance="40"/>
 		<attack name="torment" interval="20000" chance="40"/>
+		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="crunch" interval="7000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="60" >
+	<defenses armor="0" defense="98" >
 
 	</defenses>
 	<elements>

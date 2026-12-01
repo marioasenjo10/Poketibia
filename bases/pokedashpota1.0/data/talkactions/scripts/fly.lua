@@ -9,13 +9,13 @@ function onSay(player, words)
 			player:removeCondition(CONDITION_OUTFIT)
 			player:teleportTo(nextPosition, false)
 		else
-			player:sendCancelMessage("You need a surfable pokemon to go up.")
+			player:sendCancelMessage(T(player, "fly.need_surf"))
 		end
 		return true
 	end
 
 	if not player:isOnFly() then
-		player:sendCancelMessage("You are not flying.")
+		player:sendCancelMessage(T(player, "fly.not_flying"))
 		return false
 	end
 	local last = player:getStorageValue(storageDelay)
@@ -28,7 +28,7 @@ function onSay(player, words)
 	if words == "!up" then
 		local ret = player:flyUp()
 		if ret == false then
-			player:sendCancelMessage("You can not fly up.")
+			player:sendCancelMessage(T(player, "fly.no_up"))
 		else
 			player:activateFly()
 			player:setStorageValue(storageDelay, os.time())
@@ -36,7 +36,7 @@ function onSay(player, words)
 	elseif words == "!down" then
 		local ret = player:flyDown()
 		if ret == false then
-			player:sendCancelMessage("You can not fly down.")
+			player:sendCancelMessage(T(player, "fly.no_down"))
 		else
 			player:deactivateFly()
 			player:setStorageValue(storageDelay, os.time())

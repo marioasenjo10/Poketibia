@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Bibarel" nameDescription="a shiny bibarel" race="normal" race2="water" experience="62" speed="214" manacost="0">
-	<health now="2023" max="2023" />
+	<health now="2199" max="2199" />
 	<look type="3280" head="113" body="57" legs="95" feet="113" corpse="38802" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="6" />
-		<flag moveMagicAttackBase="83" />
-		<flag moveMagicDefenseBase="90" />
+		<flag moveMagicAttackBase="98" />
+		<flag moveMagicDefenseBase="105" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -39,6 +39,7 @@
 		<move name="quick attack" interval="3000" isTarget="1"/>
 		<move name="peck" interval="3000" isTarget="1" range="1"/>
 		<move name="water gun" interval="8000"/>
+		<move name="body slam" interval="7000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -50,9 +51,10 @@
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="peck" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="water gun" interval="8000" chance="40"/>
+		<attack name="body slam" interval="7000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="90" >
+	<defenses armor="0" defense="105" >
 
 	</defenses>
 	<elements>

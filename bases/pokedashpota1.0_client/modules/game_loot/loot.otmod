@@ -1,0 +1,11 @@
+Module
+  name: game_loot
+  description: Botin, la bolsa del autoloot
+  author: Poketibia
+  autoload: true
+  autoload-priority: 1010
+  scripts: [ loot ]
+  sandboxed: true
+  dependencies: [ game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

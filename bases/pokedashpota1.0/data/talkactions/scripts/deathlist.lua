@@ -1,23 +1,3 @@
-local function getArticle(str)
-	return str:find("[AaEeIiOoUuYy]") == 1 and "an" or "a"
-end
-
-local function getMonthDayEnding(day)
-	if day == "01" or day == "21" or day == "31" then
-		return "st"
-	elseif day == "02" or day == "22" then
-		return "nd"
-	elseif day == "03" or day == "23" then
-		return "rd"
-	else
-		return "th"
-	end
-end
-
-local function getMonthString(m)
-	return os.date("%B", os.time{year = 1970, month = m, day = 1})
-end
-
 function onSay(player, words, param)
 	local resultId = db.storeQuery("SELECT `id`, `name` FROM `players` WHERE `name` = " .. db.escapeString(param))
 	if resultId ~= false then
@@ -33,30 +13,19 @@ function onSay(player, words, param)
 				if str ~= "" then
 					breakline = "\n"
 				end
-				local date = os.date("*t", result.getDataInt(resultId, "time"))
-
-				local article = ""
 				local killed_by = result.getDataString(resultId, "killed_by")
-				if result.getDataInt(resultId, "is_player") == 0 then
-					article = getArticle(killed_by) .. " "
-					killed_by = string.lower(killed_by)
-				end
-
-				if date.day < 10 then date.day = "0" .. date.day end
-				if date.hour < 10 then date.hour = "0" .. date.hour end
-				if date.min < 10 then date.min = "0" .. date.min end
-				if date.sec < 10 then date.sec = "0" .. date.sec end
-				str = str .. breakline .. " " .. date.day .. getMonthDayEnding(date.day) .. " " .. getMonthString(date.month) .. " " .. date.year .. " " .. date.hour .. ":" .. date.min .. ":" .. date.sec .. "   Died at Level " .. result.getDataInt(resultId, "level") .. " by " .. article .. killed_by .. "."
+				local when = os.date("%d/%m/%Y %H:%M:%S", result.getDataInt(resultId, "time"))
+				str = str .. breakline .. " " .. T(player, "cmd.death_line", when, result.getDataInt(resultId, "level"), killed_by)
 			until not result.next(resultId)
 			result.free(resultId)
 		end
 
 		if str == "" then
-			str = "No deaths."
+			str = T(player, "cmd.no_deaths")
 		end
-		player:popupFYI("Deathlist for player, " .. targetName .. ".\n\n" .. str)
+		player:popupFYI(T(player, "cmd.deathlist", targetName, str))
 	else
-		player:sendCancelMessage("A player with that name does not exist.")
+		player:sendCancelMessage(T(player, "cmd.no_player"))
 	end
 	return false
 end

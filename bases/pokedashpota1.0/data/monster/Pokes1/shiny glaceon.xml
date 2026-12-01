@@ -40,6 +40,11 @@
 		<move name="ice beam" interval="8000"/>
 		<move name="avalanche" interval="14000" isTarget="1"/>
 		<move name="blizzard" interval="20000"/>
+		<move name="powder snow" interval="5000" isTarget="1"/>
+		<move name="aurora beam" interval="17000"/>
+		<move name="icy wind" interval="11000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
+		<move name="quick attack" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +57,11 @@
 		<attack name="ice beam" interval="8000" chance="40"/>
 		<attack name="avalanche" interval="14000" chance="40" target="1"/>
 		<attack name="blizzard" interval="20000" chance="40"/>
+		<attack name="powder snow" interval="5000" chance="40" target="1"/>
+		<attack name="aurora beam" interval="17000" chance="40"/>
+		<attack name="icy wind" interval="11000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="passive ice" interval="40000" chance="40"/>
 
 	</attacks>

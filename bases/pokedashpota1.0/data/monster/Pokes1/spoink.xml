@@ -38,6 +38,7 @@
 		<move name="psyshock" interval="11000"/>
 		<move name="psybeam" interval="8000"/>
 		<move name="confuse ray" interval="10000" isTarget="1"/>
+		<move name="confusion" interval="14000"/>
 
 	</moves>
 	<evolutions>
@@ -49,6 +50,7 @@
 		<attack name="psyshock" interval="11000" chance="40"/>
 		<attack name="psybeam" interval="8000" chance="40"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
+		<attack name="confusion" interval="14000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="35" >

@@ -25,7 +25,7 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="28" />
-		<flag moveMagicAttackBase="15" />
+		<flag moveMagicAttackBase="30" />
 		<flag moveMagicDefenseBase="65" />
 	</flags>
 	<script>
@@ -38,6 +38,7 @@
 		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 		<move name="body slam" interval="7000" isTarget="1" range="1"/>
 		<move name="rest" interval="60000"/>
+		<move name="scratch" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,13 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-5" max="-5" />
+		<attack name="melee" interval="2000" min="-25" max="-25" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="body slam" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="rest" interval="60000" chance="40"/>
+		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="5" >
+	<defenses armor="0" defense="20" >
 
 	</defenses>
 	<elements>

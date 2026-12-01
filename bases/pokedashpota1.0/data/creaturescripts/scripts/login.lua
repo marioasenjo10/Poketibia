@@ -1,9 +1,9 @@
 function onLogin(player)
-	local loginStr = "Bienvenido a " .. configManager.getString(configKeys.SERVER_NAME) .. "!"
+	local loginStr = T(player, "login.welcome", configManager.getString(configKeys.SERVER_NAME))
 	if player:getLastLoginSaved() <= 0 then
 		-- con el inicio nuevo, el aspecto se elige al acabar la intro del Profesor Oak (progression.lua)
 		if not progressionNewStartEnabled then
-			loginStr = loginStr .. " Elige tu aspecto."
+			loginStr = loginStr .. T(player, "login.outfit")
 			player:sendOutfitWindow()
 		end
 		player:enableAutoLoot()
@@ -12,7 +12,7 @@ function onLogin(player)
 			player:sendTextMessage(MESSAGE_STATUS_DEFAULT, loginStr)
 		end
 
-		loginStr = string.format("Tu ultima visita fue el %s.", os.date("%d/%m/%Y a las %H:%M", player:getLastLoginSaved()))
+		loginStr = T(player, "login.last", os.date("%d/%m/%Y %H:%M", player:getLastLoginSaved()))
 	end
 	player:sendTextMessage(MESSAGE_STATUS_DEFAULT, loginStr)
 
@@ -161,7 +161,7 @@ function onLogin(player)
 		if not addBall then
 			print("WARNING! Player " .. player:getName() .. " had problems sending ball from ammo to cp.")
 		else
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your Pokemon was sent to CP.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "login.to_pc"))
 		end
 	end
 	local portrait = player:getSlotItem(CONST_SLOT_HEAD)
@@ -190,12 +190,15 @@ function onLogin(player)
 --	end
 
 	-- Announces
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Welcome to Pokedash Pota v1.0")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "login.welcome", "Pokedash Pota v1.0"))
 
 	-- mochila PKA permanente: no se pierde al morir y siempre existe
 --	if not player:getSlotItem(CONST_SLOT_BACKPACK) then
 --		player:addItem(1988, 1, false, CONST_SLOT_BACKPACK)
 --	end
+
+	-- campeon de la Liga sin profesion: se la ofrece (lib/core/professions.lua)
+	professionOnLogin(player)
 
 	return true
 end

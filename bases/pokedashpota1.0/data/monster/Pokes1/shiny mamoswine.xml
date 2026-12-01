@@ -42,6 +42,9 @@
 		<move name="aurora beam" interval="17000"/>
 		<move name="blizzard" interval="20000"/>
 		<move name="rest" interval="60000"/>
+		<move name="powder snow" interval="5000" isTarget="1"/>
+		<move name="dig" interval="14000"/>
+		<move name="ice beam" interval="8000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +59,9 @@
 		<attack name="aurora beam" interval="17000" chance="40"/>
 		<attack name="blizzard" interval="20000" chance="40"/>
 		<attack name="rest" interval="60000" chance="40"/>
+		<attack name="powder snow" interval="5000" chance="40" target="1"/>
+		<attack name="dig" interval="14000" chance="40"/>
+		<attack name="ice beam" interval="8000" chance="40"/>
 		<attack name="passive ground" interval="40000" chance="40"/>
 
 	</attacks>

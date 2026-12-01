@@ -14,15 +14,16 @@ function creatureSayCallback(cid, type, msg)
 		return false
 	end
 	
+	local speaker = Player(cid)
 	msg = firstToUpper(msg)
 
 	if msgcontains(msg, 'bye') then
-		selfSay('Ok then.', cid)
+		selfSay(T(speaker, "collector.ok"), cid)
 		npcHandler:releaseFocus(cid)
 	elseif msgcontains(msg, 'name') or msgcontains(msg, 'sell') or msgcontains(msg, 'buy') then
-		selfSay('Just say the name of the pokemon you wanna sell me.', cid)
+		selfSay(T(speaker, "collector.say_name"), cid)
 	elseif msg == "Pikachu" then
-		selfSay('I do not like this pokemon.', cid)
+		selfSay(T(speaker, "collector.dislike"), cid)
 	else
 		local player = Player(cid)
 		local monsterType = MonsterType(msg)
@@ -35,7 +36,7 @@ function creatureSayCallback(cid, type, msg)
 				if name == msg then
 					local isBallBeingUsed = ball:getSpecialAttribute("isBeingUsed")
 					if isBallBeingUsed and isBallBeingUsed == 1 then
-						selfSay('Sorry, not possible while using the Pokemon.', cid)
+						selfSay(T(speaker, "collector.in_use"), cid)
 						return true
 					end
 
@@ -50,20 +51,22 @@ monsterType:getMoveMagicAttackBase() + monsterType:getMoveMagicDefenseBase())* p
 						price = 5 * math.floor(rawPrice/1.5) + boost * 1000
 					end
 					if ball:remove() then
-						selfSay('Take ' .. price .. ' by your ' .. name .. ' boost ' .. boost .. '. Thanks!', cid)
+						selfSay(T(player, "collector.paid", price, name, boost), cid)
 						player:addMoney(price)
 						player:refreshPokemonBar({}, {})
 					end
 					return true
 				end
 			end
-			selfSay('You do not have this pokemon.', cid)
+			selfSay(T(player, "collector.none"), cid)
 		else
-			selfSay('I do not like this pokemon.', cid)
+			selfSay(T(speaker, "collector.dislike"), cid)
 		end
 	end
 	return true
 end
 
+npcHandler:localize(MESSAGE_GREET, "collector.greet")
+npcHandler:localize(MESSAGE_DECLINE, "npc.maybe_later")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

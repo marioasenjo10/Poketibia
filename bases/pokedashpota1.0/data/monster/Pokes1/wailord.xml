@@ -40,6 +40,7 @@
 		<move name="water pulse" interval="17000"/>
 		<move name="rest" interval="60000"/>
 		<move name="hydro pump" interval="14000"/>
+		<move name="bubble" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +53,7 @@
 		<attack name="water pulse" interval="17000" chance="40"/>
 		<attack name="rest" interval="60000" chance="40"/>
 		<attack name="hydro pump" interval="14000" chance="40"/>
+		<attack name="bubble" interval="3000" chance="40" target="1"/>
 		<attack name="passive water" interval="40000" chance="40"/>
 
 	</attacks>

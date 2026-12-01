@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Kirlia" nameDescription="a shiny kirlia" race="psychic" race2="fairy" experience="42" speed="160" manacost="0">
-	<health now="1207" max="1207" />
+	<health now="1799" max="1799" />
 	<look type="1462" head="113" body="57" legs="95" feet="113" corpse="38716" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="1" />
 		<flag catchchance="8" />
 		<flag moveMagicAttackBase="98" />
-		<flag moveMagicDefenseBase="83" />
+		<flag moveMagicDefenseBase="106" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -40,6 +40,7 @@
 		<move name="future sight" interval="14000" isTarget="1"/>
 		<move name="hypnosis" interval="15000"/>
 		<move name="psyshock" interval="11000"/>
+		<move name="zen headbutt" interval="7000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -47,15 +48,16 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-53" max="-53" />
+		<attack name="melee" interval="2000" min="-98" max="-98" />
 		<attack name="confusion" interval="14000" chance="40"/>
 		<attack name="magical leaf" interval="14000" chance="40"/>
 		<attack name="future sight" interval="14000" chance="40" target="1"/>
 		<attack name="hypnosis" interval="15000" chance="40"/>
 		<attack name="psyshock" interval="11000" chance="40"/>
+		<attack name="zen headbutt" interval="7000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="53" >
+	<defenses armor="0" defense="91" >
 
 	</defenses>
 	<elements>

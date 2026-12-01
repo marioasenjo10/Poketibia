@@ -16,44 +16,78 @@ local pending = ''       -- trozos de un mensaje largo
 local focusFromCode = false
 
 local TYPES = {
-  normal = {'Normal', '#9a9a7a'}, fire = {'Fuego', '#ee7a2a'}, water = {'Agua', '#4f86e8'},
-  grass = {'Planta', '#5bb043'}, electric = {'Electrico', '#e0b400'}, ice = {'Hielo', '#5fc8c8'},
-  fighting = {'Lucha', '#c03a30'}, poison = {'Veneno', '#a24aa2'}, ground = {'Tierra', '#c8a048'},
-  flying = {'Volador', '#8a74e0'}, psychic = {'Psiquico', '#ec4f7c'}, bug = {'Bicho', '#94a820'},
-  rock = {'Roca', '#ae9636'}, ghost = {'Fantasma', '#6d5aa0'}, dragon = {'Dragon', '#6440e8'},
-  dark = {'Siniestro', '#705848'}, steel = {'Acero', '#9a9ab8'}, fairy = {'Hada', '#e080a0'},
+  normal = {tr('Normal'), '#9a9a7a'}, fire = {tr('Fire'), '#ee7a2a'}, water = {tr('Water'), '#4f86e8'},
+  grass = {tr('Grass'), '#5bb043'}, electric = {tr('Electric'), '#e0b400'}, ice = {tr('Ice'), '#5fc8c8'},
+  fighting = {tr('Fighting'), '#c03a30'}, poison = {tr('Poison'), '#a24aa2'}, ground = {tr('Ground'), '#c8a048'},
+  flying = {tr('Flying'), '#8a74e0'}, psychic = {tr('Psychic'), '#ec4f7c'}, bug = {tr('Bug'), '#94a820'},
+  rock = {tr('Rock'), '#ae9636'}, ghost = {tr('Ghost'), '#6d5aa0'}, dragon = {tr('Dragon'), '#6440e8'},
+  dark = {tr('Dark'), '#705848'}, steel = {tr('Steel'), '#9a9ab8'}, fairy = {tr('Fairy'), '#e080a0'},
 }
 local TYPE_ORDER = { 'normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground',
   'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy' }
 
 -- copia de la tabla del servidor (creaturescripts/scripts/monsterhealthchange.lua):
 -- atacante fuerte contra alguno de los tipos -> x1.5, debil -> /1.5 (las dos cosas -> x1)
+-- la misma tabla que el servidor (creaturescripts/scripts/monsterhealthchange.lua), por tipo del ATAQUE:
+-- contra que tipos es eficaz, poco eficaz o no hace nada
 local STRONG = {
-  fire = {'grass', 'ice', 'bug', 'steel'}, grass = {'water', 'ground', 'rock'}, normal = {},
-  water = {'fire', 'ground', 'rock'}, flying = {'grass', 'fighting', 'bug'}, poison = {'grass', 'fairy'},
-  electric = {'water', 'flying'}, ground = {'fire', 'electric', 'poison', 'rock', 'steel'},
-  psychic = {'fighting', 'poison'}, rock = {'fire', 'ice', 'flying', 'bug'}, ice = {'grass', 'ground', 'flying', 'dragon'},
-  bug = {'grass', 'psychic', 'dark'}, dragon = {'dragon'}, ghost = {'psychic', 'ghost'}, dark = {'psychic', 'ghost'},
-  steel = {'ice', 'rock', 'fairy'}, fairy = {'fighting', 'dragon', 'dark'}, fighting = {'normal', 'ice', 'rock', 'dark', 'steel'},
+  fire = {'grass', 'ice', 'bug', 'steel'},
+  water = {'fire', 'ground', 'rock'},
+  electric = {'water', 'flying'},
+  grass = {'water', 'ground', 'rock'},
+  ice = {'grass', 'ground', 'flying', 'dragon'},
+  fighting = {'normal', 'ice', 'rock', 'dark', 'steel'},
+  poison = {'grass', 'fairy'},
+  ground = {'fire', 'electric', 'poison', 'rock', 'steel'},
+  flying = {'grass', 'fighting', 'bug'},
+  psychic = {'fighting', 'poison'},
+  bug = {'grass', 'psychic', 'dark'},
+  rock = {'fire', 'ice', 'flying', 'bug'},
+  ghost = {'psychic', 'ghost'},
+  dragon = {'dragon'},
+  dark = {'psychic', 'ghost'},
+  steel = {'ice', 'rock', 'fairy'},
+  fairy = {'fighting', 'dragon', 'dark'},
 }
 local WEAK = {
-  fire = {'water', 'ground', 'rock'}, grass = {'fire', 'ice', 'poison', 'flying', 'bug'}, normal = {'fighting'},
-  water = {'electric', 'grass'}, flying = {'electric', 'ice', 'rock'}, poison = {'ground', 'psychic'},
-  electric = {'ground'}, ground = {'water', 'grass', 'ice'}, psychic = {'bug', 'ghost', 'dark'},
-  rock = {'water', 'grass', 'fighting', 'ground', 'steel'}, ice = {'fire', 'fighting', 'rock', 'steel'},
-  bug = {'fire', 'flying', 'rock'}, dragon = {'ice', 'dragon', 'fairy'}, ghost = {'ghost', 'dark'},
-  dark = {'fighting', 'bug', 'fairy'}, steel = {'fire', 'fighting', 'ground'}, fairy = {'poison', 'steel'},
-  fighting = {'flying', 'psychic', 'fairy'},
+  normal = {'rock', 'steel'},
+  fire = {'fire', 'water', 'rock', 'dragon'},
+  water = {'water', 'grass', 'dragon'},
+  electric = {'electric', 'grass', 'dragon'},
+  grass = {'fire', 'grass', 'poison', 'flying', 'bug', 'dragon', 'steel'},
+  ice = {'fire', 'water', 'ice', 'steel'},
+  fighting = {'poison', 'flying', 'psychic', 'bug', 'fairy'},
+  poison = {'poison', 'ground', 'rock', 'ghost'},
+  ground = {'grass', 'bug'},
+  flying = {'electric', 'rock', 'steel'},
+  psychic = {'psychic', 'steel'},
+  bug = {'fire', 'fighting', 'poison', 'flying', 'ghost', 'steel', 'fairy'},
+  rock = {'fighting', 'ground', 'steel'},
+  ghost = {'dark'},
+  dragon = {'steel'},
+  dark = {'fighting', 'dark', 'fairy'},
+  steel = {'fire', 'water', 'electric', 'steel'},
+  fairy = {'fire', 'poison', 'steel'},
+}
+local IMMUNE = {
+  normal = {'ghost'},
+  electric = {'ground'},
+  fighting = {'ghost'},
+  poison = {'steel'},
+  ground = {'flying'},
+  psychic = {'dark'},
+  ghost = {'normal'},
+  dragon = {'fairy'},
 }
 
 local CATEGORY_TEXT = {
-  singletargetweak = 'Golpe al objetivo (dano bajo)', singletarget = 'Golpe al objetivo',
-  singletargetstrong = 'Golpe al objetivo (dano alto)', areatarget = 'Area alrededor del objetivo',
-  areawaves = 'Area alrededor del pokemon', frontarea = 'Area delante del pokemon',
-  frontlinear = 'Rayo en linea recta', ultimate = 'Ataque definitivo (gran area)', passive = 'Pasiva',
+  singletargetweak = tr('Hit on the target (low damage)'), singletarget = tr('Hit on the target'),
+  singletargetstrong = tr('Hit on the target (high damage)'), areatarget = tr('Area around the target'),
+  areawaves = tr('Area around the Pokemon'), frontarea = tr('Area in front of the Pokemon'),
+  frontlinear = tr('Beam in a straight line'), ultimate = tr('Ultimate attack (large area)'), passive = tr('Passive'),
 }
 local AREA_CATEGORIES = { areatarget = true, areawaves = true, frontarea = true, frontlinear = true, ultimate = true }
-local EFFECT_TEXT = { poison = 'envenena', burn = 'quema', slow = 'ralentiza', heal = 'cura', buff = 'mejora al pokemon' }
+local EFFECT_TEXT = { poison = tr('poisons'), burn = tr('burns'), slow = tr('slows'), heal = tr('heals'), buff = tr('boosts the Pokemon') }
 
 local function split(s, sep)
   local out = {}
@@ -80,10 +114,14 @@ local function dexLabel(number)
   return string.format('#%03d', number)
 end
 
+local function floorNumber(z)
+  if z == 7 then return '0' end
+  if z < 7 then return '+' .. (7 - z) end
+  return '-' .. (z - 7)
+end
+
 local function floorText(z)
-  if z == 7 then return 'piso 0' end
-  if z < 7 then return 'piso +' .. (7 - z) end
-  return 'piso -' .. (z - 7)
+  return tr('floor %s', floorNumber(z))
 end
 
 -- "0, -1, +1": pisos en los que sale, el 0 primero
@@ -102,7 +140,7 @@ local function floorSummary(locations)
   end)
   local names = {}
   for _, z in ipairs(floors) do
-    table.insert(names, (floorText(z):gsub('^piso ', '')))
+    table.insert(names, floorNumber(z))
   end
   return table.concat(names, ', ')
 end
@@ -180,7 +218,7 @@ end
 local function showError(text)
   g_logger.error('[Pokedex] ' .. text)
   local label = child('emptyLabel')
-  label:setText('Error en la pokedex: ' .. text)
+  label:setText(tr('Pokedex error: %s', text))
   label:setColor('#ff7070')
   label:show()
 end
@@ -191,7 +229,7 @@ function init()
   window = g_ui.displayUI('pokedex')
   window:hide()
 
-  dexButton = modules.client_topmenu.addRightGameToggleButton('pokedexButton', 'Pokedex (E)',
+  dexButton = modules.client_topmenu.addRightGameToggleButton('pokedexButton', tr('Pokedex') .. ' (E)',
     '/images/topmenu/pokedex', toggle)
   dexButton:setOn(false)
 
@@ -301,15 +339,15 @@ local function updateRow(row, name, flags)
   row:getChildById('name'):setColor(row.caught and '#ffffff' or (row.registered and '#c9d4e3' or '#7d8ba0'))
   row:getChildById('ball'):setVisible(row.caught)
   row:getChildById('dot'):setImageColor(shinyCaught and '#ffcc40' or (row.registered and '#7ee07e' or '#4a3c3e'))
-  local tip = row.caught and 'Capturado' or (row.registered and 'Registrado en la pokedex' or 'Sin registrar')
-  if shinyCaught then tip = tip .. ' (y su version shiny)' end
+  local tip = row.caught and tr('Caught') or (row.registered and tr('Registered in the Pokedex') or tr('Not registered'))
+  if shinyCaught then tip = tip .. ' ' .. tr('(and its shiny version)') end
   row:setTooltip(tip)
 end
 
 function loadList(buffer)
   local parts = split(buffer, '|')
   local caught, total = tonumber(parts[2]) or 0, tonumber(parts[3]) or 0
-  child('caughtLabel'):setText(caught .. ' / ' .. total .. ' capturados')
+  child('caughtLabel'):setText(tr('%d / %d caught', caught, total))
   local back = child('progressBack')
   child('progressFill'):setWidth(total > 0 and math.floor(back:getWidth() * caught / total) or 0)
 
@@ -377,7 +415,7 @@ function clearInfo()
     child(SCROLLS[tab]):hide()
   end
   local label = child('emptyLabel')
-  label:setText('Elige un pokemon de la lista o usa la pokedex (tecla E) sobre un pokemon.')
+  label:setText(tr('Pick a Pokemon from the list or use the Pokedex (E key) on a Pokemon.'))
   label:setColor('#6c7a8d')
   label:show()
 end
@@ -438,8 +476,8 @@ function loadInfo(buffer)
     local ok, err = pcall(builder, info)
     if not ok then table.insert(errors, tostring(err)) end
   end
-  child('tabMoves'):setText('Ataques (' .. #info.moves .. ')')
-  child('tabLoot'):setText('Botin (' .. #info.loot .. ')')
+  child('tabMoves'):setText(tr('Moves (%d)', #info.moves))
+  child('tabLoot'):setText(tr('Loot (%d)', #info.loot))
   for _, tab in pairs(TABS) do child(tab):show() end
   if not PANELS[currentTab] then currentTab = 'info' end
   showTab(currentTab)
@@ -472,18 +510,18 @@ function buildHeader(info)
   setChip(child('type2'), type2 and type2[1] or (info.race2 ~= '' and titleCase(info.race2) or nil), type2 and type2[2])
 
   local req = tonumber(info.stats[7]) or 0
-  local levelText = req > 0 and ('NIVEL ' .. req) or 'TODO NIVEL'
+  local levelText = req > 0 and tr('LEVEL %d', req) or tr('ANY LEVEL')
   setChip(child('levelChip'), levelText, '#3a3f47')
-  child('levelChip'):setTooltip('Nivel de entrenador necesario para usarlo')
+  child('levelChip'):setTooltip(tr('Trainer level needed to use it'))
   -- tier (rareza) del Pokemon: los mismos colores que los orbes de evolucion shiny
   local tierColor = TIER_COLORS[info.tier:lower()] or '#8c5a2b'
   -- nombres propios: por dentro (servidor y tabla de tiers) siguen siendo T1-T7, Super Rare, etc.
   local tierName = TIER_NAMES[info.tier:lower()] or info.tier
   setChip(child('tierChip'), info.tier ~= '' and ('Tier ' .. tierName) or nil, tierColor)
-  child('tierChip'):setTooltip('Tier: lo bueno y raro que es. De menor a mayor: Newbie (G), Basic (F), Rookie (E), ' ..
-    'Junior (D),\nRegular (C), Pro (B), Ace (A), Veteran (S), Elite (S+), Master (SS), Champion (SSS)')
+  child('tierChip'):setTooltip(tr('Tier: how good and rare it is. From lowest to highest:') ..
+    '\nNewbie (G), Basic (F), Rookie (E), Junior (D), Regular (C),\nPro (B), Ace (A), Veteran (S), Elite (S+), Master (SS), Champion (SSS)')
   if info.legendary then
-    setChip(child('specialChip'), 'LEGENDARIO', '#b8860b')
+    setChip(child('specialChip'), tr('LEGENDARY'), '#b8860b')
   elseif info.isShiny then
     setChip(child('specialChip'), 'SHINY', '#c9a000')
   else
@@ -492,26 +530,27 @@ function buildHeader(info)
 
   local world
   if info.owners == 1 then
-    world = 'Capturado por 1 entrenador'
+    world = tr('Caught by 1 trainer')
   else
-    world = 'Capturado por ' .. info.owners .. ' entrenadores'
+    world = tr('Caught by %d trainers', info.owners)
   end
   if info.isShiny then
     if not info.fromBase then
-      world = world .. '   |   No aparece salvaje'
+      world = world .. '   |   ' .. tr('Not found in the wild')
     end
   elseif info.worldCount <= 0 then
-    world = world .. '   |   No aparece salvaje'
+    world = world .. '   |   ' .. tr('Not found in the wild')
   end
   if not info.isShiny and #info.locations > 0 then
-    world = world .. '   |   Pisos: ' .. floorSummary(info.locations)
+    world = world .. '   |   ' .. tr('Floors: %s', floorSummary(info.locations))
   end
   child('worldLabel'):setText(world)
 
   local catchChance = tonumber(info.stats[10]) or 0
-  local catchText = (info.registered and 'Registrado' or 'Sin registrar') .. '   |   Capturados: ' .. info.catches .. '   |   Intentos: ' .. info.tries
+  local catchText = (info.registered and tr('Registered') or tr('Not registered')) .. '   |   ' .. tr('Caught: %d', info.catches) ..
+    '   |   ' .. tr('Attempts: %d', info.tries)
   if catchChance <= 0 then
-    catchText = catchText .. '   |   No se puede capturar'
+    catchText = catchText .. '   |   ' .. tr('Cannot be caught')
   end
   child('catchLabel'):setText(catchText)
 
@@ -520,15 +559,15 @@ function buildHeader(info)
   if info.isShiny then
     shinyButton:setEnabled(true)
     shinyButton:setOpacity(1)
-    shinyButton:setTooltip('Ver la version normal')
+    shinyButton:setTooltip(tr('See the normal version'))
   elseif info.shinyNumber > 0 then
     shinyButton:setEnabled(true)
     shinyButton:setOpacity(1)
-    shinyButton:setTooltip('Ver la version shiny')
+    shinyButton:setTooltip(tr('See the shiny version'))
   else
     shinyButton:setEnabled(false)
     shinyButton:setOpacity(0.35)
-    shinyButton:setTooltip('No tiene version shiny')
+    shinyButton:setTooltip(tr('No shiny version'))
   end
   child('mapButton'):setOpacity(#info.locations > 0 and 1 or 0.35)
 end
@@ -582,13 +621,21 @@ local function addChips(panel, chips)
   return flow
 end
 
--- multiplicador del dano que recibe este pokemon de un ataque del tipo attacker
+-- multiplicador del dano que recibe este pokemon de un ataque del tipo attacker: como en el servidor
+-- (monsterhealthchange.lua), eficaz 1,5 y poco eficaz 0,5 por cada tipo del defensor, y se multiplican;
+-- si los dos tipos son debiles (mega eficaz) es 3
 local function damageTaken(attacker, race, race2)
-  local strong = contains(STRONG[attacker], race) or (race2 ~= '' and contains(STRONG[attacker], race2))
-  local weak = contains(WEAK[attacker], race) or (race2 ~= '' and contains(WEAK[attacker], race2))
-  if strong and not weak then return 1.5 end
-  if weak and not strong then return 0.67 end
-  return 1
+  local value, weaknesses = 1, 0
+  for _, defender in ipairs({ race, race2 ~= race and race2 or '' }) do
+    if defender ~= '' and contains(IMMUNE[attacker], defender) then return 0 end
+    if defender ~= '' and contains(STRONG[attacker], defender) then
+      value = value * 1.5
+      weaknesses = weaknesses + 1
+    end
+    if defender ~= '' and contains(WEAK[attacker], defender) then value = value * 0.5 end
+  end
+  if weaknesses == 2 then return 3 end
+  return value
 end
 
 -- alto de una caja (DexBox): relleno (10 arriba y abajo) + titulo + contenido, con 6 px entre hijos
@@ -673,12 +720,12 @@ function buildInfoPanel(info)
   local row = g_ui.createWidget('DexEvoRow', panel)
   local evoBox = row:getChildById('evoBox')
   local itemBox = row:getChildById('itemBox')
-  evoBox:getChildById('title'):setText('EVOLUCIONES')
-  itemBox:getChildById('title'):setText('OBJETO DE EVOLUCION')
+  evoBox:getChildById('title'):setText(tr('EVOLUTIONS'))
+  itemBox:getChildById('title'):setText(tr('EVOLUTION ITEM'))
 
   local items = {}
   if #info.chain <= 1 then
-    addNote(evoBox, 'Este pokemon no tiene evoluciones.')
+    addNote(evoBox, tr('This Pokemon has no evolutions.'))
   else
     local grid = g_ui.createWidget('DexEvoGrid', evoBox)
     for i, stage in ipairs(info.chain) do
@@ -688,11 +735,11 @@ function buildInfoPanel(info)
       card:setOn(stage.name:lower() == info.name:lower())
       setPortrait(card:getChildById('image'), card:getChildById('creature'), stage.look, stage.name)
       card:getChildById('name'):setText(stage.name)
-      local levelText = 'Base'
+      local levelText = tr('Base')
       if stage.depth > 0 then
-        levelText = stage.level > 0 and ('Nv ' .. stage.level) or ''
+        levelText = stage.level > 0 and tr('Lv %d', stage.level) or ''
         if stage.item ~= '' then
-          levelText = levelText ~= '' and (levelText .. ' o objeto') or shortItemName(titleCase(stage.item))
+          levelText = levelText ~= '' and tr('%s or item', levelText) or shortItemName(titleCase(stage.item))
           table.insert(items, { stage = stage.name, item = titleCase(stage.item), count = math.max(1, stage.count),
             itemId = stage.itemId })
           if stage.itemId > 0 then
@@ -704,8 +751,8 @@ function buildInfoPanel(info)
       end
       card:getChildById('level'):setText(levelText)
       local tip = { stage.name }
-      if stage.depth > 0 and stage.level > 0 then table.insert(tip, 'Evoluciona al nivel ' .. stage.level) end
-      if stage.item ~= '' then table.insert(tip, 'Usando ' .. math.max(1, stage.count) .. 'x ' .. titleCase(stage.item)) end
+      if stage.depth > 0 and stage.level > 0 then table.insert(tip, tr('Evolves at level %d', stage.level)) end
+      if stage.item ~= '' then table.insert(tip, tr('Using %dx %s', math.max(1, stage.count), titleCase(stage.item))) end
       card:setTooltip(table.concat(tip, '\n'))
       if stage.number > 0 then
         card.onClick = function() requestInfo(stage.number) end
@@ -715,15 +762,15 @@ function buildInfoPanel(info)
   end
 
   if #items == 0 then
-    addNote(itemBox, #info.chain <= 1 and '-' or 'No necesita objetos.')
+    addNote(itemBox, #info.chain <= 1 and '-' or tr('No items needed.'))
   else
     for _, it in ipairs(items) do
       local itemRow = g_ui.createWidget('DexEvoItemRow', itemBox)
       if it.itemId > 0 then setEvoItem(itemRow:getChildById('item'), it.itemId, it.stage) end
       itemRow:getChildById('name'):setText(shortItemName(it.item))
       itemRow:getChildById('count'):setText('x' .. it.count)
-      itemRow:getChildById('stage'):setText('Para ' .. it.stage)
-      itemRow:setTooltip(it.count .. 'x ' .. it.item .. '\nEvoluciona a ' .. it.stage)
+      itemRow:getChildById('stage'):setText(tr('For %s', it.stage))
+      itemRow:setTooltip(it.count .. 'x ' .. it.item .. '\n' .. tr('Evolves into %s', it.stage))
     end
   end
   local rowHeight = math.max(fitBox(evoBox), fitBox(itemBox))
@@ -732,9 +779,9 @@ function buildInfoPanel(info)
   row:setHeight(rowHeight)
 
   -- habilidades de campo
-  local abilityBox = newBox(panel, 'HABILIDADES DE CAMPO')
+  local abilityBox = newBox(panel, tr('FIELD ABILITIES'))
   if #info.abilities == 0 then
-    addNote(abilityBox, 'Ninguna.')
+    addNote(abilityBox, tr('None.'))
   else
     local chips = {}
     for _, a in ipairs(info.abilities) do table.insert(chips, { a, '#2f5d8a' }) end
@@ -743,16 +790,29 @@ function buildInfoPanel(info)
   fitBox(abilityBox)
 
   -- efectividad
-  local effBox = newBox(panel, 'EFECTIVIDAD - DANO RECIBIDO')
-  local groups = { [1.5] = {}, [1] = {}, [0.67] = {} }
+  local effBox = newBox(panel, tr('EFFECTIVENESS - DAMAGE TAKEN'))
+  local groups = {}
   for _, t in ipairs(TYPE_ORDER) do
-    table.insert(groups[damageTaken(t, info.race, info.race2)], t)
+    local value = damageTaken(t, info.race, info.race2)
+    groups[value] = groups[value] or {}
+    table.insert(groups[value], t)
   end
-  local labels = {
-    { 1.5, 'EFICAZ  1.5x', '#ff6b5b' }, { 1, 'NEUTRO  1x', '#c9d4e3' }, { 0.67, 'POCO EFICAZ  0.67x', '#7ee07e' },
-  }
+  local labels = {}
+  for _, value in ipairs({ 3, 1.5, 1, 0.75, 0.5, 0.25, 0 }) do
+    local name, color = tr('NEUTRAL'), '#c9d4e3'
+    if value >= 3 then
+      name, color = tr('MEGA EFFECTIVE'), '#ff3b30'
+    elseif value > 1 then
+      name, color = tr('SUPER EFFECTIVE'), '#ff8a5b'
+    elseif value == 0 then
+      name, color = tr('IMMUNE'), '#98a2b3'
+    elseif value < 1 then
+      name, color = tr('NOT VERY EFFECTIVE'), '#7ee07e'
+    end
+    labels[#labels + 1] = { value, name .. '  ' .. value .. 'x', color }
+  end
   for _, g in ipairs(labels) do
-    local list = groups[g[1]]
+    local list = groups[g[1]] or {}
     if #list > 0 then
       local effRow = g_ui.createWidget('DexEffRow', effBox)
       local label = effRow:getChildById('label')
@@ -777,7 +837,7 @@ function buildMovesPanel(info)
   panel:destroyChildren()
   addSection(panel, 'MOVESET')
   if #info.moves == 0 then
-    addText(panel, 'Este pokemon no tiene ataques.', '#a8a8a8')
+    addText(panel, tr('This Pokemon has no moves.'), '#a8a8a8')
     return
   end
   for i, move in ipairs(info.moves) do
@@ -791,42 +851,42 @@ function buildMovesPanel(info)
 
     local area = AREA_CATEGORIES[move.category] and not move.target
     if move.category == 'passive' then
-      setChip(row:getChildById('kind'), 'PASIVA', '#5a6b85')
+      setChip(row:getChildById('kind'), tr('PASSIVE'), '#5a6b85')
     elseif area then
-      setChip(row:getChildById('kind'), 'AREA', '#d97a1f')
+      setChip(row:getChildById('kind'), tr('AREA'), '#d97a1f')
     else
-      setChip(row:getChildById('kind'), 'OBJETIVO', '#2f6fd6')
+      setChip(row:getChildById('kind'), tr('TARGET'), '#2f6fd6')
     end
 
     local element = TYPES[move.element]
     setChip(row:getChildById('element'), element and element[1] or (move.element ~= '' and titleCase(move.element) or nil),
       element and element[2] or '#5a6b85')
 
-    local desc = CATEGORY_TEXT[move.category] or (move.target and 'Necesita un objetivo' or 'Ataque')
+    local desc = CATEGORY_TEXT[move.category] or (move.target and tr('Needs a target') or tr('Offensive move'))
     if EFFECT_TEXT[move.effect] then desc = desc .. ', ' .. EFFECT_TEXT[move.effect] end
-    desc = desc .. '. Espera ' .. move.cooldown .. ' s.'
+    desc = desc .. '. ' .. tr('Cooldown %d s.', move.cooldown)
     row:getChildById('description'):setText(desc)
     row:setTooltip(titleCase(move.name) .. '\n' .. desc)
   end
 end
 
 local function rarity(chance)
-  if chance >= 50 then return 'Comun', '#7ee07e' end
-  if chance >= 15 then return 'Normal', '#b5e07e' end
-  if chance >= 5 then return 'Poco comun', '#ffd84a' end
-  if chance >= 1 then return 'Raro', '#ff9a40' end
-  return 'Muy raro', '#ff5b5b'
+  if chance >= 50 then return tr('Common'), '#7ee07e' end
+  if chance >= 15 then return tr('Normal'), '#b5e07e' end
+  if chance >= 5 then return tr('Uncommon'), '#ffd84a' end
+  if chance >= 1 then return tr('Rare'), '#ff9a40' end
+  return tr('Very rare'), '#ff5b5b'
 end
 
 function buildLootPanel(info)
   local panel = child('lootPanel')
   panel:destroyChildren()
-  addSection(panel, 'BOTIN')
+  addSection(panel, tr('LOOT'))
   if #info.loot == 0 then
-    addText(panel, 'Este pokemon no suelta objetos.', '#a8a8a8')
+    addText(panel, tr('This Pokemon drops no items.'), '#a8a8a8')
     return
   end
-  addText(panel, 'Probabilidad de que salga cada objeto al derrotarlo (con el rate del servidor).', '#a8a8a8')
+  addText(panel, tr('Chance of getting each item when you defeat it (with the server rate).'), '#a8a8a8')
   local grid = g_ui.createWidget('DexLootGrid', panel)
   for _, loot in ipairs(info.loot) do
     local card = g_ui.createWidget('DexLootCard', grid)
@@ -839,8 +899,8 @@ function buildLootPanel(info)
         card:getChildById('item'):setItemId(loot.clientId)
       end
     end
-    card:getChildById('name'):setText(isOrb and ('Orbe de ' .. info.name) or titleCase(loot.name))
-    card:getChildById('count'):setText('Cantidad: ' .. loot.count)
+    card:getChildById('name'):setText(isOrb and tr('%s orb', info.name) or titleCase(loot.name))
+    card:getChildById('count'):setText(tr('Amount: %s', loot.count))
     local text, color = rarity(loot.chance)
     local chance = card:getChildById('chance')
     chance:setText(loot.chanceText .. '%')
@@ -862,7 +922,7 @@ local function locationPositions(info)
   local all = {}
   for _, loc in ipairs(info.locations) do
     table.insert(all, { x = loc.x, y = loc.y, z = loc.z,
-      text = info.name .. ': ' .. loc.count .. (loc.town ~= '' and (' cerca de ' .. loc.town) or '') .. ' (' .. floorText(loc.z) .. ')' })
+      text = info.name .. ': ' .. loc.count .. (loc.town ~= '' and (' ' .. tr('near %s', loc.town)) or '') .. ' (' .. floorText(loc.z) .. ')' })
   end
   return all
 end
@@ -878,13 +938,13 @@ function showAllOnMap()
   if not current then return end
   if current.isShiny then
     if modules.game_textmessage and modules.game_textmessage.displayFailureMessage then
-      modules.game_textmessage.displayFailureMessage('No se puede ver la localizacion de los shiny: aparecen al azar donde sale su forma normal.')
+      modules.game_textmessage.displayFailureMessage(tr('Shiny locations cannot be shown: they appear at random where the normal form lives.'))
     end
     return
   end
   if #current.locations == 0 then
     if modules.game_textmessage and modules.game_textmessage.displayFailureMessage then
-      modules.game_textmessage.displayFailureMessage(current.name .. ' no aparece en estado salvaje.')
+      modules.game_textmessage.displayFailureMessage(tr('%s is not found in the wild.', current.name))
     end
     return
   end

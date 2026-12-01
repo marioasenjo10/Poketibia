@@ -27,6 +27,10 @@ runeTypes = {
 	crit = {id = 2268, name = "Runa Critica", text = "de probabilidad de golpe critico", crit = true},
 }
 runeTypeOrder = {"atk", "def", "hp", "exp", "crit"}
+local RUNE_TEXT_KEYS = {
+	atk = {"rune.atk.name", "rune.atk.text"}, def = {"rune.def.name", "rune.def.text"}, hp = {"rune.hp.name", "rune.hp.text"},
+	exp = {"rune.exp.name", "rune.exp.text"}, crit = {"rune.crit.name", "rune.crit.text"},
+}
 local ROMAN = {"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"}
 
 local runeTypeById = {}
@@ -43,18 +47,19 @@ function runeBonus(typeKey, tier)
 	return list[math.max(1, math.min(#list, tier or 1))] or 0
 end
 
-function runeLabel(typeKey, tier)
+-- sin jugador salen en español
+function runeLabel(typeKey, tier, player)
 	local rune = runeTypes[typeKey]
 	if not rune then
 		return "?"
 	end
-	return rune.name .. " " .. (ROMAN[tier] or tier)
+	return T(player, RUNE_TEXT_KEYS[typeKey][1]) .. " " .. (ROMAN[tier] or tier)
 end
 
-function runeEffectText(typeKey, tier)
+function runeEffectText(typeKey, tier, player)
 	local rune = runeTypes[typeKey]
 	local bonus = runeBonus(typeKey, tier)
-	return "+" .. bonus .. (rune.crit and " puntos " or "% ") .. rune.text
+	return "+" .. bonus .. (rune.crit and T(player, "rune.points") or "% ") .. T(player, RUNE_TEXT_KEYS[typeKey][2])
 end
 
 -- ===================== Runas de una Pokeball =====================
@@ -72,12 +77,12 @@ local function setBallRunes(ball, runes)
 	ball:setSpecialAttribute("runes", count > 0 and runes or {})
 end
 
-function describeBallRunes(ball)
+function describeBallRunes(ball, player)
 	local parts = {}
 	local runes = getBallRunes(ball)
 	for _, key in ipairs(runeTypeOrder) do
 		if runes[key] then
-			parts[#parts + 1] = runeLabel(key, runes[key]) .. " (" .. runeEffectText(key, runes[key]) .. ")"
+			parts[#parts + 1] = runeLabel(key, runes[key], player) .. " (" .. runeEffectText(key, runes[key], player) .. ")"
 		end
 	end
 	return parts
@@ -156,8 +161,7 @@ end
 
 local function craftRune(player)
 	if player:getItemCount(RUNE_BLANK_ID) < 1 or player:getItemCount(RUNE_FRAGMENT_ID) < RUNE_CRAFT_FRAGMENTS then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Necesitas 1 runa en blanco y " .. RUNE_CRAFT_FRAGMENTS ..
-			" fragmentos runicos. Los dan las quests semanales y la Liga.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.need_materials", RUNE_CRAFT_FRAGMENTS))
 		return false
 	end
 	local typeKey = runeTypeOrder[math.random(1, #runeTypeOrder)]
@@ -166,11 +170,11 @@ local function craftRune(player)
 	if not createRune(player, typeKey, 1) then
 		player:addItem(RUNE_BLANK_ID, 1)
 		player:addItem(RUNE_FRAGMENT_ID, RUNE_CRAFT_FRAGMENTS)
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "No tienes sitio en la mochila.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.no_room"))
 		return false
 	end
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Has inscrito una " .. runeLabel(typeKey, 1) .. ": " .. runeEffectText(typeKey, 1) .. ".")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "rune.crafted", runeLabel(typeKey, 1, player), runeEffectText(typeKey, 1, player)))
 	return true
 end
 
@@ -180,7 +184,7 @@ local function fuseRunes(player, typeKey, tier)
 	end
 	local group = collectRunes(player)[typeKey .. "_" .. tier]
 	if not group or group.count < RUNE_FUSE_COUNT then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Necesitas " .. RUNE_FUSE_COUNT .. " " .. runeLabel(typeKey, tier) .. " para fusionarlas.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.need_to_fuse", RUNE_FUSE_COUNT, runeLabel(typeKey, tier, player)))
 		return false
 	end
 	-- por si las runas se apilan: se quitan unidades, no objetos
@@ -193,8 +197,7 @@ local function fuseRunes(player, typeKey, tier)
 	end
 	createRune(player, typeKey, tier + 1)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Has fusionado " .. RUNE_FUSE_COUNT .. " runas en una " .. runeLabel(typeKey, tier + 1) ..
-		": " .. runeEffectText(typeKey, tier + 1) .. ".")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "rune.fused", RUNE_FUSE_COUNT, runeLabel(typeKey, tier + 1, player), runeEffectText(typeKey, tier + 1, player)))
 	return true
 end
 
@@ -205,7 +208,7 @@ function applyRuneToBall(player, rune, ball)
 		return false
 	end
 	if not ball or not ball:isItem() or not ball:isPokeball() or not ball:getSpecialAttribute("pokeName") then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Usa la runa sobre una Pokeball con un Pokemon dentro.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.use_on_ball"))
 		return false
 	end
 	local tier = tonumber(rune:getSpecialAttribute("runeTier")) or 1
@@ -214,24 +217,23 @@ function applyRuneToBall(player, rune, ball)
 	for _ in pairs(runes) do count = count + 1 end
 	local old = runes[typeKey]
 	if old and old >= tier then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Esa Pokeball ya tiene una " .. runeLabel(typeKey, old) .. ".")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.already", runeLabel(typeKey, old, player)))
 		return false
 	end
 	if not old and count >= RUNE_MAX_PER_BALL then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Esa Pokeball ya tiene " .. RUNE_MAX_PER_BALL .. " runas. Quita una con !runas.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.full", RUNE_MAX_PER_BALL))
 		return false
 	end
 	runes[typeKey] = tier
 	setBallRunes(ball, runes)
 	rune:remove(1)
 	if old then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "La " .. runeLabel(typeKey, old) .. " se ha deshecho al poner la nueva.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.replaced", runeLabel(typeKey, old, player)))
 	end
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, ball:getSpecialAttribute("pokeName") .. " lleva ahora una " ..
-		runeLabel(typeKey, tier) .. ": " .. runeEffectText(typeKey, tier) .. ".")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "rune.applied", ball:getSpecialAttribute("pokeName"), runeLabel(typeKey, tier, player), runeEffectText(typeKey, tier, player)))
 	if ball:getSpecialAttribute("isBeingUsed") == 1 then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Guarda y vuelve a sacar a tu Pokemon para que la runa haga efecto.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.resummon"))
 	end
 	return true
 end
@@ -257,20 +259,16 @@ function Player.sendRuneWindow(self)
 		for tier = 1, #runeTiers do
 			local group = groups[key .. "_" .. tier]
 			if group then
-				lines[#lines + 1] = group.count .. "x " .. runeLabel(key, tier)
+				lines[#lines + 1] = group.count .. "x " .. runeLabel(key, tier, self)
 			end
 		end
 	end
-	local text = "Runa en blanco: " .. self:getItemCount(RUNE_BLANK_ID) .. "   Fragmentos runicos: " .. self:getItemCount(RUNE_FRAGMENT_ID) ..
-		"\n\nFabricar: 1 runa en blanco + " .. RUNE_CRAFT_FRAGMENTS .. " fragmentos = 1 runa de tier I al azar." ..
-		"\nFusionar: " .. RUNE_FUSE_COUNT .. " runas iguales = 1 del tier siguiente (hasta el VII)." ..
-		"\nAplicar: usa la runa sobre una Pokeball (maximo " .. RUNE_MAX_PER_BALL .. ", de tipos distintos)." ..
-		"\n\nTus runas: " .. (#lines > 0 and table.concat(lines, ", ") or "ninguna")
-	local window = ModalWindow(MODAL_RUNES, "Runas", text)
-	window:addButton(1, "Fabricar")
-	window:addButton(2, "Fusionar")
-	window:addButton(3, "Quitar")
-	window:addButton(4, "Cerrar")
+	local text = T(self, "rune.window", self:getItemCount(RUNE_BLANK_ID), self:getItemCount(RUNE_FRAGMENT_ID), RUNE_CRAFT_FRAGMENTS, RUNE_FUSE_COUNT, RUNE_MAX_PER_BALL, #lines > 0 and table.concat(lines, ", ") or T(self, "rune.none"))
+	local window = ModalWindow(MODAL_RUNES, T(self, "rune.title"), text)
+	window:addButton(1, T(self, "rune.craft"))
+	window:addButton(2, T(self, "rune.fuse"))
+	window:addButton(3, T(self, "rune.remove"))
+	window:addButton(4, T(self, "rune.close"))
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(4)
 	window:sendToPlayer(self)
@@ -278,23 +276,23 @@ end
 
 local function sendFuseWindow(player)
 	local groups = collectRunes(player)
-	local window = ModalWindow(MODAL_FUSE, "Fusionar runas", "Elige que runas fusionar (" .. RUNE_FUSE_COUNT .. " iguales = 1 del tier siguiente).")
+	local window = ModalWindow(MODAL_FUSE, T(player, "rune.fuse_title"), T(player, "rune.fuse_choose", RUNE_FUSE_COUNT))
 	local any = false
 	for index, key in ipairs(runeTypeOrder) do
 		for tier = 1, #runeTiers - 1 do
 			local group = groups[key .. "_" .. tier]
 			if group and group.count >= RUNE_FUSE_COUNT then
-				window:addChoice(index * 100 + tier, group.count .. "x " .. runeLabel(key, tier) .. " -> " .. runeLabel(key, tier + 1))
+				window:addChoice(index * 100 + tier, group.count .. "x " .. runeLabel(key, tier, player) .. " -> " .. runeLabel(key, tier + 1, player))
 				any = true
 			end
 		end
 	end
 	if not any then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "No tienes " .. RUNE_FUSE_COUNT .. " runas iguales para fusionar.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.nothing_to_fuse", RUNE_FUSE_COUNT))
 		return
 	end
-	window:addButton(1, "Fusionar")
-	window:addButton(2, "Volver")
+	window:addButton(1, T(player, "rune.fuse"))
+	window:addButton(2, T(player, "rune.back"))
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(2)
 	window:sendToPlayer(player)
@@ -303,12 +301,12 @@ end
 local function sendRemoveBallWindow(player)
 	local balls = ballsWithRunes(player)
 	if #balls == 0 then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Ninguna de tus Pokeballs tiene runas.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.no_balls"))
 		return
 	end
-	local window = ModalWindow(MODAL_REMOVE_BALL, "Quitar runa", "Elige la Pokeball. La runa vuelve a tu mochila.")
+	local window = ModalWindow(MODAL_REMOVE_BALL, T(player, "rune.remove_title"), T(player, "rune.choose_ball"))
 	for index, ball in ipairs(balls) do
-		window:addChoice(index, ball:getSpecialAttribute("pokeName") .. ": " .. table.concat(describeBallRunes(ball), ", "))
+		window:addChoice(index, ball:getSpecialAttribute("pokeName") .. ": " .. table.concat(describeBallRunes(ball, player), ", "))
 	end
 	-- solo se guarda el indice y el nombre: al contestar se vuelve a buscar la Pokeball
 	local names = {}
@@ -316,8 +314,8 @@ local function sendRemoveBallWindow(player)
 		names[index] = ball:getSpecialAttribute("pokeName")
 	end
 	pendingRemove[player:getId()] = {names = names}
-	window:addButton(1, "Elegir")
-	window:addButton(2, "Volver")
+	window:addButton(1, T(player, "rune.choose"))
+	window:addButton(2, T(player, "rune.back"))
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(2)
 	window:sendToPlayer(player)
@@ -336,15 +334,15 @@ local function pendingBall(player)
 end
 
 local function sendRemoveRuneWindow(player, ball)
-	local window = ModalWindow(MODAL_REMOVE_RUNE, "Quitar runa", "Que runa quitas de " .. ball:getSpecialAttribute("pokeName") .. "?")
+	local window = ModalWindow(MODAL_REMOVE_RUNE, T(player, "rune.remove_title"), T(player, "rune.which", ball:getSpecialAttribute("pokeName")))
 	local runes = getBallRunes(ball)
 	for index, key in ipairs(runeTypeOrder) do
 		if runes[key] then
-			window:addChoice(index, runeLabel(key, runes[key]))
+			window:addChoice(index, runeLabel(key, runes[key], player))
 		end
 	end
-	window:addButton(1, "Quitar")
-	window:addButton(2, "Volver")
+	window:addButton(1, T(player, "rune.remove"))
+	window:addButton(2, T(player, "rune.back"))
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(2)
 	window:sendToPlayer(player)
@@ -376,7 +374,7 @@ function onRuneModalAnswer(player, modalWindowId, buttonId, choiceId)
 			if ball then
 				sendRemoveRuneWindow(player, ball)
 			else
-				player:sendTextMessage(MESSAGE_INFO_DESCR, "Esa Pokeball ya no esta donde estaba.")
+				player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.ball_moved"))
 				player:sendRuneWindow()
 			end
 		else
@@ -393,9 +391,9 @@ function onRuneModalAnswer(player, modalWindowId, buttonId, choiceId)
 					local tier = runes[key]
 					runes[key] = nil
 					setBallRunes(ball, runes)
-					player:sendTextMessage(MESSAGE_INFO_DESCR, "Has quitado la " .. runeLabel(key, tier) .. ". Esta en tu mochila.")
+					player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.removed", runeLabel(key, tier, player)))
 				else
-					player:sendTextMessage(MESSAGE_INFO_DESCR, "No tienes sitio en la mochila.")
+					player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "rune.no_room"))
 				end
 			end
 		end

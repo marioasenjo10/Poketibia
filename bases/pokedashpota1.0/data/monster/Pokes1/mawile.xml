@@ -40,6 +40,8 @@
 		<move name="crunch" interval="14000" isTarget="1" range="1"/>
 		<move name="iron head" interval="14000" isTarget="1"/>
 		<move name="sucker punch" interval="5000" isTarget="1"/>
+		<move name="gyro ball" interval="17000"/>
+		<move name="metal claw" interval="9000"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +54,8 @@
 		<attack name="crunch" interval="14000" chance="40" range="1" target="1"/>
 		<attack name="iron head" interval="14000" chance="40" target="1"/>
 		<attack name="sucker punch" interval="5000" chance="40" target="1"/>
+		<attack name="gyro ball" interval="17000" chance="40"/>
+		<attack name="metal claw" interval="9000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="125" >

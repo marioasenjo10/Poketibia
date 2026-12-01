@@ -43,6 +43,8 @@
 		<move name="fury cutter" interval="9000"/>
 		<move name="metal claw" interval="9000"/>
 		<move name="iron head" interval="7000" isTarget="1"/>
+		<move name="bug bite" interval="5000" isTarget="1" range="1"/>
+		<move name="gyro ball" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +60,8 @@
 		<attack name="fury cutter" interval="9000" chance="40"/>
 		<attack name="metal claw" interval="9000" chance="40"/>
 		<attack name="iron head" interval="7000" chance="40" target="1"/>
+		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="gyro ball" interval="17000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="150" >

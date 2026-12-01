@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Hoppip" nameDescription="a shiny hoppip" race="grass" race2="flying" experience="38" speed="160" manacost="0">
-	<health now="1122" max="1122" />
+	<health now="1197" max="1197" />
 	<look type="1660" head="113" body="57" legs="95" feet="113" corpse="28156" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,7 +25,7 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="53" />
+		<flag moveMagicAttackBase="61" />
 		<flag moveMagicDefenseBase="83" />
 	</flags>
 	<script>
@@ -47,7 +47,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-53" max="-53" />
+		<attack name="melee" interval="2000" min="-61" max="-61" />
 		<attack name="synthesis" interval="60000" chance="40"/>
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="poison powder" interval="10000" chance="40"/>
@@ -55,7 +55,7 @@
 		<attack name="sleep powder" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="60" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

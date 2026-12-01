@@ -36,7 +36,7 @@ function init()
   minimapButton = modules.client_topmenu.addRightGameToggleButton('minimapButton', 
     tr('Minimap'), '/images/topbuttons/minimap', toggle)
   minimapButton:setOn(true)
-  worldMapButton = modules.client_topmenu.addRightGameButton('worldMapButton', 'Mapa (Ctrl+Tab)',
+  worldMapButton = modules.client_topmenu.addRightGameButton('worldMapButton', tr('Map') .. ' (Ctrl+Tab)',
     '/images/topmenu/map', toggleFullMap)
 
   minimapWindow = g_ui.loadUI('minimap', modules.game_interface.getRightPanel())
@@ -320,14 +320,14 @@ function onTownsOpcode(protocol, opcode, buffer)
       local level = 7 - tonumber(z)
       local shownName = name
       if level ~= 0 then
-        shownName = name .. ' (piso ' .. (level > 0 and '+' or '') .. level .. ')'
+        shownName = name .. ' (' .. tr('floor %s', (level > 0 and '+' or '') .. level) .. ')'
       end
       local label = createTownLabel(shownName, discovered)
       -- ayuda y clic en la pastilla (el contenedor deja pasar el raton)
       if discovered then
-        label.pill:setTooltip(name .. '\nClic: teletransportarse (necesitas un pokemon con Teleport, como Abra o Alakazam)')
+        label.pill:setTooltip(name .. '\n' .. tr('Click: teleport (you need a Pokemon with Teleport, like Abra or Alakazam)'))
       else
-        label.pill:setTooltip(name .. '\nAun no has descubierto esta ciudad.\nHabla con la enfermera Joy de ' .. name .. ' para desbloquear el teletransporte.')
+        label.pill:setTooltip(name .. '\n' .. tr('You have not discovered this city yet.\nTalk to Nurse Joy in %s to unlock teleport.', name))
       end
       label.pill.onClick = function(widget) askTeleport(name, widget, discovered) end
       minimapWidget:addAlternativeWidget(label, { x = tonumber(x), y = tonumber(y), z = tonumber(z) }, -100)
@@ -343,12 +343,12 @@ end
 
 function askTeleport(townName, widget, discovered)
   if discovered == false then
-    modules.game_textmessage.displayFailureMessage('Aun no has descubierto ' .. townName .. '. Habla con su enfermera Joy para poder teletransportarte.')
+    modules.game_textmessage.displayFailureMessage(tr('You have not discovered %s yet. Talk to its Nurse Joy to be able to teleport.', townName))
     return
   end
   local menu = g_ui.createWidget('PopupMenu')
   menu:setGameMenu(true)
-  menu:addOption('Teletransportarse a ' .. townName, function()
+  menu:addOption(tr('Teleport to %s', townName), function()
     g_game.talk('!teleport ' .. townName)
     closeFullMap()
   end)
@@ -360,8 +360,8 @@ end
 -- mueve al desplazarse, tanto en la ventana como en el mapa grande.
 
 local POI_INFO = {
-  c = { icon = '/images/map/poi_center', name = 'Centro Pok\233mon' },
-  s = { icon = '/images/map/poi_shop', name = 'Tienda' },
+  c = { icon = '/images/map/poi_center', name = tr('Pokemon Center') },
+  s = { icon = '/images/map/poi_shop', name = tr('Shop') },
 }
 
 function clearMapPois()
@@ -410,8 +410,8 @@ function onNextGymOpcode(protocol, opcode, buffer)
   gymMarker:setImageSource('/images/map/gym_next')
   -- la Liga llega sin tipo: "Siguiente reto: Liga Pokemon (Meseta Anil)"
   local isGym = kind ~= ''
-  gymMarker.baseTooltip = (isGym and 'Siguiente gimnasio: ' or 'Siguiente reto: ') .. leader .. ' (' .. city .. ')\n' ..
-    medal .. (isGym and (' - Pok\233mon de tipo ' .. kind) or '')
+  gymMarker.baseTooltip = (isGym and tr('Next gym: %s', leader) or tr('Next challenge: %s', leader)) .. ' (' .. city .. ')\n' ..
+    medal .. (isGym and (' - ' .. tr('%s-type Pokemon', kind)) or '')
   gymMarker:setTooltip(gymMarker.baseTooltip)
   local arrow = g_ui.createWidget('UIWidget', gymMarker)
   arrow:setSize({ width = 14, height = 14 })
@@ -460,8 +460,8 @@ function updateOverlayFloors()
       gymMarker.arrow:setImageSource(floors > 0 and '/images/map/up' or '/images/map/down')
       gymMarker.arrow:show()
       local level = 7 - gymMarker.pos.z
-      gymMarker:setTooltip(gymMarker.baseTooltip .. '\nEsta en el piso ' .. (level > 0 and '+' or '') .. level ..
-        (floors > 0 and ' (sube)' or ' (baja)'))
+      gymMarker:setTooltip(gymMarker.baseTooltip .. '\n' .. tr('It is on floor %s', (level > 0 and '+' or '') .. level) ..
+        ' (' .. (floors > 0 and tr('go up') or tr('go down')) .. ')')
     end
     -- el minimapa solo coloca bien lo que esta en el piso que se mira
     minimapWidget:centerInPosition(gymMarker, { x = gymMarker.pos.x, y = gymMarker.pos.y, z = z })
@@ -608,7 +608,7 @@ local function createStairMarker(stair)
   local marker = g_ui.createWidget('UIWidget')
   marker.kind = stair.up and 'up' or 'down'
   marker:setFocusable(false)
-  marker:setTooltip(stair.up and 'Escalera: sube de piso' or 'Escalera: baja de piso')
+  marker:setTooltip(stair.up and tr('Stairs: go up a floor') or tr('Stairs: go down a floor'))
   marker.pos = { x = stair.x, y = stair.y, z = stair.z }
   -- encima del mapa suavizado y debajo de las demas marcas
   minimapWidget:insertChild(worldChunkCount + 1, marker)
@@ -706,9 +706,9 @@ local function createPokeMarker(p, title, icon, onSurface)
 end
 
 local function floorName(z)
-  if z < 7 then return 'piso +' .. (7 - z) end
-  if z > 7 then return 'piso -' .. (z - 7) end
-  return 'piso 0'
+  if z < 7 then return tr('floor %s', '+' .. (7 - z)) end
+  if z > 7 then return tr('floor %s', '-' .. (z - 7)) end
+  return tr('floor %s', '0')
 end
 
 -- cartel del mapa grande: en que piso se esta mirando y en cuales sale el Pokemon buscado
@@ -730,7 +730,8 @@ local function updateFloorLabel(z)
     floorLabel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
     floorLabel:setMarginTop(10)
   end
-  local lines = { 'Viendo: ' .. floorName(z) .. (z == 7 and ' (superficie)' or '') .. '   |   Ctrl + rueda: cambiar de piso' }
+  local lines = { tr('Viewing: %s', floorName(z)) .. (z == 7 and (' (' .. tr('surface') .. ')') or '') ..
+    '   |   ' .. tr('Ctrl + wheel: change floor') }
   local floors, seen, title = {}, {}, nil
   for _, marker in ipairs(pokedexFlags) do
     if not marker:isDestroyed() and marker.pos then
@@ -752,7 +753,7 @@ local function updateFloorLabel(z)
     for _, floor in ipairs(floors) do
       table.insert(names, floorName(floor))
     end
-    table.insert(lines, title .. ' sale en: ' .. table.concat(names, ', '))
+    table.insert(lines, tr('%s appears on: %s', title, table.concat(names, ', ')))
   end
   floorLabel:setText(table.concat(lines, '\n'))
   local size = floorLabel:getTextSize()

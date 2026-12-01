@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Mime Jr" nameDescription="a shiny mime jr" race="psychic" race2="fairy" experience="47" speed="180" manacost="0">
-	<health now="510" max="510" />
+	<health now="1287" max="1287" />
 	<look type="3318" head="113" body="57" legs="95" feet="113" corpse="38841" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -38,6 +38,8 @@
 		<move name="psybeam" interval="8000"/>
 		<move name="gyro ball" interval="17000"/>
 		<move name="psyshock" interval="11000"/>
+		<move name="confusion" interval="14000"/>
+		<move name="future sight" interval="14000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,13 +47,15 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-38" max="-38" />
+		<attack name="melee" interval="2000" min="-84" max="-84" />
 		<attack name="psybeam" interval="8000" chance="40"/>
 		<attack name="gyro ball" interval="17000" chance="40"/>
 		<attack name="psyshock" interval="11000" chance="40"/>
+		<attack name="confusion" interval="14000" chance="40"/>
+		<attack name="future sight" interval="14000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="91" >
 
 	</defenses>
 	<elements>

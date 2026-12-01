@@ -32,7 +32,7 @@ function toggleBelt()
   local player = g_game.getLocalPlayer()
   local item = player and player:getInventoryItem(InventorySlotBody)
   if not item then
-    modules.game_textmessage.displayFailureMessage('No llevas el Trainer Belt.')
+    modules.game_textmessage.displayFailureMessage(tr('You are not wearing the Trainer Belt.'))
     return
   end
   g_game.open(item)

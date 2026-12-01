@@ -51,7 +51,7 @@ local function creatureGreetCallback(cid, message)
 		return true
 	end
 	if npcHandler:hasFocus() then
-		selfSay("Espere sua vez, " .. Player(cid):getName() .. "!")
+		selfSay(T(Player(cid), "gym.wait_turn", Player(cid):getName()))
 		return false
 	end
 	return true
@@ -62,51 +62,51 @@ local function creatureSayCallback(cid, type, msg)
 		return false
 	end	
 	if msgcontains(msg, 'bye') or msgcontains(msg, 'no') or msgcontains(msg, 'nao') then
-		selfSay('Va de uma vez, nao tenho tempo a perder com voce!', cid)
+		selfSay(T(Player(cid), "red.go"), cid)
 		npcHandler:releaseFocus(cid)
-	elseif msgcontains(msg, 'mew') or msgcontains(msg, 'lendario') then
-		selfSay('Sim! O lendario Mew me derrotou! Mas ficarei mais forte e tentarei captura-lo mais uma vez!', cid)
-	elseif msgcontains(msg, 'yes') or msgcontains(msg, 'sim') then
+	elseif msgcontains(msg, 'mew') or msgcontains(msg, 'lendario') or msgcontains(msg, 'legendario') or msgcontains(msg, 'legendary') then
+		selfSay(T(Player(cid), "red.mew"), cid)
+	elseif msgcontains(msg, 'yes') or msgcontains(msg, 'sim') or msgcontains(msg, 'si') then
 		local player = Player(cid)
 		if player then
 			if player:getLevel() >= quests.redRequest.level then
 				if player:getStorageValue(storageRedRequestPre) <= 0 then
-					selfSay('Ja que esta me incomodando, quero ver do que voce e capaz!', cid)
+					selfSay(T(player, "red.accept"), cid)
 					npcHandler.topic[cid] = 1
 					npcHandler:setMaxIdleTime(600)
 					player:setDuelWithNpc()
 				else
-					selfSay('Voce ja me venceu, agora nao me atrapalhe mais!', cid)
+					selfSay(T(player, "red.already"), cid)
 					npcHandler:releaseFocus(cid)
 				end
 			else
-				selfSay('Nao batalho com noobs. Volte apos o level ' .. quests.redRequest.level .. ".", cid)
+				selfSay(T(player, "red.level", quests.redRequest.level), cid)
 				npcHandler:releaseFocus(cid)
 			end
 		end
-	elseif msgcontains(msg, 'quest') or msgcontains(msg, 'mission') or msgcontains(msg, 'prize') or msgcontains(msg, 'recompensa') then
+	elseif msgcontains(msg, 'quest') or msgcontains(msg, 'mission') or msgcontains(msg, 'prize') or msgcontains(msg, 'recompensa') or msgcontains(msg, 'mision') or msgcontains(msg, 'premio') or msgcontains(msg, 'reward') then
 		local player = Player(cid)
 		if player then
 			if player:getLevel() >= quests.mewDungeon.level then
 				if player:getStorageValue(storageRedRequestPre) > 0 then
 					if player:getStorageValue(storageRedRequest) <= 0 then
 						if player:getStorageValue(storageMewDungeon) <= 0 then
-							selfSay('Nao tente me enganar! Sei que tambem nao conseguiu derrotar aquele lendario!', cid)
+							selfSay(T(player, "red.no_mew"), cid)
 							npcHandler:releaseFocus(cid)
 						else
-							selfSay('Impressionante voce ter derrotado o lendario Mew! Tome esta pedra antiga, talvez voce saiba o que fazer com ela!', cid)
+							selfSay(T(player, "red.stone"), cid)
 							player:giveQuestPrize(storageRedRequest)
 							npcHandler:releaseFocus(cid)
 						end
 					else
-						selfSay('O que fez com a pedra que te dei?', cid)
+						selfSay(T(player, "red.stone_given"), cid)
 						npcHandler:releaseFocus(cid)
 					end
 				else
-					selfSay('Isso e um insulto?', cid)
+					selfSay(T(player, "red.insult"), cid)
 				end
 			else
-				selfSay('Nao converso com noobs. Volte apos o level ' .. quests.mewDungeon.level .. ".", cid)
+				selfSay(T(player, "red.level_talk", quests.mewDungeon.level), cid)
 				npcHandler:releaseFocus(cid)
 			end
 		end
@@ -138,7 +138,7 @@ local function creatureOnDisapearCallback(cid)
 		if getDistanceTo(cid) >= 0 and getDistanceTo(cid) <= 8 then
 			return false
 		end
-		selfSay("Mais sorte na proxima tentativa, " .. player:getName() .. "!", cid)
+		selfSay(T(player, "red.better_luck", player:getName()), cid)
 		npcHandler:releaseFocus(cid)
 	end
 	return true
@@ -157,7 +157,7 @@ local function creatureOnThinkCallback()
 				local monster = npc:getSummons()[1]
 				if not monster then
 					if pokemons[duelStatus] then
-						selfSay(pokemons[duelStatus].name .. ", eu escolho voce!")
+						selfSay(T(player, "gym.choose", pokemons[duelStatus].name))
 						npcPosition:getNextPosition(npc:getDirection())
 						monster = Game.createMonster(pokemons[duelStatus].name, npcPosition, false, true, pokemons[duelStatus].level, 0)
 						npcPosition:sendMagicEffect(balls.pokeball.effectRelease)
@@ -168,8 +168,8 @@ local function creatureOnThinkCallback()
 						monster:changeSpeed(-monster:getSpeed() + monster:getTotalSpeed())
 						player:increaseDuelWithNpcStatus()
 					else
-						selfSay('Parabens, ' .. player:getName() .. ", foi uma batalha ardua!", cid)
-						selfSay('Espere, ' .. player:getName() .. "! Ja que me venceu, talvez voce seja capaz de derrotar aquele unico pokemon que nao fui capaz de capturar! Se o derrotar, me informe e lhe darei um artefato muito antigo", cid)
+						selfSay(T(player, "red.won", player:getName()), cid)
+						selfSay(T(player, "red.won_hint", player:getName()), cid)
 						player:setStorageValue(storageRedRequestPre, 1)
 						npcHandler:releaseFocus(cid)
 					end
@@ -186,7 +186,7 @@ local function creatureOnThinkCallback()
 					end
 				end
 				if pokemonsAlive == 0 then
-					selfSay("Mais sorte na proxima tentativa, " .. player:getName() .. "!", cid)
+					selfSay(T(player, "red.better_luck", player:getName()), cid)
 					npcHandler:releaseFocus(cid)				
 				end
 			end
@@ -196,6 +196,7 @@ local function creatureOnThinkCallback()
 	return true
 end
 
+npcHandler:localize(MESSAGE_GREET, "red.greet")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_ONTHINK, creatureOnThinkCallback)
 npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, creatureOnReleaseFocusCallback)

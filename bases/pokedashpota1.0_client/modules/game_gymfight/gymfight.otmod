@@ -1,0 +1,10 @@
+Module
+  name: game_gymfight
+  description: Reloj del combate de gimnasio
+  author: Poketibia
+  autoload: true
+  autoload-priority: 1000
+  scripts: [ gymfight, gymscene ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Abra" nameDescription="an abra" race="psychic" race2="none" experience="31" speed="180" manacost="0">
-	<health now="527" max="527" />
+	<health now="608" max="608" />
 	<look type="966" head="113" body="57" legs="95" feet="113" corpse="26924" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -37,6 +37,7 @@
 	<moves>
 		<move name="double slap" interval="3000" isTarget="1" range="1"/>
 		<move name="zen headbutt" interval="7000" isTarget="1"/>
+		<move name="confusion" interval="14000"/>
 
 	</moves>
 	<evolutions>
@@ -44,12 +45,13 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-20" max="-20" />
+		<attack name="melee" interval="2000" min="-30" max="-30" />
 		<attack name="double slap" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="zen headbutt" interval="7000" chance="40" target="1"/>
+		<attack name="confusion" interval="14000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="15" >
+	<defenses armor="0" defense="25" >
 
 	</defenses>
 	<elements>

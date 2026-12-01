@@ -76,44 +76,45 @@ end
 -- ===================== Informacion de los movimientos =====================
 
 local ELEMENTS = {
-  electric = {'Electrico', '#f8d030'}, fire = {'Fuego', '#f08030'}, water = {'Agua', '#6890f0'},
-  grass = {'Planta', '#78c850'}, normal = {'Normal', '#c6c6a7'}, psychic = {'Psiquico', '#f85888'},
-  poison = {'Veneno', '#c060c0'}, bug = {'Bicho', '#a8b820'}, ground = {'Tierra', '#e0c068'},
-  rock = {'Roca', '#b8a038'}, flying = {'Volador', '#a890f0'}, fighting = {'Lucha', '#e05048'},
-  ghost = {'Fantasma', '#9080c0'}, ice = {'Hielo', '#98d8d8'}, dragon = {'Dragon', '#8058f8'},
-  dark = {'Siniestro', '#a08070'}, steel = {'Acero', '#b8b8d0'}, fairy = {'Hada', '#ee99ac'},
+  electric = {tr('Electric'), '#f8d030'}, fire = {tr('Fire'), '#f08030'}, water = {tr('Water'), '#6890f0'},
+  grass = {tr('Grass'), '#78c850'}, normal = {tr('Normal'), '#c6c6a7'}, psychic = {tr('Psychic'), '#f85888'},
+  poison = {tr('Poison'), '#c060c0'}, bug = {tr('Bug'), '#a8b820'}, ground = {tr('Ground'), '#e0c068'},
+  rock = {tr('Rock'), '#b8a038'}, flying = {tr('Flying'), '#a890f0'}, fighting = {tr('Fighting'), '#e05048'},
+  ghost = {tr('Ghost'), '#9080c0'}, ice = {tr('Ice'), '#98d8d8'}, dragon = {tr('Dragon'), '#8058f8'},
+  dark = {tr('Dark'), '#a08070'}, steel = {tr('Steel'), '#b8b8d0'}, fairy = {tr('Fairy'), '#ee99ac'},
 }
 
 local KIND_COLOR = { OBJETIVO = '#ff6b6b', AREA = '#5aa9ff', PROPIO = '#7ee07e' }
+local KIND_TEXT = { OBJETIVO = tr('TARGET'), AREA = tr('AREA'), PROPIO = tr('SELF') }
 
 local CATEGORY_POWER = {
-  singletargetweak = 'bajo', areawaves = 'medio', singletarget = 'medio',
-  areatarget = 'medio', passive = 'medio', singletargetstrong = 'alto',
-  frontarea = 'alto', frontlinear = 'muy alto', ultimate = 'maximo',
+  singletargetweak = tr('low'), areawaves = tr('medium'), singletarget = tr('medium'),
+  areatarget = tr('medium'), passive = tr('medium'), singletargetstrong = tr('high'),
+  frontarea = tr('high'), frontlinear = tr('very high'), ultimate = tr('maximum'),
 }
 
 local SHAPE_DESC = {
-  areawaves = 'Causa dano en ondas alrededor de tu pokemon.',
-  frontlinear = 'Lanza un rayo en linea recta hacia delante.',
-  frontarea = 'Causa dano en un area grande delante de tu pokemon.',
-  areatarget = 'Causa dano en area alrededor del objetivo.',
-  ultimate = 'Ataque definitivo: dano enorme en area alrededor de tu pokemon.',
-  passive = 'Habilidad pasiva: se activa sola durante el combate.',
+  areawaves = tr('Deals damage in waves around your Pokemon.'),
+  frontlinear = tr('Fires a beam straight ahead.'),
+  frontarea = tr('Deals damage in a large area in front of your Pokemon.'),
+  areatarget = tr('Deals area damage around the target.'),
+  ultimate = tr('Ultimate attack: huge area damage around your Pokemon.'),
+  passive = tr('Passive ability: it triggers on its own during battle.'),
 }
 
 local TARGET_DESC = {
-  singletargetweak = 'Golpe rapido contra tu objetivo.',
-  singletarget = 'Ataca directamente a tu objetivo.',
-  singletargetstrong = 'Golpe muy potente contra tu objetivo.',
-  areatarget = 'Causa dano en area alrededor del objetivo.',
+  singletargetweak = tr('A quick hit on your target.'),
+  singletarget = tr('Attacks your target directly.'),
+  singletargetstrong = tr('A very powerful hit on your target.'),
+  areatarget = tr('Deals area damage around the target.'),
 }
 
 local EFFECT_DESC = {
-  poison = 'Envenena a los enemigos alcanzados.',
-  burn = 'Quema a los enemigos alcanzados.',
-  slow = 'Ralentiza a los enemigos alcanzados.',
-  heal = 'Ademas cura a tu pokemon.',
-  buff = 'Ademas mejora a tu pokemon.',
+  poison = tr('Poisons the enemies it hits.'),
+  burn = tr('Burns the enemies it hits.'),
+  slow = tr('Slows the enemies it hits.'),
+  heal = tr('It also heals your Pokemon.'),
+  buff = tr('It also boosts your Pokemon.'),
 }
 
 local function titleCase(s)
@@ -151,26 +152,26 @@ local function moveDetails(slot)
 
   if cat ~= '' then
     local kind = target and 'OBJETIVO' or 'AREA'
-    local role = 'Dano' .. (CATEGORY_POWER[cat] and (' ' .. CATEGORY_POWER[cat]) or '')
+    local role = tr('Damage') .. (CATEGORY_POWER[cat] and (' ' .. CATEGORY_POWER[cat]) or '')
     local desc
     if target then
-      desc = TARGET_DESC[cat] or 'Ataca a tu objetivo.'
+      desc = TARGET_DESC[cat] or tr('Attacks your target.')
     else
-      desc = SHAPE_DESC[cat] or 'Causa dano alrededor de tu pokemon.'
+      desc = SHAPE_DESC[cat] or tr('Deals damage around your Pokemon.')
     end
     if EFFECT_DESC[eff] then desc = desc .. ' ' .. EFFECT_DESC[eff] end
-    if target and s.range and s.range > 0 then desc = desc .. ' Alcance: ' .. s.range .. ' sqm.' end
+    if target and s.range and s.range > 0 then desc = desc .. ' ' .. tr('Range: %d sqm.', s.range) end
     return kind, role, desc
   end
 
-  if eff == 'heal' then return 'PROPIO', 'Cura', 'Cura a tu pokemon.' end
-  if eff == 'buff' then return 'PROPIO', 'Mejora', 'Mejora temporalmente a tu pokemon.' end
+  if eff == 'heal' then return 'PROPIO', tr('Healing'), tr('Heals your Pokemon.') end
+  if eff == 'buff' then return 'PROPIO', tr('Boost'), tr('Temporarily boosts your Pokemon.') end
   if eff == 'slow' then
-    if target then return 'OBJETIVO', 'Control', 'Deja aturdido o ralentizado a tu objetivo.' end
-    return 'AREA', 'Control', 'Deja aturdidos o ralentizados a los enemigos cercanos.'
+    if target then return 'OBJETIVO', tr('Control'), tr('Stuns or slows your target.') end
+    return 'AREA', tr('Control'), tr('Stuns or slows nearby enemies.')
   end
-  if target then return 'OBJETIVO', 'Especial', 'Efecto especial sobre tu objetivo.' end
-  return 'PROPIO', 'Especial', 'Movimiento especial.'
+  if target then return 'OBJETIVO', tr('Special'), tr('Special effect on your target.') end
+  return 'PROPIO', tr('Special'), tr('Special move.')
 end
 
 -- ===================== Tooltip =====================
@@ -206,7 +207,7 @@ local function showTip(anchor, title, kind, rest, element, desc, hint)
   info:setVisible(kind ~= nil)
   if kind then
     local kindLabel = info:getChildById('kind')
-    kindLabel:setText(kind)
+    kindLabel:setText(KIND_TEXT[kind] or kind)
     kindLabel:setColor(KIND_COLOR[kind] or '#ffffff')
     info:getChildById('rest'):setText(rest or '')
     local el = info:getChildById('element')
@@ -440,14 +441,14 @@ function createMenu()
   if isDragging or g_clock.millis() - lastDragEnd < 200 then return end
   local menu = g_ui.createWidget('PopupMenu')
   if side == 'horizontal' then
-    menu:addOption('Poner vertical', function() setSide('vertical') end)
+    menu:addOption(tr('Make vertical'), function() setSide('vertical') end)
   else
-    menu:addOption('Poner horizontal', function() setSide('horizontal') end)
+    menu:addOption(tr('Make horizontal'), function() setSide('horizontal') end)
   end
-  menu:addOption(locked and 'Desbloquear barra' or 'Bloquear barra', function() toggleLock() end)
+  menu:addOption(locked and tr('Unlock bar') or tr('Lock bar'), function() toggleLock() end)
   menu:addSeparator()
-  menu:addOption('Abrir Smart Combo', function() toggleComboWindow() end)
-  menu:addOption('Lanzar combo', function() runCombo() end)
+  menu:addOption(tr('Open Smart Combo'), function() toggleComboWindow() end)
+  menu:addOption(tr('Run combo'), function() runCombo() end)
   menu:display()
 end
 
@@ -525,8 +526,8 @@ function getSpells(list)
     updateComboToggle()
     if hovered and not isDragging then
       showTip(widget, 'Smart Combo', nil, nil, nil,
-        'Lanza tu secuencia de ataques. Clic derecho en la barra para configurarla.',
-        'Tecla rapida: Hotkeys (Ctrl+K) con el texto combo')
+        tr('Runs your move sequence. Right-click the bar to set it up.'),
+        tr('Shortcut: Hotkeys (Ctrl+K) with the text combo'))
     else
       hideMoveTip()
     end
@@ -544,8 +545,8 @@ function getSpells(list)
   lock.onClick = function() toggleLock() end
   lock.onHoverChange = function(widget, hovered)
     if hovered then
-      showTip(widget, locked and 'Barra bloqueada' or 'Barra desbloqueada', nil, nil, nil,
-        locked and 'Clic para poder moverla.' or 'Clic para que no se mueva al hacer clic.')
+      showTip(widget, locked and tr('Bar locked') or tr('Bar unlocked'), nil, nil, nil,
+        locked and tr('Click to be able to move it.') or tr('Click so it stays in place.'))
     else
       hideMoveTip()
     end
@@ -567,7 +568,7 @@ function useSpell(i)
   local progress = sbw:recursiveGetChildById('progress'..i)
   local player = g_game.getLocalPlayer()
   if not player then return end
-  if progress:getPercent() < 100 then return modules.game_textmessage.displayFailureMessage('Sorry, not possible.') end
+  if progress:getPercent() < 100 then return modules.game_textmessage.displayFailureMessage(tr('Sorry, not possible.')) end
   g_game.talk('m'..i)
 end
 
@@ -719,11 +720,11 @@ end
 function runCombo()
   if not g_game.isOnline() then return end
   if not sbw:isVisible() then
-    modules.game_textmessage.displayFailureMessage('Saca primero a tu pokemon.')
+    modules.game_textmessage.displayFailureMessage(tr('Send out your Pokemon first.'))
     return
   end
   if #comboSequence == 0 then
-    modules.game_textmessage.displayFailureMessage('Configura primero el Smart Combo (clic derecho en la barra).')
+    modules.game_textmessage.displayFailureMessage(tr('Set up the Smart Combo first (right-click the bar).'))
     return
   end
   if comboRunning then return end
@@ -814,7 +815,7 @@ end
 function refreshComboWindow()
   if not comboWindow then return end
   hideMoveTip()
-  comboWindow:getChildById('pokemonLabel'):setText(pokemonName or 'Saca a tu pokemon')
+  comboWindow:getChildById('pokemonLabel'):setText(pokemonName or tr('Send out your Pokemon'))
 
   local portrait = comboWindow:getChildById('portrait')
   local creature = comboWindow:getChildById('portraitCreature')
@@ -840,11 +841,11 @@ function refreshComboWindow()
     local pos = comboPosition(words)
     local b
     if pos then
-      b = createComboIcon(movesBox, i, pos, 'En el combo (#' .. pos .. '). Clic para quitarlo.',
+      b = createComboIcon(movesBox, i, pos, tr('In the combo (#%d). Click to remove it.', pos),
         function() removeFromCombo(pos) end)
       b:getChildById('icon'):setOpacity(0.35)
     else
-      b = createComboIcon(movesBox, i, nil, 'Clic para anadirlo al combo.',
+      b = createComboIcon(movesBox, i, nil, tr('Click to add it to the combo.'),
         function() addToCombo(words) end)
     end
   end
@@ -854,7 +855,7 @@ function refreshComboWindow()
   for pos, words in ipairs(comboSequence) do
     local slot = findSlot(words)
     if slot then
-      createComboIcon(seq, slot, pos, 'Paso ' .. pos .. ' del combo. Clic para quitarlo.',
+      createComboIcon(seq, slot, pos, tr('Combo step %d. Click to remove it.', pos),
         function() removeFromCombo(pos) end)
     end
   end
@@ -862,8 +863,8 @@ function refreshComboWindow()
   comboWindow:getChildById('countLabel'):setText(#comboSequence .. ' / ' .. #spells)
 
   local comboHotkey = hotkeyFor('combo')
-  comboWindow:getChildById('hintLabel'):setText(comboHotkey and ('Tecla del combo: ' .. comboHotkey)
-    or 'Hotkey (Ctrl+K) con el texto: combo')
+  comboWindow:getChildById('hintLabel'):setText(comboHotkey and tr('Combo key: %s', comboHotkey)
+    or tr('Hotkey (Ctrl+K) with the text: combo'))
 
   -- ajustar alturas a la cantidad de iconos
   local h1 = boxHeight(movesBox, #spells)
@@ -896,7 +897,7 @@ function onComboDone(protocol, opcode, buffer)
     end
   end
   if #skipped > 0 then
-    modules.game_textmessage.displayFailureMessage('Combo: no salio ' .. table.concat(skipped, ', '))
+    modules.game_textmessage.displayFailureMessage(tr('Combo: these did not fire: %s', table.concat(skipped, ', ')))
   end
   stopCombo()
 end

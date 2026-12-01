@@ -1,5 +1,7 @@
 function onLogout(player)
 	local playerId = player:getId()
+	-- guaridas: se sale de la sala antes de guardar
+	guaridaOnLogout(player)
 	if nextUseStaminaTime[playerId] ~= nil then
 		nextUseStaminaTime[playerId] = nil
 	end

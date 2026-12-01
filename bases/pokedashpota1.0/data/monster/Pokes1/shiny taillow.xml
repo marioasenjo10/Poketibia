@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Taillow" nameDescription="a shiny taillow" race="flying" race2="normal" experience="42" speed="256" manacost="0">
-	<health now="1275" max="1275" />
+	<health now="1504" max="1504" />
 	<look type="1767" head="113" body="57" legs="95" feet="113" corpse="28333" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="8" />
-		<flag moveMagicAttackBase="45" />
-		<flag moveMagicDefenseBase="45" />
+		<flag moveMagicAttackBase="68" />
+		<flag moveMagicDefenseBase="75" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -47,7 +47,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-83" max="-83" />
+		<attack name="melee" interval="2000" min="-91" max="-91" />
 		<attack name="peck" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="wing attack" interval="9000" chance="40"/>
@@ -55,7 +55,7 @@
 		<attack name="air slash" interval="9000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="45" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

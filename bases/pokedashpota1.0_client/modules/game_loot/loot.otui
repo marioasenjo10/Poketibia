@@ -1,0 +1,246 @@
+// Ventana del Botin (loot.lua). Las casillas y el boton de la barra se crean desde el codigo.
+
+LootButton < UIButton
+  height: 30
+  image-source: /game_pokedex/images/chip
+  image-border: 8
+  image-color: #2c3039
+  font: poppins-semibold-13px
+  color: #ffffff
+  text-align: center
+  focusable: false
+
+  $hover:
+    image-color: #3a3f47
+
+  $disabled:
+    color: #5c6470
+
+LootEdit < TextEdit
+  height: 28
+  font: poppins-12px
+  color: #ffffff
+  // sin esto se ve la casilla gris de siempre y el texto blanco no se lee
+  image-source: /game_pokedex/images/chip
+  image-border: 8
+  image-color: #2c3039
+  selection-color: #ffffff
+  selection-background-color: #2f6fd6
+  text-offset: 8 6
+
+LootCell < UIWidget
+  size: 52 52
+  background-color: #1d2531
+  border-width: 1
+  border-color: #2c3544
+  focusable: false
+
+  $hover:
+    border-color: #7fd8ff
+
+  $on:
+    background-color: #2f4a6e
+    border-color: #7fd8ff
+
+  UIItem
+    id: item
+    size: 40 40
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+    virtual: true
+    phantom: true
+
+  Label
+    id: count
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 3
+    margin-bottom: 1
+    height: 12
+    text-align: right
+    font: poppins-semibold-11px
+    color: #ffffff
+    phantom: true
+
+// orbe de evolucion: holograma de su shiny y el orbe pequeno abajo a la izquierda (a la derecha va la cantidad)
+LootHologram < UIWidget
+  size: 42 42
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 1
+  image-smooth: true
+  phantom: true
+
+LootOrbCorner < UIItem
+  size: 24 24
+  anchors.left: parent.left
+  anchors.bottom: parent.bottom
+  margin-left: -2
+  margin-bottom: -2
+  virtual: true
+  phantom: true
+
+// aviso de cosas nuevas sobre el boton de la barra de arriba
+LootBadge < Label
+  anchors.bottom: parent.bottom
+  anchors.horizontalCenter: parent.horizontalCenter
+  size: 30 12
+  background-color: #1f6f3af0
+  text-align: center
+  font: poppins-semibold-11px
+  color: #ffffff
+  visible: false
+  phantom: true
+
+UIWindow
+  id: lootWindow
+  size: 362 612
+  anchors.centerIn: parent
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+  @onEscape: modules.game_loot.close()
+
+  UIWidget
+    id: titleIcon
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 10
+    margin-left: 14
+    size: 26 33
+    image-source: /game_loot/images/bag
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: title
+    anchors.left: titleIcon.right
+    anchors.right: parent.right
+    anchors.verticalCenter: titleIcon.verticalCenter
+    margin-left: 10
+    height: 22
+    font: poppins-bold-16px
+    color: #ffffff
+
+  LootButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 12
+    margin-right: 14
+    size: 28 26
+    text: X
+    @onClick: modules.game_loot.close()
+
+  LootEdit
+    id: searchEdit
+    anchors.top: titleIcon.bottom
+    anchors.left: parent.left
+    anchors.right: searchButton.left
+    margin-top: 10
+    margin-left: 18
+    margin-right: 6
+
+  LootButton
+    id: searchButton
+    anchors.top: titleIcon.bottom
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 18
+    size: 80 28
+    @onClick: modules.game_loot.doSearch()
+
+  UIWidget
+    id: grid
+    anchors.top: searchEdit.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    size: 322 376
+    layout:
+      type: grid
+      cell-size: 52 52
+      cell-spacing: 2
+      num-columns: 6
+
+  LootButton
+    id: prevButton
+    anchors.top: grid.bottom
+    anchors.left: grid.left
+    margin-top: 6
+    size: 34 22
+    text: <
+    @onClick: modules.game_loot.changePage(-1)
+
+  LootButton
+    id: nextButton
+    anchors.top: prevButton.top
+    anchors.right: grid.right
+    size: 34 22
+    text: >
+    @onClick: modules.game_loot.changePage(1)
+
+  Label
+    id: summary
+    anchors.left: prevButton.right
+    anchors.right: nextButton.left
+    anchors.verticalCenter: prevButton.verticalCenter
+    height: 16
+    text-align: center
+    font: poppins-semibold-11px
+    color: #98a2b3
+
+  Label
+    id: selected
+    anchors.top: prevButton.bottom
+    anchors.left: grid.left
+    anchors.right: grid.right
+    margin-top: 8
+    height: 18
+    font: poppins-semibold-13px
+    color: #ffffff
+
+  LootEdit
+    id: amountEdit
+    anchors.top: selected.bottom
+    anchors.left: grid.left
+    margin-top: 6
+    size: 82 30
+
+  LootButton
+    id: takeButton
+    anchors.verticalCenter: amountEdit.verticalCenter
+    anchors.left: amountEdit.right
+    margin-left: 8
+    size: 112 30
+    image-color: #2f6fd6
+    @onClick: modules.game_loot.takeAmount()
+
+  LootButton
+    id: takeAllButton
+    anchors.verticalCenter: amountEdit.verticalCenter
+    anchors.left: takeButton.right
+    anchors.right: grid.right
+    margin-left: 8
+    image-color: #2e7d46
+    @onClick: modules.game_loot.takeAll()
+
+  LootButton
+    id: autoButton
+    anchors.top: amountEdit.bottom
+    anchors.left: grid.left
+    anchors.right: grid.right
+    margin-top: 10
+    font: poppins-semibold-11px
+    @onClick: modules.game_loot.toggleAutoLoot()
+
+  Label
+    id: status
+    anchors.top: autoButton.bottom
+    anchors.left: grid.left
+    anchors.right: grid.right
+    margin-top: 5
+    height: 16
+    text-align: center
+    font: poppins-semibold-11px
+    color: #8b95a5

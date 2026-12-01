@@ -42,6 +42,8 @@
 		<move name="mach punch" interval="5000" isTarget="1"/>
 		<move name="brick break" interval="14000"/>
 		<move name="high jump kick" interval="7000" isTarget="1"/>
+		<move name="dynamic punch" interval="11000"/>
+		<move name="focus punch" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +58,8 @@
 		<attack name="mach punch" interval="5000" chance="40" target="1"/>
 		<attack name="brick break" interval="14000" chance="40"/>
 		<attack name="high jump kick" interval="7000" chance="40" target="1"/>
+		<attack name="dynamic punch" interval="11000" chance="40"/>
+		<attack name="focus punch" interval="20000" chance="40"/>
 		<attack name="passive fighting" interval="40000" chance="40"/>
 
 	</attacks>

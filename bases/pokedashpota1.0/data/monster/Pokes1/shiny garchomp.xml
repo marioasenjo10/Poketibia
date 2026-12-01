@@ -42,6 +42,7 @@
 		<move name="outrage" interval="20000"/>
 		<move name="bulldoze" interval="17000"/>
 		<move name="earthquake" interval="20000"/>
+		<move name="dragon rage" interval="14000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="outrage" interval="20000" chance="40"/>
 		<attack name="bulldoze" interval="17000" chance="40"/>
 		<attack name="earthquake" interval="20000" chance="40"/>
+		<attack name="dragon rage" interval="14000" chance="40"/>
 		<attack name="passive ground" interval="40000" chance="40"/>
 
 	</attacks>

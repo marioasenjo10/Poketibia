@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<monster name="Golbat" nameDescription="a golbat" race="poison" race2="flying" experience="47" speed="210" manacost="0">
-	<health now="1598" max="1598" />
+<monster name="Golbat" nameDescription="a golbat" race="poison" race2="flying" experience="47" speed="250" manacost="0">
+	<health now="1071" max="1071" />
 	<look type="945" head="113" body="57" legs="95" feet="113" corpse="26903" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="13" />
-		<flag moveMagicAttackBase="65" />
-		<flag moveMagicDefenseBase="75" />
+		<flag moveMagicAttackBase="50" />
+		<flag moveMagicDefenseBase="55" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-80" max="-80" />
+		<attack name="melee" interval="2000" min="-60" max="-60" />
 		<attack name="leech life" interval="5000" chance="40" target="1"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
@@ -57,7 +57,7 @@
 		<attack name="poison fang" interval="5000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="70" >
+	<defenses armor="0" defense="50" >
 
 	</defenses>
 	<elements>

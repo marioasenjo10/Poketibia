@@ -12,7 +12,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if target:isPlayer() then
-		player:sendCancelMessage("Players can recover health by eating or visiting a nurse.")
+		player:sendCancelMessage(T(player, "heal.players"))
 		return true
 	end
 	if not target:isPokemon() then
@@ -20,14 +20,19 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if target:isPokemon() and target:getMaster():isDuelingWithNpc() then
-		player:sendCancelMessage("Sorry, not possible while in duels.")
+		player:sendCancelMessage(T(player, "duel.not_possible"))
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
+		return true
+	end
+
+	if target:getHealth() >= target:getMaxHealth() then
+		player:sendCancelMessage(T(player, "potion.full"))
 		return true
 	end
 
 	if player:isOnLeague() then
 		if not player:canUsePotionOnLeague() then
-			player:sendCancelMessage("Sorry, you can not use potion anymore.")
+			player:sendCancelMessage(T(player, "potion.no_more"))
 			player:getPosition():sendMagicEffect(CONST_ME_POFF)
 			return true
 		end
@@ -35,8 +40,8 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	local maxHealth = target:getMaxHealth()
 	local heal = math.floor(maxHealth / 3)
-	if player:getVocation():getName() == "Healer" then
-		heal = math.floor(heal * healerHealBuff)
+	if player:getVocation():getName() == "Druid" then
+		heal = math.floor(heal * druidHealBuff)
 	end
 	target:addHealth(heal)
 	target:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)

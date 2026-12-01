@@ -39,6 +39,7 @@
 		<move name="quick attack" interval="3000" isTarget="1"/>
 		<move name="silver wind" interval="11000"/>
 		<move name="zen headbutt" interval="7000" isTarget="1"/>
+		<move name="bug bite" interval="5000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -50,6 +51,7 @@
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="silver wind" interval="11000" chance="40"/>
 		<attack name="zen headbutt" interval="7000" chance="40" target="1"/>
+		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="75" >

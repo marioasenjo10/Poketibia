@@ -300,7 +300,7 @@ local function categoryOf(itemId, lower)
 	end
 	if emptyBallIds[itemId] then
 		return "balls"
-	elseif shinyOrbByItemId and shinyOrbByItemId[itemId] then
+	elseif isShinyOrb and isShinyOrb(itemId) then
 		return "orbes"
 	elseif (getRuneTypeByItemId and getRuneTypeByItemId(itemId)) or itemId == RUNE_BLANK_ID or itemId == RUNE_FRAGMENT_ID then
 		return "runas"
@@ -388,17 +388,17 @@ end
 -- ===================== Reglas =====================
 local function blockedReason(player, session)
 	if not session then
-		return "Abre el PC otra vez."
+		return T(player, "pc.open_again")
 	end
 	local pos = player:getPosition()
 	if pos.z ~= session.pos.z or math.abs(pos.x - session.pos.x) > pokePc.reach or math.abs(pos.y - session.pos.y) > pokePc.reach then
-		return "Te has alejado del PC."
+		return T(player, "pc.too_far")
 	end
 	if player:isDuelingWithNpc() then
-		return "No puedes usar el PC durante un combate."
+		return T(player, "pc.in_duel")
 	end
 	if player:isOnLeague() then
-		return "No puedes usar el PC durante la Liga."
+		return T(player, "pc.in_league")
 	end
 	return nil
 end
@@ -425,19 +425,19 @@ local function swap(player, teamUid, pcUid)
 	local out = teamUid > 0 and findByUid(team, teamUid) or nil
 	local inc = pcUid > 0 and findByUid(stored, pcUid) or nil
 	if (teamUid > 0 and not out) or (pcUid > 0 and not inc) or (not out and not inc) then
-		return false, "Ese Pokemon ya no esta ahi."
+		return false, T(player, "pc.mon_gone")
 	end
 	if out and isOut(out.ball) then
-		return false, pokemonName(out.ball) .. " esta fuera. Guardalo antes de moverlo."
+		return false, T(player, "pc.mon_out", pokemonName(out.ball))
 	end
 	if out and not inc and #team <= 1 then
-		return false, "Tienes que llevar al menos un Pokemon en el equipo."
+		return false, T(player, "pc.keep_one")
 	end
 	if inc and not out and #team >= maxFilledBalls then
-		return false, "El equipo esta lleno: suelta el Pokemon encima del que quieras cambiar."
+		return false, T(player, "pc.team_full")
 	end
 	if out and not inc and #stored >= pokePc.maxItems then
-		return false, "El PC esta lleno."
+		return false, T(player, "pc.full")
 	end
 
 	local incName = inc and pokemonName(inc.ball)
@@ -448,7 +448,7 @@ local function swap(player, teamUid, pcUid)
 		return container and container:getEmptySlots() > 0
 	end
 	if inc and not out and not room(belt) and not room(backpack) then
-		return false, "No tienes sitio para llevarlo."
+		return false, T(player, "pc.no_room_mon")
 	end
 	local stored
 	if out then
@@ -456,7 +456,7 @@ local function swap(player, teamUid, pcUid)
 		out.ball:setSpecialAttribute("pcAt", os.time())
 		stored = moveInto(out.ball, storage(player))
 		if not stored then
-			return false, "No se ha podido guardar."
+			return false, T(player, "pc.store_failed")
 		end
 	end
 	if inc then
@@ -466,41 +466,41 @@ local function swap(player, teamUid, pcUid)
 				moveInto(stored, room(belt) and belt or backpack)
 			end
 			player:refreshPokemonBar({}, {})
-			return false, "No se ha podido sacar del PC."
+			return false, T(player, "pc.take_failed")
 		end
 	end
 	player:refreshPokemonBar({}, {})
 	if inc and out then
-		return true, "Intercambiados: entra " .. incName .. " y " .. outName .. " va al PC."
+		return true, T(player, "pc.swapped", incName, outName)
 	elseif inc then
-		return true, incName .. " se une al equipo."
+		return true, T(player, "pc.joined", incName)
 	end
-	return true, outName .. " guardado en el PC."
+	return true, T(player, "pc.stored", outName)
 end
 
 -- mueve hasta "amount" unidades de los objetos que forman una fila hacia destination
-local function transfer(source, destination, row, amount, spaceLeft)
+local function transfer(player, source, destination, row, amount, spaceLeft)
 	local moved = 0
 	for _, item in ipairs(source) do
 		if moved >= amount then break end
 		if item:getId() == row.id and specialOf(item) == row.special and not pokemonName(item) then
 			if item:isContainer() and (item:getSize() > 0 or holdsPokemon(item, 0)) then
-				return moved, "Vacia esa mochila antes de moverla."
+				return moved, T(player, "pc.empty_bag_first")
 			end
 			if spaceLeft and spaceLeft() <= 0 then
-				return moved, "No te cabe mas en la mochila."
+				return moved, T(player, "pc.bag_full")
 			end
 			local have = countOf(item)
 			local take = math.min(have, amount - moved)
 			if take < have and row.special == "" then
 				if not destination:addItem(row.id, take, INDEX_WHEREEVER, FLAG_NOLIMIT) then
-					return moved, "No se ha podido mover."
+					return moved, T(player, "pc.move_failed")
 				end
 				item:remove(take)
 			else
 				take = have
 				if not moveInto(item, destination) then
-					return moved, "No se ha podido mover."
+					return moved, T(player, "pc.move_failed")
 				end
 			end
 			moved = moved + take
@@ -513,40 +513,40 @@ local function moveItems(player, session, deposit, index, amount)
 	local row = (deposit and session.bagRows or session.pcRows or {})
 	row = row and row[index]
 	if not row then
-		return false, "Esa fila ha cambiado. Vuelve a intentarlo."
+		return false, T(player, "pc.row_changed")
 	end
 	amount = math.floor(amount or 0)
 	if amount < 1 then
-		return false, "Cantidad no valida."
+		return false, T(player, "pc.bad_amount")
 	end
 	local items, backpack = bagItems(player)
 	if not backpack then
-		return false, "No llevas mochila."
+		return false, T(player, "pc.no_backpack")
 	end
 	local moved, problem
 	if deposit then
 		-- (este ejecutable no tiene ItemType:isPickupable; lo que va en la mochila ya se puede coger)
 		if not ItemType(row.id):isMovable() then
-			return false, "Eso no se puede guardar."
+			return false, T(player, "pc.cant_store")
 		end
 		if storage(player):getSize() >= pokePc.maxItems then
-			return false, "El PC esta lleno."
+			return false, T(player, "pc.full")
 		end
-		moved, problem = transfer(items, storage(player), row, amount)
+		moved, problem = transfer(player, items, storage(player), row, amount)
 	else
-		moved, problem = transfer(children(storage(player)), backpack, row, amount, function() return backpack:getEmptySlots() end)
+		moved, problem = transfer(player, children(storage(player)), backpack, row, amount, function() return backpack:getEmptySlots() end)
 	end
 	if moved <= 0 then
-		return false, problem or "No queda ninguno."
+		return false, problem or T(player, "pc.none_left")
 	end
-	local text = moved .. " x " .. row.name .. (deposit and " al PC." or " a la mochila.")
+	local text = T(player, deposit and "pc.moved_to_pc" or "pc.moved_to_bag", moved, row.name)
 	return true, problem and (text .. " " .. problem) or text
 end
 
 -- ===================== Abrir y peticiones =====================
 function Player.openPokePc(self, position)
 	if self:isDuelingWithNpc() or self:isOnLeague() then
-		self:sendCancelMessage("No puedes usar el PC durante un combate.")
+		self:sendCancelMessage(T(self, "pc.in_duel"))
 		return
 	end
 	if not self:isUsingOtClient() then
@@ -571,7 +571,7 @@ function onPokePcRequest(player, param)
 	local ok, problem = pcall(handleRequest, player, param)
 	if not ok then
 		pcLog(player:getName() .. ": error en \"" .. tostring(param) .. "\": " .. tostring(problem))
-		sendMessage(player, "Algo ha fallado en el PC. Queda apuntado en el registro.")
+		sendMessage(player, T(player, "pc.error"))
 	end
 end
 

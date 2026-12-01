@@ -1,26 +1,26 @@
 function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not hasSummons(player) then
-		player:sendCancelMessage("Sorry, not possible. You need a summon to evolve.")
+		player:sendCancelMessage(T(player, "evo.need_summon"))
 		return true
 	end
 
 	if not target:isCreature() then
-		player:sendCancelMessage("Sorry, not possible. You can only evolve summons.")
+		player:sendCancelMessage(T(player, "evo.only_summon"))
 		return true
 	end
 
 	if target:isCreature() then
 		if target:isPlayer() then
-			player:sendCancelMessage("Sorry, not possible. You can only evolve summons.")
+			player:sendCancelMessage(T(player, "evo.only_summon"))
 			return true
 		elseif target ~= player:getSummon() then 
-			player:sendCancelMessage("Sorry, not possible. You can only evolve your own summon.")
+			player:sendCancelMessage(T(player, "evo.only_own"))
 			return true
 		end
 	end
 
 	if target:isEvolving() then
-		player:sendCancelMessage("Sorry, not possible. Your summon is already evolving.")
+		player:sendCancelMessage(T(player, "evo.already"))
 		return true
 	end
 
@@ -29,7 +29,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	local dittoTime = ball:getSpecialAttribute("dittoTime")
 	if dittoTime and os.time() < dittoTime then
-		player:sendCancelMessage("Sorry, not possible. You can not evolve your Pokemon while transformed.")
+		player:sendCancelMessage(T(player, "evo.transformed"))
 		return true
 	end
 	
@@ -37,7 +37,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local monsterType = MonsterType(summonName)
 	if not monsterType then
 		print("WARNING! Monster " .. summonName .. " with bug on evolution!")
-		player:sendCancelMessage("Sorry, not possible. This problem was reported.")
+		player:sendCancelMessage(T(player, "no.reported"))
 		return true
 	end
 	local evolutionList = monsterType:getEvolutionList()
@@ -49,18 +49,18 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				local itemType = ItemType(evolution.itemName)
 				if itemType and itemType:getId() == item:getId() then
 					if shinyEvoByTarget[evolutionName] then
-						player:sendTextMessage(MESSAGE_STATUS_SMALL, "Shiny pokemon do not evolve with stones. You need the rare item dropped by a wild " .. evolutionName .. ".")
+						player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "evo.shiny_orb", evolutionName))
 						return true
 					end
 					local requiredLevel = getPokemonRequiredLevel(evolutionName)
 					if player:getLevel() < requiredLevel then
-						player:sendCancelMessage("Necesitas nivel " .. requiredLevel .. " para evolucionar a " .. evolutionName .. ".")
+						player:sendCancelMessage(T(player, "evo.need_level", requiredLevel, evolutionName))
 						return true
 					end
 					local isAncient = false
 					if item:getName() == "unique ancient stone" then
 						if player:getStorageValue(storageEvolutionAncient) > 0 then
-							player:sendCancelMessage("Sorry, not possible. You can have only one ancient.")
+							player:sendCancelMessage(T(player, "evo.one_ancient"))
 							return true
 						else
 							isAncient = true						
@@ -70,14 +70,14 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 						doEvolveSummon(target:getId(), evolutionName, isAncient)
 						return true
 					else
-						player:sendCancelMessage("Sorry, not possible. You do not have the necessary items to evolve this monster.")
+						player:sendCancelMessage(T(player, "evo.no_items"))
 						return true
 					end
 				end
 			end
 		end
 	else
-		player:sendCancelMessage("Sorry, not possible. You can not evolve this monster.")
+		player:sendCancelMessage(T(player, "evo.cannot"))
 		return true
 	end
 	return false

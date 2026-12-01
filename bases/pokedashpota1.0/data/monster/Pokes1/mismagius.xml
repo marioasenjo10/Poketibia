@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Mismagius" nameDescription="a mismagius" race="ghost" race2="none" experience="49" speed="210" manacost="0">
-	<health now="1020" max="1020" />
+	<health now="1096" max="1096" />
 	<look type="3037" head="113" body="57" legs="95" feet="113" corpse="38475" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -49,7 +49,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-60" max="-60" />
+		<attack name="melee" interval="2000" min="-70" max="-70" />
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
 		<attack name="night shade" interval="20000" chance="40"/>
 		<attack name="lick" interval="15000" chance="40" target="1"/>
@@ -61,7 +61,7 @@
 		<attack name="passive ghost" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="60" >
+	<defenses armor="0" defense="65" >
 		<defense name="passive ghost" interval="40000" chance="100"/>
 
 	</defenses>

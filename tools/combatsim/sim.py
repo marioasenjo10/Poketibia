@@ -13,7 +13,7 @@ for m in re.finditer(r'<instant[^>]*name="([^"]+)"[^>]*script="([^"]+)"',sp):
     if not c: continue
     MOVES[name]=dict(cat=c.group(1),phys='getTotalMeleeAttack' in s,
         el=path.split('/')[1])
-MULT=dict(areawaves=2.75,singletargetweak=2.0,singletarget=3.5,singletargetstrong=4.0,areatarget=3.0,frontlinear=5.0,frontarea=4.0,passive=3.0,ultimate=6.0)
+MULT=dict(areawaves=4.0,singletargetweak=2.0,singletarget=3.5,singletargetstrong=4.0,areatarget=4.0,frontlinear=5.0,frontarea=4.0,passive=3.0,ultimate=6.0)
 RS={"fire":(["grass","ice","bug","steel"],["water","ground","rock"]),"grass":(["water","ground","rock"],["fire","ice","poison","flying","bug"]),"normal":([],["fighting"]),"water":(["fire","ground","rock"],["electric","grass"]),"flying":(["grass","fighting","bug"],["electric","ice","rock"]),"poison":(["grass","fairy"],["ground","psychic"]),"electric":(["water","flying"],["ground"]),"ground":(["fire","electric","poison","rock","steel"],["water","grass","ice"]),"psychic":(["fighting","poison"],["bug","ghost","dark"]),"rock":(["fire","ice","flying","bug"],["water","grass","fighting","ground","steel"]),"ice":(["grass","ground","flying","dragon"],["fire","fighting","rock","steel"]),"bug":(["grass","psychic","dark"],["fire","flying","rock"]),"dark":(["psychic","ghost"],["fighting","bug","fairy"]),"fighting":(["normal","ice","rock","dark","steel"],["flying","psychic","fairy"])}
 P={}
 for f in glob.glob(D+'/monster/Pokes1/*.xml'):

@@ -43,6 +43,7 @@
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
 		<move name="sucker punch" interval="5000" isTarget="1"/>
 		<move name="solar beam" interval="17000"/>
+		<move name="vine whip" interval="9000"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +59,7 @@
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="sucker punch" interval="5000" chance="40" target="1"/>
 		<attack name="solar beam" interval="17000" chance="40"/>
+		<attack name="vine whip" interval="9000" chance="40"/>
 		<attack name="passive grass" interval="40000" chance="40"/>
 
 	</attacks>

@@ -9,9 +9,9 @@ function onSay(player, words, param)
 	end
 	local catchRemain = player:getCatchRemain(catchRemainTable)
 	if catchRemain == 0 then
-		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "Parabens, voce conseguiu capturar todos os Poemons de Kanto.")
+		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, T(player, "cmd.catch_all"))
 	else
-		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "Ainda faltam " .. catchRemain .. " para capturar todos os Pokemons de Kanto." )
+		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, T(player, "cmd.catch_left", catchRemain) )
 	end
 
 	return false

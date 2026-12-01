@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Hoppip" nameDescription="a hoppip" race="grass" race2="flying" experience="25" speed="160" manacost="0">
-	<health now="748" max="748" />
+	<health now="798" max="798" />
 	<look type="1090" head="113" body="57" legs="95" feet="113" corpse="27048" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,7 +25,7 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="26" />
-		<flag moveMagicAttackBase="35" />
+		<flag moveMagicAttackBase="40" />
 		<flag moveMagicDefenseBase="55" />
 	</flags>
 	<script>
@@ -46,14 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-35" max="-35" />
+		<attack name="melee" interval="2000" min="-40" max="-40" />
 		<attack name="synthesis" interval="60000" chance="40"/>
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="poison powder" interval="10000" chance="40"/>
 		<attack name="leech seed" interval="10000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="40" >
+	<defenses armor="0" defense="45" >
 
 	</defenses>
 	<elements>

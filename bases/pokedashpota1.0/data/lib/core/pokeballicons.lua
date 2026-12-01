@@ -77,9 +77,9 @@ function Player.sendPokeballIcons(player)
 						local clientId = ItemType(item:getId()):getClientId()
 						parts[#parts + 1] = cid .. ":" .. slot .. ":" .. clientId .. ":" .. name .. ":" .. (health <= 0 and 1 or 0)
 					end
-				elseif item and shinyOrbByItemId and shinyOrbByItemId[item:getId()] then
+				elseif item and isShinyOrb and isShinyOrb(item:getId()) then
 					-- orbe de evolucion shiny: el cliente dibuja el holograma de su destino (ultimo campo = 2)
-					local evoTarget = item:getSpecialAttribute("evoTarget")
+					local evoTarget = getShinyEvoTarget(item)
 					if evoTarget then
 						if ensureShinyOrbName then ensureShinyOrbName(item) end
 						parts[#parts + 1] = cid .. ":" .. slot .. ":" .. ItemType(item:getId()):getClientId() .. ":" .. evoTarget .. ":2"

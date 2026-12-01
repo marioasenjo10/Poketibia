@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Smeargle" nameDescription="a shiny smeargle" race="normal" race2="none" experience="39" speed="226" manacost="0">
-	<health now="1751" max="1751" />
+	<health now="2260" max="2260" />
 	<look type="1708" head="113" body="57" legs="95" feet="113" corpse="28204" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="30" />
-		<flag moveMagicDefenseBase="68" />
+		<flag moveMagicAttackBase="112" />
+		<flag moveMagicDefenseBase="113" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-30" max="-30" />
+		<attack name="melee" interval="2000" min="-120" max="-120" />
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="inferno" interval="14000" chance="40"/>
 		<attack name="hydro pump" interval="14000" chance="40"/>
@@ -58,7 +58,7 @@
 		<attack name="sleep powder" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="53" >
+	<defenses armor="0" defense="106" >
 
 	</defenses>
 	<elements>

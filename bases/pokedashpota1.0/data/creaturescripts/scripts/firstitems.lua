@@ -51,20 +51,21 @@ function onLogin(player)
 	if not player:getSlotItem(CONST_SLOT_BACKPACK) then
 		player:addItem(1988, 1, false, CONST_SLOT_BACKPACK)
 	end
-	-- la bici va en su casilla de la barra de abajo (piernas), no en la mochila
-	if not player:getSlotItem(CONST_SLOT_LEGS) and player:getItemCount(27634) > 0 and player:removeItem(27634, 1) then
-		player:addItem(27634, 1)
-	end
+	-- todos tienen la bici desde el principio, fija en su casilla (lib/core/bike.lua)
+	player:ensureBike()
+	guaridaOnLogin(player)
+	player:checkLevelMilestones()
 	-- panel de tareas: al entrar y otra vez al segundo (por si el cliente aun no estaba listo)
 	if player:isOnProgression() then
 		progressionRepairChain(player)
+		progressionContinueStory(player)
 		player:sendTasks()
 		addEvent(function(playerId)
 			local p = Player(playerId)
 			if p then
 				p:sendTasks()
 				if progressionNeedsStarter(p) and p:getLastLoginSaved() > 0 then
-					p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Todavia no tienes Pokemon. Habla con el Profesor Oak en Pueblo Paleta (di hi).")
+					p:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(p, "login.no_pokemon"))
 				end
 			end
 		end, 1500, player:getId())

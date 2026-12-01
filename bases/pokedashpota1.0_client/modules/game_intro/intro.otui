@@ -88,6 +88,91 @@ StarterCard < UIWidget
     text-align: top
     phantom: true
 
+HallMember < UIWidget
+  size: 128 170
+  background-color: #1b1e24
+  border-width: 2
+  border-color: #f2c14e
+  phantom: true
+
+  UIWidget
+    id: art
+    size: 116 116
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.top: art.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 4 4 4 4
+    font: poppins-semibold-11px
+    color: #ffffff
+    text-align: center
+    text-wrap: true
+    phantom: true
+
+ProfessionCard < UIWidget
+  size: 148 300
+  background-color: #1b1e24
+  border-width: 2
+  border-color: #2c3039
+  focusable: false
+
+  $hover:
+    background-color: #232731
+    border-color: #4a5160
+
+  UIWidget
+    id: art
+    size: 104 104
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 14
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.top: art.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 22
+    font: poppins-bold-16px
+    color: #ffffff
+    text-align: center
+    phantom: true
+
+  UIWidget
+    id: chips
+    anchors.top: name.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 6
+    size: 136 20
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+  Label
+    id: text
+    anchors.top: chips.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 8 8 8 8
+    font: poppins-12px
+    color: #c9d1dc
+    text-wrap: true
+    text-align: top
+    phantom: true
+
 UIWidget
   id: introOverlay
   anchors.fill: parent
@@ -118,7 +203,7 @@ UIWidget
       margin-left: 8
       font: poppins-bold-16px
       color: #ffffff
-      text: Profesor Oak
+      !text: tr('Professor Oak')
       text-auto-resize: true
       phantom: true
 
@@ -143,6 +228,28 @@ UIWidget
       layout:
         type: horizontalBox
         spacing: 10
+
+    // el equipo campeon y las tarjetas de profesion
+    UIWidget
+      id: team
+      anchors.top: titleIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 60
+      size: 798 170
+      phantom: true
+      layout:
+        type: horizontalBox
+        spacing: 6
+
+    UIWidget
+      id: profCards
+      anchors.top: titleIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 18
+      size: 772 300
+      layout:
+        type: horizontalBox
+        spacing: 8
 
     // ilustracion grande (confirmacion y despedida)
     UIWidget

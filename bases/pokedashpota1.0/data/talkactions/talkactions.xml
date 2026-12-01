@@ -59,6 +59,11 @@
 	<talkaction words="!teleport" separator=" " script="summon_teleport.lua" />
 	<talkaction words="!medallas" script="medallas.lua" />
 	<talkaction words="!runas" script="runas.lua" />
+	<talkaction words="!profesion" script="profession.lua" />
+	<talkaction words="!profissao" script="profession.lua" />
+	<talkaction words="!profession" script="profession.lua" />
+	<talkaction words="pkdprof" separator=" " script="profession.lua" />
+	<talkaction words="/campeon" script="champion_preview.lua" />
 	<talkaction words="!badges" script="medallas.lua" />
 	<talkaction words="!comandos" script="commands.lua" />
 	<talkaction words="!commands" script="commands.lua" />
@@ -85,5 +90,10 @@
 	<talkaction words="pokedexview" separator=" " script="pokedexview.lua" />
 	<talkaction words="pokemarket" separator=" " script="pokemarket.lua" />
 	<talkaction words="pkdpc" separator=" " script="pokepc.lua" />
+	<talkaction words="pkdloot" separator=" " script="lootbag.lua" />
+	<talkaction words="pkdbar" separator=" " script="pokebaruse.lua" />
+	<talkaction words="pkdrune" separator=" " script="professionrune.lua" />
+	<talkaction words="pkdlang" separator=" " script="language.lua" />
+	<talkaction words="!idioma" separator=" " script="language.lua" />
 	<talkaction words="progressionintro" separator=" " script="progressionintro.lua" />
 </talkactions>

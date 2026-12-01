@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Staravia" nameDescription="a shiny staravia" race="normal" race2="flying" experience="51" speed="240" manacost="0">
-	<health now="1411" max="1411" />
+	<health now="1862" max="1862" />
 	<look type="3277" head="113" body="57" legs="95" feet="113" corpse="38799" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="7" />
-		<flag moveMagicAttackBase="60" />
-		<flag moveMagicDefenseBase="60" />
+		<flag moveMagicAttackBase="90" />
+		<flag moveMagicDefenseBase="98" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -39,6 +39,8 @@
 		<move name="fly" interval="7000" isTarget="1"/>
 		<move name="quick attack" interval="3000" isTarget="1"/>
 		<move name="dragon breath" interval="11000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
+		<move name="wing attack" interval="9000"/>
 
 	</moves>
 	<evolutions>
@@ -46,14 +48,16 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-113" max="-113" />
+		<attack name="melee" interval="2000" min="-121" max="-121" />
 		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="fly" interval="7000" chance="40" target="1"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="dragon breath" interval="11000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="wing attack" interval="9000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="75" >
+	<defenses armor="0" defense="98" >
 
 	</defenses>
 	<elements>

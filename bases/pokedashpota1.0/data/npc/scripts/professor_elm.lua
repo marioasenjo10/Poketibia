@@ -1,0 +1,46 @@
+-- Profesor Elm (Pueblo Primavera, Johto): amigo de Oak. Dara las misiones de Johto (capitulo 2).
+-- Con "kanto" devuelve al jugador a Pueblo Paleta (lib/core/progression.lua).
+local keywordHandler = KeywordHandler:new()
+local npcHandler = NpcHandler:new(keywordHandler)
+NpcSystem.parseParameters(npcHandler)
+
+function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
+function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
+function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
+function onThink()                          npcHandler:onThink()                        end
+
+local function creatureSayCallback(cid, type, msg)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
+	local player = Player(cid)
+	if not player then
+		return false
+	end
+	if msgcontains(msg, 'kanto') then
+		selfSay(T(player, "johto.travel_back"), cid)
+		progressionTravel(player, "kanto")
+		npcHandler:releaseFocus(cid)
+	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'tchau') then
+		selfSay(T(player, "johto.elm_bye"), cid)
+		npcHandler:releaseFocus(cid)
+	end
+	return true
+end
+
+local function creatureGreetCallback(cid, message)
+	local player = Player(cid)
+	if player and progressionOnElmGreet(player) then
+		return false
+	end
+	if player then
+		npcHandler:setMessage(MESSAGE_GREET, T(player, "johto.elm_greet", player:getName()))
+		npcHandler:setMessage(MESSAGE_FAREWELL, T(player, "johto.elm_bye"))
+		npcHandler:setMessage(MESSAGE_WALKAWAY, T(player, "johto.elm_bye"))
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_GREET, creatureGreetCallback)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:addModule(FocusModule:new())

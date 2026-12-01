@@ -40,6 +40,7 @@
 		<move name="magnitude" interval="14000"/>
 		<move name="flamethrower" interval="11000"/>
 		<move name="earth power" interval="14000"/>
+		<move name="fire punch" interval="7000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +53,7 @@
 		<attack name="magnitude" interval="14000" chance="40"/>
 		<attack name="flamethrower" interval="11000" chance="40"/>
 		<attack name="earth power" interval="14000" chance="40"/>
+		<attack name="fire punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="passive fire" interval="40000" chance="40"/>
 
 	</attacks>

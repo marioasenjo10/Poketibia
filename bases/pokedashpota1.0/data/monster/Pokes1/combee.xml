@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Combee" nameDescription="a combee" race="bug" race2="flying" experience="24" speed="160" manacost="0">
-	<health now="510" max="510" />
+	<health now="904" max="904" />
 	<look type="3023" head="113" body="57" legs="95" feet="113" corpse="38461" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="27" />
-		<flag moveMagicAttackBase="30" />
-		<flag moveMagicDefenseBase="42" />
+		<flag moveMagicAttackBase="45" />
+		<flag moveMagicDefenseBase="50" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -38,6 +38,7 @@
 		<move name="bug bite" interval="5000" isTarget="1" range="1"/>
 		<move name="fury cutter" interval="9000"/>
 		<move name="leech life" interval="7000" isTarget="1"/>
+		<move name="string shot" interval="10000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,13 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-30" max="-30" />
+		<attack name="melee" interval="2000" min="-55" max="-55" />
 		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="fury cutter" interval="9000" chance="40"/>
 		<attack name="leech life" interval="7000" chance="40" target="1"/>
+		<attack name="string shot" interval="10000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="42" >
+	<defenses armor="0" defense="50" >
 
 	</defenses>
 	<elements>

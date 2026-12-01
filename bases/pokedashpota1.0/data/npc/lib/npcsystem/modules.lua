@@ -58,20 +58,21 @@ if Modules == nil then
 		end
 
 		local player = Player(cid)
-		local cost, costMessage = parameters.cost, '%d gold coins'
+		local cost, costMessage = parameters.cost, T(player, "npc.gold_cost")
 		if cost and cost > 0 then
 			if parameters.discount then
 				cost = cost - StdModule.travelDiscount(player, parameters.discount)
 			end
 
-			costMessage = cost > 0 and string.format(costMessage, cost) or 'free'
+			costMessage = cost > 0 and string.format(costMessage, cost) or T(player, "npc.free")
 		else
-			costMessage = 'free'
+			costMessage = T(player, "npc.free")
 		end
 
 		local parseInfo = {[TAG_PLAYERNAME] = player:getName(), [TAG_TIME] = getTibianTime(), [TAG_BLESSCOST] = getBlessingsCost(player:getLevel()), [TAG_PVPBLESSCOST] = getPvpBlessingCost(player:getLevel()), [TAG_TRAVELCOST] = costMessage}
-		if parameters.text then
-			npcHandler:say(npcHandler:parseMessage(parameters.text, parseInfo), cid, parameters.publicize and true)
+		local text = parameters.textKey and T(player, parameters.textKey) or parameters.text
+		if text then
+			npcHandler:say(npcHandler:parseMessage(text, parseInfo), cid, parameters.publicize and true)
 		end
 
 		if parameters.ungreet then
@@ -205,16 +206,16 @@ if Modules == nil then
 		end
 
 		if parameters.premium and not player:isPremium() then
-			npcHandler:say("Desculpe, mas voce precisa ser vip!", cid)
+			npcHandler:say(T(player, "npc.need_vip"), cid)
 		elseif parameters.level and player:getLevel() < parameters.level then
-			npcHandler:say("Voce precisa atingir o level " .. parameters.level .. " antes.", cid)
+			npcHandler:say(T(player, "npc.travel_level", parameters.level), cid)
 		elseif player:isPzLocked() then
-			npcHandler:say("First get rid of those blood stains! You are not going to ruin my vehicle!", cid)
+			npcHandler:say(T(player, "npc.travel_blood"), cid)
 		elseif not player:removeMoney(cost) then
-			npcHandler:say("Voce nao possui dinheiro suficiente.", cid)
+			npcHandler:say(T(player, "npc.no_money"), cid)
 		else
 			npcHandler:releaseFocus(cid)
-			npcHandler:say(parameters.text or "Boa viagem!", cid)
+			npcHandler:say(parameters.text or T(player, "npc.bon_voyage"), cid)
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 
 			local destination = parameters.destination
@@ -573,7 +574,7 @@ if Modules == nil then
 		end
 		local parentParameters = node:getParent():getParameters()
 		local parseInfo = { [TAG_PLAYERNAME] = Player(cid):getName() }
-		local msg = module.npcHandler:parseMessage(module.npcHandler:getMessage(MESSAGE_DECLINE), parseInfo)
+		local msg = module.npcHandler:parseMessage(module.npcHandler:getMessage(MESSAGE_DECLINE, Player(cid)), parseInfo)
 		module.npcHandler:say(msg, cid)
 		module.npcHandler:resetNpc(cid)
 		return true
@@ -1004,6 +1005,10 @@ if Modules == nil then
 	end
 
 	-- Callback onBuy() function. If you wish, you can change certain Npc to use your onBuy().
+	local shopMinLevels = {
+		[26688] = 40, -- empty ultraball
+	}
+
 	function ShopModule:callbackOnBuy(cid, itemid, subType, amount, ignoreCap, inBackpacks)
 		local shopItem = self:getShopItem(itemid, subType)
 		if shopItem == nil then
@@ -1030,8 +1035,15 @@ if Modules == nil then
 			[TAG_ITEMNAME] = shopItem.name
 		}
 
+		-- nivel minimo para comprar algunos objetos, en cualquier tienda
+		local minLevel = shopMinLevels[itemid]
+		if minLevel and player:getLevel() < minLevel then
+			player:sendCancelMessage(T(player, "npc.min_level", minLevel))
+			return false
+		end
+
 		if player:getMoney() < totalCost then
-			local msg = self.npcHandler:getMessage(MESSAGE_NEEDMONEY)
+			local msg = self.npcHandler:getMessage(MESSAGE_NEEDMONEY, player)
 			msg = self.npcHandler:parseMessage(msg, parseInfo)
 			player:sendCancelMessage(msg)
 			return false
@@ -1045,7 +1057,7 @@ if Modules == nil then
 				msgId = MESSAGE_NEEDSPACE
 			end
 
-			local msg = self.npcHandler:getMessage(msgId)
+			local msg = self.npcHandler:getMessage(msgId, player)
 			parseInfo[TAG_ITEMCOUNT] = a
 			msg = self.npcHandler:parseMessage(msg, parseInfo)
 			player:sendCancelMessage(msg)
@@ -1058,7 +1070,7 @@ if Modules == nil then
 
 			return false
 		else
-			local msg = self.npcHandler:getMessage(MESSAGE_BOUGHT)
+			local msg = self.npcHandler:getMessage(MESSAGE_BOUGHT, player)
 			msg = self.npcHandler:parseMessage(msg, parseInfo)
 			player:sendTextMessage(MESSAGE_INFO_DESCR, msg)
 			player:removeMoney(totalCost)
@@ -1093,14 +1105,14 @@ if Modules == nil then
 		end
 
 		if player:removeItem(itemid, amount, subType, ignoreEquipped) then
-			local msg = self.npcHandler:getMessage(MESSAGE_SOLD)
+			local msg = self.npcHandler:getMessage(MESSAGE_SOLD, player)
 			msg = self.npcHandler:parseMessage(msg, parseInfo)
 			player:sendTextMessage(MESSAGE_INFO_DESCR, msg)
 			player:addMoney(amount * shopItem.sell)
 			self.npcHandler.talkStart[cid] = os.time()
 			return true
 		else
-			local msg = self.npcHandler:getMessage(MESSAGE_NEEDITEM)
+			local msg = self.npcHandler:getMessage(MESSAGE_NEEDITEM, player)
 			msg = self.npcHandler:parseMessage(msg, parseInfo)
 			player:sendCancelMessage(msg)
 			self.npcHandler.talkStart[cid] = os.time()
@@ -1126,13 +1138,13 @@ if Modules == nil then
 
 		if itemWindow[1] == nil then
 			local parseInfo = { [TAG_PLAYERNAME] = Player(cid):getName() }
-			local msg = module.npcHandler:parseMessage(module.npcHandler:getMessage(MESSAGE_NOSHOP), parseInfo)
+			local msg = module.npcHandler:parseMessage(module.npcHandler:getMessage(MESSAGE_NOSHOP, Player(cid)), parseInfo)
 			module.npcHandler:say(msg, cid)
 			return true
 		end
 
 		local parseInfo = { [TAG_PLAYERNAME] = Player(cid):getName() }
-		local msg = module.npcHandler:parseMessage(module.npcHandler:getMessage(MESSAGE_SENDTRADE), parseInfo)
+		local msg = module.npcHandler:parseMessage(module.npcHandler:getMessage(MESSAGE_SENDTRADE, Player(cid)), parseInfo)
 		Player(cid):sendBankBalance()
 		openShopWindow(cid, itemWindow,
 			function(cid, itemid, subType, amount, ignoreCap, inBackpacks) module.npcHandler:onBuy(cid, itemid, subType, amount, ignoreCap, inBackpacks) end,
@@ -1160,18 +1172,18 @@ if Modules == nil then
 		if(shop_eventtype[cid] == SHOPMODULE_SELL_ITEM) then
 			local ret = doPlayerSellItem(cid, shop_itemid[cid], shop_amount[cid], shop_cost[cid] * shop_amount[cid])
 			if ret then
-				local msg = module.npcHandler:getMessage(MESSAGE_ONSELL)
+				local msg = module.npcHandler:getMessage(MESSAGE_ONSELL, Player(cid))
 				msg = module.npcHandler:parseMessage(msg, parseInfo)
 				module.npcHandler:say(msg, cid)
 			else
-				local msg = module.npcHandler:getMessage(MESSAGE_MISSINGITEM)
+				local msg = module.npcHandler:getMessage(MESSAGE_MISSINGITEM, Player(cid))
 				msg = module.npcHandler:parseMessage(msg, parseInfo)
 				module.npcHandler:say(msg, cid)
 			end
 		elseif(shop_eventtype[cid] == SHOPMODULE_BUY_ITEM) then
 			local cost = shop_cost[cid] * shop_amount[cid]
 			if Player(cid):getMoney() < cost then
-				local msg = module.npcHandler:getMessage(MESSAGE_MISSINGMONEY)
+				local msg = module.npcHandler:getMessage(MESSAGE_MISSINGMONEY, Player(cid))
 				msg = module.npcHandler:parseMessage(msg, parseInfo)
 				module.npcHandler:say(msg, cid)
 				return false
@@ -1184,7 +1196,7 @@ if Modules == nil then
 					msgId = MESSAGE_NEEDSPACE
 				end
 
-				local msg = module.npcHandler:getMessage(msgId)
+				local msg = module.npcHandler:getMessage(msgId, Player(cid))
 				msg = module.npcHandler:parseMessage(msg, parseInfo)
 				module.npcHandler:say(msg, cid)
 				if(a > 0) then
@@ -1196,7 +1208,7 @@ if Modules == nil then
 				end
 				return false
 			else
-				local msg = module.npcHandler:getMessage(MESSAGE_ONBUY)
+				local msg = module.npcHandler:getMessage(MESSAGE_ONBUY, Player(cid))
 				msg = module.npcHandler:parseMessage(msg, parseInfo)
 				module.npcHandler:say(msg, cid)
 				Player(cid):removeMoney(cost)
@@ -1208,11 +1220,11 @@ if Modules == nil then
 		elseif(shop_eventtype[cid] == SHOPMODULE_BUY_ITEM_CONTAINER) then
 			local ret = doPlayerBuyItemContainer(cid, shop_container[cid], shop_itemid[cid], shop_amount[cid], shop_cost[cid] * shop_amount[cid], shop_subtype[cid])
 			if ret then
-				local msg = module.npcHandler:getMessage(MESSAGE_ONBUY)
+				local msg = module.npcHandler:getMessage(MESSAGE_ONBUY, Player(cid))
 				msg = module.npcHandler:parseMessage(msg, parseInfo)
 				module.npcHandler:say(msg, cid)
 			else
-				local msg = module.npcHandler:getMessage(MESSAGE_MISSINGMONEY)
+				local msg = module.npcHandler:getMessage(MESSAGE_MISSINGMONEY, Player(cid))
 				msg = module.npcHandler:parseMessage(msg, parseInfo)
 				module.npcHandler:say(msg, cid)
 			end
@@ -1238,7 +1250,7 @@ if Modules == nil then
 			[TAG_ITEMNAME] = shop_rlname[cid]
 		}
 
-		local msg = module.npcHandler:parseMessage(module.noText, parseInfo)
+		local msg = module.npcHandler:parseMessage(module.npcHandler:getMessage(MESSAGE_DECLINE, Player(cid)), parseInfo)
 		module.npcHandler:say(msg, cid)
 		module.npcHandler:resetNpc(cid)
 		return true
@@ -1275,15 +1287,15 @@ if Modules == nil then
 		}
 
 		if(shop_eventtype[cid] == SHOPMODULE_SELL_ITEM) then
-			local msg = module.npcHandler:getMessage(MESSAGE_SELL)
+			local msg = module.npcHandler:getMessage(MESSAGE_SELL, Player(cid))
 			msg = module.npcHandler:parseMessage(msg, parseInfo)
 			module.npcHandler:say(msg, cid)
 		elseif(shop_eventtype[cid] == SHOPMODULE_BUY_ITEM) then
-			local msg = module.npcHandler:getMessage(MESSAGE_BUY)
+			local msg = module.npcHandler:getMessage(MESSAGE_BUY, Player(cid))
 			msg = module.npcHandler:parseMessage(msg, parseInfo)
 			module.npcHandler:say(msg, cid)
 		elseif(shop_eventtype[cid] == SHOPMODULE_BUY_ITEM_CONTAINER) then
-			local msg = module.npcHandler:getMessage(MESSAGE_BUY)
+			local msg = module.npcHandler:getMessage(MESSAGE_BUY, Player(cid))
 			msg = module.npcHandler:parseMessage(msg, parseInfo)
 			module.npcHandler:say(msg, cid)
 		end

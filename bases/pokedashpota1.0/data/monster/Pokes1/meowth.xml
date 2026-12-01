@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Meowth" nameDescription="a meowth" race="normal" race2="none" experience="30" speed="180" manacost="0">
-	<health now="850" max="850" />
+	<health now="894" max="894" />
 	<look type="3203" head="113" body="57" legs="95" feet="113" corpse="26913" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="24" />
-		<flag moveMagicAttackBase="40" />
-		<flag moveMagicDefenseBase="40" />
+		<flag moveMagicAttackBase="45" />
+		<flag moveMagicDefenseBase="45" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -46,14 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-45" max="-45" />
+		<attack name="melee" interval="2000" min="-50" max="-50" />
 		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="payday" interval="3000" chance="40"/>
 		<attack name="slash" interval="5000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="35" >
+	<defenses armor="0" defense="45" >
 
 	</defenses>
 	<elements>

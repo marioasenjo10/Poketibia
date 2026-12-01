@@ -146,7 +146,7 @@ UIWindow
     anchors.top: topBox.bottom
     margin-top: 12
     width: 250
-    text: Movimientos disponibles:
+    !text: tr('Available moves:')
 
   ComboBoxPanel
     id: movesBox
@@ -159,7 +159,7 @@ UIWindow
     anchors.top: movesBox.bottom
     margin-top: 12
     width: 250
-    text: Secuencia del Combo:
+    !text: tr('Combo sequence:')
 
   Label
     id: countLabel
@@ -186,7 +186,7 @@ UIWindow
     text-align: center
     font: noto-11px
     color: #6c7a8d
-    text: Haz clic en un movimiento para anadirlo
+    !text: tr('Click a move to add it')
     phantom: true
 
   ComboSmallButton
@@ -195,7 +195,7 @@ UIWindow
     anchors.left: parent.left
     margin-top: 12
     margin-left: 12
-    text: Limpiar
+    !text: tr('Clear')
     @onClick: modules.game_pokemonmoves.clearCombo()
 
   ComboSmallButton
@@ -203,7 +203,7 @@ UIWindow
     anchors.top: clearButton.top
     anchors.left: clearButton.right
     margin-left: 6
-    text: Probar
+    !text: tr('Test')
     @onClick: modules.game_pokemonmoves.runCombo()
 
   Label

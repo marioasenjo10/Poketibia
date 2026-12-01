@@ -255,12 +255,13 @@ shinyEvoItems = {
 }
 
 -- ===================== Orbes de evolucion shiny =====================
--- En lugar de un objeto distinto por Pokemon, hay 7 orbes (ids 46001-46007). El color depende de la
--- rareza del shiny al que evoluciona (data/pokemon-tiers-review.csv): Mythic, Legendary, Ultra Rare,
--- Super Rare, T1 (plata), T2 (verde) y de T3 a T7 bronce. Cada orbe guarda su destino en el atributo
--- especial "evoTarget"; el cliente dibuja encima el holograma de ese shiny (game_containers/pokeballicons).
--- La lista de destinos sale de los archivos de los shiny (sus <evolution name="Shiny ...">).
--- Dibujos: tools/pokeassets/ShinyOrbs.ps1. Los objetos 46008+ (los antiguos) siguen funcionando.
+-- Cada shiny destino tiene SU orbe: un objeto con numero propio (46008+), con el nombre "orbe de Shiny X" y el
+-- dibujo del orbe de su rareza (data/pokemon-tiers-review.csv): Mythic, Legendary, Ultra Rare, Super Rare,
+-- T1 (plata), T2 (verde) y de T3 a T7 bronce. El cliente dibuja encima el holograma del shiny (pokeballicons).
+-- La lista de destinos sale de los archivos de los shiny (sus <evolution name="Shiny ...">). Numeros y dibujos:
+-- python tools/orbids.py y tools/pokeassets/OrbIds.ps1.
+-- Los 46001-46007 son los orbes compartidos de antes (el destino iba en el atributo "evoTarget"): ya no salen,
+-- pero siguen funcionando; sus dibujos son la plantilla de los demas.
 SHINY_ORB_IDS = {mythic = 46001, legendary = 46002, ultra = 46003, super = 46004, t1 = 46005, t2 = 46006, bronze = 46007}
 SHINY_ORB_NAMES = {mythic = "Champion", legendary = "Master", ultra = "Elite", super = "Veteran",
 	t1 = "de plata", t2 = "verde", bronze = "de bronce"}
@@ -269,6 +270,32 @@ for key, id in pairs(SHINY_ORB_IDS) do
 	shinyOrbByItemId[id] = key
 end
 
+-- numeros de los shiny que no tenian uno propio (python tools/orbids.py avisa si falta alguno)
+SHINY_ORB_EXTRA = {
+	[46225] = "Shiny Abomasnow",
+	[46226] = "Shiny Aggron",
+	[46227] = "Shiny Alakazam",
+	[46228] = "Shiny Altaria",
+	[46229] = "Shiny Ambipom",
+	[46230] = "Shiny Ampharos",
+	[46231] = "Shiny Arbok",
+	[46232] = "Shiny Arcanine",
+	[46233] = "Shiny Blissey",
+	[46234] = "Shiny Electabuzz",
+	[46235] = "Shiny Furret",
+	[46236] = "Shiny Gliscor",
+	[46237] = "Shiny Hitmonchan",
+	[46238] = "Shiny Hitmonlee",
+	[46239] = "Shiny Hypno",
+	[46240] = "Shiny Jolteon",
+	[46241] = "Shiny Kadabra",
+	[46242] = "Shiny Porygon2",
+	[46243] = "Shiny Staraptor",
+	[46244] = "Shiny Staravia",
+	[46245] = "Shiny Vespiquen",
+	[46246] = "Shiny Yanmega",
+}
+
 -- probabilidad de los objetos antiguos (por destino); los ids de los orbes dejan de ser objetos antiguos
 local legacyTier = {}
 for _, entry in pairs(shinyEvoItems) do
@@ -276,6 +303,19 @@ for _, entry in pairs(shinyEvoItems) do
 end
 for _, id in pairs(SHINY_ORB_IDS) do
 	shinyEvoItems[id] = nil
+end
+for id, target in pairs(SHINY_ORB_EXTRA) do
+	shinyEvoItems[id] = {target = target}
+end
+
+-- destino -> numero de su orbe
+local orbIdByTarget = {}
+for id, entry in pairs(shinyEvoItems) do
+	orbIdByTarget[entry.target] = id
+end
+
+function isShinyOrb(itemId)
+	return shinyEvoItems[itemId] ~= nil or shinyOrbByItemId[itemId] ~= nil
 end
 
 local ORB_KEY_BY_TIER = {mythic = "mythic", legendary = "legendary", ["ultra rare"] = "ultra", ["super rare"] = "super", t1 = "t1", t2 = "t2"}
@@ -372,22 +412,16 @@ do
 	for target in pairs(targets) do
 		local key = shinyOrbKey(target)
 		local tier = shinyDropTierKey(target)
-		shinyEvoByTarget[target] = {id = SHINY_ORB_IDS[key], tier = tier, target = target, orb = key}
-		count = count + 1
+		if orbIdByTarget[target] then
+			shinyEvoByTarget[target] = {id = orbIdByTarget[target], tier = tier, target = target, orb = key}
+			count = count + 1
+		else
+			print("WARNING! Orbes shiny: " .. target .. " no tiene numero propio (python tools/orbids.py)")
+		end
 	end
 end
 
--- a que shiny evoluciona un objeto (orbe o objeto antiguo)
--- Cada orbe sirve para UN shiny: se guarda en "evoTarget" y el orbe se llama por el
--- ("orbe de Shiny Ivysaur"), para que no parezca que cualquier orbe de bronce vale para cualquiera.
-function setShinyOrbTarget(orb, target)
-	orb:setSpecialAttribute("evoTarget", target)
-	if ITEM_ATTRIBUTE_NAME then
-		orb:setAttribute(ITEM_ATTRIBUTE_NAME, "orbe de " .. target)
-	end
-end
-
--- los orbes de antes solo tenian "evoTarget": se les pone el nombre al verlos
+-- orbes compartidos de antes (46001-46007): si solo tienen "evoTarget", se les pone el nombre al verlos
 function ensureShinyOrbName(orb)
 	if not ITEM_ATTRIBUTE_NAME then return end
 	local target = orb:getSpecialAttribute("evoTarget")
@@ -396,6 +430,7 @@ function ensureShinyOrbName(orb)
 	end
 end
 
+-- a que shiny evoluciona un orbe: lo dice su numero (en los compartidos de antes, el atributo)
 function getShinyEvoTarget(item)
 	local target = item:getSpecialAttribute("evoTarget")
 	if target then
@@ -406,18 +441,14 @@ function getShinyEvoTarget(item)
 end
 
 -- Crea el orbe dentro del cadaver si sale la probabilidad. Devuelve el item o nil.
-function doShinyEvoDrop(creature, corpse)
+function doShinyEvoDrop(creature, corpse, lootBonus)
 	local entry = shinyEvoByTarget[creature:getName()]
 	if not entry or creature:getMaster() then
 		return nil
 	end
 	local chance = shinyEvoTierChance[entry.tier] or 0
-	if math.random(1, 100000) > chance * 1000 then
+	if math.random(1, 100000) > chance * 1000 * (1 + (lootBonus or 0)) then
 		return nil
 	end
-	local orb = corpse:addItem(entry.id, 1)
-	if orb then
-		setShinyOrbTarget(orb, entry.target)
-	end
-	return orb
+	return corpse:addItem(entry.id, 1)
 end

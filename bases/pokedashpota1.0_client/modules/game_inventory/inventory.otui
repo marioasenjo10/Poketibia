@@ -129,6 +129,50 @@ BarSlot < UIItem
     phantom: true
     visible: false
 
+// casilla de la profesion (professionbar.lua las crea detras de MEDALLAS)
+ProfessionCell < UIButton
+  size: 50 50
+  image-source: /images/bottombar/cell
+  image-border: 12
+  focusable: false
+
+  $hover:
+    image-source: /images/bottombar/cell_hover
+
+  $pressed:
+    image-source: /images/bottombar/cell_pressed
+
+  UIWidget
+    id: img
+    size: 34 34
+    anchors.centerIn: parent
+    image-smooth: false
+    phantom: true
+
+  Label
+    id: cooldown
+    anchors.fill: parent
+    text-align: center
+    font: poppins-bold-16px
+    color: #ffffff
+    phantom: true
+    visible: false
+
+  Label
+    id: key
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: -5
+    margin-top: -5
+    image-source: /images/bottombar/keycap
+    image-border: 5
+    padding: 0 4 3 4
+    text-auto-resize: true
+    font: noto-bold-9px
+    color: #e6edf7
+    phantom: true
+    visible: false
+
 // el nombre ya no se ve debajo: sale al pasar el raton (inventory.lua lo pone de tooltip)
 BarLabel < Label
   visible: false
@@ -242,6 +286,11 @@ UIWidget
       &position: {x=65535, y=8, z=0}
     BarLabel
       text: MEDALLAS
+
+  UIWidget
+    id: professionMark
+    visible: false
+    size: 0 0
 
   ItemBarSeparator
   HotItemCell

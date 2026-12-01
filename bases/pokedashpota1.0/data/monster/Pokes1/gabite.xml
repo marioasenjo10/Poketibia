@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Gabite" nameDescription="a gabite" race="dragon" race2="ground" experience="41" speed="164" manacost="0">
-	<health now="1156" max="1156" />
+	<health now="1383" max="1383" />
 	<look type="3052" head="113" body="57" legs="95" feet="113" corpse="38490" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="17" />
-		<flag moveMagicAttackBase="50" />
-		<flag moveMagicDefenseBase="55" />
+		<flag moveMagicAttackBase="65" />
+		<flag moveMagicDefenseBase="70" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -55,7 +55,7 @@
 		<attack name="dig" interval="14000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="65" >
+	<defenses armor="0" defense="75" >
 
 	</defenses>
 	<elements>

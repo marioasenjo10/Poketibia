@@ -40,6 +40,7 @@
 		<move name="karate chop" interval="3000" isTarget="1" range="1"/>
 		<move name="seismic toss" interval="14000" isTarget="1" range="1"/>
 		<move name="thrash" interval="7000" isTarget="1" range="1"/>
+		<move name="dynamic punch" interval="11000"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +53,7 @@
 		<attack name="karate chop" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="seismic toss" interval="14000" chance="40" range="1" target="1"/>
 		<attack name="thrash" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="dynamic punch" interval="11000" chance="40"/>
 		<attack name="passive fighting" interval="40000" chance="40"/>
 
 	</attacks>

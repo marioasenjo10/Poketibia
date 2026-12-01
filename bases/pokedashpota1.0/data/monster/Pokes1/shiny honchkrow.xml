@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="4" />
 		<flag moveMagicAttackBase="158" />
-		<flag moveMagicDefenseBase="78" />
+		<flag moveMagicDefenseBase="90" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -42,6 +42,8 @@
 		<move name="brave bird" interval="7000"/>
 		<move name="sky attack" interval="9000" isTarget="1"/>
 		<move name="dark pulse" interval="17000"/>
+		<move name="bite" interval="3000" isTarget="1" range="1"/>
+		<move name="peck" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -56,9 +58,11 @@
 		<attack name="brave bird" interval="7000" chance="40"/>
 		<attack name="sky attack" interval="9000" chance="40" target="1"/>
 		<attack name="dark pulse" interval="17000" chance="40"/>
+		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="peck" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="78" >
+	<defenses armor="0" defense="82" >
 
 	</defenses>
 	<elements>

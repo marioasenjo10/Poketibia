@@ -4,7 +4,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if type(target) == "userdata" and target.isItem and target:isItem() and target ~= item then
 		applyRuneToBall(player, item, target)
 	else
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Usa la runa sobre una Pokeball con un Pokemon dentro.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "misc.use_rune"))
 		player:sendRuneWindow()
 	end
 	return true

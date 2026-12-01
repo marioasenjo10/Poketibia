@@ -3,6 +3,7 @@
 #   powershell -ExecutionPolicy Bypass -File tools\pokeassets\ShinyOrbs.ps1 -Apply     # ademas pone los orbes en Tibia.spr/.dat
 # Orbes -> ids 46001..46007 (mythic, legendary, ultra, super, t1, t2, bronze), igual que SHINY_ORB_IDS en
 # bases/pokedashpota1.0/data/lib/core/shinyevolution.lua. Hologramas -> modules/game_containers/holograms/<nombre>.png
+# Si cambia el dibujo de un orbe, pasar despues tools\pokeassets\OrbIds.ps1 -Apply (copia el dibujo a cada orbe).
 param([switch]$Apply)
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')

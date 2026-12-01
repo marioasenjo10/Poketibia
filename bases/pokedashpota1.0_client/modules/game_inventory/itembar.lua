@@ -55,11 +55,11 @@ end
 
 local function useTypeText(useType)
   local hk = modules.game_hotkeys
-  if useType == hk.HOTKEY_MANAGER_USEONPOKEMON then return 'en tu Pok' .. E .. 'mon' end
-  if useType == hk.HOTKEY_MANAGER_USEWITH then return 'con punto de mira' end
-  if useType == hk.HOTKEY_MANAGER_USEONSELF then return 'en ti' end
-  if useType == hk.HOTKEY_MANAGER_USEONTARGET then return 'en el objetivo' end
-  return 'usar'
+  if useType == hk.HOTKEY_MANAGER_USEONPOKEMON then return tr('on your Pokemon') end
+  if useType == hk.HOTKEY_MANAGER_USEWITH then return tr('with crosshair') end
+  if useType == hk.HOTKEY_MANAGER_USEONSELF then return tr('on yourself') end
+  if useType == hk.HOTKEY_MANAGER_USEONTARGET then return tr('on the target') end
+  return tr('use')
 end
 
 local function updateCell(i)
@@ -73,9 +73,9 @@ local function updateCell(i)
     widget:setOpacity(1.0)
     countLabel:setText('')
     if label and label.value and label.value ~= '' then
-      widget:setTooltip('Tecla ' .. KEYS[i] .. ': ' .. label.value .. '\nClic derecho: quitar')
+      widget:setTooltip(tr('Key %s: %s', KEYS[i], label.value) .. '\n' .. tr('Right click: remove'))
     else
-      widget:setTooltip('Arrastra aqu' .. '\237' .. ' un objeto')
+      widget:setTooltip(tr('Drag an item here'))
     end
     return
   end
@@ -84,7 +84,7 @@ local function updateCell(i)
   countLabel:setText(count > 0 and ('x' .. count) or '0')
   countLabel:setColor(count > 0 and '#ffffff' or '#ff7070')
   widget:setOpacity(count > 0 and 1.0 or 0.45)
-  widget:setTooltip('Tecla ' .. KEYS[i] .. ' (' .. useTypeText(label.useType) .. ')\nClic derecho: opciones')
+  widget:setTooltip(tr('Key %s (%s)', KEYS[i], useTypeText(label.useType)) .. '\n' .. tr('Right click: options'))
 end
 
 function updateItemBar()
@@ -124,24 +124,24 @@ local function openMenu(i)
   if not label.itemId then
     -- la tecla tiene un texto (no un objeto): solo se puede quitar
     local menu = g_ui.createWidget('PopupMenu')
-    menu:addOption('Quitar', function() setSlot(i, nil) end)
+    menu:addOption(tr('Remove'), function() setSlot(i, nil) end)
     menu:display()
     return
   end
   local hk = modules.game_hotkeys
   local itemId = label.itemId
   local menu = g_ui.createWidget('PopupMenu')
-  menu:addOption('Usar en tu Pok' .. E .. 'mon', function()
+  menu:addOption(tr('Use on your Pokemon'), function()
     setSlot(i, { autoSend = false, itemId = itemId, useType = hk.HOTKEY_MANAGER_USEONPOKEMON })
   end)
-  menu:addOption('Con punto de mira', function()
+  menu:addOption(tr('With crosshair'), function()
     setSlot(i, { autoSend = false, itemId = itemId, useType = hk.HOTKEY_MANAGER_USEWITH })
   end)
-  menu:addOption('Usar directamente', function()
+  menu:addOption(tr('Use directly'), function()
     setSlot(i, { autoSend = false, itemId = itemId, useType = hk.HOTKEY_MANAGER_USE })
   end)
   menu:addSeparator()
-  menu:addOption('Quitar', function() setSlot(i, nil) end)
+  menu:addOption(tr('Remove'), function() setSlot(i, nil) end)
   menu:display()
 end
 

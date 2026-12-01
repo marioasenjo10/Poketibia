@@ -194,7 +194,7 @@ local function showSelection(item)
   setupPanel:getChildById('emptyHint'):setVisible(item == nil)
   if item then
     selItem:setItem(item.ptr)
-    unit:setText(formatCurrency(item.price) .. ' / unidad')
+    unit:setText(tr('%s / unit', formatCurrency(item.price)))
   else
     selItem:setItem(nil)
     unit:setText('')
@@ -413,7 +413,7 @@ function refreshPlayerGoods()
 
   checkSellAllTooltip()
 
-  moneyLabel:setText('Saldo: ' .. formatCurrency(playerMoney))
+  moneyLabel:setText(tr('Balance: %s', formatCurrency(playerMoney)))
   capacityLabel:setText(string.format('%.2f', playerFreeCapacity) .. ' ' .. WEIGHT_UNIT)
 
   local currentTradeType = getCurrentTradeType()

@@ -41,6 +41,8 @@
 		<move name="dream eater" interval="20000" isTarget="1"/>
 		<move name="torment" interval="20000"/>
 		<move name="night slash" interval="20000"/>
+		<move name="lick" interval="3000" isTarget="1"/>
+		<move name="night shade" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -54,6 +56,8 @@
 		<attack name="dream eater" interval="20000" chance="40" target="1"/>
 		<attack name="torment" interval="20000" chance="40"/>
 		<attack name="night slash" interval="20000" chance="40"/>
+		<attack name="lick" interval="3000" chance="40" target="1"/>
+		<attack name="night shade" interval="20000" chance="40"/>
 		<attack name="passive ghost" interval="40000" chance="40"/>
 
 	</attacks>

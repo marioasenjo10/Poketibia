@@ -2,7 +2,7 @@
 Articuno,?,0,PokeAlliance: sin clasificación publicada
 Castform,T3,16,PokeAlliance: sin clasificación publicada
 Celebi,?,0,PokeAlliance: sin clasificación publicada
-Croagunk,T3,24,PokeAlliance: sin clasificación publicada
+Croagunk,T5,24,PokeAlliance: sin clasificación publicada
 Deoxys,?,0,PokeAlliance: sin clasificación publicada
 Entei,?,0,PokeAlliance: sin clasificación publicada
 Groudon,?,0,PokeAlliance: sin clasificación publicada
@@ -11,7 +11,7 @@ Jirachi,?,0,PokeAlliance: sin clasificación publicada
 Kyogre,?,0,PokeAlliance: sin clasificación publicada
 Latias,?,0,PokeAlliance: sin clasificación publicada
 Latios,?,0,PokeAlliance: sin clasificación publicada
-Lileep,T2,19,PokeAlliance: sin clasificación publicada
+Lileep,T5,19,PokeAlliance: sin clasificación publicada
 Lugia,?,0,PokeAlliance: sin clasificación publicada
 Luxio,?,20,PokeAlliance: sin clasificación publicada
 Mew,?,0,PokeAlliance: sin clasificación publicada
@@ -117,14 +117,14 @@ Devil Scizor,SIN-DATOS-PKA,4,No aparece en la lista publicada de PokeAlliance
 Dialga,SIN-DATOS-PKA,0,No aparece en la lista publicada de PokeAlliance
 Drapion,T2,12,No aparece en la lista publicada de PokeAlliance
 Drifblim,T4,12,No aparece en la lista publicada de PokeAlliance
-Drifloon,T2,21,No aparece en la lista publicada de PokeAlliance
+Drifloon,T5,21,No aparece en la lista publicada de PokeAlliance
 Elder Charizard,SIN-DATOS-PKA,0,No aparece en la lista publicada de PokeAlliance
 Electivire,T1,10,No aparece en la lista publicada de PokeAlliance
 Elite Hitmonchan,SIN-DATOS-PKA,0,No aparece en la lista publicada de PokeAlliance
 Elite Hitmonlee,SIN-DATOS-PKA,0,No aparece en la lista publicada de PokeAlliance
 Empoleon,T1,10,No aparece en la lista publicada de PokeAlliance
 Executioner Marowak,SIN-DATOS-PKA,5,No aparece en la lista publicada de PokeAlliance
-Finneon,T4,22,No aparece en la lista publicada de PokeAlliance
+Finneon,T6,22,No aparece en la lista publicada de PokeAlliance
 Floatzel,T2,12,No aparece en la lista publicada de PokeAlliance
 Frankstein Vileplume,SIN-DATOS-PKA,4,No aparece en la lista publicada de PokeAlliance
 Froslass,T1,13,No aparece en la lista publicada de PokeAlliance
@@ -140,10 +140,10 @@ Hag Jynx,SIN-DATOS-PKA,5,No aparece en la lista publicada de PokeAlliance
 Happiny,T5,28,No aparece en la lista publicada de PokeAlliance
 Hauting Haunter,SIN-DATOS-PKA,4,No aparece en la lista publicada de PokeAlliance
 Heatran,SIN-DATOS-PKA,0,No aparece en la lista publicada de PokeAlliance
-Hippopotas,T4,22,No aparece en la lista publicada de PokeAlliance
+Hippopotas,T5,22,No aparece en la lista publicada de PokeAlliance
 Hippowdon,T2,11,No aparece en la lista publicada de PokeAlliance
 Honchkrow,T1,12,No aparece en la lista publicada de PokeAlliance
-Kricketot,T3,30,No aparece en la lista publicada de PokeAlliance
+Kricketot,T7,30,No aparece en la lista publicada de PokeAlliance
 Kricketune,T5,19,No aparece en la lista publicada de PokeAlliance
 Lickilicky,T1,11,No aparece en la lista publicada de PokeAlliance
 Lopunny,T2,13,No aparece en la lista publicada de PokeAlliance
@@ -256,7 +256,7 @@ Shiny Wormadam,T5,5,No aparece en la lista publicada de PokeAlliance
 Skorupi,T5,22,No aparece en la lista publicada de PokeAlliance
 Skull Golem,SIN-DATOS-PKA,4,No aparece en la lista publicada de PokeAlliance
 Skuntank,T2,13,No aparece en la lista publicada de PokeAlliance
-Snover,T4,22,No aparece en la lista publicada de PokeAlliance
+Snover,T5,22,No aparece en la lista publicada de PokeAlliance
 Snowman Aggron,SIN-DATOS-PKA,3,No aparece en la lista publicada de PokeAlliance
 Spiritomb,T1,13,No aparece en la lista publicada de PokeAlliance
 Staravia,T4,21,No aparece en la lista publicada de PokeAlliance
@@ -543,7 +543,7 @@ Beautifly,T3,17,Tier PokeAlliance; catchchance local sin modificar
 Blastoise,T3,9,Tier PokeAlliance; catchchance local sin modificar
 Charizard,T3,9,Tier PokeAlliance; catchchance local sin modificar
 Chimecho,T3,13,Tier PokeAlliance; catchchance local sin modificar
-Clamperl,T3,20,Tier PokeAlliance; catchchance local sin modificar
+Clamperl,T5,20,Tier PokeAlliance; catchchance local sin modificar
 Crobat,T3,9,Tier PokeAlliance; catchchance local sin modificar
 Delcatty,T3,17,Tier PokeAlliance; catchchance local sin modificar
 Donphan,T3,11,Tier PokeAlliance; catchchance local sin modificar
@@ -572,7 +572,7 @@ Mantine,T3,12,Tier PokeAlliance; catchchance local sin modificar
 Masquerain,T3,14,Tier PokeAlliance; catchchance local sin modificar
 Meganium,T3,9,Tier PokeAlliance; catchchance local sin modificar
 Miltank,T3,11,Tier PokeAlliance; catchchance local sin modificar
-Misdreavus,T3,15,Tier PokeAlliance; catchchance local sin modificar
+Misdreavus,T4,15,Tier PokeAlliance; catchchance local sin modificar
 Mr. Mime,T3,14,Tier PokeAlliance; catchchance local sin modificar
 Muk,T3,10,Tier PokeAlliance; catchchance local sin modificar
 Nidoking,T3,11,Tier PokeAlliance; catchchance local sin modificar
@@ -643,7 +643,7 @@ Shiny Weezing,T3,4,Tier PokeAlliance; catchchance local sin modificar
 Shiny Yanma,T3,6,Tier PokeAlliance; catchchance local sin modificar
 Tauros,T3,11,Tier PokeAlliance; catchchance local sin modificar
 Tentacruel,T3,10,Tier PokeAlliance; catchchance local sin modificar
-Togetic,T3,17,Tier PokeAlliance; catchchance local sin modificar
+Togetic,T5,17,Tier PokeAlliance; catchchance local sin modificar
 Typhlosion,T3,9,Tier PokeAlliance; catchchance local sin modificar
 Vaporeon,T3,9,Tier PokeAlliance; catchchance local sin modificar
 Venusaur,T3,9,Tier PokeAlliance; catchchance local sin modificar
@@ -652,14 +652,14 @@ Xatu,T3,13,Tier PokeAlliance; catchchance local sin modificar
 Arbok,T4,14,Tier PokeAlliance; catchchance local sin modificar
 Ariados,T4,17,Tier PokeAlliance; catchchance local sin modificar
 Azumarill,T4,15,Tier PokeAlliance; catchchance local sin modificar
-Azurill,T4,29,Tier PokeAlliance; catchchance local sin modificar
+Azurill,T7,29,Tier PokeAlliance; catchchance local sin modificar
 Bellossom,T4,11,Tier PokeAlliance; catchchance local sin modificar
-Carvanha,T4,23,Tier PokeAlliance; catchchance local sin modificar
+Carvanha,T5,23,Tier PokeAlliance; catchchance local sin modificar
 Chansey,T4,11,Tier PokeAlliance; catchchance local sin modificar
 Clefable,T4,12,Tier PokeAlliance; catchchance local sin modificar
 Cloyster,T4,10,Tier PokeAlliance; catchchance local sin modificar
 Combusken,T4,17,Tier PokeAlliance; catchchance local sin modificar
-Cranidos,T4,21,Tier PokeAlliance; catchchance local sin modificar
+Cranidos,T5,21,Tier PokeAlliance; catchchance local sin modificar
 Delibird,T4,21,Tier PokeAlliance; catchchance local sin modificar
 Dewgong,T4,12,Tier PokeAlliance; catchchance local sin modificar
 Dodrio,T4,13,Tier PokeAlliance; catchchance local sin modificar
@@ -671,7 +671,7 @@ Furret,T4,16,Tier PokeAlliance; catchchance local sin modificar
 Golduck,T4,11,Tier PokeAlliance; catchchance local sin modificar
 Grotle,T4,17,Tier PokeAlliance; catchchance local sin modificar
 Grovyle,T4,17,Tier PokeAlliance; catchchance local sin modificar
-Gulpin,T4,22,Tier PokeAlliance; catchchance local sin modificar
+Gulpin,T5,22,Tier PokeAlliance; catchchance local sin modificar
 Hitmonchan,T4,14,Tier PokeAlliance; catchchance local sin modificar
 Hitmonlee,T4,14,Tier PokeAlliance; catchchance local sin modificar
 Hitmontop,T4,14,Tier PokeAlliance; catchchance local sin modificar
@@ -685,14 +685,14 @@ Lickitung,T4,17,Tier PokeAlliance; catchchance local sin modificar
 Linoone,T4,15,Tier PokeAlliance; catchchance local sin modificar
 Lombre,T4,20,Tier PokeAlliance; catchchance local sin modificar
 Loudred,T4,19,Tier PokeAlliance; catchchance local sin modificar
-Makuhita,T4,26,Tier PokeAlliance; catchchance local sin modificar
+Makuhita,T5,26,Tier PokeAlliance; catchchance local sin modificar
 Marowak,T4,15,Tier PokeAlliance; catchchance local sin modificar
 Marshtomp,T4,16,Tier PokeAlliance; catchchance local sin modificar
 Metang,T4,16,Tier PokeAlliance; catchchance local sin modificar
 Minun,T4,17,Tier PokeAlliance; catchchance local sin modificar
 Monferno,T4,17,Tier PokeAlliance; catchchance local sin modificar
 Noctowl,T4,13,Tier PokeAlliance; catchchance local sin modificar
-Nosepass,T4,19,Tier PokeAlliance; catchchance local sin modificar
+Nosepass,T7,19,Tier PokeAlliance; catchchance local sin modificar
 Octillery,T4,12,Tier PokeAlliance; catchchance local sin modificar
 Onix,T4,18,Tier PokeAlliance; catchchance local sin modificar
 Persian,T4,14,Tier PokeAlliance; catchchance local sin modificar
@@ -702,7 +702,7 @@ Primeape,T4,14,Tier PokeAlliance; catchchance local sin modificar
 Pupitar,T4,16,Tier PokeAlliance; catchchance local sin modificar
 Quagsire,T4,15,Tier PokeAlliance; catchchance local sin modificar
 Qwilfish,T4,14,Tier PokeAlliance; catchchance local sin modificar
-Riolu,T4,24,Tier PokeAlliance; catchchance local sin modificar
+Riolu,T6,24,Tier PokeAlliance; catchchance local sin modificar
 Sandslash,T4,14,Tier PokeAlliance; catchchance local sin modificar
 Seaking,T4,14,Tier PokeAlliance; catchchance local sin modificar
 Sealeo,T4,16,Tier PokeAlliance; catchchance local sin modificar
@@ -781,7 +781,7 @@ Shiny Whismur,T4,9,Tier PokeAlliance; catchchance local sin modificar
 Shiny Wingull,T4,8,Tier PokeAlliance; catchchance local sin modificar
 Shiny Wynaut,T4,8,Tier PokeAlliance; catchchance local sin modificar
 Shiny Zigzagoon,T4,9,Tier PokeAlliance; catchchance local sin modificar
-Sneasel,T4,15,Tier PokeAlliance; catchchance local sin modificar
+Sneasel,T5,15,Tier PokeAlliance; catchchance local sin modificar
 Spinda,T4,19,Tier PokeAlliance; catchchance local sin modificar
 Stantler,T4,13,Tier PokeAlliance; catchchance local sin modificar
 Starmie,T4,10,Tier PokeAlliance; catchchance local sin modificar

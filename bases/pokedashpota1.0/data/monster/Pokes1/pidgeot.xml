@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="12" />
-		<flag moveMagicAttackBase="70" />
-		<flag moveMagicDefenseBase="70" />
+		<flag moveMagicAttackBase="110" />
+		<flag moveMagicDefenseBase="85" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-80" max="-80" />
+		<attack name="melee" interval="2000" min="-100" max="-100" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="sand attack" interval="10000" chance="40"/>
 		<attack name="gust" interval="8000" chance="40"/>
@@ -59,7 +59,7 @@
 		<attack name="passive flying" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="75" >
+	<defenses armor="0" defense="85" >
 		<defense name="passive flying" interval="40000" chance="100"/>
 
 	</defenses>

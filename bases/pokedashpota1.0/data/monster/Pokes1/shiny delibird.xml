@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Delibird" nameDescription="a shiny delibird" race="ice" race2="flying" experience="51" speed="226" manacost="0">
-	<health now="1428" max="1428" />
+	<health now="1846" max="1846" />
 	<look type="1698" head="113" body="57" legs="95" feet="113" corpse="28194" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="7" />
 		<flag moveMagicAttackBase="98" />
-		<flag moveMagicDefenseBase="68" />
+		<flag moveMagicDefenseBase="98" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-83" max="-83" />
+		<attack name="melee" interval="2000" min="-106" max="-106" />
 		<attack name="drill peck" interval="5000" chance="40" target="1"/>
 		<attack name="aurora beam" interval="17000" chance="40"/>
 		<attack name="fly" interval="7000" chance="40" target="1"/>
@@ -59,7 +59,7 @@
 		<attack name="passive ice" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="98" >
 		<defense name="passive ice" interval="40000" chance="100"/>
 
 	</defenses>

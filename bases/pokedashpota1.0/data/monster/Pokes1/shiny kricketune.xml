@@ -38,6 +38,12 @@
 		<move name="fury cutter" interval="9000"/>
 		<move name="silver wind" interval="11000"/>
 		<move name="sing" interval="50000"/>
+		<move name="bug bite" interval="5000" isTarget="1" range="1"/>
+		<move name="string shot" interval="10000" isTarget="1"/>
+		<move name="pin missile" interval="5000" isTarget="1"/>
+		<move name="struggle bug" interval="7000" isTarget="1" range="1"/>
+		<move name="signal beam" interval="17000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -48,6 +54,12 @@
 		<attack name="fury cutter" interval="9000" chance="40"/>
 		<attack name="silver wind" interval="11000" chance="40"/>
 		<attack name="sing" interval="50000" chance="40"/>
+		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="string shot" interval="10000" chance="40" target="1"/>
+		<attack name="pin missile" interval="5000" chance="40" target="1"/>
+		<attack name="struggle bug" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="signal beam" interval="17000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="77" >

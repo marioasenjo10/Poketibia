@@ -3,7 +3,7 @@ function Player:onBrowseField(position)
 end
 
 function Player:onLook(thing, position, distance)
-	local description = "You see " .. thing:getDescription(distance)
+	local description = T(self, "look.see", thing:getDescription(distance))
 	-- el peso no importa en este servidor: se quita del texto
 	description = description:gsub("\n?It weighs [%d%.,]+ oz%.", ""):gsub("\n?They weigh [%d%.,]+ oz%.", "")
 	if not thing:isItem() and isSummon(thing) then
@@ -15,7 +15,7 @@ function Player:onLook(thing, position, distance)
 			local pokeLove = item:getSpecialAttribute("pokeLove") or 0
 			if pokeName ~= nil then
 				local shownName = pokeName .. ((tonumber(pokeBoost) or 0) > 0 and (" +" .. pokeBoost) or "")
-				description = string.format("You see %s, it belongs to %s.\nBoost: +%s. Health: %s. Attack: %s. Magic Attack: %s. Magic Defense: %s. Armor: %s. Love: %s.", shownName, master:getName(), pokeBoost, thing:getTotalHealth(), thing:getTotalMeleeAttack(), thing:getTotalMagicAttack(), thing:getTotalMagicDefense(), thing:getTotalDefense(), pokeLove)
+				description = T(self, "look.summon", shownName, master:getName(), pokeBoost, thing:getTotalHealth(), thing:getTotalMeleeAttack(), thing:getTotalMagicAttack(), thing:getTotalMagicDefense(), thing:getTotalDefense(), pokeLove)
 			end
 		end
 	end
@@ -27,37 +27,34 @@ function Player:onLook(thing, position, distance)
 		local pokeHealth = tonumber(thing:getSpecialAttribute("pokeHealth")) or 0
 		local healthStr = ""
 		if ownerName then
-			healthStr = "It belongs to " .. ownerName .. "."
+			healthStr = T(self, "look.owner", ownerName)
 		end
 		if pokeHealth <= 0 then
-			healthStr = "It is fainted."
+			healthStr = T(self, "look.fainted")
 		end
 		if pokeName ~= nil and healthStr ~= nil then
-			description = string.format("%s\nIt contains a %s. Required level: %s. Boost: +%s. %s", description, pokeName, getPokemonRequiredLevel(pokeName), pokeBoost, healthStr)
+			description = T(self, "look.ball", description, pokeName, getPokemonRequiredLevel(pokeName), pokeBoost, healthStr)
 		end
 		-- runas de la Pokeball (lib/core/runes.lua)
 		if pokeName and describeBallRunes then
-			local runes = describeBallRunes(thing)
+			local runes = describeBallRunes(thing, self)
 			if #runes > 0 then
-				description = description .. "\nRunas: " .. table.concat(runes, ", ") .. "."
+				description = description .. T(self, "look.runes", table.concat(runes, ", "))
 			end
 		end
 	end
 	-- orbe de evolucion shiny: a que shiny evoluciona (lib/core/shinyevolution.lua)
-	if thing:isItem() and shinyOrbByItemId and shinyOrbByItemId[thing:getId()] then
-		local evoTarget = thing:getSpecialAttribute("evoTarget")
+	if thing:isItem() and isShinyOrb and isShinyOrb(thing:getId()) then
+		local evoTarget = getShinyEvoTarget(thing)
 		if evoTarget then
-			description = description .. "\nEvoluciona a: " .. evoTarget .. ". Usalo con tu Pokemon fuera (nivel " ..
-				getPokemonRequiredLevel(evoTarget) .. ")."
+			description = description .. T(self, "look.orb", evoTarget, getPokemonRequiredLevel(evoTarget))
 		end
 	end
 	-- runa suelta: que es y como se usa
 	if thing:isItem() and getRuneTypeByItemId and getRuneTypeByItemId(thing:getId()) then
 		local key = getRuneTypeByItemId(thing:getId())
 		local tier = tonumber(thing:getSpecialAttribute("runeTier")) or 1
-		description = "Ves una " .. runeLabel(key, tier) .. ": " .. runeEffectText(key, tier) ..
-			" para el Pokemon de la Pokeball donde la pongas.\nUsala sobre una Pokeball (maximo " .. RUNE_MAX_PER_BALL ..
-			" runas de tipos distintos). Di !runas para fusionarlas o quitarlas."
+		description = T(self, "look.rune", runeLabel(key, tier, self), runeEffectText(key, tier, self), RUNE_MAX_PER_BALL)
 	end
 	if thing:isPlayer() and thing ~= self then
 		if thing:getAccountType() == ACCOUNT_TYPE_TUTOR then
@@ -125,16 +122,16 @@ function Player:onLook(thing, position, distance)
 end
 
 function Player:onLookInBattleList(creature, distance)
-	local description = "You see " .. creature:getDescription(distance)
+	local description = T(self, "look.see", creature:getDescription(distance))
 	if isSummon(creature) then
 		local master = creature:getMaster()
 		local ball = master:isPlayer() and master:getUsingBall()
 		local pokeName = ball and ball:getSpecialAttribute("pokeName")
 		if pokeName then
 			local boost = tonumber(ball:getSpecialAttribute("pokeBoost")) or 0
-			description = "You see " .. pokeName .. (boost > 0 and (" +" .. boost) or "")
+			description = T(self, "look.see", pokeName .. (boost > 0 and (" +" .. boost) or ""))
 		end
-		description = string.format("%s, it belongs to %s.", description, master:getName())
+		description = T(self, "look.battle_owner", description, master:getName())
 	end
 	if self:getGroup():getAccess() then
 		local str = "%s\nHealth: %d / %d"
@@ -157,7 +154,7 @@ function Player:onLookInBattleList(creature, distance)
 end
 
 function Player:onLookInTrade(partner, item, distance)
-	local description = "You see " .. item:getDescription(distance)
+	local description = T(self, "look.see", item:getDescription(distance))
 	if item:isPokeball() then
 		local pokeName = item:getSpecialAttribute("pokeName")
 		local pokeBoost = item:getSpecialAttribute("pokeBoost") or 0
@@ -165,10 +162,10 @@ function Player:onLookInTrade(partner, item, distance)
 		local pokeHealth = tonumber(item:getSpecialAttribute("pokeHealth"))
 		local healthStr = ""
 		if pokeHealth <= 0 then
-			healthStr = "It is fainted."
+			healthStr = T(self, "look.fainted")
 		end
 		if pokeName ~= nil and healthStr ~= nil then
-			description = string.format("%s\nIt contains a %s. Required level: %s. Boost: +%s. Love: +%s. %s", description, pokeName, getPokemonRequiredLevel(pokeName), pokeBoost, pokeLove, healthStr)
+			description = T(self, "look.ball_love", description, pokeName, getPokemonRequiredLevel(pokeName), pokeBoost, pokeLove, healthStr)
 		end
 	end
 	self:sendTextMessage(MESSAGE_INFO_DESCR, description)
@@ -196,11 +193,11 @@ end
 function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, toCylinder)
 	-- cinturon pokemon: no se quita y solo admite pokeballs
 	if item:getId() == pokemonBelt then
-		self:sendCancelMessage("Sorry, not possible.")
+		self:sendCancelMessage(T(self, "no.generic"))
 		return false
 	end
 	if isPokemonBeltPosition(self, toPosition) and not item:isPokeball() then
-		self:sendCancelMessage("Only Pokemon can go in the Trainer Belt.")
+		self:sendCancelMessage(T(self, "move_item.belt_only"))
 		return false
 	end
 	-- y las pokeballs solo van en el Trainer Belt o en el PC: ni en la mochila ni en otras
@@ -215,31 +212,35 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 			carried = true
 		end
 		if carried then
-			self:sendCancelMessage("Pokemon can only go in your Trainer Belt or the PC.")
+			self:sendCancelMessage(T(self, "move_item.belt_or_pc"))
 			return false
 		end
 	end
-	if item:getId() == 2270 or item:getId() == 2263 or item:getId() == 8922 then self:sendCancelMessage("Sorry, not possible.") return false end
-	if item:getId() == 27634 and toPosition.x ~= 65535 and self:getStorageValue(storageBike) > 0 then self:sendCancelMessage("Sorry, not possible.") return false end
+	if item:getId() == 2270 or item:getId() == 2263 or item:getId() == 8922 then self:sendCancelMessage(T(self, "no.generic")) return false end
+	-- la bici es fija: ni se saca de su casilla ni se pone otra cosa en ella (lib/core/bike.lua)
+	if item:getId() == BIKE_ID or (toPosition.x == 65535 and toPosition.y == CONST_SLOT_LEGS) then
+		self:sendCancelMessage(T(self, "no.generic"))
+		return false
+	end
 	if item:getId() == 26749 then
 		print("WARNING! Player " .. self:getName() .. " moving ancient stone!")
 	end
 	if fromPosition.x == 65535 and fromPosition.y == 10 or (toPosition.x == 65535 and toPosition.y == 10) and item:isPokeball() then 
 		if self:getStorageValue(storageFly) == 1 then
-			self:sendCancelMessage("Sorry, not possible while on fly.")
+			self:sendCancelMessage(T(self, "no.while_fly"))
 			return false
 		end
 		if self:getStorageValue(storageSurf) > 0 then
-			self:sendCancelMessage("Sorry, not possible while on surf.")
+			self:sendCancelMessage(T(self, "no.while_surf"))
 			return false
 		end
 		if self:getStorageValue(storageRide) > 0 then
-			self:sendCancelMessage("Sorry, not possible while on ride.")
+			self:sendCancelMessage(T(self, "no.while_ride"))
 			return false
 		end
 		local summon = self:getSummon()
 		if summon and summon:isEvolving() then
-			self:sendCancelMessage("Sorry, not possible. Your summon is evolving.")
+			self:sendCancelMessage(T(self, "move_item.evolving"))
 			return false
 		end
 	end
@@ -255,7 +256,7 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 	end
 
 	if self:isDuelingWithNpc() and item:isPokeball() and toPosition.x == 65535 and fromPosition.x ~= 65535 then
-		self:sendCancelMessage("Sorry, not possible while in duel.")
+		self:sendCancelMessage(T(self, "duel.not_possible"))
 		return false
 	end
 
@@ -263,7 +264,7 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 		if item:isPokeball() then
 			local isBallBeingUsed = item:getSpecialAttribute("isBeingUsed")
 			if isBallBeingUsed and isBallBeingUsed == 1 then
-				self:sendCancelMessage("Sorry, not possible while using Pokemon.")
+				self:sendCancelMessage(T(self, "move_item.using_pokemon"))
 				return false
 			end
 		elseif item:isContainer() then
@@ -271,7 +272,7 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 			for i = 1, #balls do
 				local isBallBeingUsed = balls[i]:getSpecialAttribute("isBeingUsed")
 				if isBallBeingUsed and isBallBeingUsed == 1 then
-					self:sendCancelMessage("Sorry, not possible while using Pokemon.")
+					self:sendCancelMessage(T(self, "move_item.using_pokemon"))
 					return false
 				end
 			end
@@ -312,13 +313,17 @@ function Player:onTurn(direction)
 end
 
 function Player:onTradeRequest(target, item)
+	if item:getId() == BIKE_ID then
+		self:sendCancelMessage(T(self, "no.generic"))
+		return false
+	end
 	if self:isDuelingWithNpc() and item:isPokeball() then
-		self:sendCancelMessage("Sorry, not possible while in duel.")
+		self:sendCancelMessage(T(self, "duel.not_possible"))
 		return false
 	end
 	if item:isPokeball() then
 		if item:isBeingUsed() then
-			self:sendCancelMessage("Sorry, not possible while using pokeball.")
+			self:sendCancelMessage(T(self, "move_item.using_ball"))
 			return false
 		end
 	end
@@ -326,7 +331,7 @@ function Player:onTradeRequest(target, item)
 		local pokeballs = item:getPokeballs()
 		for i = 1, #pokeballs do
 			if pokeballs[i]:isBeingUsed() then
-				self:sendCancelMessage("Sorry, not possible while using pokeball.")
+				self:sendCancelMessage(T(self, "move_item.using_ball"))
 				return false
 			end
 		end
@@ -394,9 +399,15 @@ function Player:onGainExperience(source, exp, rawExp)
 		self:addCondition(soulCondition)
 	end
 
-	-- Apply experience stage multiplier
-	-- (crece con el nivel del entrenador, ver getExperienceMultiplier en lib/core/progression.lua)
-	exp = exp * (getExperienceMultiplier and getExperienceMultiplier(self:getLevel()) or Game.getExperienceStage(self:getLevel()))
+	-- los salvajes dan una cantidad fija por tier por el multiplicador del nivel (lib/core/experience.lua).
+	-- El motor manda en exp la experiencia base repartida segun el dano hecho: esa parte se respeta.
+	local monsterType = source:isMonster() and not source:getMaster() and MonsterType(source:getName())
+	local baseExp = monsterType and monsterType:getExperience() or 0
+	if baseExp > 0 then
+		exp = getWildExp(self:getLevel(), source:getName(), baseExp) * (exp / baseExp)
+	else
+		exp = exp * getServerExpRate(self:getLevel())
+	end
 
 	-- Stamina modifier
 	if configManager.getBoolean(configKeys.STAMINA_SYSTEM) then
@@ -413,21 +424,6 @@ function Player:onGainExperience(source, exp, rawExp)
 	-- Update questlog
 	if exp + self:getExperience() >= getNeededExp(self:getLevel() + 1) then
 		self:updateQuestLog()
-	end
-
-	-- salvaje evolucionado: es mas fuerte (vida y dano x trainerLevelCurve de su nivel de fuerza) y da mas
-	-- experiencia en proporcion. Los basicos (fuerza 0, vida x wildBaseHealthFactor) se quedan igual.
-	if source:isMonster() and not source:getMaster() and source.getPowerLevel then
-		local power = source:getPowerLevel()
-		if power and power > 0 and trainerLevelCurve then
-			-- el extra se suaviza con wildExpStrengthExponent (1 = proporcional a la fuerza; 0.6 = Gloom ~x1.9)
-			local strength = trainerLevelCurve(power) / math.sqrt(wildBaseHealthFactor or 1)
-			exp = exp * strength ^ (wildExpStrengthExponent or 0.6)
-		end
-		-- salvaje muy flojo para tu nivel: da menos (lib/core/progression.lua, getLowLevelExpFactor)
-		if getLowLevelExpFactor and getWildExpLevel then
-			exp = exp * getLowLevelExpFactor(self:getLevel(), getWildExpLevel(source))
-		end
 	end
 
 	-- runa de experiencia del Pokemon que esta fuera (lib/core/runes.lua)

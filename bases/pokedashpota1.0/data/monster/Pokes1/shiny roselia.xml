@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Roselia" nameDescription="a shiny roselia" race="grass" race2="poison" experience="62" speed="196" manacost="0">
-	<health now="1598" max="1598" />
+	<health now="1884" max="1884" />
 	<look type="1804" head="113" body="57" legs="95" feet="113" corpse="28370" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -49,7 +49,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-90" max="-90" />
+		<attack name="melee" interval="2000" min="-105" max="-105" />
 		<attack name="poison sting" interval="3000" chance="40" target="1"/>
 		<attack name="stun spore" interval="10000" chance="40"/>
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
@@ -59,7 +59,7 @@
 		<attack name="petal dance" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="91" >
 
 	</defenses>
 	<elements>

@@ -42,6 +42,7 @@
 		<move name="aerial ace" interval="11000"/>
 		<move name="fire spin" interval="14000"/>
 		<move name="recover" interval="20000"/>
+		<move name="sand attack" interval="10000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="aerial ace" interval="11000" chance="40"/>
 		<attack name="fire spin" interval="14000" chance="40"/>
 		<attack name="recover" interval="20000" chance="40"/>
+		<attack name="sand attack" interval="10000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="188" >

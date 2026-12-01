@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<monster name="Golem" nameDescription="a golem" race="rock" race2="ground" experience="51" speed="210" manacost="0">
+<monster name="Golem" nameDescription="a golem" race="rock" race2="ground" experience="51" speed="230" manacost="0">
 	<health now="1700" max="1700" />
 	<look type="979" head="113" body="57" legs="95" feet="113" corpse="26937" />
 	<targetchange interval="5000" chance="0" />
@@ -42,6 +42,7 @@
 		<move name="rollout" interval="14000"/>
 		<move name="stone edge" interval="5000" isTarget="1"/>
 		<move name="earthquake" interval="20000"/>
+		<move name="rock slide" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="rollout" interval="14000" chance="40"/>
 		<attack name="stone edge" interval="5000" chance="40" target="1"/>
 		<attack name="earthquake" interval="20000" chance="40"/>
+		<attack name="rock slide" interval="20000" chance="40"/>
 		<attack name="passive rock" interval="40000" chance="40"/>
 
 	</attacks>

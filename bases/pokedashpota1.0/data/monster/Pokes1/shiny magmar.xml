@@ -43,6 +43,8 @@
 		<move name="fire spin" interval="14000"/>
 		<move name="flame wheel" interval="17000"/>
 		<move name="inferno" interval="14000"/>
+		<move name="fireball" interval="14000" isTarget="1"/>
+		<move name="overheat" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -59,6 +61,8 @@
 		<attack name="fire spin" interval="14000" chance="40"/>
 		<attack name="flame wheel" interval="17000" chance="40"/>
 		<attack name="inferno" interval="14000" chance="40"/>
+		<attack name="fireball" interval="14000" chance="40" target="1"/>
+		<attack name="overheat" interval="20000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="86" >

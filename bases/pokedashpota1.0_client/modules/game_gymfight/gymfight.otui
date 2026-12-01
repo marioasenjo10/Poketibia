@@ -1,0 +1,35 @@
+UIWidget
+  id: gymClock
+  size: 150 58
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 64
+  background-color: #10141ad8
+  border-width: 1
+  border-color: #c9a227
+  phantom: true
+  focusable: false
+
+  Label
+    id: caption
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 5
+    height: 14
+    text-align: center
+    font: verdana-11px-rounded
+    color: #c8ccd2
+    phantom: true
+
+  Label
+    id: time
+    anchors.top: caption.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 3
+    height: 28
+    text-align: center
+    font: sans-bold-16px
+    color: #ffffff
+    phantom: true

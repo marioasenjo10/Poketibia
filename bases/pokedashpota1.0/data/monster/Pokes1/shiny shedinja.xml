@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Shedinja" nameDescription="a shiny shedinja" race="bug" race2="dark" experience="50" speed="160" manacost="0">
-	<health now="1938" max="1938" />
+	<health now="2270" max="2270" />
 	<look type="1782" head="113" body="57" legs="95" feet="113" corpse="28348" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="7" />
-		<flag moveMagicAttackBase="75" />
-		<flag moveMagicDefenseBase="45" />
+		<flag moveMagicAttackBase="120" />
+		<flag moveMagicDefenseBase="105" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -43,13 +43,14 @@
 		<move name="confuse ray" interval="10000" isTarget="1"/>
 		<move name="shadow ball" interval="5000" isTarget="1"/>
 		<move name="bug buzz" interval="20000"/>
+		<move name="sand attack" interval="10000"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-135" max="-135" />
+		<attack name="melee" interval="2000" min="-142" max="-142" />
 		<attack name="harden" interval="10000" chance="40"/>
 		<attack name="mud slap" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
@@ -58,9 +59,10 @@
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
 		<attack name="bug buzz" interval="20000" chance="40"/>
+		<attack name="sand attack" interval="10000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="106" >
 
 	</defenses>
 	<elements>

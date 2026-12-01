@@ -11,19 +11,19 @@ local ITEMS_PAGE = 48
 local BAG_SIZE = 48
 local MAX_REACH = 2
 
-local SORTS = {{'recent', 'Recientes'}, {'name', 'Nombre'}, {'dex', 'N\250mero'}, {'boost', 'Boost'}}
-local CATEGORIES = {{'todo', 'Todo'}, {'balls', 'Balls'}, {'potions', 'Curaci\243n'}, {'stones', 'Piedras'},
-  {'runas', 'Runas'}, {'orbes', 'Orbes'}, {'otros', 'Otros'}}
-local TYPE_NAMES = {water = 'Agua', fire = 'Fuego', grass = 'Planta', poison = 'Veneno', flying = 'Volador',
-  rock = 'Roca', ground = 'Tierra', normal = 'Normal', psychic = 'Ps\237quico', ghost = 'Fantasma',
-  fighting = 'Lucha', electric = 'El\233ctrico', ice = 'Hielo', bug = 'Bicho', dragon = 'Drag\243n',
-  dark = 'Siniestro', steel = 'Acero', fairy = 'Hada'}
+local SORTS = {{'recent', tr('Recent')}, {'name', tr('Name')}, {'dex', tr('Number')}, {'boost', 'Boost'}}
+local CATEGORIES = {{'todo', tr('All')}, {'balls', 'Balls'}, {'potions', tr('Healing')}, {'stones', tr('Stones')},
+  {'runas', tr('Runes')}, {'orbes', tr('Orbs')}, {'otros', tr('Other')}}
+local TYPE_NAMES = {water = tr('Water'), fire = tr('Fire'), grass = tr('Grass'), poison = tr('Poison'), flying = tr('Flying'),
+  rock = tr('Rock'), ground = tr('Ground'), normal = tr('Normal'), psychic = tr('Psychic'), ghost = tr('Ghost'),
+  fighting = tr('Fighting'), electric = tr('Electric'), ice = tr('Ice'), bug = tr('Bug'), dragon = tr('Dragon'),
+  dark = tr('Dark'), steel = tr('Steel'), fairy = tr('Fairy')}
 local TYPE_COLORS = {water = '#2f7fd6', fire = '#d2542c', grass = '#3c8f3f', poison = '#8b4aa8',
   flying = '#6f7fd0', rock = '#8f7a3a', ground = '#9a6b34', normal = '#6f7280', psychic = '#c23f78',
   ghost = '#5a4b8f', fighting = '#a8402f', electric = '#a67c00', ice = '#2c8c9a', bug = '#66801f',
   dragon = '#5a3fc0', dark = '#4a3f3a', steel = '#5f7d8c', fairy = '#b8578f'}
-local HELP_MONS = 'Arrastra para sacar, guardar o intercambiar. Tambi\233n con doble clic.'
-local HELP_ITEMS = 'Arrastra entre la mochila y el PC. Tambi\233n con doble clic.'
+local HELP_MONS = tr('Drag to take out, store or swap. Double click works too.')
+local HELP_ITEMS = tr('Drag between your backpack and the PC. Double click works too.')
 
 window = nil
 
@@ -87,14 +87,25 @@ local function destroyGhost()
   end
 end
 
+-- dibujo del Pokemon centrado por lo que se ve (tools/pokeassets/PcSprites.ps1). El dibujo del mapa no
+-- esta centrado en su lienzo y con UICreature unos salian a un lado y otros al otro.
+local function setMonArt(widget, look)
+  local path = '/game_pc/sprites/' .. look .. '.png'
+  if g_resources.fileExists(path) then
+    widget:setImageSource(path)
+  else
+    widget:setImageSource('')
+  end
+end
+
 local function makeDraggable(widget, info)
   widget:setDraggable(true)
   widget.onDragEnter = function(self, mousePos)
     dragged = info
     destroyGhost()
     if info.look then
-      ghost = g_ui.createWidget('UICreature', rootWidget)
-      ghost:setOutfit({type = info.look})
+      ghost = g_ui.createWidget('UIWidget', rootWidget)
+      setMonArt(ghost, info.look)
     else
       ghost = g_ui.createWidget('UIItem', rootWidget)
       ghost:setVirtual(true)
@@ -146,7 +157,7 @@ local function quickMon(area, uid)
   if area == 'team' then
     swapMons(uid, 0)
   elseif #mons.team >= TEAM_SIZE then
-    setStatus('El equipo est\225 lleno: arr\225stralo encima del que quieras cambiar.', false)
+    setStatus(tr('Your team is full: drag it onto the one you want to swap.'), false)
   else
     swapMons(0, uid)
   end
@@ -182,7 +193,7 @@ local function showDetail(mon)
     chip:setImageColor(TYPE_COLORS[t] or '#6f7280')
   end
   types:setWidth(math.max(1, #mon.types) * 72 - 6)
-  for _, data in ipairs({{'Pok\233dex', '#' .. mon.dex}, {'Boost', '+' .. mon.boost}, {'Vida', mon.hp .. '%'}}) do
+  for _, data in ipairs({{'Pok\233dex', '#' .. mon.dex}, {'Boost', '+' .. mon.boost}, {tr('Health'), mon.hp .. '%'}}) do
     local row = g_ui.createWidget('PcInfoRow', rows)
     row:getChildById('key'):setText(data[1])
     row:getChildById('value'):setText(data[2])
@@ -211,7 +222,7 @@ local function bindMon(widget, area, mon)
     if button == MouseRightButton then
       local menu = g_ui.createWidget('PopupMenu')
       menu:setGameMenu(true)
-      menu:addOption(area == 'team' and 'Guardar en el PC' or 'Llevar en el equipo', function() quickMon(area, uid) end)
+      menu:addOption(area == 'team' and tr('Store in the PC') or tr('Add to team'), function() quickMon(area, uid) end)
       menu:display(mousePos)
       return true
     end
@@ -222,16 +233,16 @@ end
 local function renderMons()
   local teamList = child('teamList')
   teamList:destroyChildren()
-  child('teamTitle'):setText('TU EQUIPO ' .. #mons.team .. '/' .. TEAM_SIZE)
+  child('teamTitle'):setText(tr('YOUR TEAM') .. ' ' .. #mons.team .. '/' .. TEAM_SIZE)
   for i = 1, TEAM_SIZE do
     local mon = mons.team[i]
     local slot = g_ui.createWidget('PcTeamSlot', teamList)
     if mon then
-      slot:getChildById('art'):setOutfit({type = mon.look})
+      setMonArt(slot:getChildById('art'), mon.look)
       slot:getChildById('name'):setText(mon.name .. (mon.boost > 0 and ('  +' .. mon.boost) or ''))
       slot:getChildById('bar'):setWidth(math.floor(130 * mon.hp / 100))
       slot:getChildById('bar'):setBackgroundColor(mon.hp > 50 and '#43c463' or '#e0a526')
-      slot:getChildById('sub'):setText(mon.out and 'Fuera ahora' or (mon.hp == 0 and 'Debilitado' or ('Vida ' .. mon.hp .. '%')))
+      slot:getChildById('sub'):setText(mon.out and tr('Out right now') or (mon.hp == 0 and tr('Fainted') or (tr('Health') .. ' ' .. mon.hp .. '%')))
       if mon.out then
         slot:setBackgroundColor('#33222a')
         slot:setBorderColor('#e0484f')
@@ -239,8 +250,8 @@ local function renderMons()
       if mon.hp == 0 then slot:getChildById('art'):setOpacity(0.4) end
     else
       slot:getChildById('art'):hide()
-      slot:getChildById('name'):setText('Hueco libre')
-      slot:getChildById('sub'):setText('Suelta aqu\237 un Pok\233mon')
+      slot:getChildById('name'):setText(tr('Free slot'))
+      slot:getChildById('sub'):setText(tr('Drop a Pokemon here'))
       slot:getChildById('barBack'):hide()
       slot:getChildById('bar'):hide()
       slot:setOpacity(0.7)
@@ -254,7 +265,7 @@ local function renderMons()
     local mon = mons.box[i]
     local cell = g_ui.createWidget('PcMonCell', grid)
     if mon then
-      cell:getChildById('art'):setOutfit({type = mon.look})
+      setMonArt(cell:getChildById('art'), mon.look)
       cell:getChildById('name'):setText(mon.name)
       cell:getChildById('boost'):setText(mon.boost > 0 and ('+' .. mon.boost) or '')
       if mon.hp == 0 then cell:getChildById('art'):setOpacity(0.4) end
@@ -269,10 +280,10 @@ local function renderMons()
     return true
   end
   local zone = child('storeZone')
-  zone:setText('Soltar para guardar')
+  zone:setText(tr('Drop to store'))
   zone.onDrop = grid.onDrop
 
-  child('monPageLabel'):setText('P\225gina ' .. mons.page .. ' / ' .. mons.pages)
+  child('monPageLabel'):setText(tr('Page') .. ' ' .. mons.page .. ' / ' .. mons.pages)
   child('monPrev'):setEnabled(mons.page > 1)
   child('monNext'):setEnabled(mons.page < mons.pages)
 
@@ -296,7 +307,7 @@ function confirmAsk()
   if not move then return cancelAsk() end
   local amount = math.floor(tonumber(child('askEdit'):getText()) or 0)
   if amount < 1 or amount > move.count then
-    setStatus('Escribe un n\250mero entre 1 y ' .. move.count .. '.', false)
+    setStatus(tr('Type a number between 1 and %d.', move.count), false)
     return
   end
   cancelAsk()
@@ -309,7 +320,7 @@ local function askMove(row)
     return
   end
   pending = row
-  child('askText'):setText('\191Cu\225ntos quieres ' .. (row.area == 'bag' and 'guardar' or 'sacar') .. '?\n' .. row.name)
+  child('askText'):setText((row.area == 'bag' and tr('How many do you want to store?') or tr('How many do you want to take out?')) .. '\n' .. row.name)
   local edit = child('askEdit')
   edit:setText(tostring(row.count))
   child('askPanel'):show()
@@ -360,8 +371,8 @@ end
 local function renderItems()
   fillItemGrid(child('bagGrid'), items.bag, BAG_SIZE, 'bag')
   fillItemGrid(child('itemGrid'), items.box, ITEMS_PAGE, 'store')
-  child('bagTitle'):setText('TU MOCHILA' .. ((items.hidden or 0) > 0 and ('  (hay ' .. items.hidden .. ' m\225s que no caben aqu\237)') or ''))
-  child('itemPageLabel'):setText('P\225gina ' .. items.page .. ' / ' .. items.pages)
+  child('bagTitle'):setText(tr('YOUR BACKPACK') .. ((items.hidden or 0) > 0 and ('  ' .. tr('(%d more do not fit here)', items.hidden)) or ''))
+  child('itemPageLabel'):setText(tr('Page') .. ' ' .. items.page .. ' / ' .. items.pages)
   child('itemPrev'):setEnabled(items.page > 1)
   child('itemNext'):setEnabled(items.page < items.pages)
 end
@@ -473,7 +484,7 @@ function onPcOpcode(protocol, opcode, buffer)
       list[#list + 1] = parseMon(f)
     end
     child('tabMons'):setText('Pok\233mon (' .. (header[4] or 0) .. ')')
-    child('boxTitle'):setText('EN EL PC')
+    child('boxTitle'):setText(tr('IN THE PC'))
     renderMons()
   elseif kind == 'items' then
     items.page, items.pages = tonumber(header[2]) or 1, tonumber(header[3]) or 1
@@ -487,7 +498,7 @@ function onPcOpcode(protocol, opcode, buffer)
       local list = isBag and items.bag or items.box
       list[#list + 1] = row
     end
-    child('tabItems'):setText('Objetos (' .. (header[4] or 0) .. ')')
+    child('tabItems'):setText(tr('Items') .. ' (' .. (header[4] or 0) .. ')')
     renderItems()
   end
 end

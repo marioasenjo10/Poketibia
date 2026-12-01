@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Meditite" nameDescription="a shiny meditite" race="fighting" race2="psychic" experience="42" speed="180" manacost="0">
-	<health now="952" max="952" />
+	<health now="1071" max="1071" />
 	<look type="1796" head="113" body="57" legs="95" feet="113" corpse="28362" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,7 +25,7 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="8" />
-		<flag moveMagicAttackBase="60" />
+		<flag moveMagicAttackBase="68" />
 		<flag moveMagicDefenseBase="83" />
 	</flags>
 	<script>
@@ -41,6 +41,7 @@
 		<move name="fire punch" interval="7000" isTarget="1" range="1"/>
 		<move name="ice punch" interval="7000" isTarget="1" range="1"/>
 		<move name="thunder punch" interval="7000" isTarget="1" range="1"/>
+		<move name="low kick" interval="5000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -48,13 +49,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-60" max="-60" />
+		<attack name="melee" interval="2000" min="-68" max="-68" />
 		<attack name="confusion" interval="14000" chance="40"/>
 		<attack name="high jump kick" interval="7000" chance="40" target="1"/>
 		<attack name="dynamic punch" interval="11000" chance="40"/>
 		<attack name="fire punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="ice punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="thunder punch" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="low kick" interval="5000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="83" >

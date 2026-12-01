@@ -54,12 +54,10 @@ function onPrepareDeath(creature, killer)
 				local index = math.random(1,4)
 				player:addItem(halloweenPrizes[index].name, halloweenPrizes[index].count)
 				player:addItem(halloweenPrizes[5].name, halloweenPrizes[5].count)
-				local msg = "Parabens! Por ajudar a derrotar a abobora mutante voce ganhou " .. halloweenPrizes[index].count .. " " .. halloweenPrizes[index].name .. ", " .. halloweenPrizes[5].count .. " " .. halloweenPrizes[5].name
+				local msg = T(player, "event.boss_prize", creature:getName(), halloweenPrizes[index].count, halloweenPrizes[index].name, halloweenPrizes[5].count, halloweenPrizes[5].name)
 				if math.random(1, 100) <= 5 then
 					player:addTokens(1)
-					msg = msg .. " e 1 token!"
-				else
-					msg = msg .. "!"
+					msg = msg .. " " .. T(player, "event.boss_token")
 				end
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, msg)
 			end
@@ -67,12 +65,10 @@ function onPrepareDeath(creature, killer)
 				local index = math.random(1,4)
 				player:addItem(christmasPrizes[index].name, christmasPrizes[index].count)
 				player:addItem(christmasPrizes[5].name, christmasPrizes[5].count)
-				local msg = "Parabens! Por ajudar a derrotar o papai noel mutante voce ganhou " .. christmasPrizes[index].count .. " " .. christmasPrizes[index].name .. ", " .. christmasPrizes[5].count .. " " .. christmasPrizes[5].name
+				local msg = T(player, "event.boss_prize", creature:getName(), christmasPrizes[index].count, christmasPrizes[index].name, christmasPrizes[5].count, christmasPrizes[5].name)
 				if math.random(1, 100) <= 40 then
 					player:addTokens(1)
-					msg = msg .. " e 1 token!"
-				else
-					msg = msg .. "!"
+					msg = msg .. " " .. T(player, "event.boss_token")
 				end
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, msg)
 			end

@@ -38,7 +38,7 @@ BattleParty < BattleIcon
 
 MiniWindow
   id: battleWindow
-  !text: 'Combate'
+  !text: tr('Battle')
   height: 166
   icon: /images/topmenu/battle
   @onClose: modules.game_battle.onMiniWindowClose()

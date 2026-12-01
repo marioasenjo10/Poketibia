@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<monster name="Arbok" nameDescription="an arbok" race="poison" race2="none" experience="46" speed="160" manacost="0">
+<monster name="Arbok" nameDescription="an arbok" race="poison" race2="none" experience="46" speed="230" manacost="0">
 	<health now="1275" max="1275" />
 	<look type="927" head="113" body="57" legs="95" feet="113" corpse="26885" />
 	<targetchange interval="5000" chance="0" />
@@ -40,6 +40,7 @@
 		<move name="slam" interval="5000" isTarget="1" range="1"/>
 		<move name="acid" interval="3000" isTarget="1"/>
 		<move name="poison fang" interval="5000" isTarget="1"/>
+		<move name="poison powder" interval="10000"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +53,7 @@
 		<attack name="slam" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="acid" interval="3000" chance="40" target="1"/>
 		<attack name="poison fang" interval="5000" chance="40" target="1"/>
+		<attack name="poison powder" interval="10000" chance="40"/>
 		<attack name="passive poison" interval="40000" chance="40"/>
 
 	</attacks>

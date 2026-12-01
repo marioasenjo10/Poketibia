@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Glameow" nameDescription="a glameow" race="normal" race2="none" experience="31" speed="170" manacost="0">
-	<health now="833" max="833" />
+	<health now="953" max="953" />
 	<look type="3039" head="113" body="57" legs="95" feet="113" corpse="38477" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="23" />
-		<flag moveMagicAttackBase="42" />
-		<flag moveMagicDefenseBase="37" />
+		<flag moveMagicAttackBase="50" />
+		<flag moveMagicDefenseBase="50" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -46,14 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-55" max="-55" />
+		<attack name="melee" interval="2000" min="-60" max="-60" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="body slam" interval="9000" chance="40" range="1" target="1"/>
 		<attack name="swift" interval="5000" chance="40" target="1"/>
 		<attack name="extreme speed" interval="20000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="42" >
+	<defenses armor="0" defense="50" >
 
 	</defenses>
 	<elements>

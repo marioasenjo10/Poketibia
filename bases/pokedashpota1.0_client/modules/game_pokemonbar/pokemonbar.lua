@@ -138,9 +138,9 @@ local function tooltipFor(poke, isActive, health)
   if poke.boost > 0 then title = title .. '  +' .. poke.boost end
   lines[#lines + 1] = title
   if health <= 0 then
-    lines[#lines + 1] = 'Debilitado'
+    lines[#lines + 1] = tr('Fainted')
   else
-    lines[#lines + 1] = 'Vida: ' .. hpText(poke, isActive, health)
+    lines[#lines + 1] = tr('HP: %s', hpText(poke, isActive, health))
   end
   local moves = {}
   local now = g_clock.millis()
@@ -157,12 +157,12 @@ local function tooltipFor(poke, isActive, health)
   if #moves > 0 then
     lines[#lines + 1] = ''
     for _, move in ipairs(moves) do
-      local state = move.remaining > 0 and (math.ceil(move.remaining / 1000) .. 's') or 'listo'
+      local state = move.remaining > 0 and (math.ceil(move.remaining / 1000) .. 's') or tr('ready')
       lines[#lines + 1] = move.name .. ':  ' .. state
     end
   end
   lines[#lines + 1] = ''
-  lines[#lines + 1] = (isActive and 'Clic: guardar' or 'Clic: sacar') .. '  -  Clic derecho: opciones'
+  lines[#lines + 1] = (isActive and tr('Click: call back') or tr('Click: send out')) .. '  -  ' .. tr('Right click: options')
   return table.concat(lines, '\n')
 end
 
@@ -183,7 +183,7 @@ local function updateRows()
       setHealth(bar, health)
       setHealth(row:getChildById('miniHealth'), health, '')
       if fainted then
-        bar:setText('Debilitado')
+        bar:setText(tr('Fainted'))
       end
       local ready, total = movesReady(poke, isActive)
       setMoves(row:getChildById('moves'), row:getChildById('movesText'), ready, total)
@@ -200,9 +200,9 @@ local function openRowMenu(i)
   local poke = pokes[i]
   if not poke then return end
   local menu = g_ui.createWidget('PopupMenu')
-  menu:addOption(activeIndex() == i and 'Guardar' or 'Sacar', function() g_game.talk('!p ' .. i) end)
+  menu:addOption(activeIndex() == i and tr('Call back') or tr('Send out'), function() g_game.talk('!p ' .. i) end)
   if poke.dex > 0 and modules.game_pokedex then
-    menu:addOption('Ver en la Pok' .. E .. 'dex', function()
+    menu:addOption(tr('View in the Pokedex'), function()
       modules.game_pokedex.show()
       modules.game_pokedex.requestInfo(poke.dex)
     end)
@@ -225,13 +225,31 @@ function applyLayout()
   pokebarWindow:getChildById('title'):setVisible(not compact)
   local layoutButton = pokebarWindow:getChildById('layoutButton')
   layoutButton:setImageSource('/images/statusbar/' .. (compact and 'expand' or 'compact'))
-  layoutButton:setTooltip(compact and 'Modo normal' or 'Modo compacto')
+  layoutButton:setTooltip(compact and tr('Normal mode') or tr('Compact mode'))
   local lockButton = pokebarWindow:getChildById('lockButton')
   lockButton:setImageSource('/images/statusbar/' .. (locked and 'lock' or 'unlock'))
-  lockButton:setTooltip(locked and 'Desbloquear posici\243n' or 'Bloquear posici\243n')
+  lockButton:setTooltip(locked and tr('Unlock position') or tr('Lock position'))
   for _, row in ipairs(pokebarWindow:getChildById('rows'):getChildren()) do
     layoutRow(row)
   end
+end
+
+-- pociones y revivir soltados sobre una fila (game_interface: onUseWith). En la Pokebar no hay Poke Balls de verdad:
+-- se le dice al servidor la fila y el objeto. Devuelve true si el clic era sobre una fila.
+-- Se mira por la POSICION del raton: la Pokebar cuelga de la raiz, encima de la pantalla del juego, y la busqueda
+-- que hace el juego al soltar un objeto no la ve (creia que el clic era en el suelo de debajo).
+-- Solo vale dentro del clic (g_game.talk).
+function useWithOnRow(mousePosition, thing)
+  if not pokebarWindow or not pokebarWindow:isVisible() then return false end
+  for i, row in ipairs(pokebarWindow:getChildById('rows'):getChildren()) do
+    if row:containsPoint(mousePosition) then
+      if thing and thing:isItem() then
+        g_game.talk('pkdbar ' .. i .. ' ' .. thing:getId())
+      end
+      return true
+    end
+  end
+  return false
 end
 
 local function buildRows()

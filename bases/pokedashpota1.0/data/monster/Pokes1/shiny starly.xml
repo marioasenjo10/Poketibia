@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Starly" nameDescription="a shiny starly" race="normal" race2="flying" experience="36" speed="180" manacost="0">
-	<health now="1020" max="1020" />
+	<health now="1281" max="1281" />
 	<look type="3276" head="113" body="57" legs="95" feet="113" corpse="38798" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="45" />
-		<flag moveMagicDefenseBase="45" />
+		<flag moveMagicAttackBase="60" />
+		<flag moveMagicDefenseBase="68" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -51,7 +51,7 @@
 		<attack name="peck" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="45" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

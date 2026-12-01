@@ -43,6 +43,7 @@
 		<move name="inferno" interval="14000"/>
 		<move name="fire blast" interval="17000"/>
 		<move name="extreme speed" interval="7000" isTarget="1"/>
+		<move name="overheat" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -59,6 +60,7 @@
 		<attack name="inferno" interval="14000" chance="40"/>
 		<attack name="fire blast" interval="17000" chance="40"/>
 		<attack name="extreme speed" interval="7000" chance="40" target="1"/>
+		<attack name="overheat" interval="20000" chance="40"/>
 		<attack name="passive fire" interval="40000" chance="40"/>
 
 	</attacks>

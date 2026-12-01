@@ -314,7 +314,8 @@ function Monster:onSpawn(position, startup, artificial)
 	if not artificial then
 		local name = self:getName()
 		local monsterType = MonsterType(name)
-		if math.random(1, 100) <= shinyChance then
+		-- 2% normal; mas si hay un Catcher cerca (lib/core/professions.lua)
+		if rollShiny(getShinyChanceAt(position)) then
 			if monsterType:hasShiny() > 0 then
 				local shinyName = "Shiny " .. name
 				local shinyMonsterType = MonsterType(shinyName)

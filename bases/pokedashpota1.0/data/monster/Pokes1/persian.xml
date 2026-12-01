@@ -40,6 +40,7 @@
 		<move name="payday" interval="3000"/>
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
 		<move name="slash" interval="5000" isTarget="1" range="1"/>
+		<move name="hyper beam" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +53,7 @@
 		<attack name="payday" interval="3000" chance="40"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="slash" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="hyper beam" interval="17000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="60" >

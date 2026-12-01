@@ -38,6 +38,7 @@
 		<move name="pursuit" interval="5000" isTarget="1"/>
 		<move name="confuse ray" interval="10000" isTarget="1"/>
 		<move name="curse" interval="10000" isTarget="1"/>
+		<move name="lick" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -49,6 +50,7 @@
 		<attack name="pursuit" interval="5000" chance="40" target="1"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="curse" interval="10000" chance="40" target="1"/>
+		<attack name="lick" interval="3000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="90" >

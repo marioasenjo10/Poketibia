@@ -23,7 +23,7 @@ purseButton = nil
 local barSlots = {
   { id = 'slot12', icon = 'pokedex' },
   { id = 'slot11', icon = 'order' },
-  { id = 'slot7', icon = 'bike' },
+  { id = 'slot7', icon = 'bike', node = 'bike_hotkey', key = 'V' },
   { id = 'slot9', icon = 'rope', node = 'rope_hotkey', key = 'R' },
   { id = 'slot2', icon = 'rod', node = 'rod_hotkey', key = 'Z' },
   { id = 'slot8', icon = 'badges', node = 'badges_hotkey', key = 'B' },
@@ -151,6 +151,7 @@ function init()
     if slot then setupBarSlot(slot, info.icon) end
   end
   initItemBar()
+  initProfessionBar()
 
   refresh()
 end
@@ -164,6 +165,7 @@ function terminate()
 
   -- sin Ctrl+I (choca con andar en WASD): g_keyboard.unbindKeyDown('Ctrl+I')
   terminateItemBar()
+  terminateProfessionBar()
 
   inventoryWindow:destroy()
   inventoryButton:destroy()
@@ -204,7 +206,7 @@ function toggle()
   if backpack then
     g_game.open(backpack)
   else
-    modules.game_textmessage.displayStatusMessage(tr('La mochila por defecto se creara al volver a entrar'))
+    modules.game_textmessage.displayStatusMessage(tr('The default backpack will be created the next time you log in'))
   end
 end
 

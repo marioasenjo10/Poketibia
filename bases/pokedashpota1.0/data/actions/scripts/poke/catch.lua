@@ -1,18 +1,6 @@
 local initialLevel = 1
 local initialBoost = 0
--- Experiencia por capturar: cantidad fija, como una mision. No depende de la experiencia del
--- pokemon, ni de la tasa de experiencia, ni de las etapas por nivel (esas solo multiplican
--- la de matar). Primera captura: base + extra por cada nivel requerido del pokemon
--- (getPokemonRequiredLevel: Caterpie 0 -> 500, Charmeleon 35 -> 1375, Charizard 70 -> 2250).
-local catchExpBase = 500
-local catchExpPerRequiredLevel = 25
-local catchExpRepeatFactor = 0.2      -- capturas siguientes: el 20 %
-local catchExpFirstShinyFactor = 3    -- primera shiny: el triple
-local catchExpShinyFactor = 0.5       -- shiny ya capturada antes: la mitad
--- multiplicador por rareza (tier de captura de data/pokemon-tiers-review.csv): Rattata/Pidgey (T7) x1,
--- Metapod/Kakuna/Meowth (T6) x2, Graveler/Pikachu (T5) x3, Onix (T4) x4...
-local catchExpTierFactor = {T7 = 1, T6 = 2, T5 = 3, T4 = 4, T3 = 5, T2 = 6, T1 = 8,
-	["Super Rare"] = 10, ["Ultra Rare"] = 12, ["Ultra rare"] = 12, Legendary = 15, Mythic = 15}
+-- La experiencia por capturar esta en lib/core/experience.lua
 
 local function doPlayerSendEffect(cid, effect)
 	local player = Player(cid)
@@ -138,7 +126,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	local owner = targetCorpse:getAttribute(ITEM_ATTRIBUTE_CORPSEOWNER)
 	if owner ~= 0 and owner ~= player:getId() then
-		player:sendCancelMessage("Sorry, not possible. You are not the owner.")
+		player:sendCancelMessage(T(player, "catch.not_owner"))
 		return true
 	end
 	
@@ -171,7 +159,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local monsterType = MonsterType(name)
 	if not monsterType then
 		print("WARNING! Monster " .. name .. " with bug on catch!")
-		player:sendCancelMessage("Sorry, not possible. This problem was reported.")
+		player:sendCancelMessage(T(player, "no.reported"))
 		return true
 	end
 	local isShiny = name:sub(1, 6):lower() == "shiny "
@@ -180,7 +168,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local usesProbabilityRoll = false
 	if isReservedCustomPokemon(name) or isUncatchableLegendary(name) then
 		playerPos:sendMagicEffect(CONST_ME_POFF)
-		player:sendCancelMessage("This Pokemon is not available for capture yet.")
+		player:sendCancelMessage(T(player, "catch.not_yet"))
 		return true
 	end
 	local tier = getCatchTier(name)
@@ -188,7 +176,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		chance, pityStorage, failedAttempts = getProgressiveShinyCatchChance(player, monsterType, balls[ballKey].chanceMultiplier, isCatcher)
 		if not chance then
 			playerPos:sendMagicEffect(CONST_ME_POFF)
-			player:sendCancelMessage("This shiny Pokemon does not have a configured catch tier yet.")
+			player:sendCancelMessage(T(player, "catch.no_tier"))
 			return true
 		end
 		usesProbabilityRoll = true
@@ -202,11 +190,11 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			usesProbabilityRoll = true
 		elseif tier then
 			playerPos:sendMagicEffect(CONST_ME_POFF)
-			player:sendCancelMessage("This Pokemon's catch tier does not have a configured rate yet.")
+			player:sendCancelMessage(T(player, "catch.no_tier"))
 			return true
 		elseif monsterType:dexEntry() > 0 then
 			playerPos:sendMagicEffect(CONST_ME_POFF)
-			player:sendCancelMessage("This Pokemon is not assigned a catch tier yet.")
+			player:sendCancelMessage(T(player, "catch.no_tier"))
 			return true
 		end
 	end
@@ -218,7 +206,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	if chance <= 0 then
 		playerPos:sendMagicEffect(CONST_ME_POFF)
-		player:sendCancelMessage("Sorry, it is impossible to catch this monster.")
+		player:sendCancelMessage(T(player, "catch.impossible"))
 		return true
 	end
 	local monsterNumber = monsterType:getNumber()
@@ -252,45 +240,22 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			if not addPokeball then
 				print("ERROR! Player " .. player:getName() .. " lost pokemon " .. name .. "! addPokeball false")
 			end
-			addEvent(doPlayerSendTextMessage, delayMessage + 2000, player:getId(), MESSAGE_EVENT_ADVANCE, "Your Trainer Belt is full, your Pokemon was sent to the PC.")
+			addEvent(doPlayerSendTextMessage, delayMessage + 2000, player:getId(), MESSAGE_EVENT_ADVANCE, T(player, "catch.to_pc"))
 		end
 		
 		local playerLevel = player:getLevel()
 		local maxExp = getNeededExp(playerLevel + 2) - getNeededExp(playerLevel)
 		local maxExpShiny = getNeededExp(playerLevel + 5) - getNeededExp(playerLevel)
 
-		local catchTier = getCatchTier(name:gsub("^Shiny ", ""))
-		local tierFactor = catchTier and catchExpTierFactor[catchTier] or 1
-		local firstCatchExp = (catchExpBase + catchExpPerRequiredLevel * getPokemonRequiredLevel(name)) * tierFactor
-		-- lo que crece con el nivel (lib/core/progression.lua): una fraccion del nivel actual x tier
-		if getCatchLevelExperience then
-			firstCatchExp = math.max(firstCatchExp, getCatchLevelExperience(playerLevel, tierFactor))
-		end
-		local givenExp = firstCatchExp
-		if msgcontains(name, 'Shiny') and player:getStorageValue(storageCatch) == -1 then
-			givenExp = firstCatchExp * catchExpFirstShinyFactor
-			if givenExp > maxExpShiny then
-				givenExp = maxExpShiny 
-			end
-			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_EVENT_ADVANCE, "You got a bonus exp for your first catch of " .. name .. "!")
-		elseif msgcontains(name, 'Shiny') and player:getStorageValue(storageCatch) > 0 then
-			givenExp = firstCatchExp * catchExpShinyFactor
-			if givenExp > maxExpShiny then
-				givenExp = maxExpShiny 
-			end
-			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_EVENT_ADVANCE, "You got a bonus exp for catching a shiny!")
-		elseif not msgcontains(name, 'Shiny') and player:getStorageValue(storageCatch) == -1 then
-			givenExp = firstCatchExp
-			if givenExp > maxExp then
-				givenExp = maxExp
-			end
-			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_EVENT_ADVANCE, "You got a bonus exp for your first catch of " .. name .. "!")
-		else
-			givenExp = firstCatchExp * catchExpRepeatFactor
-			if givenExp > maxExp then
-				givenExp = maxExp
-			end
-
+		local isFirstCatch = player:getStorageValue(storageCatch) == -1
+		local isShinyCatch = msgcontains(name, 'Shiny')
+		-- tantas derrotas de ese Pokemon (lib/core/experience.lua), con tope de 2 niveles (5 si es shiny)
+		local givenExp = math.min(getCatchExp(playerLevel, name, monsterType:getExperience(), isFirstCatch),
+			isShinyCatch and maxExpShiny or maxExp)
+		if isFirstCatch then
+			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_EVENT_ADVANCE, T(player, "catch.first_bonus", name))
+		elseif isShinyCatch then
+			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_EVENT_ADVANCE, T(player, "catch.shiny_bonus"))
 		end
 
 		givenExp = math.floor(givenExp)
@@ -307,7 +272,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 		addEvent(doPlayerAddExperience, delayMessage, player:getId(), givenExp)
 		addEvent(doSendMagicEffect, delay, toPosition, balls[ballKey].effectSucceed)
-		addEvent(doPlayerSendTextMessage, delayMessage, player:getId(), MESSAGE_EVENT_ADVANCE, "Congratulations! You have caught a " .. name .. "!")
+		addEvent(doPlayerSendTextMessage, delayMessage, player:getId(), MESSAGE_EVENT_ADVANCE, T(player, "catch.caught", name))
 		addEvent(doPlayerSendEffect, delayMessage, player:getId(), 297)
 	else -- missed
 		if pityStorage then

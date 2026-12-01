@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Gabite" nameDescription="a shiny gabite" race="dragon" race2="ground" experience="62" speed="246" manacost="0">
-	<health now="1734" max="1734" />
+	<health now="2074" max="2074" />
 	<look type="3323" head="113" body="57" legs="95" feet="113" corpse="38846" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="6" />
-		<flag moveMagicAttackBase="75" />
-		<flag moveMagicDefenseBase="83" />
+		<flag moveMagicAttackBase="98" />
+		<flag moveMagicDefenseBase="106" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -55,7 +55,7 @@
 		<attack name="dig" interval="14000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="98" >
+	<defenses armor="0" defense="113" >
 
 	</defenses>
 	<elements>

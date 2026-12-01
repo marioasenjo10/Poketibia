@@ -40,6 +40,7 @@
 		<move name="tri attack" interval="5000" isTarget="1"/>
 		<move name="drill peck" interval="5000" isTarget="1"/>
 		<move name="fly" interval="7000" isTarget="1"/>
+		<move name="wing attack" interval="9000"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +53,7 @@
 		<attack name="tri attack" interval="5000" chance="40" target="1"/>
 		<attack name="drill peck" interval="5000" chance="40" target="1"/>
 		<attack name="fly" interval="7000" chance="40" target="1"/>
+		<attack name="wing attack" interval="9000" chance="40"/>
 		<attack name="passive flying" interval="40000" chance="40"/>
 
 	</attacks>

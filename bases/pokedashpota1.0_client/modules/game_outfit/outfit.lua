@@ -62,6 +62,7 @@ function create(creatureOutfit, outfitList, creatureMount, mountList)
   destroy()
 
   outfitWindow = g_ui.displayUI('outfitwindow')
+  outfitWindow:setId('outfitWindow')
   local colorBoxPanel = outfitWindow:getChildById('colorBoxPanel')
 
   -- setup outfit/mount display boxs

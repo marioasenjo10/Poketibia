@@ -41,6 +41,7 @@
 		<move name="dragon breath" interval="11000"/>
 		<move name="dragon rage" interval="14000"/>
 		<move name="hyper beam" interval="17000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -55,6 +56,7 @@
 		<attack name="dragon breath" interval="11000" chance="40"/>
 		<attack name="dragon rage" interval="14000" chance="40"/>
 		<attack name="hyper beam" interval="17000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="68" >

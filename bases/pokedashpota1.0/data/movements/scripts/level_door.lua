@@ -5,7 +5,7 @@ function onStepIn(creature, item, position, fromPosition)
 	end
 
 	if player:getLevel() < item.actionid - 1000 then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Only the worthy may pass.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "tile.worthy"))
 		player:teleportTo(fromPosition, true)
 		return false
 	end

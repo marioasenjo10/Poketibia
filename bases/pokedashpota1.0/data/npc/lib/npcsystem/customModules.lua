@@ -206,7 +206,14 @@ function VoiceModule:callbackOnThink()
 		self.lastVoice = os.time() + self.timeout
 		if math.random(100) < self.chance  then
 			local voice = self.voices[math.random(self.voiceCount)]
-			Npc():say(voice.text, voice.talktype)
+			local npc = Npc()
+			if voice.key then
+				for _, player in ipairs(Game.getSpectators(npc:getPosition(), false, true)) do
+					npc:say(T(player, voice.key), voice.talktype, false, player, npc:getPosition())
+				end
+			else
+				npc:say(voice.text, voice.talktype)
+			end
 		end
 	end
 	return true

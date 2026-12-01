@@ -40,6 +40,7 @@
 		<move name="rest" interval="60000"/>
 		<move name="leaf storm" interval="20000"/>
 		<move name="solar beam" interval="17000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +53,7 @@
 		<attack name="rest" interval="60000" chance="40"/>
 		<attack name="leaf storm" interval="20000" chance="40"/>
 		<attack name="solar beam" interval="17000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="passive grass" interval="40000" chance="40"/>
 
 	</attacks>

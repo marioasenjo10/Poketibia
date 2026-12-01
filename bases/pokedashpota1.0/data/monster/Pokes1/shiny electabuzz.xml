@@ -43,6 +43,7 @@
 		<move name="spark" interval="14000"/>
 		<move name="shock wave" interval="17000"/>
 		<move name="thunder" interval="20000"/>
+		<move name="zap cannon" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -59,6 +60,7 @@
 		<attack name="spark" interval="14000" chance="40"/>
 		<attack name="shock wave" interval="17000" chance="40"/>
 		<attack name="thunder" interval="20000" chance="40"/>
+		<attack name="zap cannon" interval="17000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="86" >

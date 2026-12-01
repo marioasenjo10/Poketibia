@@ -36,6 +36,9 @@
 	</script>
 	<moves>
 		<move name="rest" interval="60000"/>
+		<move name="confusion" interval="14000"/>
+		<move name="future sight" interval="14000" isTarget="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,6 +48,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="-23" max="-23" />
 		<attack name="rest" interval="60000" chance="40"/>
+		<attack name="confusion" interval="14000" chance="40"/>
+		<attack name="future sight" interval="14000" chance="40" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="48" >

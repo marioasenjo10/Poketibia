@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Chatot" nameDescription="a shiny chatot" race="normal" race2="flying" experience="62" speed="274" manacost="0">
-	<health now="1938" max="1938" />
+	<health now="1978" max="1978" />
 	<look type="3320" head="113" body="57" legs="95" feet="113" corpse="38843" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="6" />
 		<flag moveMagicAttackBase="138" />
-		<flag moveMagicDefenseBase="63" />
+		<flag moveMagicDefenseBase="82" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-98" max="-98" />
+		<attack name="melee" interval="2000" min="-106" max="-106" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="wing attack" interval="10000" chance="40"/>
 		<attack name="rest" interval="60000" chance="40"/>
@@ -58,7 +58,7 @@
 		<attack name="air cutter" interval="11000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="83" >
 
 	</defenses>
 	<elements>

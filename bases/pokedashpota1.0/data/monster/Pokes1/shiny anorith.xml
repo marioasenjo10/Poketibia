@@ -40,6 +40,7 @@
 		<move name="water gun" interval="8000"/>
 		<move name="fury cutter" interval="9000"/>
 		<move name="smack down" interval="7000" isTarget="1" range="1"/>
+		<move name="rock throw" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -53,6 +54,7 @@
 		<attack name="water gun" interval="8000" chance="40"/>
 		<attack name="fury cutter" interval="9000" chance="40"/>
 		<attack name="smack down" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="rock throw" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="75" >

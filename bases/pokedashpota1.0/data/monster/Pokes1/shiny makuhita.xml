@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="30" />
-		<flag moveMagicDefenseBase="45" />
+		<flag moveMagicAttackBase="45" />
+		<flag moveMagicDefenseBase="60" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -40,6 +40,7 @@
 		<move name="seismic toss" interval="14000" isTarget="1" range="1"/>
 		<move name="dynamic punch" interval="11000"/>
 		<move name="heavy slam" interval="7000" isTarget="1" range="1"/>
+		<move name="low kick" interval="5000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -53,9 +54,10 @@
 		<attack name="seismic toss" interval="14000" chance="40" range="1" target="1"/>
 		<attack name="dynamic punch" interval="11000" chance="40"/>
 		<attack name="heavy slam" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="low kick" interval="5000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="45" >
+	<defenses armor="0" defense="60" >
 
 	</defenses>
 	<elements>

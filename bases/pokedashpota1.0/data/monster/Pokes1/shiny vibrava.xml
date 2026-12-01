@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Vibrava" nameDescription="a shiny vibrava" race="ground" race2="dragon" experience="53" speed="210" manacost="0">
-	<health now="1598" max="1598" />
+	<health now="1862" max="1862" />
 	<look type="1818" head="113" body="57" legs="95" feet="113" corpse="28384" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="7" />
-		<flag moveMagicAttackBase="75" />
-		<flag moveMagicDefenseBase="75" />
+		<flag moveMagicAttackBase="90" />
+		<flag moveMagicDefenseBase="98" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -50,7 +50,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-105" max="-105" />
+		<attack name="melee" interval="2000" min="-112" max="-112" />
 		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="sand attack" interval="10000" chance="40"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
@@ -60,7 +60,7 @@
 		<attack name="dragon claw" interval="9000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="75" >
+	<defenses armor="0" defense="98" >
 
 	</defenses>
 	<elements>

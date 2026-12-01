@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Swellow" nameDescription="a shiny swellow" race="flying" race2="normal" experience="71" speed="376" manacost="0">
-	<health now="1921" max="1921" />
+	<health now="2186" max="2186" />
 	<look type="1768" head="113" body="57" legs="95" feet="113" corpse="28334" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="5" />
-		<flag moveMagicAttackBase="113" />
-		<flag moveMagicDefenseBase="75" />
+		<flag moveMagicAttackBase="128" />
+		<flag moveMagicDefenseBase="105" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -42,13 +42,14 @@
 		<move name="air slash" interval="9000"/>
 		<move name="brave bird" interval="17000"/>
 		<move name="hurricane" interval="20000"/>
+		<move name="quick attack" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-128" max="-128" />
+		<attack name="melee" interval="2000" min="-136" max="-136" />
 		<attack name="peck" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="fly" interval="7000" chance="40" target="1"/>
 		<attack name="wing attack" interval="9000" chance="40"/>
@@ -56,10 +57,11 @@
 		<attack name="air slash" interval="9000" chance="40"/>
 		<attack name="brave bird" interval="17000" chance="40"/>
 		<attack name="hurricane" interval="20000" chance="40"/>
+		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="passive flying" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="90" >
+	<defenses armor="0" defense="105" >
 		<defense name="passive flying" interval="40000" chance="100"/>
 
 	</defenses>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Ninjask" nameDescription="a shiny ninjask" race="bug" race2="flying" experience="71" speed="480" manacost="0">
-	<health now="1938" max="1938" />
+	<health now="2242" max="2242" />
 	<look type="1781" head="113" body="57" legs="95" feet="113" corpse="28347" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="5" />
-		<flag moveMagicAttackBase="75" />
-		<flag moveMagicDefenseBase="75" />
+		<flag moveMagicAttackBase="112" />
+		<flag moveMagicDefenseBase="105" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -49,7 +49,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-135" max="-135" />
+		<attack name="melee" interval="2000" min="-142" max="-142" />
 		<attack name="harden" interval="10000" chance="40"/>
 		<attack name="mud slap" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
@@ -60,7 +60,7 @@
 		<attack name="bug buzz" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="98" >
 
 	</defenses>
 	<elements>

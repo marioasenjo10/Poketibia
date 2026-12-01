@@ -5,7 +5,10 @@ local blockedProbability = 1
 -- por cada tipo del defensor (Agua contra Geodude, Roca/Tierra = x1.5 x1.5).
 -- "earth" es el COMBAT_EARTHDAMAGE que el servidor usa para el veneno.
 typeStrongMultiplier = 1.5
-typeWeakMultiplier = 1 / 1.5
+-- mega eficaz: los DOS tipos del defensor son debiles (Roca contra Charizard). No es 1,5 x 1,5 (Mario, 1/12)
+typeDoubleStrongMultiplier = 3.0
+-- poco eficaz: la mitad, como en los juegos (Mario, 1/12)
+typeWeakMultiplier = 0.5
 typeImmuneMultiplier = 0.0
 -- dano de condiciones (sin atacante): fraccion del dano en bruto que se aplica en cada tick
 conditionDamageFactor = 0.25
@@ -39,6 +42,7 @@ function getTypeEffectiveness(attackerRace, defenderRace, defenderRace2)
 		return 1.0
 	end
 	local multiplier = 1.0
+	local weaknesses = 0
 	for _, race in ipairs({defenderRace, defenderRace2}) do
 		if race and race ~= "none" then
 			if isInArray(entry.immune, race) then
@@ -46,16 +50,29 @@ function getTypeEffectiveness(attackerRace, defenderRace, defenderRace2)
 			end
 			if isInArray(entry.strong, race) then
 				multiplier = multiplier * typeStrongMultiplier
+				weaknesses = weaknesses + 1
 			end
 			if isInArray(entry.weak, race) then
 				multiplier = multiplier * typeWeakMultiplier
 			end
 		end
 	end
+	if weaknesses == 2 then
+		return typeDoubleStrongMultiplier
+	end
 	return multiplier
 end
 
-function onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+function onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- runas de profesion (lib/core/profrunes.lua): la invulnerabilidad del Knight y el golpe del Hunter,
+	-- que quita justo su parte de vida sin pasar por la formula
+	if isRuneShielded and primaryType ~= COMBAT_HEALING and isRuneShielded(creature) then
+		return 0, primaryType, 0, secondaryType
+	end
+	if isRuneStrike and attacker and isRuneStrike(creature) then
+		wakePassiveWild(creature, attacker)
+		return primaryDamage, primaryType, secondaryDamage, secondaryType
+	end
 	if attacker then
 		wakePassiveWild(creature, attacker)
 	end
@@ -199,6 +216,16 @@ function onHealthChange(creature, attacker, primaryDamage, primaryType, secondar
 			localDamageMultiplier = 0.0
 			Game.sendAnimatedText(creature:getPosition(), "BLOCKED", TEXTCOLOR_LIGHTGREY)
 		end
+	end
+
+	-- Hunter: el golpe basico no pasa por getTotalMeleeAttack, asi que su ventaja se aplica aqui. Solo al
+	-- golpe del motor (ORIGIN_MELEE): los ataques ya la llevan en el ataque del Pokemon.
+	if origin == ORIGIN_MELEE and attacker:isPokemon() and hasProfession(attacker:getMaster(), "Hunter") then
+		localDamageMultiplier = localDamageMultiplier * hunterDamageBuff
+	end
+	-- Knight: menos dano de los salvajes y de los equipos de NPC (lideres, Liga)
+	if not attacker:isPokemon() and creature:isPokemon() and hasProfession(creature:getMaster(), "Knight") then
+		localDamageMultiplier = localDamageMultiplier * knightMonsterDamageFactor
 	end
 
 	if attacker:isPokemon() and creature:isPokemon() then --duel between players

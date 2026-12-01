@@ -80,7 +80,7 @@ PcTeamSlot < UIWidget
   $hover:
     border-color: #7fd8ff
 
-  UICreature
+  UIWidget
     id: art
     size: 56 56
     anchors.left: parent.left
@@ -138,7 +138,7 @@ PcMonCell < UIWidget
     border-color: #7fd8ff
     background-color: #2b3346
 
-  UICreature
+  UIWidget
     id: art
     size: 68 68
     anchors.top: parent.top
@@ -297,7 +297,7 @@ UIWindow
     margin-right: 48
     width: 70
     height: 26
-    text: Buscar
+    !text: tr('Search')
     @onClick: modules.game_pc.doSearch()
 
   PcEdit
@@ -482,7 +482,7 @@ UIWindow
         height: 16
         font: poppins-semibold-11px
         color: #ff8a8f
-        text: ATAQUES
+        !text: tr('MOVES')
 
       UIWidget
         id: moves
@@ -626,7 +626,7 @@ UIWindow
         margin-bottom: 14
         margin-left: 20
         width: 120
-        text: Cancelar
+        !text: tr('Cancel')
         @onClick: modules.game_pc.cancelAsk()
 
       PcButton
@@ -637,5 +637,5 @@ UIWindow
         margin-right: 20
         width: 120
         image-color: #2e7d46
-        text: Mover
+        !text: tr('Move')
         @onClick: modules.game_pc.confirmAsk()

@@ -4,7 +4,7 @@ function onStepIn(creature, item, position, fromPosition)
 	end
 
 	if creature:getPremiumDays() < 1 then
-		creature:sendTextMessage(MESSAGE_INFO_DESCR, "You need premium account to pass.")
+		creature:sendTextMessage(MESSAGE_INFO_DESCR, T(creature, "tile.premium"))
 		creature:teleportTo(fromPosition, true)
 		return false
 	end

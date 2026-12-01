@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Spinda" nameDescription="a shiny spinda" race="normal" race2="none" experience="56" speed="180" manacost="0">
-	<health now="1921" max="1921" />
+	<health now="1953" max="1953" />
 	<look type="1816" head="113" body="57" legs="95" feet="113" corpse="28382" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="6" />
-		<flag moveMagicAttackBase="90" />
-		<flag moveMagicDefenseBase="90" />
+		<flag moveMagicAttackBase="98" />
+		<flag moveMagicDefenseBase="98" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-90" max="-90" />
+		<attack name="melee" interval="2000" min="-98" max="-98" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="psybeam" interval="8000" chance="40"/>
@@ -58,7 +58,7 @@
 		<attack name="hyper voice" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="90" >
+	<defenses armor="0" defense="98" >
 
 	</defenses>
 	<elements>

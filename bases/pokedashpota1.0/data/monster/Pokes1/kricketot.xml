@@ -36,6 +36,8 @@
 	</script>
 	<moves>
 		<move name="sing" interval="50000"/>
+		<move name="string shot" interval="10000" isTarget="1"/>
+		<move name="bug bite" interval="5000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,6 +47,8 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="-25" max="-25" />
 		<attack name="sing" interval="50000" chance="40"/>
+		<attack name="string shot" interval="10000" chance="40" target="1"/>
+		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="41" >

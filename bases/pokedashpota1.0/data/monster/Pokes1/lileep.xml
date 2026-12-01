@@ -38,6 +38,7 @@
 		<move name="acid" interval="3000" isTarget="1"/>
 		<move name="confuse ray" interval="10000" isTarget="1"/>
 		<move name="mega drain" interval="20000" isTarget="1"/>
+		<move name="rock throw" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -49,6 +50,7 @@
 		<attack name="acid" interval="3000" chance="40" target="1"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="mega drain" interval="20000" chance="40" target="1"/>
+		<attack name="rock throw" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="77" >

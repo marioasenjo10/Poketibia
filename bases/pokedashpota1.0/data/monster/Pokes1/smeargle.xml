@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Smeargle" nameDescription="a smeargle" race="normal" race2="none" experience="26" speed="160" manacost="0">
-	<health now="1173" max="1173" />
+	<health now="1514" max="1514" />
 	<look type="3234" head="113" body="57" legs="95" feet="113" corpse="27096" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="26" />
-		<flag moveMagicAttackBase="20" />
-		<flag moveMagicDefenseBase="45" />
+		<flag moveMagicAttackBase="75" />
+		<flag moveMagicDefenseBase="75" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-20" max="-20" />
+		<attack name="melee" interval="2000" min="-80" max="-80" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="flamethrower" interval="11000" chance="40"/>
 		<attack name="water gun" interval="8000" chance="40"/>
@@ -58,7 +58,7 @@
 		<attack name="stun spore" interval="10000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="35" >
+	<defenses armor="0" defense="70" >
 
 	</defenses>
 	<elements>

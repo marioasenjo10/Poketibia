@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Electrike" nameDescription="a shiny electrike" race="electric" race2="none" experience="45" speed="196" manacost="0">
-	<health now="1275" max="1275" />
+	<health now="1372" max="1372" />
 	<look type="1798" head="113" body="57" legs="95" feet="113" corpse="28364" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="8" />
 		<flag moveMagicAttackBase="98" />
-		<flag moveMagicDefenseBase="60" />
+		<flag moveMagicDefenseBase="68" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -40,6 +40,7 @@
 		<move name="quick attack" interval="3000" isTarget="1"/>
 		<move name="spark" interval="14000"/>
 		<move name="bite" interval="3000" isTarget="1" range="1"/>
+		<move name="scratch" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -47,15 +48,16 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-68" max="-68" />
+		<attack name="melee" interval="2000" min="-76" max="-76" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="thunder wave" interval="11000" chance="40"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="spark" interval="14000" chance="40"/>
 		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="60" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

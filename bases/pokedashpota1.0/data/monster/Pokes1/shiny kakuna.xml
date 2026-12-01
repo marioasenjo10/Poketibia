@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="38" />
-		<flag moveMagicDefenseBase="38" />
+		<flag moveMagicAttackBase="61" />
+		<flag moveMagicDefenseBase="61" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -47,7 +47,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-38" max="-38" />
+		<attack name="melee" interval="2000" min="-61" max="-61" />
 		<attack name="poison sting" interval="3000" chance="40" target="1"/>
 		<attack name="struggle bug" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>

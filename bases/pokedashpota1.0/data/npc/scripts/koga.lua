@@ -28,8 +28,14 @@ local function creatureGreetCallback(cid, message)
 		return true
 	end
 	if npcHandler:hasFocus() then
-		selfSay("Espera tu turno, " .. Player(cid):getName() .. "!")
+		selfSay(T(Player(cid), "gym.wait_turn", Player(cid):getName()))
 		return false
+	end
+	local player = Player(cid)
+	if player then
+		npcHandler:setMessage(MESSAGE_GREET, T(player, "gym.koga.greet"))
+		npcHandler:setMessage(MESSAGE_FAREWELL, T(player, "gym.koga.decline"))
+		npcHandler:setMessage(MESSAGE_WALKAWAY, T(player, "gym.koga.decline"))
 	end
 	return true
 end
@@ -38,31 +44,31 @@ local function creatureSayCallback(cid, type, msg)
 	if not npcHandler:isFocused(cid) then
 		return false
 	end	
-	if msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') or msgcontains(msg, 'nao') then
-		selfSay('Vuelve cuando estes preparado.', cid)
+	if msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') or msgcontains(msg, 'nao') or msgcontains(msg, 'n\227o') or msgcontains(msg, 'tchau') then
+		selfSay(T(Player(cid), "gym.come_back"), cid)
 		npcHandler:releaseFocus(cid)
-	elseif msgcontains(msg, 'revancha') then
+	elseif msgcontains(msg, 'revancha') or msgcontains(msg, 'revanche') or msgcontains(msg, 'rematch') then
 		local player = Player(cid)
 		if player and player:getStorageValue(storage) > 0 then
-			selfSay('Revancha amistosa, sin premio. Veamos si sigues en forma!', cid)
+			selfSay(T(player, "gym.rematch_start"), cid)
 			rematch[cid] = true
 			npcHandler.topic[cid] = 1
 			npcHandler:setMaxIdleTime(600)
 			player:setDuelWithNpc()
 		elseif player then
-			selfSay('Primero tienes que ganarme de verdad. Quieres desafiarme? {si}', cid)
+			selfSay(T(player, "gym.must_win_first"), cid)
 		end
 	elseif msgcontains(msg, 'yes') or msgcontains(msg, 'si') or msgcontains(msg, 'sim') then
 		local player = Player(cid)
 		if player then
 			-- se puede retar sin la tarea previa: al ganar se completa sola (progressionOnBadge)
 			if player:getStorageValue(storage) <= 0 then
-				selfSay('Fu fu fu. Te mostrare el verdadero terror de un maestro ninja. Sentiras la desesperacion del veneno!', cid)
+				selfSay(T(player, "gym.koga.accept"), cid)
 				npcHandler.topic[cid] = 1
 				npcHandler:setMaxIdleTime(600)
 				player:setDuelWithNpc()
 			else
-				selfSay('Ya me derrotaste. Blaine te espera en Isla Canela, y puedes llegar por mar o volando. Si quieres, una {revancha} amistosa, sin premio.', cid)
+				selfSay(T(player, "gym.koga.beaten"), cid)
 			end
 		end
 	end
@@ -97,7 +103,7 @@ local function creatureOnDisapearCallback(cid)
 		if getDistanceTo(cid) >= 0 and getDistanceTo(cid) <= 8 then
 			return false
 		end
-		selfSay("Mas suerte la proxima vez, " .. player:getName() .. "!", cid)
+		selfSay(T(player, "gym.next_time", player:getName()), cid)
 		npcHandler:releaseFocus(cid)
 	end
 	return true
@@ -116,7 +122,7 @@ local function creatureOnThinkCallback()
 				local monster = npc:getSummons()[1]
 				if not monster then
 					if pokemons[duelStatus] then
-						selfSay(pokemons[duelStatus].name .. ", te elijo a ti!")
+						selfSay(T(player, "gym.choose", pokemons[duelStatus].name))
 						npcPosition:getNextPosition(npc:getDirection())
 						monster = Game.createMonster(pokemons[duelStatus].name, npcPosition, false, true, pokemons[duelStatus].level, 0)
 						npcPosition:sendMagicEffect(balls.pokeball.effectRelease)
@@ -134,10 +140,10 @@ local function creatureOnThinkCallback()
 						player:increaseDuelWithNpcStatus()
 					else
 						if rematch[cid] then
-							selfSay('Buen combate, ' .. player:getName() .. '. Sigues siendo muy fuerte.', cid)
+							selfSay(T(player, "gym.rematch_won", player:getName()), cid)
 							rematch[cid] = nil
 						else
-							selfSay('Humph! Has demostrado tu valia, ' .. player:getName() .. ". Toma la Medalla Alma.", cid)
+							selfSay(T(player, "gym.koga.win", player:getName()), cid)
 							player:giveQuestPrize(storage)
 							if progressionOnBadge then
 								progressionOnBadge(player, "soulBadge")
@@ -158,7 +164,7 @@ local function creatureOnThinkCallback()
 					end
 				end
 				if pokemonsAlive == 0 then
-					selfSay("Mas suerte la proxima vez, " .. player:getName() .. "! Prueba con un Pokemon de tipo Psiquico o Tierra.", cid)
+					selfSay(T(player, "gym.koga.lose", player:getName()), cid)
 					npcHandler:releaseFocus(cid)				
 				end
 			end

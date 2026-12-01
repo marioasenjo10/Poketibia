@@ -82,7 +82,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			return true
 		end		
 		if groundUnder:getId() == flyFloor then
-			player:sendCancelMessage("Sorry, not possible. First go downstairs.")
+			player:sendCancelMessage(T(player, "order.downstairs"))
 			return true
 		end
 		if (player:getStorageValue(storageRide) == 1 or player:getStorageValue(storageFly) == 1) then
@@ -99,7 +99,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if not hasSummons(player) then
-		player:sendCancelMessage("Sorry, not possible. You need a summon to order.")
+		player:sendCancelMessage(T(player, "order.need_summon"))
 		return true
 	end
 
@@ -109,7 +109,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local playerPos = player:getPosition()
 
 	if summon:getCondition(CONDITION_PARALYZE) or summon:getCondition(CONDITION_SLEEP) then
-		player:sendCancelMessage("Sorry, not possible. Your Pokemon is either paralyzed or sleeping.")
+		player:sendCancelMessage(T(player, "order.asleep"))
 		return true
 	end
 
@@ -125,15 +125,15 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 --				end
 				local targetName = target:getName()
 				if MonsterType(targetName):isLegendary() then
-					player:sendCancelMessage("Sorry, not possible. You can not transform your Pokemon into a legendary Pokemon.")
+					player:sendCancelMessage(T(player, "order.no_legendary"))
 					return true
 				end
 				if msgcontains(targetName, "Ancient") or msgcontains(targetName, "Elder") or msgcontains(targetName, "Super") or msgcontains(targetName, "Dark") or msgcontains(targetName, "Crystal") or msgcontains(targetName, "Elite") or msgcontains(targetName, "Mega") then
-					player:sendCancelMessage("Sorry, not possible. You can not transform your Pokemon into an ancient Pokemon.")
+					player:sendCancelMessage(T(player, "order.no_ancient"))
 					return true
 				end
 				if name == "Ditto" and msgcontains(targetName, "Shiny") then
-					player:sendCancelMessage("Sorry, not possible. Only Shiny Ditto can transform into a Shiny Pokemon.")
+					player:sendCancelMessage(T(player, "order.shiny_ditto"))
 					return true
 				end
 
@@ -146,7 +146,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				player:say(name .. ", transform into a " .. targetName .. "!", TALKTYPE_SAY)
 				return true
 			else
-				player:sendCancelMessage("Sorry, not possible. You can only use order on the ground or in yourself.")
+				player:sendCancelMessage(T(player, "order.target"))
 				return true
 			end
 		end
@@ -175,7 +175,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				summon:walk(toPosition, 1, {action = "destroy", effect = CONST_ME_GROUNDSHAKER, position = toPosition, tile = tile, newItem = 1313})
 				player:say(summonName .. ", destroy it!", TALKTYPE_SAY)
 			else
-				player:sendCancelMessage("Sorry, not possible. You need a rock type pokemon for rock smash.")
+				player:sendCancelMessage(T(player, "order.need_rock"))
 			end
 			return true
 		end
@@ -186,7 +186,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				summon:walk(toPosition, 1, {action = "destroy", effect = CONST_ME_GROUNDSHAKER, position = toPosition, tile = tile, newItem = 6216})
 				player:say(summonName .. ", cut it!", TALKTYPE_SAY)
 			else
-				player:sendCancelMessage("Sorry, not possible. You need a grass type pokemon for cut.")
+				player:sendCancelMessage(T(player, "order.need_grass"))
 			end
 			return true
 		end
@@ -198,7 +198,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				summon:walk(toPosition, 1, {action = "changeGround", effect = CONST_ME_GROUNDSHAKER, position = toPosition, tile = tile, newGround = groundId + 1})
 				player:say(summonName .. ", use dig!", TALKTYPE_SAY)
 			else
-				player:sendCancelMessage("Sorry, not possible. You need a ground type pokemon for dig.")
+				player:sendCancelMessage(T(player, "order.need_ground"))
 			end
 			return true
 		end
@@ -211,11 +211,11 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			if summon:walk(toPosition, 0) then
 				player:say(summonName .. ", move there!", TALKTYPE_SAY)
 			else
-				player:sendCancelMessage("Sorry, not possible. Too far way.")
+				player:sendCancelMessage(T(player, "order.too_far"))
 			end
 		else
 			summon:removeCondition(CONDITION_MOVING)
-			player:sendCancelMessage("Sorry, not possible. Your pokemon was already moving.")
+			player:sendCancelMessage(T(player, "order.moving"))
 		end
 		return true
 	end
@@ -223,7 +223,11 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if target:isCreature() then
 		if target == player then -- order ride or fly
 			if player:isOnBike() then
-				player:sendCancelMessage("Sorry, not possible while on bike.")
+				player:sendCancelMessage(T(player, "no.while_bike"))
+				return true
+			end
+			if guaridaInArea(player:getPosition()) then
+				player:sendCancelMessage(T(player, "den.no_fly"))
 				return true
 			end
 			local msg = summonName
@@ -260,7 +264,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 					outfit.lookType = flyOutfit
 				end
 			else -- none
-				player:sendCancelMessage("Sorry, not possible. You can not get ride or fly in your summon.")
+				player:sendCancelMessage(T(player, "order.no_ride"))
 				return true
 			end
 

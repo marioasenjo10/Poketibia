@@ -25,8 +25,8 @@
 		<flag surfable="1586" />
 		<flag canteleport="0" />
 		<flag catchchance="23" />
-		<flag moveMagicAttackBase="46" />
-		<flag moveMagicDefenseBase="41" />
+		<flag moveMagicAttackBase="50" />
+		<flag moveMagicDefenseBase="45" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -38,6 +38,7 @@
 		<move name="mud slap" interval="3000" isTarget="1" range="1"/>
 		<move name="water gun" interval="8000"/>
 		<move name="mud bomb" interval="14000" isTarget="1"/>
+		<move name="bubble" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,13 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-48" max="-48" />
+		<attack name="melee" interval="2000" min="-55" max="-55" />
 		<attack name="mud slap" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="water gun" interval="8000" chance="40"/>
 		<attack name="mud bomb" interval="14000" chance="40" target="1"/>
+		<attack name="bubble" interval="3000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="43" >
+	<defenses armor="0" defense="45" >
 
 	</defenses>
 	<elements>

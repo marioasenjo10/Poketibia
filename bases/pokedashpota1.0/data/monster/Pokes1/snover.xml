@@ -38,6 +38,7 @@
 		<move name="ice punch" interval="7000" isTarget="1" range="1"/>
 		<move name="ice beam" interval="8000"/>
 		<move name="razor leaf" interval="5000" isTarget="1"/>
+		<move name="powder snow" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -49,6 +50,7 @@
 		<attack name="ice punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="ice beam" interval="8000" chance="40"/>
 		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
+		<attack name="powder snow" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="50" >

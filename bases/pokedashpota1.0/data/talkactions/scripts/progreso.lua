@@ -6,7 +6,9 @@
 --   /progreso tareas      -> lista de ids de tareas
 --   /progreso nivel 30    -> sube al nivel indicado (respeta el tope de la historia; no baja)
 --   /progreso orbe shiny charmeleon -> orbe de evolucion shiny con ese destino
+--   /progreso guarida     -> a la sala de espera de las guaridas (pruebas)
 --   /progreso liga        -> quita la espera de 20 horas para volver a intentar la Liga
+--   /progreso escena vs [misty] -> ver las escenas del gimnasio sin combatir (vs, win o revancha; brock si no se dice)
 -- Tambien lo pueden usar las cuentas de prueba de TEST_ACCOUNTS, aunque no sean GM.
 -- cuentas de prueba (servidor local) que pueden usar el comando sin ser GM
 local TEST_ACCOUNTS = {claudetest1 = true}
@@ -33,6 +35,17 @@ function onSay(player, words, param)
 		else
 			player:sendTextMessage(MESSAGE_INFO_DESCR, "No existe la tarea '" .. jumpId .. "'. Di /progreso tareas para ver la lista.")
 		end
+	elseif param == "guarida" then
+		-- sala de espera de las pruebas, junto al portal de Gengar (lib/core/guaridas.lua)
+		if player:isPzLocked() then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "En combate no. Espera a que se quite.")
+		else
+			if hasSummons(player) then
+				doRemoveSummon(player:getId())
+			end
+			player:teleportTo(Position(440, 177, 10))
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Sala de espera de la guarida: el portal de Gengar esta al norte. Para volver: /town pallet.")
+		end
 	elseif param:match("^nivel%s+(%d+)$") then
 		local level = math.min(tonumber(param:match("^nivel%s+(%d+)$")), 200)
 		local missing = getNeededExp(level) - player:getExperience()
@@ -41,6 +54,15 @@ function onSay(player, words, param)
 		end
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "Nivel actual: " .. player:getLevel() ..
 			(player:getLevel() < level and " (lo limita el tope de nivel de la historia)" or ""))
+	elseif param:match("^escena%s+%a+%s*%a*$") then
+		local which, leader = param:match("^escena%s+(%a+)%s*(%a*)$")
+		local teams = {brock = "Geodude,Onix", misty = "Shiny Staryu,Golduck,Quagsire,Starmie"}
+		leader = teams[leader] and leader or "brock"
+		local message = {vs = "vs|" .. leader .. "|8|" .. teams[leader] .. "|Squirtle,Oddish,Sunkern,Geodude",
+			win = "win|" .. leader .. "|1", revancha = "win|" .. leader .. "|0"}
+		if message[which] then
+			player:sendExtendedOpcode(OPCODE_GYM_FIGHT, message[which])
+		end
 	elseif param:match("^orbe%s+(.+)$") then
 		-- orbe de evolucion shiny con destino (lib/core/shinyevolution.lua): /progreso orbe shiny charmeleon
 		local wanted = param:match("^orbe%s+(.+)$")
@@ -56,12 +78,11 @@ function onSay(player, words, param)
 		else
 			local orb = player:addItem(entry.id, 1)
 			if orb then
-				setShinyOrbTarget(orb, entry.target)
 				player:sendTextMessage(MESSAGE_INFO_DESCR, "Orbe " .. SHINY_ORB_NAMES[entry.orb] .. " para " .. entry.target .. ".")
 			end
 		end
 	elseif param == "liga" then
-		player:setStorageValue(storageLeagueTime, 0)
+		player:setStorageValue(storageLeagueWinTime, 0)
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "Ya puedes volver a intentar la Liga.")
 	elseif param == "tareas" then
 		player:showTextDialog(2263, "Tareas de la historia (para /progreso ir <id>):\n\n" .. table.concat(progressionTaskIds(), "\n"))

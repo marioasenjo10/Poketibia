@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Floatzel" nameDescription="a floatzel" race="water" race2="none" experience="49" speed="230" manacost="0">
-	<health now="1445" max="1445" />
+	<health now="1501" max="1501" />
 	<look type="3027" head="113" body="57" legs="95" feet="113" corpse="38465" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="12" />
 		<flag moveMagicAttackBase="85" />
-		<flag moveMagicDefenseBase="50" />
+		<flag moveMagicDefenseBase="65" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -57,7 +57,7 @@
 		<attack name="passive water" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="55" >
+	<defenses armor="0" defense="65" >
 		<defense name="passive water" interval="40000" chance="100"/>
 
 	</defenses>

@@ -37,7 +37,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if healthPotions[item:getId()] then
-		player:sendCancelMessage("Players can recover health by eating or visiting a nurse.")
+		player:sendCancelMessage(T(player, "misc.eat_or_nurse"))
 		return true
 	end
 

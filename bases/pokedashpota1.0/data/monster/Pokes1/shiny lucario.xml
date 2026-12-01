@@ -42,6 +42,9 @@
 		<move name="brick break" interval="14000"/>
 		<move name="metal claw" interval="9000"/>
 		<move name="karate chop" interval="3000" isTarget="1" range="1"/>
+		<move name="submission" interval="7000" isTarget="1"/>
+		<move name="heavy slam" interval="7000" isTarget="1" range="1"/>
+		<move name="double kick" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +59,9 @@
 		<attack name="brick break" interval="14000" chance="40"/>
 		<attack name="metal claw" interval="9000" chance="40"/>
 		<attack name="karate chop" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="submission" interval="7000" chance="40" target="1"/>
+		<attack name="heavy slam" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="double kick" interval="3000" chance="40" target="1"/>
 		<attack name="passive fighting" interval="40000" chance="40"/>
 
 	</attacks>

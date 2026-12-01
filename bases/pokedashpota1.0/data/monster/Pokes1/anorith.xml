@@ -38,6 +38,7 @@
 		<move name="harden" interval="10000"/>
 		<move name="scratch" interval="3000" isTarget="1" range="1"/>
 		<move name="water gun" interval="8000"/>
+		<move name="rock throw" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -49,6 +50,7 @@
 		<attack name="harden" interval="10000" chance="40"/>
 		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="water gun" interval="8000" chance="40"/>
+		<attack name="rock throw" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="50" >

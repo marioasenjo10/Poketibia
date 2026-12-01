@@ -43,6 +43,7 @@
 		<move name="shadow punch" interval="7000" isTarget="1" range="1"/>
 		<move name="disable" interval="10000"/>
 		<move name="night shade" interval="20000"/>
+		<move name="hyper beam" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -59,6 +60,7 @@
 		<attack name="shadow punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="disable" interval="10000" chance="40"/>
 		<attack name="night shade" interval="20000" chance="40"/>
+		<attack name="hyper beam" interval="17000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="195" >

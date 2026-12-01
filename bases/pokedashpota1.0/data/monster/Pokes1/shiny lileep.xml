@@ -40,6 +40,10 @@
 		<move name="mega drain" interval="20000" isTarget="1"/>
 		<move name="stone edge" interval="5000" isTarget="1"/>
 		<move name="smack down" interval="7000" isTarget="1" range="1"/>
+		<move name="rock throw" interval="5000" isTarget="1"/>
+		<move name="ancient power" interval="20000"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
+		<move name="rollout" interval="14000"/>
 
 	</moves>
 	<evolutions>
@@ -53,6 +57,10 @@
 		<attack name="mega drain" interval="20000" chance="40" target="1"/>
 		<attack name="stone edge" interval="5000" chance="40" target="1"/>
 		<attack name="smack down" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="rock throw" interval="5000" chance="40" target="1"/>
+		<attack name="ancient power" interval="20000" chance="40"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
+		<attack name="rollout" interval="14000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="116" >

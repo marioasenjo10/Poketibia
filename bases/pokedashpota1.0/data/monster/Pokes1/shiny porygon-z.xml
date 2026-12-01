@@ -42,6 +42,9 @@
 		<move name="confusion" interval="14000"/>
 		<move name="hyper beam" interval="17000"/>
 		<move name="tri attack" interval="5000" isTarget="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
+		<move name="quick attack" interval="3000" isTarget="1"/>
+		<move name="scratch" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +59,9 @@
 		<attack name="confusion" interval="14000" chance="40"/>
 		<attack name="hyper beam" interval="17000" chance="40"/>
 		<attack name="tri attack" interval="5000" chance="40" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="quick attack" interval="3000" chance="40" target="1"/>
+		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="105" >

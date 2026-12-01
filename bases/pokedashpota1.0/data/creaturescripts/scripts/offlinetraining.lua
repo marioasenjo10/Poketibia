@@ -10,7 +10,7 @@ function onLogin(player)
 	player:setOfflineTrainingSkill(-1)
 
 	if offlineTime < 600 then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You must be logged out for more than 10 minutes to start offline training.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "misc.train_offline_min"))
 		return true
 	end
 
@@ -26,29 +26,7 @@ function onLogin(player)
 		return true
 	end
 
-	local text = "During your absence you trained for"
-	local hours = math.floor(trainingTime / 3600)
-	if hours > 1 then
-		text = string.format("%s %d hours", text, hours)
-	elseif hours == 1 then
-		text = string.format("%s 1 hour", text)
-	end
-
-	local minutes = math.floor((trainingTime % 3600) / 60)
-	if minutes ~= 0 then
-		if hours ~= 0 then
-			text = string.format("%s and", text)
-		end
-
-		if minutes > 1 then
-			text = string.format("%s %d minutes", text, minutes)
-		else
-			text = string.format("%s 1 minute", text)
-		end
-	end
-
-	text = string.format("%s.", text)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, text)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "misc.train_offline_done", math.floor(trainingTime / 3600), math.floor((trainingTime % 3600) / 60)))
 
 	local vocation = player:getVocation()
 	local promotion = vocation:getPromotion()

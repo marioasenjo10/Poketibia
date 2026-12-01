@@ -39,6 +39,8 @@
 		<move name="water gun" interval="8000"/>
 		<move name="crunch" interval="7000" isTarget="1" range="1"/>
 		<move name="confusion" interval="14000"/>
+		<move name="bubble" interval="3000" isTarget="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -51,6 +53,8 @@
 		<attack name="water gun" interval="8000" chance="40"/>
 		<attack name="crunch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="confusion" interval="14000" chance="40"/>
+		<attack name="bubble" interval="3000" chance="40" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="128" >

@@ -20,9 +20,9 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if fromPosition.x == CONTAINER_POSITION then
-		player:sendTextMessage(MESSAGE_STATUS_SMALL, "Put the construction kit on the floor first.")
+		player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "misc.kit_floor"))
 	elseif not Tile(fromPosition):getHouse() then
-		player:sendTextMessage(MESSAGE_STATUS_SMALL, "You may construct this only inside a house.")
+		player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "misc.kit_house"))
 	else
 		item:transform(kit)
 		fromPosition:sendMagicEffect(CONST_ME_POFF)

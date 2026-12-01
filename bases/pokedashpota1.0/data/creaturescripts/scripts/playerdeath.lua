@@ -7,7 +7,7 @@ function onDeath(player, corpse, killer, mostDamageKiller, unjustified, mostDama
 		nextUseStaminaTime[playerId] = nil
 	end
 
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are dead.")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "death.dead"))
 	if not deathListEnabled then
 		return
 	end

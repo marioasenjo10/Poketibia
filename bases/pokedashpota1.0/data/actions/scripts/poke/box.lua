@@ -23,7 +23,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				return true
 			end
 			doAddPokeball(player:getId(), pokeName, 0, getBallKey(balls.ultraball.emptyId), false, 0)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Congratulations! You have found a " .. pokeName .. ".")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "box.found", pokeName))
 			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 			break
 		end

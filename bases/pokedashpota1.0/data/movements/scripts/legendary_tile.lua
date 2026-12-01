@@ -4,7 +4,7 @@ function onStepIn(creature, item, position, fromPosition)
 	end
 
 	if not creature:hasKilledLegendaryPokemon() then
-		creature:sendTextMessage(MESSAGE_INFO_DESCR, "Voce precisa derrotar o pokemon lendario primeiro.")
+		creature:sendTextMessage(MESSAGE_INFO_DESCR, T(creature, "tile.legendary"))
 		creature:teleportTo(fromPosition, true)
 		return false
 	end

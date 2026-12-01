@@ -13,15 +13,15 @@ function useQuestLever(player, item, cfg)
 		local creature = tile and tile:getTopCreature()
 		if creature and creature:isPlayer() then
 			if creature:getLevel() < quest.level then
-				player:sendTextMessage(MESSAGE_INFO_DESCR, creature:getName() .. " necesita nivel " .. quest.level .. ".")
+				player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "lever.level", creature:getName(), quest.level))
 				return true
 			end
 			group[#group + 1] = {player = creature, index = index}
 		end
 	end
 	if #group < cfg.minPlayers then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, cfg.minPlayers == 1 and "Ponte en una de las baldosas antes de tirar de la palanca." or
-			("Hacen falta al menos " .. cfg.minPlayers .. " jugadores en las baldosas (como mucho " .. #cfg.from .. ")."))
+		player:sendTextMessage(MESSAGE_INFO_DESCR, cfg.minPlayers == 1 and T(player, "lever.stand") or
+			T(player, "lever.players", cfg.minPlayers, #cfg.from))
 		return true
 	end
 	for _, member in ipairs(group) do

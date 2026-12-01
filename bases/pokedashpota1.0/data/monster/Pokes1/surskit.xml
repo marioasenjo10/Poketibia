@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Surskit" nameDescription="a surskit" race="bug" race2="water" experience="27" speed="160" manacost="0">
-	<health now="850" max="850" />
+	<health now="966" max="966" />
 	<look type="1464" head="113" body="57" legs="95" feet="113" corpse="27855" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="25" />
 		<flag moveMagicAttackBase="50" />
-		<flag moveMagicDefenseBase="52" />
+		<flag moveMagicDefenseBase="55" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -37,6 +37,8 @@
 	<moves>
 		<move name="bubble" interval="3000" isTarget="1"/>
 		<move name="quick attack" interval="3000" isTarget="1"/>
+		<move name="bug bite" interval="5000" isTarget="1" range="1"/>
+		<move name="string shot" interval="10000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -44,12 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-30" max="-30" />
+		<attack name="melee" interval="2000" min="-50" max="-50" />
 		<attack name="bubble" interval="3000" chance="40" target="1"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
+		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="string shot" interval="10000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="32" >
+	<defenses armor="0" defense="45" >
 
 	</defenses>
 	<elements>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<monster name="Nidoqueen" nameDescription="a nidoqueen" race="ground" race2="poison" experience="52" speed="190" manacost="0">
+<monster name="Nidoqueen" nameDescription="a nidoqueen" race="ground" race2="poison" experience="52" speed="210" manacost="0">
 	<health now="1921" max="1921" />
 	<look type="934" head="113" body="57" legs="95" feet="113" corpse="26892" />
 	<targetchange interval="5000" chance="0" />
@@ -42,6 +42,7 @@
 		<move name="strength" interval="5000" isTarget="1" range="1"/>
 		<move name="mega kick" interval="7000" isTarget="1" range="1"/>
 		<move name="body slam" interval="7000" isTarget="1" range="1"/>
+		<move name="sand attack" interval="10000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="strength" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="mega kick" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="body slam" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="sand attack" interval="10000" chance="40"/>
 		<attack name="passive ground" interval="40000" chance="40"/>
 
 	</attacks>

@@ -41,6 +41,10 @@
 		<move name="struggle bug" interval="7000" isTarget="1" range="1"/>
 		<move name="fury cutter" interval="9000"/>
 		<move name="sky attack" interval="9000" isTarget="1"/>
+		<move name="string shot" interval="10000" isTarget="1"/>
+		<move name="silver wind" interval="11000"/>
+		<move name="peck" interval="3000" isTarget="1" range="1"/>
+		<move name="wing attack" interval="9000"/>
 
 	</moves>
 	<evolutions>
@@ -54,6 +58,10 @@
 		<attack name="struggle bug" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="fury cutter" interval="9000" chance="40"/>
 		<attack name="sky attack" interval="9000" chance="40" target="1"/>
+		<attack name="string shot" interval="10000" chance="40" target="1"/>
+		<attack name="silver wind" interval="11000" chance="40"/>
+		<attack name="peck" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="wing attack" interval="9000" chance="40"/>
 		<attack name="passive flying" interval="40000" chance="40"/>
 
 	</attacks>

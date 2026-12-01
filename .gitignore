@@ -27,3 +27,10 @@ bases/**/.DS_Store
 
 # copias locales de la base de datos
 backups/
+
+# copias con fecha de graficos y mapa, restos de herramientas y capturas de trabajo
+*.bak-*
+*.anterior
+__pycache__/
+tools/gimnasios/*.scene
+screenshots/

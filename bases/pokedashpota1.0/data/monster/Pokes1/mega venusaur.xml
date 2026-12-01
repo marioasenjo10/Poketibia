@@ -35,6 +35,16 @@
 
 	</script>
 	<moves>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
+		<move name="poison sting" interval="3000" isTarget="1"/>
+		<move name="solar beam" interval="17000"/>
+		<move name="acid" interval="3000" isTarget="1"/>
+		<move name="vine whip" interval="9000"/>
+		<move name="poison powder" interval="10000"/>
+		<move name="leaf storm" interval="20000"/>
+		<move name="sludge bomb" interval="14000" isTarget="1"/>
+		<move name="magical leaf" interval="14000"/>
+		<move name="smog" interval="14000"/>
 
 	</moves>
 	<evolutions>
@@ -42,6 +52,16 @@
 	</evolutions>
 	<attacks>
 		<attack name="melee" interval="2000" min="-164" max="-164" />
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
+		<attack name="poison sting" interval="3000" chance="40" target="1"/>
+		<attack name="solar beam" interval="17000" chance="40"/>
+		<attack name="acid" interval="3000" chance="40" target="1"/>
+		<attack name="vine whip" interval="9000" chance="40"/>
+		<attack name="poison powder" interval="10000" chance="40"/>
+		<attack name="leaf storm" interval="20000" chance="40"/>
+		<attack name="sludge bomb" interval="14000" chance="40" target="1"/>
+		<attack name="magical leaf" interval="14000" chance="40"/>
+		<attack name="smog" interval="14000" chance="40"/>
 		<attack name="passive grass" interval="40000" chance="40"/>
 
 	</attacks>

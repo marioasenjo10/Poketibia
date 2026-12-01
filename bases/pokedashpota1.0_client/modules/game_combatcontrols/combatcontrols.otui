@@ -7,19 +7,19 @@ StanceBox < UICheckBox
     opacity: 1
 
 FightOffensiveBox < StanceBox
-  tooltip: Ofensivo
+  !tooltip: tr('Offensive')
   image-source: /images/game/combatmodes/offensive
   $checked:
     image-source: /images/game/combatmodes/offensive_on
     opacity: 1
 FightBalancedBox < StanceBox
-  tooltip: Equilibrado
+  !tooltip: tr('Balanced')
   image-source: /images/game/combatmodes/balanced
   $checked:
     image-source: /images/game/combatmodes/balanced_on
     opacity: 1
 FightDefensiveBox < StanceBox
-  tooltip: Defensivo
+  !tooltip: tr('Defensive')
   image-source: /images/game/combatmodes/defensive
   $checked:
     image-source: /images/game/combatmodes/defensive_on
@@ -27,7 +27,7 @@ FightDefensiveBox < StanceBox
 
 MiniWindow
   id: combatControlsWindow
-  !text: 'Estado de combate'
+  !text: tr('Combat stance')
   icon: /images/topmenu/combat
   height: 132
   &save: true
@@ -67,7 +67,7 @@ MiniWindow
         text-auto-resize: true
         font: poppins-semibold-11px
         color: #98a2b3
-        !text: 'Sin Pok' .. string.char(233) .. 'mon fuera'
+        !text: tr('No Pokemon out')
         visible: false
         phantom: true
 

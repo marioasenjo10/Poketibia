@@ -43,6 +43,9 @@
 		<move name="strength" interval="5000" isTarget="1" range="1"/>
 		<move name="mega kick" interval="7000" isTarget="1" range="1"/>
 		<move name="body slam" interval="7000" isTarget="1" range="1"/>
+		<move name="sand attack" interval="10000"/>
+		<move name="earthquake" interval="20000"/>
+		<move name="dig" interval="14000"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +61,9 @@
 		<attack name="strength" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="mega kick" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="body slam" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="sand attack" interval="10000" chance="40"/>
+		<attack name="earthquake" interval="20000" chance="40"/>
+		<attack name="dig" interval="14000" chance="40"/>
 		<attack name="passive ground" interval="40000" chance="40"/>
 
 	</attacks>

@@ -40,6 +40,8 @@
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
 		<move name="knock off" interval="5000" isTarget="1" range="1"/>
 		<move name="confuse ray" interval="10000" isTarget="1"/>
+		<move name="dark pulse" interval="17000"/>
+		<move name="torment" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +54,8 @@
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="knock off" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
+		<attack name="dark pulse" interval="17000" chance="40"/>
+		<attack name="torment" interval="20000" chance="40"/>
 		<attack name="passive dark" interval="40000" chance="40"/>
 
 	</attacks>

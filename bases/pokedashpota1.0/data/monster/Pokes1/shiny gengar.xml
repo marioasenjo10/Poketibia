@@ -43,6 +43,9 @@
 		<move name="night shade" interval="20000"/>
 		<move name="shadow punch" interval="7000" isTarget="1" range="1"/>
 		<move name="dream eater" interval="20000" isTarget="1"/>
+		<move name="poison sting" interval="3000" isTarget="1"/>
+		<move name="acid" interval="3000" isTarget="1"/>
+		<move name="poison powder" interval="10000"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +61,9 @@
 		<attack name="night shade" interval="20000" chance="40"/>
 		<attack name="shadow punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="dream eater" interval="20000" chance="40" target="1"/>
+		<attack name="poison sting" interval="3000" chance="40" target="1"/>
+		<attack name="acid" interval="3000" chance="40" target="1"/>
+		<attack name="poison powder" interval="10000" chance="40"/>
 		<attack name="passive ghost" interval="40000" chance="40"/>
 
 	</attacks>

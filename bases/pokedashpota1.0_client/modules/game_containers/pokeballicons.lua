@@ -46,9 +46,9 @@ local function setIcon(itemWidget, entry)
     icon:getChildById('pokemon'):setImageColor('#ffffff55')
   end
   if entry.hologram then
-    itemWidget:setTooltip('Orbe de evoluci\243n: ' .. entry.name)
+    itemWidget:setTooltip(tr('Evolution orb: %s', entry.name))
   else
-    itemWidget:setTooltip(entry.name .. (entry.fainted and ' (debilitado)' or ''))
+    itemWidget:setTooltip(entry.name .. (entry.fainted and (' (' .. tr('fainted') .. ')') or ''))
   end
 end
 

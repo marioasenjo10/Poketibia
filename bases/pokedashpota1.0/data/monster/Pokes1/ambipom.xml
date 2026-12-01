@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Ambipom" nameDescription="an ambipom" race="normal" race2="none" experience="48" speed="230" manacost="0">
-	<health now="1275" max="1275" />
+	<health now="1376" max="1376" />
 	<look type="3032" head="113" body="57" legs="95" feet="113" corpse="38470" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="13" />
-		<flag moveMagicAttackBase="60" />
-		<flag moveMagicDefenseBase="66" />
+		<flag moveMagicAttackBase="70" />
+		<flag moveMagicDefenseBase="75" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -41,6 +41,7 @@
 		<move name="hyper beam" interval="17000"/>
 		<move name="swift" interval="5000" isTarget="1"/>
 		<move name="recover" interval="60000"/>
+		<move name="egg bomb" interval="14000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -54,9 +55,10 @@
 		<attack name="hyper beam" interval="17000" chance="40"/>
 		<attack name="swift" interval="5000" chance="40" target="1"/>
 		<attack name="recover" interval="60000" chance="40"/>
+		<attack name="egg bomb" interval="14000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="66" >
+	<defenses armor="0" defense="70" >
 
 	</defenses>
 	<elements>

@@ -8,11 +8,11 @@
 local OPCODE_TASKS = 90
 
 local KINDS = {
-  talk = {text = 'Hablar', color = '#1e88e5'},
-  reach = {text = 'Viajar', color = '#8e24aa'},
-  catch = {text = 'Capturar', color = '#e53935'},
-  defeat = {text = 'Derrotar', color = '#6d4c41'},
-  badge = {text = 'Gimnasio', color = '#f9a825'},
+  talk = {text = tr('Talk'), color = '#1e88e5'},
+  reach = {text = tr('Travel'), color = '#8e24aa'},
+  catch = {text = tr('Catch'), color = '#e53935'},
+  defeat = {text = tr('Defeat'), color = '#6d4c41'},
+  badge = {text = tr('Gym'), color = '#f9a825'},
 }
 
 window = nil
@@ -121,7 +121,7 @@ createTracker = function()
     end
     return true
   end
-  tracker:setTooltip('Clic: abrir las tareas')
+  tracker:setTooltip(tr('Click: open tasks'))
   tracker:hide()
 end
 
@@ -132,7 +132,7 @@ local function fitCard(card, task)
   if card:isDestroyed() then return end
   local text, reward = card:getChildById('text'), card:getChildById('reward')
   text:setText(task.text)
-  reward:setText(task.reward ~= '' and ('Recompensa: ' .. task.reward) or '')
+  reward:setText(task.reward ~= '' and tr('Reward: %s', task.reward) or '')
   local textHeight = math.max(18, text:getTextSize().height + 4)
   local rewardHeight = math.max(18, reward:getTextSize().height + 2)
   text:setHeight(textHeight)
@@ -164,12 +164,12 @@ local function render()
     setChip(card:getChildById('kind'), kind.text, done and '#3a3f47' or kind.color)
     card:getChildById('giver'):setText(task.giver)
     local status = card:getChildById('status')
-    status:setText(done and 'Completada' or (task.optional and 'Opcional' or 'En curso'))
+    status:setText(done and tr('Completed') or (task.optional and tr('Optional') or tr('In progress')))
     status:setColor(done and '#43a047' or (task.optional and '#8fa7ff' or '#f2c14e'))
     card:getChildById('title'):setText(task.title)
     card:getChildById('title'):setColor(done and '#8b95a5' or '#ffffff')
     card:getChildById('text'):setText(task.text)
-    card:getChildById('reward'):setText(task.reward ~= '' and ('Recompensa: ' .. task.reward) or '')
+    card:getChildById('reward'):setText(task.reward ~= '' and tr('Reward: %s', task.reward) or '')
     card:getChildById('progressLabel'):setText(task.progress .. '/' .. task.total)
     local mapButton = card:getChildById('mapButton')
     mapButton:setVisible(not done and #task.mapPoints > 0)
@@ -188,7 +188,7 @@ local function render()
 
   local capChip = child('capChip')
   if capInfo and capInfo.level > 0 then
-    setChip(capChip, 'Nivel max. ' .. capInfo.level, '#c62828')
+    setChip(capChip, tr('Max level %d', capInfo.level), '#c62828')
     capChip:setTooltip(capInfo.text)
     capChip:show()
   else
@@ -249,9 +249,51 @@ end
 -- El servidor (progressionSendTaskDone) manda: titulo|recompensa|tipo|quien|titulo|texto|aspecto|mapa
 -- de la mision hecha y la siguiente. Si llegan varias seguidas se ensenan en cola.
 local OPCODE_TASK_DONE = 92
-local doneWindow = nil
+local doneWindow = nil -- la que se esta ensenando: la normal o la de campeon
+local taskWindow, championWindow = nil, nil
 local doneQueue = {}
 local fadeEvent = nil
+
+-- la ventana de mision completada no se monta encima de otras (intro de Oak, aspecto, dialogos de NPC):
+-- espera a que se cierren y, si una se abre despues, se aparta
+local BLOCKING_WINDOWS = {'introOverlay', 'outfitWindow', 'modalDialog', 'gymScene'}
+local doneWatchEvent = nil
+local doneSuspended = false
+
+local function otherWindowOpen()
+  for _, id in ipairs(BLOCKING_WINDOWS) do
+    local widget = rootWidget:recursiveGetChildById(id)
+    if widget and widget:isVisible() then return true end
+  end
+  return false
+end
+
+local function watchDoneWindow()
+  doneWatchEvent = nil
+  if not g_game.isOnline() then return end
+  local visible = doneWindow and doneWindow:isVisible()
+  if otherWindowOpen() then
+    if visible then
+      doneWindow:hide()
+      doneSuspended = true
+    end
+  elseif doneSuspended then
+    doneSuspended = false
+    doneWindow:show()
+    doneWindow:raise()
+    doneWindow:focus()
+  elseif not visible and #doneQueue > 0 then
+    showNextDone()
+  end
+  if #doneQueue > 0 or doneSuspended or (doneWindow and doneWindow:isVisible()) then
+    doneWatchEvent = scheduleEvent(watchDoneWindow, 300)
+  end
+end
+
+local function stopDoneWatch()
+  if doneWatchEvent then removeEvent(doneWatchEvent) doneWatchEvent = nil end
+  doneSuspended = false
+end
 
 local function fadeIn(widget)
   if fadeEvent then removeEvent(fadeEvent) fadeEvent = nil end
@@ -276,11 +318,12 @@ local function activeTask()
 end
 
 local function createDoneWindow()
-  doneWindow = g_ui.createWidget('TaskDoneWindow', rootWidget)
+  local doneWindow = g_ui.createWidget('TaskDoneWindow', rootWidget)
   doneWindow:hide()
   doneWindow:getChildById('continueButton').onClick = function() showNextDone() end
   doneWindow:getChildById('mapButton').onClick = function()
     doneQueue = {}
+    stopDoneWatch()
     doneWindow:hide()
     local task = activeTask()
     if task then showTaskOnMap(task) end
@@ -292,12 +335,66 @@ local function createDoneWindow()
     end
     return false
   end
+  return doneWindow
+end
+
+-- Mision completada de la Liga: trofeo y cada premio en su tarjeta
+local function createChampionWindow()
+  local w = g_ui.createWidget('TaskChampionWindow', rootWidget)
+  w:hide()
+  w:getChildById('continueButton').onClick = function() showNextDone() end
+  w.onKeyPress = function(widget, keyCode)
+    if keyCode == KeyEscape or keyCode == KeyEnter then
+      showNextDone()
+      return true
+    end
+    return false
+  end
+  return w
+end
+
+local function fillCard(card, big, small, image)
+  card:getChildById('big'):setText(big)
+  card:getChildById('small'):setText(small)
+  local icon = card:getChildById('icon')
+  if image then
+    icon:setImageSource('/game_tasks/images/' .. image)
+    card:getChildById('word'):hide()
+  else
+    icon:hide()
+    card:getChildById('word'):setText('EXP')
+  end
+end
+
+-- champion: "gold;experiencia;runas;gold semanal"
+local function showChampion(d)
+  if not championWindow then championWindow = createChampionWindow() end
+  doneWindow = championWindow
+  local w = championWindow
+  local prize = split(d.champion, ';')
+  local runes = tonumber(prize[3]) or 0
+  w:getChildById('championHeader'):setText(tr('POKEMON LEAGUE CHAMPION!'))
+  w:getChildById('championSubtitle'):setText(tr('Mission complete: %s', d.title))
+  w:getChildById('championText'):setText(tr('You have beaten the Elite Four and the Champion.'))
+  w:getChildById('championFame'):setText(tr('Your name is now written in the Hall of Fame.'))
+  w:getChildById('prizeHeader'):setText(tr('CHAMPION PRIZE'))
+  local cards = w:getChildById('cards')
+  fillCard(cards:getChildById('trophyCard'), tr('Trophy'), tr('Indigo League'), 'champion_cup')
+  fillCard(cards:getChildById('goldCard'), prize[1] or '', 'gold', 'champion_gold')
+  fillCard(cards:getChildById('expCard'), prize[2] or '', tr('experience'), nil)
+  fillCard(cards:getChildById('runeCard'), tr('%s runes', runes), tr('%s fragments + %s blank', runes * 10, runes), 'champion_rune')
+  w:getChildById('weeklyText'):setText(tr('Every week you win again: %s gold, experience and %s runes.', prize[4] or '', runes))
+  w:getChildById('continueButton'):setText(#doneQueue > 0 and tr('Next') or tr('Continue'))
+  w:show()
+  w:raise()
+  w:focus()
+  fadeIn(w)
 end
 
 local DONE_HEIGHT = 360
 
 local function fitDoneWindow()
-  if not doneWindow or doneWindow:isDestroyed() then return end
+  if doneWindow ~= taskWindow or not doneWindow or doneWindow:isDestroyed() then return end
   local text = doneWindow:getChildById('nextText')
   if not text:isVisible() then return end
   local missing = text:getTextSize().height + 6 - text:getHeight()
@@ -312,11 +409,17 @@ function showNextDone()
     if doneWindow then doneWindow:hide() end
     return
   end
-  if not doneWindow then createDoneWindow() end
-  local w = doneWindow
-  w:getChildById('doneHeader'):setText('\161MISI\211N COMPLETADA!')
+  if doneWindow then doneWindow:hide() end
+  if d.champion ~= '' then
+    showChampion(d)
+    return
+  end
+  if not taskWindow then taskWindow = createDoneWindow() end
+  doneWindow = taskWindow
+  local w = taskWindow
+  w:getChildById('doneHeader'):setText(tr('MISSION COMPLETE!'))
   w:getChildById('doneTitle'):setText(d.title)
-  w:getChildById('doneReward'):setText(d.reward ~= '' and ('Recompensa: ' .. d.reward) or '')
+  w:getChildById('doneReward'):setText(d.reward ~= '' and tr('Reward: %s', d.reward) or '')
   local hasNext = d.nextTitle ~= ''
   w:getChildById('nextOptional'):hide()
   for _, id in ipairs({'separator', 'nextHeader', 'giver', 'nextKind', 'nextGiver', 'nextTitle', 'nextText'}) do
@@ -324,14 +427,14 @@ function showNextDone()
   end
   w:getChildById('mapButton'):setVisible(hasNext and d.hasMap)
   if hasNext then
-    w:getChildById('nextHeader'):setText('SIGUIENTE MISI\211N')
+    w:getChildById('nextHeader'):setText(tr('NEXT MISSION'))
     local kind = KINDS[d.kind] or KINDS.talk
     setChip(w:getChildById('nextKind'), kind.text, kind.color)
     w:getChildById('nextGiver'):setText(d.giver)
     w:getChildById('nextTitle'):setText(d.nextTitle)
     w:getChildById('nextText'):setText(d.nextText)
     local optionalLabel = w:getChildById('nextOptional')
-    optionalLabel:setText(d.optional ~= '' and ('Opcional - ' .. d.optional) or '')
+    optionalLabel:setText(d.optional ~= '' and tr('Optional - %s', d.optional) or '')
     optionalLabel:setVisible(d.optional ~= '')
     local giver = w:getChildById('giver')
     if d.look ~= '' then
@@ -342,7 +445,7 @@ function showNextDone()
       giver:hide()
     end
   end
-  w:getChildById('continueButton'):setText(#doneQueue > 0 and 'Siguiente' or 'Continuar')
+  w:getChildById('continueButton'):setText(#doneQueue > 0 and tr('Next') or tr('Continue'))
   w:setHeight(DONE_HEIGHT)
   w:show()
   w:raise()
@@ -354,9 +457,10 @@ end
 function onTaskDoneOpcode(protocol, opcode, buffer)
   local f = split(buffer or '', '|')
   table.insert(doneQueue, { title = f[1] or '', reward = f[2] or '', kind = f[3] or '', giver = f[4] or '',
-    nextTitle = f[5] or '', nextText = f[6] or '', look = f[7] or '', hasMap = f[8] == '1', optional = f[9] or '' })
-  if not doneWindow or not doneWindow:isVisible() then
-    showNextDone()
+    nextTitle = f[5] or '', nextText = f[6] or '', look = f[7] or '', hasMap = f[8] == '1', optional = f[9] or '', champion = f[10] or '' })
+  -- un momento de margen: el dialogo del NPC puede llegar justo despues
+  if not doneWatchEvent then
+    doneWatchEvent = scheduleEvent(watchDoneWindow, 500)
   end
 end
 
@@ -366,6 +470,7 @@ function onGameEnd()
   capInfo = nil
   if tracker then tracker:hide() end
   doneQueue = {}
+  stopDoneWatch()
   if doneWindow then doneWindow:hide() end
 end
 
@@ -373,7 +478,7 @@ function init()
   window = g_ui.displayUI('tasks')
   window:hide()
 
-  tasksButton = modules.client_topmenu.addRightGameToggleButton('tasksButton', 'Tareas',
+  tasksButton = modules.client_topmenu.addRightGameToggleButton('tasksButton', tr('Tasks'),
     '/images/topmenu/questlog', toggle)
   tasksButton:setOn(false)
 
@@ -394,7 +499,10 @@ function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE_TASKS)
   ProtocolGame.unregisterExtendedOpcode(OPCODE_TASK_DONE)
   if fadeEvent then removeEvent(fadeEvent) fadeEvent = nil end
-  if doneWindow then doneWindow:destroy() doneWindow = nil end
+  stopDoneWatch()
+  if taskWindow then taskWindow:destroy() taskWindow = nil end
+  if championWindow then championWindow:destroy() championWindow = nil end
+  doneWindow = nil
   disconnect(g_game, { onGameEnd = onGameEnd })
   if tracker then tracker:destroy() tracker = nil end
   window:destroy()

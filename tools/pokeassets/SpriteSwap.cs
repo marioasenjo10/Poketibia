@@ -107,6 +107,61 @@ public static class SpriteSwap
 		return log.ToString();
 	}
 
+	// Objetos de varias casillas (p. ej. el trofeo de la Liga, 2x2): el PNG mide ancho*32 x alto*32.
+	// Sin capas ni animacion. Cada casilla es un sprite; las vacias quedan sin dibujo (id 0).
+	//   [SpriteSwap]::RunBig(dat, spr, otb, idServidor, png, $true)  # $true = solo comprobar
+	public static string RunBig(string datPath, string sprPath, string otbPath, int serverId, string pngPath, bool dryRun)
+	{
+		var otb = Otb.Load(otbPath);
+		OtbItem found = null;
+		foreach (var it in otb.Items) if (it.ServerId == serverId) { found = it; break; }
+		if (found == null) throw new Exception("El objeto " + serverId + " no esta en items.otb");
+		var dat = Dat.Load(datPath);
+		var thing = dat.Items[found.ClientId];
+		if (thing.SpritePositions.Count != thing.Width * thing.Height)
+			throw new Exception("Solo objetos sin capas, variantes ni animacion");
+		var spr = Spr.Load(sprPath);
+		var data = (byte[])dat.Data.Clone();
+		var added = new List<byte[]>();
+		using (var src = new Bitmap(pngPath))
+		{
+			if (src.Width != thing.Width * 32 || src.Height != thing.Height * 32)
+				throw new Exception("El PNG debe medir " + thing.Width * 32 + "x" + thing.Height * 32);
+			// el cliente dibuja la casilla w=0,h=0 abajo a la derecha
+			for (int h = 0; h < thing.Height; h++)
+				for (int w = 0; w < thing.Width; w++)
+				{
+					var px = new byte[32 * 32 * 4];
+					bool any = false;
+					int ox = (thing.Width - 1 - w) * 32, oy = (thing.Height - 1 - h) * 32;
+					for (int y = 0; y < 32; y++)
+						for (int x = 0; x < 32; x++)
+						{
+							var c = src.GetPixel(ox + x, oy + y);
+							if (c.A < 12) continue;
+							int i = (y * 32 + x) * 4;
+							px[i] = c.R; px[i + 1] = c.G; px[i + 2] = c.B; px[i + 3] = c.A;
+							any = true;
+						}
+					uint id = 0;
+					if (any) { added.Add(Spr.Encode(px)); id = (uint)(spr.Count + added.Count); }
+					Array.Copy(BitConverter.GetBytes(id), 0, data, thing.SpritePositions[h * thing.Width + w], 4);
+				}
+		}
+		string info = string.Format("Objeto {0} (cliente {1}): {2}x{3}, {4} sprites nuevos", serverId, found.ClientId, thing.Width, thing.Height, added.Count);
+		if (dryRun) return info + " (prueba: no se ha modificado nada)";
+		string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+		File.Copy(datPath, datPath + ".bak-" + stamp);
+		File.Copy(sprPath, sprPath + ".bak-" + stamp);
+		spr.Save(sprPath + ".new", added);
+		File.WriteAllBytes(datPath + ".new", data);
+		Dat.Load(datPath + ".new");
+		Spr.Load(sprPath + ".new").Decode((uint)(spr.Count + added.Count));
+		File.Copy(datPath + ".new", datPath, true); File.Delete(datPath + ".new");
+		File.Copy(sprPath + ".new", sprPath, true); File.Delete(sprPath + ".new");
+		return info + ". Guardado; copias *.bak-" + stamp;
+	}
+
 	static byte[] LoadPixels(string path)
 	{
 		using (var src = new Bitmap(path))

@@ -42,6 +42,7 @@
 		<move name="extreme speed" interval="10000" isTarget="1"/>
 		<move name="brick break" interval="14000"/>
 		<move name="low kick" interval="5000" isTarget="1" range="1"/>
+		<move name="quick attack" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="extreme speed" interval="10000" chance="40" target="1"/>
 		<attack name="brick break" interval="14000" chance="40"/>
 		<attack name="low kick" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="126" >

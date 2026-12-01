@@ -42,6 +42,8 @@
 		<move name="shadow ball" interval="5000" isTarget="1"/>
 		<move name="sucker punch" interval="5000" isTarget="1"/>
 		<move name="night shade" interval="20000"/>
+		<move name="hyper beam" interval="17000"/>
+		<move name="egg bomb" interval="14000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +58,8 @@
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
 		<attack name="sucker punch" interval="5000" chance="40" target="1"/>
 		<attack name="night shade" interval="20000" chance="40"/>
+		<attack name="hyper beam" interval="17000" chance="40"/>
+		<attack name="egg bomb" interval="14000" chance="40" target="1"/>
 		<attack name="passive ghost" interval="40000" chance="40"/>
 
 	</attacks>

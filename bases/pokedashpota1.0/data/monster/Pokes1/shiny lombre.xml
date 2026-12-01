@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Lombre" nameDescription="a shiny lombre" race="water" race2="grass" experience="53" speed="160" manacost="0">
-	<health now="1921" max="1921" />
+	<health now="1968" max="1968" />
 	<look type="1762" head="113" body="57" legs="95" feet="113" corpse="28328" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,7 +25,7 @@
 		<flag surfable="1889" />
 		<flag canteleport="0" />
 		<flag catchchance="7" />
-		<flag moveMagicAttackBase="90" />
+		<flag moveMagicAttackBase="98" />
 		<flag moveMagicDefenseBase="105" />
 	</flags>
 	<script>
@@ -41,6 +41,7 @@
 		<move name="knock off" interval="5000" isTarget="1" range="1"/>
 		<move name="hydro pump" interval="14000"/>
 		<move name="mega drain" interval="20000" isTarget="1"/>
+		<move name="water gun" interval="8000"/>
 
 	</moves>
 	<evolutions>
@@ -49,16 +50,17 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-75" max="-75" />
+		<attack name="melee" interval="2000" min="-90" max="-90" />
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
 		<attack name="bubble" interval="3000" chance="40" target="1"/>
 		<attack name="fury attack" interval="3000" chance="40" target="1"/>
 		<attack name="knock off" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="hydro pump" interval="14000" chance="40"/>
 		<attack name="mega drain" interval="20000" chance="40" target="1"/>
+		<attack name="water gun" interval="8000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="75" >
+	<defenses armor="0" defense="90" >
 
 	</defenses>
 	<elements>

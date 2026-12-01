@@ -39,6 +39,7 @@
 		<move name="psyshock" interval="11000"/>
 		<move name="soft boiled" interval="14000"/>
 		<move name="future sight" interval="14000" isTarget="1"/>
+		<move name="zen headbutt" interval="7000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -50,6 +51,7 @@
 		<attack name="psyshock" interval="11000" chance="40"/>
 		<attack name="soft boiled" interval="14000" chance="40"/>
 		<attack name="future sight" interval="14000" chance="40" target="1"/>
+		<attack name="zen headbutt" interval="7000" chance="40" target="1"/>
 		<attack name="passive psychic" interval="40000" chance="40"/>
 
 	</attacks>

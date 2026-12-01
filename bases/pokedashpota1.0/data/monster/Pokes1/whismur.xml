@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="26" />
 		<flag moveMagicAttackBase="51" />
-		<flag moveMagicDefenseBase="23" />
+		<flag moveMagicDefenseBase="40" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -38,6 +38,7 @@
 		<move name="pound" interval="3000" isTarget="1" range="1"/>
 		<move name="stomp" interval="5000" isTarget="1" range="1"/>
 		<move name="rest" interval="60000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,13 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-51" max="-51" />
+		<attack name="melee" interval="2000" min="-55" max="-55" />
 		<attack name="pound" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="stomp" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="rest" interval="60000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="23" >
+	<defenses armor="0" defense="35" >
 
 	</defenses>
 	<elements>

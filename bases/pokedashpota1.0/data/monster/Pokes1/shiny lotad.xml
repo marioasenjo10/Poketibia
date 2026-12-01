@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Lotad" nameDescription="a shiny lotad" race="water" race2="grass" experience="35" speed="160" manacost="0">
-	<health now="1275" max="1275" />
+	<health now="1476" max="1476" />
 	<look type="1761" head="113" body="57" legs="95" feet="113" corpse="28327" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="60" />
-		<flag moveMagicDefenseBase="75" />
+		<flag moveMagicAttackBase="75" />
+		<flag moveMagicDefenseBase="82" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -39,6 +39,8 @@
 		<move name="bubble" interval="3000" isTarget="1"/>
 		<move name="fury attack" interval="3000" isTarget="1"/>
 		<move name="knock off" interval="5000" isTarget="1" range="1"/>
+		<move name="clamp" interval="5000" isTarget="1" range="1"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -46,14 +48,16 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-45" max="-45" />
+		<attack name="melee" interval="2000" min="-75" max="-75" />
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
 		<attack name="bubble" interval="3000" chance="40" target="1"/>
 		<attack name="fury attack" interval="3000" chance="40" target="1"/>
 		<attack name="knock off" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="clamp" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="45" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

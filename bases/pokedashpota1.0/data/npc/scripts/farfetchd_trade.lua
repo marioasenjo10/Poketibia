@@ -40,45 +40,48 @@ local function creatureSayCallback(cid, type, msg)
 	end
 
 	if player:getStorageValue(TRADE_STORAGE) == 1 then
-		selfSay("Gracias otra vez por el Spearow! Cuida bien de mi Farfetch'd: vuela de maravilla.", cid)
+		selfSay(T(player, "ramon.thanks"), cid)
 		npcHandler:releaseFocus(cid)
 		return true
 	end
 
-	if msgcontains(msg, 'cambias') or msgcontains(msg, 'cambio') or msgcontains(msg, 'trade') or msgcontains(msg, 'farfetch') then
-		selfSay("Mi Farfetch'd es un gran Pokemon y puede llevarte volando (dile 'order' sobre ti). Solo lo cambio una vez, por un Spearow. Trato hecho? {si} / {no}", cid)
+	if msgcontains(msg, 'cambias') or msgcontains(msg, 'cambio') or msgcontains(msg, 'trade') or msgcontains(msg, 'troca') or msgcontains(msg, 'farfetch') then
+		selfSay(T(player, "ramon.offer"), cid)
 		npcHandler.topic[cid] = 1
 	elseif npcHandler.topic[cid] == 1 and (msgcontains(msg, 'si') or msgcontains(msg, 'yes') or msgcontains(msg, 'sim')) then
 		npcHandler.topic[cid] = 0
 		local ball, usingOne = findSpearow(player)
 		if not ball then
 			if usingOne then
-				selfSay("Guarda primero a tu Spearow en su Pokeball y vuelve a decirme {cambias}.", cid)
+				selfSay(T(player, "ramon.put_away"), cid)
 			else
-				selfSay("No llevas ningun Spearow. Hay muchos por los caminos de Kanto: captura uno y vuelve.", cid)
+				selfSay(T(player, "ramon.no_spearow"), cid)
 			end
 			return true
 		end
 		if not ball:remove() then
-			selfSay("Vaya, algo ha fallado. Intentalo otra vez.", cid)
+			selfSay(T(player, "ramon.failed"), cid)
 			return true
 		end
 		player:setStorageValue(TRADE_STORAGE, 1)
 		doAddPokeball(player:getId(), GIVEN, 0, "pokeball", false, 0)
 		player:refreshPokemonBar({}, {})
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		selfSay("Trato hecho! Aqui tienes a mi Farfetch'd. Puede llevarte volando por todo Kanto. Cuidalo mucho!", cid)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Has cambiado tu Spearow por el Farfetch'd de Ramon. Puede volar!")
+		selfSay(T(player, "ramon.deal"), cid)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "ramon.traded"))
 		npcHandler:releaseFocus(cid)
 	elseif npcHandler.topic[cid] == 1 and (msgcontains(msg, 'no') or msgcontains(msg, 'nao')) then
 		npcHandler.topic[cid] = 0
-		selfSay("Que pena... Si cambias de idea, aqui estare.", cid)
+		selfSay(T(player, "ramon.sorry"), cid)
 	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') then
-		selfSay("Buen viento!", cid)
+		selfSay(T(player, "ramon.bye"), cid)
 		npcHandler:releaseFocus(cid)
 	end
 	return true
 end
 
+npcHandler:localize(MESSAGE_GREET, "ramon.greet")
+npcHandler:localize(MESSAGE_FAREWELL, "ramon.farewell")
+npcHandler:localize(MESSAGE_WALKAWAY, "ramon.bye")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

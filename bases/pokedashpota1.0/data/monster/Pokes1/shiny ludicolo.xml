@@ -43,6 +43,7 @@
 		<move name="mega drain" interval="20000" isTarget="1"/>
 		<move name="razor leaf" interval="5000" isTarget="1"/>
 		<move name="surf" interval="20000"/>
+		<move name="water gun" interval="8000"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +59,7 @@
 		<attack name="mega drain" interval="20000" chance="40" target="1"/>
 		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 		<attack name="surf" interval="20000" chance="40"/>
+		<attack name="water gun" interval="8000" chance="40"/>
 		<attack name="passive water" interval="40000" chance="40"/>
 
 	</attacks>

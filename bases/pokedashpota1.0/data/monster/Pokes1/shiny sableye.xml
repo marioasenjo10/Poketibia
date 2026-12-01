@@ -42,6 +42,8 @@
 		<move name="confuse ray" interval="10000" isTarget="1"/>
 		<move name="shadow ball" interval="5000" isTarget="1"/>
 		<move name="night shade" interval="20000"/>
+		<move name="dark pulse" interval="17000"/>
+		<move name="torment" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +58,8 @@
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
 		<attack name="night shade" interval="20000" chance="40"/>
+		<attack name="dark pulse" interval="17000" chance="40"/>
+		<attack name="torment" interval="20000" chance="40"/>
 		<attack name="passive dark" interval="40000" chance="40"/>
 
 	</attacks>

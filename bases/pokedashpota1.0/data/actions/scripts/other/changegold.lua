@@ -6,6 +6,6 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	item:remove()
 	player:addMoney(amount)
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "Se han ingresado $" .. amount .. " en tu banco.")
+	player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "misc.bank_deposit", amount))
 	return true
 end

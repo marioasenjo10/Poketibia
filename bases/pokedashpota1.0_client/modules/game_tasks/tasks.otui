@@ -16,7 +16,7 @@ TaskMapButton < UIButton
   image-color: #1e88e5
   font: poppins-semibold-11px
   color: #ffffff
-  text: Ver en el mapa
+  !text: tr('Show on map')
   text-align: center
   focusable: false
 
@@ -25,6 +25,159 @@ TaskMapButton < UIButton
 
   $pressed:
     image-color: #1565c0
+
+// mision completada de la Liga (campo 10 del opcode 92)
+ChampionLabel < Label
+  anchors.left: parent.left
+  anchors.right: parent.right
+  text-align: center
+  phantom: true
+
+ChampionCard < UIWidget
+  size: 121 108
+  background-color: #1b1e24
+  border-width: 1
+  border-color: #f2c14e
+  phantom: true
+
+  UIWidget
+    id: icon
+    size: 44 44
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    image-smooth: false
+    phantom: true
+
+  ChampionLabel
+    id: word
+    anchors.top: parent.top
+    margin-top: 18
+    height: 30
+    font: poppins-bold-26px
+    color: #8fd16a
+
+  ChampionLabel
+    id: big
+    anchors.top: parent.top
+    margin-top: 60
+    height: 22
+    font: poppins-bold-16px
+    color: #ffffff
+
+  ChampionLabel
+    id: small
+    anchors.top: parent.top
+    margin-top: 80
+    height: 26
+    margin-left: 3
+    margin-right: 3
+    text-wrap: true
+    font: poppins-semibold-11px
+    color: #8b95a5
+
+TaskChampionWindow < UIWidget
+  size: 560 504
+  anchors.centerIn: parent
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+  focusable: true
+
+  ChampionLabel
+    id: championHeader
+    anchors.top: parent.top
+    margin-top: 20
+    height: 32
+    font: poppins-bold-26px
+    color: #f2c14e
+
+  ChampionLabel
+    id: championSubtitle
+    anchors.top: championHeader.bottom
+    margin-top: 2
+    height: 18
+    font: poppins-12px
+    color: #8b95a5
+
+  UIWidget
+    id: championArt
+    size: 256 164
+    anchors.top: championSubtitle.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    image-source: /game_tasks/images/champion_trophy
+    image-smooth: false
+    phantom: true
+
+  ChampionLabel
+    id: championText
+    anchors.top: championArt.bottom
+    margin-top: 2
+    height: 22
+    font: poppins-bold-16px
+    color: #ffffff
+
+  ChampionLabel
+    id: championFame
+    anchors.top: championText.bottom
+    height: 18
+    font: poppins-12px
+    color: #c9d1dc
+
+  ChampionLabel
+    id: prizeHeader
+    anchors.top: championFame.bottom
+    margin-top: 14
+    height: 16
+    font: poppins-semibold-11px
+    color: #8b95a5
+
+  UIWidget
+    id: cards
+    size: 508 108
+    anchors.top: prizeHeader.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 6
+    phantom: true
+
+    ChampionCard
+      id: trophyCard
+      anchors.top: parent.top
+      anchors.left: parent.left
+
+    ChampionCard
+      id: goldCard
+      anchors.top: parent.top
+      anchors.left: trophyCard.right
+      margin-left: 8
+
+    ChampionCard
+      id: expCard
+      anchors.top: parent.top
+      anchors.left: goldCard.right
+      margin-left: 8
+
+    ChampionCard
+      id: runeCard
+      anchors.top: parent.top
+      anchors.left: expCard.right
+      margin-left: 8
+
+  ChampionLabel
+    id: weeklyText
+    anchors.top: cards.bottom
+    margin-top: 8
+    height: 18
+    font: poppins-12px
+    color: #8fa7ff
+
+  TaskDoneButton
+    id: continueButton
+    size: 150 30
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 14
+    !text: tr('Continue')
 
 // ventana de "mision completada" y la siguiente (opcode 92). Los textos se ponen desde tasks.lua
 TaskDoneButton < UIButton
@@ -186,7 +339,7 @@ TaskDoneWindow < UIWidget
     anchors.bottom: parent.bottom
     margin-right: 20
     margin-bottom: 16
-    text: Continuar
+    !text: tr('Continue')
 
   TaskMapButton
     id: mapButton
@@ -406,7 +559,7 @@ UIWindow
     margin-left: 8
     font: poppins-bold-16px
     color: #ffffff
-    text: Tareas
+    !text: tr('Tasks')
     text-auto-resize: true
     phantom: true
 
@@ -461,7 +614,7 @@ UIWindow
     anchors.centerIn: taskList
     font: poppins-12px
     color: #8b95a5
-    text: No tienes tareas por ahora.
+    !text: tr('You have no tasks for now.')
     text-auto-resize: true
     visible: false
 
@@ -474,4 +627,4 @@ UIWindow
     width: 300
     font: poppins-12px
     color: #c9d1dc
-    text: Mostrar la tarea activa sobre el mapa
+    !text: tr('Show the active task over the map')

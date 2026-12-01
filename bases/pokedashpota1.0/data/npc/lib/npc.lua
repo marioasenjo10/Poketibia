@@ -29,7 +29,7 @@ function npcHealPlayer(player)
 		end
 	end
 	player:refreshPokemonBar({}, {})
-	local window = ModalWindow(1001, "Pokemon Center", "You and your pokemon have been healed!")
+	local window = ModalWindow(1001, T(player, "center.title"), T(player, "center.healed"))
 	window:addButton(1, "Ok")
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(1)

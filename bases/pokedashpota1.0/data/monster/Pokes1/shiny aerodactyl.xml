@@ -44,6 +44,7 @@
 		<move name="ancient power" interval="20000"/>
 		<move name="dragon breath" interval="11000"/>
 		<move name="fly" interval="7000" isTarget="1"/>
+		<move name="slash" interval="5000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -61,6 +62,7 @@
 		<attack name="ancient power" interval="20000" chance="40"/>
 		<attack name="dragon breath" interval="11000" chance="40"/>
 		<attack name="fly" interval="7000" chance="40" target="1"/>
+		<attack name="slash" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="passive rock" interval="40000" chance="40"/>
 
 	</attacks>

@@ -32,12 +32,12 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if not target:isPokemon() then
-		player:sendCancelMessage("Sorry, not possible. You must use in a Pokemon.")
+		player:sendCancelMessage(T(player, "vitamin.pokemon"))
 		return true 
 	end
 
 	if player ~= target:getMaster() then
-		player:sendCancelMessage("Sorry, not possible. You must use in your Pokemon.")
+		player:sendCancelMessage(T(player, "vitamin.own"))
 		return true 
 	end
 
@@ -48,9 +48,9 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if statusToBeIncreased == "pokeLevel" then
-		player:sendCancelMessage("Pokemon do not have levels. Their power depends on your trainer level.")
+		player:sendCancelMessage(T(player, "vitamin.no_level"))
 	elseif statusToBeIncreased == "speed" then
-		player:sendCancelMessage("Los Pokemon no tienen velocidad como estadistica.")
+		player:sendCancelMessage(T(player, "vitamin.no_speed"))
 		return true
 	else
 		if target:increaseUsedVitaminsNumber() then
@@ -60,7 +60,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			target:increaseStatus(statusToBeIncreased)
 			item:remove(1)
 		else
-			player:sendCancelMessage("Sorry, not possible to feed this Pokemon anymore.")
+			player:sendCancelMessage(T(player, "vitamin.full"))
 		end
 	end
 

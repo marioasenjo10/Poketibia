@@ -40,6 +40,9 @@
 		<move name="confusion" interval="14000"/>
 		<move name="psychic" interval="20000"/>
 		<move name="psystrike" interval="7000" isTarget="1"/>
+		<move name="psyshock" interval="11000"/>
+		<move name="future sight" interval="14000" isTarget="1"/>
+		<move name="psybeam" interval="8000"/>
 
 	</moves>
 	<evolutions>
@@ -52,6 +55,9 @@
 		<attack name="confusion" interval="14000" chance="40"/>
 		<attack name="psychic" interval="20000" chance="40"/>
 		<attack name="psystrike" interval="7000" chance="40" target="1"/>
+		<attack name="psyshock" interval="11000" chance="40"/>
+		<attack name="future sight" interval="14000" chance="40" target="1"/>
+		<attack name="psybeam" interval="8000" chance="40"/>
 		<attack name="passive psychic" interval="40000" chance="40"/>
 
 	</attacks>

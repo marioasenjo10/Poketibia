@@ -269,7 +269,7 @@ function tryLogout(prompt)
 
   local msg, yesCallback
   if not g_game.isConnectionOk() then
-    msg = 'Your connection is failing, if you logout now your character will be still online, do you want to force logout?'
+    msg = tr('Your connection is failing, if you logout now your character will be still online, do you want to force logout?')
 
     yesCallback = function()
       g_game.forceLogout()
@@ -279,7 +279,7 @@ function tryLogout(prompt)
       end
     end
   else
-    msg = 'Are you sure you want to logout?'
+    msg = tr('Are you sure you want to logout?')
 
     yesCallback = function()
       g_game.safeLogout()
@@ -388,6 +388,10 @@ function onMouseGrabberRelease(self, mousePosition, mouseButton)
 end
 
 function onUseWith(clickedWidget, mousePosition)
+  -- pociones y revivir sobre una fila de la Pokebar
+  if modules.game_pokemonbar and modules.game_pokemonbar.useWithOnRow(mousePosition, selectedThing) then
+    return
+  end
   if clickedWidget:getClassName() == 'UIGameMap' then
     local tile = clickedWidget:getTile(mousePosition)
     if tile then
@@ -646,7 +650,6 @@ end
 -- (nadie lo ve). El servidor abre la tienda, cura (enfermera) o inicia la conversacion.
 -- Si esta lejos, primero camina hasta tenerlo a 3 casillas o menos.
 local NPC_TALK_RANGE = 3
-local npcTalkEvent = nil
 
 local function npcDistance(a, b)
   if a.z ~= b.z then return 999 end
@@ -672,38 +675,19 @@ local function walkNearNpc(player, npcPos)
 end
 
 function talkToNpc(npc)
-  if npcTalkEvent then
-    removeEvent(npcTalkEvent)
-    npcTalkEvent = nil
-  end
   local player = g_game.getLocalPlayer()
   if not player or not npc then return end
-  local npcId = npc:getId()
-  local tries = 0
-
-  local function tryTalk()
-    npcTalkEvent = nil
-    if not g_game.isOnline() then return end
-    local creature = g_map.getCreatureById(npcId)
-    if not creature then return end
-    local npcPos = creature:getPosition()
-    local dist = npcDistance(player:getPosition(), npcPos)
-    if dist <= NPC_TALK_RANGE then
-      player:stopAutoWalk()
-      g_game.talkPrivate(MessageModes.NpcTo, creature:getName(), '#npcclick ' .. npcId)
-      return
-    end
-    if dist == 999 then return end
-    tries = tries + 1
-    if tries == 1 and not walkNearNpc(player, npcPos) then
-      modules.game_textmessage.displayFailureMessage(tr('There is no way.'))
-      return
-    end
-    if tries > 75 then return end -- ~15 s
-    npcTalkEvent = scheduleEvent(tryTalk, 200)
+  local npcPos = npc:getPosition()
+  local dist = npcDistance(player:getPosition(), npcPos)
+  if dist == 999 then return end
+  -- se envia ya, dentro del clic: desde un temporizador el cliente lo bloquea. Si aun estas lejos, el
+  -- servidor espera a que llegues (npchandler.lua, onClick)
+  g_game.talkPrivate(MessageModes.NpcTo, npc:getName(), '#npcclick ' .. npc:getId())
+  if dist <= NPC_TALK_RANGE then
+    player:stopAutoWalk()
+  elseif not walkNearNpc(player, npcPos) then
+    modules.game_textmessage.displayFailureMessage(tr('There is no way.'))
   end
-
-  tryTalk()
 end
 
 -- Andar por el aire volando: en el piso 6 o mas arriba no hay suelo (el servidor solo pone una

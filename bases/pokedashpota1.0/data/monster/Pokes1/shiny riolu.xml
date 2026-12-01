@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Riolu" nameDescription="a shiny riolu" race="fighting" race2="none" experience="42" speed="180" manacost="0">
-	<health now="1020" max="1020" />
+	<health now="1114" max="1114" />
 	<look type="3326" head="113" body="57" legs="95" feet="113" corpse="38849" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="8" />
-		<flag moveMagicAttackBase="53" />
-		<flag moveMagicDefenseBase="60" />
+		<flag moveMagicAttackBase="61" />
+		<flag moveMagicDefenseBase="68" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -53,7 +53,7 @@
 		<attack name="gyro ball" interval="17000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="60" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

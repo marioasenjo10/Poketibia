@@ -12,15 +12,17 @@ local potions = {
 	[27646] = {name = "Ultimate Potion", level = 100, percent = 100}
 }
 
-local function getHealPerTick(potion, maxHealth)
+local function getHealPerTick(potion, maxHealth, player)
 	local total = potion.heal or maxHealth * potion.percent / 100
+	if hasProfession(player, "Druid") then
+		total = total * druidPotionBuff
+	end
 	return math.max(1, math.ceil(total / healingTicksTotal))
 end
 
 local healingTicks = 5
 healingTicksTotal = healingTicks
 local healingInterval = 2000
-local ballHealingToken = 0
 
 local function findHealingBall(container, token)
 	for slot = 0, container:getSize() - 1 do
@@ -40,20 +42,15 @@ local function findHealingBall(container, token)
 	return nil
 end
 
+-- en todo lo que lleva: cinturon, mochila y la que tenga en la mano
 local function getPlayerHealingBall(player, token)
-	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
-	if backpack then
-		local ball = findHealingBall(backpack, token)
-		if ball then
+	for _, ball in ipairs(player:getPokeballs()) do
+		if ball:getSpecialAttribute("potionHealingToken") == token then
 			return ball
 		end
 	end
-
-	local ball = player:getSlotItem(CONST_SLOT_AMMO)
-	if ball and ball:isPokeball() and ball:getSpecialAttribute("potionHealingToken") == token then
-		return ball
-	end
-	return nil
+	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
+	return backpack and findHealingBall(backpack, token) or nil
 end
 
 local function clearBallHealing(ball)
@@ -82,6 +79,17 @@ local function getBallMaxHealth(player, ball)
 	return math.floor(baseHealth * statusGainFormula(player:getLevel(), 0, boost, love) * getPokemonShinyStatMultiplier(name))
 end
 
+-- vida maxima sobre la que esta apuntada la vida de la ball: la que tenia al guardarlo (con runas, Knight...)
+local function getHealingMaxHealth(player, ball)
+	local stored = tonumber(ball:getSpecialAttribute("pokeMaxHealth")) or 0
+	if stored > 0 then
+		return stored
+	end
+	return getBallMaxHealth(player, ball)
+end
+
+-- La cura va SIEMPRE apuntada en la ball. En cada latido cura al Pokemon si esta fuera, o a la ball si esta
+-- guardado: asi sigue aunque se guarde o se saque a mitad (Mario, 1/12).
 local function applyBallHealingTick(playerId, token)
 	local player = Player(playerId)
 	if not player then
@@ -89,26 +97,43 @@ local function applyBallHealingTick(playerId, token)
 	end
 
 	local ball = getPlayerHealingBall(player, token)
-	if not ball or ball:getSpecialAttribute("potionHealingToken") ~= token then
+	if not ball then
 		return
 	end
 
 	local ticks = ball:getSpecialAttribute("potionHealingTicks") or 0
 	local amount = ball:getSpecialAttribute("potionHealingAmount") or 0
-	local health = ball:getSpecialAttribute("pokeHealth") or 0
-	local maxHealth = getBallMaxHealth(player, ball)
-	if ticks <= 0 or health <= 0 or maxHealth <= health then
+	if ticks <= 0 then
 		clearBallHealing(ball)
 		return
 	end
 
-	ball:setSpecialAttribute("pokeHealth", math.min(health + amount, maxHealth))
-	player:refreshPokemonBar({}, {})
+	if ball:getSpecialAttribute("isBeingUsed") == 1 then
+		local summon = player:getSummons()[1]
+		if not summon or summon:getHealth() <= 0 then
+			clearBallHealing(ball)
+			return
+		end
+		summon:addHealth(amount)
+		summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	else
+		local health = ball:getSpecialAttribute("pokeHealth") or 0
+		local maxHealth = getHealingMaxHealth(player, ball)
+		-- debilitado: la cura se pierde (hay que revivirlo)
+		if health <= 0 then
+			clearBallHealing(ball)
+			return
+		end
+		if health < maxHealth then
+			ball:setSpecialAttribute("pokeHealth", math.min(health + amount, maxHealth))
+			player:refreshPokemonBar({}, {})
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		end
+	end
+
 	ticks = ticks - 1
 	ball:setSpecialAttribute("potionHealingTicks", ticks)
-	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-
-	if ticks == 0 or ball:getSpecialAttribute("pokeHealth") >= maxHealth then
+	if ticks == 0 then
 		clearBallHealing(ball)
 		return
 	end
@@ -117,8 +142,31 @@ local function applyBallHealingTick(playerId, token)
 	addEvent(applyBallHealingTick, healingInterval, playerId, token)
 end
 
-local function isLeaguePotionAllowed(player)
-	return not player:isOnLeague() or player:canUsePotionOnLeague()
+local function isBallHealing(ball)
+	local ticks = ball:getSpecialAttribute("potionHealingTicks") or 0
+	local expires = ball:getSpecialAttribute("potionHealingExpires") or 0
+	return ticks > 0 and expires > os.time()
+end
+
+local function startBallHealing(player, ball, healPerTick)
+	clearBallHealing(ball)
+	_G.ballHealingCounter = (_G.ballHealingCounter or 0) + 1
+	local token = tostring(player:getGuid()) .. ":" .. tostring(os.time()) .. ":" .. tostring(_G.ballHealingCounter)
+	ball:setSpecialAttribute("potionHealingToken", token)
+	ball:setSpecialAttribute("potionHealingTicks", healingTicks)
+	ball:setSpecialAttribute("potionHealingAmount", healPerTick)
+	ball:setSpecialAttribute("potionHealingExpires", os.time() + math.ceil(healingTicks * healingInterval / 1000) + 2)
+	addEvent(applyBallHealingTick, healingInterval, player:getId(), token)
+end
+
+-- en la Liga hay 25 pociones por intento. canUsePotionOnLeague descuenta una: se llama solo cuando ya se ha
+-- comprobado todo y la pocion va a curar
+local function takeLeaguePotion(player)
+	if player:isOnLeague() and not player:canUsePotionOnLeague() then
+		player:sendCancelMessage(T(player, "potion.no_more"))
+		return false
+	end
+	return true
 end
 
 function onUse(player, item, fromPosition, target, toPosition, isHotkey)
@@ -128,101 +176,91 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if player:getLevel() < potion.level then
-		player:sendCancelMessage("You need trainer level " .. potion.level .. " to use the " .. potion.name .. ".")
+		player:sendCancelMessage(T(player, "potion.level", potion.level, potion.name))
 		return true
 	end
 
-	if not isLeaguePotionAllowed(player) then
-		player:sendCancelMessage("Sorry, you can not use potion anymore.")
-		return true
-	end
 	if player:isDuelingWithNpc() then
-		player:sendCancelMessage("Sorry, not possible while in duels.")
+		player:sendCancelMessage(T(player, "duel.not_possible"))
 		return true
 	end
 
 	if target:isCreature() then
 		if not target:isPokemon() then
-			player:sendCancelMessage("Pokémon potions can only be used on a Pokémon.")
+			player:sendCancelMessage(T(player, "potion.only_pokemon"))
 			return true
 		end
 
 		local master = target:getMaster()
 		if master ~= player then
-			player:sendCancelMessage("You can only heal your own Pokémon.")
+			player:sendCancelMessage(T(player, "potion.only_own"))
 			return true
 		end
 		if target:getHealth() <= 0 then
-			player:sendCancelMessage("Use a revive on a fainted Pokémon first.")
+			player:sendCancelMessage(T(player, "potion.revive_first"))
 			return true
 		end
 		if target:getHealth() >= target:getMaxHealth() then
-			player:sendCancelMessage("Your Pokémon is already at full health.")
+			player:sendCancelMessage(T(player, "potion.full"))
 			return true
 		end
-		if target:getCondition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
+		local ball = player:getUsingBall()
+		if not ball then
+			player:sendCancelMessage(T(player, "potion.ball_invalid"))
+			return true
+		end
+		if isBallHealing(ball) or target:getCondition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
 			or target:getCondition(CONDITION_REGENERATION, CONDITIONID_COMBAT) then
-			player:sendCancelMessage("Your Pokémon is already recovering from a potion.")
+			player:sendCancelMessage(T(player, "potion.recovering"))
 			return true
 		end
 
-		local healPerTick = getHealPerTick(potion, target:getMaxHealth())
-		local condition = Condition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
-		condition:setParameter(CONDITION_PARAM_TICKS, healingTicks * healingInterval)
-		condition:setParameter(CONDITION_PARAM_HEALTHGAIN, healPerTick)
-		condition:setParameter(CONDITION_PARAM_HEALTHTICKS, healingInterval)
-		if not target:addCondition(condition) then
+		if not takeLeaguePotion(player) then
 			return true
 		end
+
+		startBallHealing(player, ball, getHealPerTick(potion, target:getMaxHealth(), player))
 		target:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	elseif target:isItem() and target:isPokeball() then
 		if target:getTopParent() ~= player then
-			player:sendCancelMessage("The Poké Ball must be in your inventory.")
+			player:sendCancelMessage(T(player, "potion.ball_inventory"))
 			return true
 		end
 		if not target:getSpecialAttribute("pokeName") then
-			player:sendCancelMessage("This Poké Ball does not contain a Pokémon.")
+			player:sendCancelMessage(T(player, "potion.ball_empty"))
 			return true
 		end
 		if target:getSpecialAttribute("isBeingUsed") == 1 then
-			player:sendCancelMessage("Use the potion on your summoned Pokémon.")
+			player:sendCancelMessage(T(player, "potion.on_summon"))
 			return true
 		end
 
 		local health = target:getSpecialAttribute("pokeHealth") or 0
-		local maxHealth = getBallMaxHealth(player, target)
+		local maxHealth = getHealingMaxHealth(player, target)
 		if maxHealth <= 0 then
-			player:sendCancelMessage("This Poké Ball does not contain a valid Pokémon.")
+			player:sendCancelMessage(T(player, "potion.ball_invalid"))
 			return true
 		end
 		if health <= 0 then
-			player:sendCancelMessage("Use a revive on a fainted Pokémon first.")
+			player:sendCancelMessage(T(player, "potion.revive_first"))
 			return true
 		end
 		if maxHealth <= health then
-			player:sendCancelMessage("The Pokémon in this Poké Ball is already at full health.")
+			player:sendCancelMessage(T(player, "potion.ball_full"))
 			return true
 		end
 
-		local ticks = target:getSpecialAttribute("potionHealingTicks") or 0
-		local expires = target:getSpecialAttribute("potionHealingExpires") or 0
-		if ticks > 0 and expires > os.time() then
-			player:sendCancelMessage("The Pokémon in this Poké Ball is already recovering health.")
+		if isBallHealing(target) then
+			player:sendCancelMessage(T(player, "potion.ball_recovering"))
 			return true
 		end
-		clearBallHealing(target)
-		local healPerTick = getHealPerTick(potion, maxHealth)
-
-		ballHealingToken = ballHealingToken + 1
-		local token = tostring(player:getGuid()) .. ":" .. tostring(os.time()) .. ":" .. tostring(ballHealingToken)
-		target:setSpecialAttribute("potionHealingToken", token)
-		target:setSpecialAttribute("potionHealingTicks", healingTicks)
-		target:setSpecialAttribute("potionHealingAmount", healPerTick)
-		target:setSpecialAttribute("potionHealingExpires", os.time() + math.ceil(healingTicks * healingInterval / 1000) + 2)
-		addEvent(applyBallHealingTick, healingInterval, player:getId(), token)
+		if not takeLeaguePotion(player) then
+			return true
+		end
+		startBallHealing(player, target, getHealPerTick(potion, maxHealth, player))
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	else
-		player:sendCancelMessage("Use this potion on a summoned Pokémon or its Poké Ball.")
+		player:sendCancelMessage(T(player, "potion.target"))
 		return true
 	end
 

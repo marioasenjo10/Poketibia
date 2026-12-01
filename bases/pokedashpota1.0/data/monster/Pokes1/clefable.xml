@@ -39,6 +39,7 @@
 		<move name="sing" interval="20000"/>
 		<move name="double slap" interval="3000" isTarget="1" range="1"/>
 		<move name="body slam" interval="7000" isTarget="1" range="1"/>
+		<move name="hyper beam" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -50,6 +51,7 @@
 		<attack name="sing" interval="20000" chance="40"/>
 		<attack name="double slap" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="body slam" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="hyper beam" interval="17000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="73" >

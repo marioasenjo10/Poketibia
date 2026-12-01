@@ -3,7 +3,7 @@ function onSay(player, words, param)
 	local players = Game.getPlayers()
 	local playerCount = Game.getPlayerCount()
 
-	player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, playerCount .. " players online.")
+	player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, T(player, "cmd.online", playerCount))
 
 	local i = 0
 	local msg = ""

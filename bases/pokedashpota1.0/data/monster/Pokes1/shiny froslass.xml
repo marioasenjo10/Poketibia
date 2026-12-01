@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Froslass" nameDescription="a shiny froslass" race="ice" race2="ghost" experience="72" speed="330" manacost="0">
-	<health now="1785" max="1785" />
+	<health now="2058" max="2058" />
 	<look type="3356" head="113" body="57" legs="95" feet="113" corpse="38880" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="4" />
-		<flag moveMagicAttackBase="120" />
-		<flag moveMagicDefenseBase="105" />
+		<flag moveMagicAttackBase="135" />
+		<flag moveMagicDefenseBase="120" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -41,23 +41,27 @@
 		<move name="ice beam" interval="8000"/>
 		<move name="avalanche" interval="14000" isTarget="1"/>
 		<move name="blizzard" interval="20000"/>
+		<move name="powder snow" interval="5000" isTarget="1"/>
+		<move name="aurora beam" interval="17000"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-120" max="-120" />
+		<attack name="melee" interval="2000" min="-135" max="-135" />
 		<attack name="ice punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="pursuit" interval="5000" chance="40" target="1"/>
 		<attack name="torment" interval="20000" chance="40"/>
 		<attack name="ice beam" interval="8000" chance="40"/>
 		<attack name="avalanche" interval="14000" chance="40" target="1"/>
 		<attack name="blizzard" interval="20000" chance="40"/>
+		<attack name="powder snow" interval="5000" chance="40" target="1"/>
+		<attack name="aurora beam" interval="17000" chance="40"/>
 		<attack name="passive ghost" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="105" >
+	<defenses armor="0" defense="112" >
 		<defense name="passive ghost" interval="40000" chance="100"/>
 
 	</defenses>

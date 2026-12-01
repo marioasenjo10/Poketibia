@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Gastly" nameDescription="a gastly" race="ghost" race2="poison" experience="31" speed="160" manacost="0">
-	<health now="646" max="646" />
+	<health now="686" max="686" />
 	<look type="995" head="113" body="57" legs="95" feet="113" corpse="26953" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="23" />
 		<flag moveMagicAttackBase="100" />
-		<flag moveMagicDefenseBase="35" />
+		<flag moveMagicDefenseBase="40" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -47,14 +47,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-35" max="-35" />
+		<attack name="melee" interval="2000" min="-40" max="-40" />
 		<attack name="lick" interval="3000" chance="40" target="1"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="curse" interval="10000" chance="40" target="1"/>
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="30" >
+	<defenses armor="0" defense="35" >
 
 	</defenses>
 	<elements>

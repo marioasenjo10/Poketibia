@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="8" />
-		<flag moveMagicAttackBase="53" />
-		<flag moveMagicDefenseBase="53" />
+		<flag moveMagicAttackBase="68" />
+		<flag moveMagicDefenseBase="68" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -39,6 +39,7 @@
 		<move name="sing" interval="20000"/>
 		<move name="double slap" interval="3000" isTarget="1" range="1"/>
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
+		<move name="scratch" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -46,14 +47,15 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-68" max="-68" />
+		<attack name="melee" interval="2000" min="-83" max="-83" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="sing" interval="20000" chance="40"/>
 		<attack name="double slap" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="76" >
 
 	</defenses>
 	<elements>

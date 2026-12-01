@@ -40,6 +40,7 @@
 		<move name="fury attack" interval="3000" isTarget="1"/>
 		<move name="fly" interval="7000" isTarget="1"/>
 		<move name="sky attack" interval="7000" isTarget="1"/>
+		<move name="drill peck" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -53,6 +54,7 @@
 		<attack name="fury attack" interval="3000" chance="40" target="1"/>
 		<attack name="fly" interval="7000" chance="40" target="1"/>
 		<attack name="sky attack" interval="7000" chance="40" target="1"/>
+		<attack name="drill peck" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="90" >

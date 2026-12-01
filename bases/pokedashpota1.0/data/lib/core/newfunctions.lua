@@ -17,7 +17,8 @@ moveWords = {"m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11",
 legendaryIndex = {144, 145, 146, 150, 151, 243, 244, 245, 249, 250, 251, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386}
 arenaLastPlayerId = 0
 
-damageMultiplierMoves = {areawaves = 2.75, singletargetweak = 2.0, singletarget = 3.5, singletargetstrong = 4.0, areatarget = 3.0, frontlinear = 5.0, frontarea = 4.0, passive = 3.0, ultimate = 6.0}
+-- Regla de Mario (1/12): ningun ataque de area por debajo de 4.0
+damageMultiplierMoves = {areawaves = 4.0, singletargetweak = 2.0, singletarget = 3.5, singletargetstrong = 4.0, areatarget = 4.0, frontlinear = 5.0, frontarea = 4.0, passive = 3.0, ultimate = 6.0}
 summonLevelDamageBuff = 0.008 -- buff por nivel configurado de pokemon de NPC
 summonBoostDamageBuff = 0.008 -- buff due to summon's boost
 summonLoveDamageBuff = 0.0002 -- buff due to summon's love
@@ -105,17 +106,18 @@ wildPowerFactor = 1.0
 -- Ejemplo: wildPowerLevels = {graveler = 15}
 -- (subidos para usarlos, pero el salvaje se queda como estaba)
 -- scyther y magmar: evolucionan, asi que contaban como formas basicas (sin fuerza) y caian de un golpe
-wildPowerLevels = {scyther = 40, magmar = 40, onix = 20, steelix = 50, electabuzz = 40, dugtrio = 30, sandslash = 30, wigglytuff = 30, pidgeot = 50, ["farfetch'd"] = 80, hitmonlee = 80, hitmonchan = 80, hitmontop = 80, pinsir = 80, heracross = 80, kangaskhan = 80, tauros = 80}
+-- golbat: T5 que se hacia pesado; de salvaje, fuerza 25 en vez de 30 (Mario, 1/12)
+wildPowerLevels = {golbat = 25, scyther = 40, magmar = 40, onix = 40, steelix = 50, electabuzz = 40, dugtrio = 30, sandslash = 30, wigglytuff = 30, pidgeot = 50, ["farfetch'd"] = 80, hitmonlee = 80, hitmonchan = 80, hitmontop = 80, pinsir = 80, heracross = 80, kangaskhan = 80, tauros = 80,
+	-- T4 sin evolucionar: como salvajes, tan fuertes como el resto de su tier
+	wailmer = 40, lickitung = 40, misdreavus = 40,
+	-- con la fuerza habitual de su tier (T4 40, T3 50); onix, arriba, tambien
+	furret = 40, tangela = 40, cherrim = 40, ledian = 40, seaking = 40, bibarel = 50, lumineon = 50}
 wildBaseHealthFactor = 0.75 -- vida de las formas base salvajes (nivel 0)
 -- bebes que no cuentan como etapa (Pikachu sigue siendo base aunque exista Pichu)
 babyPokemon = {pichu = true, cleffa = true, igglybuff = true, togepi = true, tyrogue = true,
 	smoochum = true, elekid = true, magby = true, azurill = true, wynaut = true}
 vitaminStatusBuff = 1.2
-hunterDamageBuff = 1.1
-blockerHealthBuff = 1.25
-catcherCatchBuff = 1.1
-explorerExperienceBuff = 1.15
-healerHealBuff = 2.0
+-- las ventajas de las profesiones estan en lib/core/professions.lua
 
 storageDelay = 1000
 storageDelayBag = 1001
@@ -184,7 +186,8 @@ storageCatchQuestDifficulty = 91005
 
 storageLeague = 91006
 storageLeagueDone = 91007
-storageLeagueTime = 91008
+storageLeagueTime = 91008 -- ultimo intento (ya no limita nada)
+storageLeagueWinTime = 91870 -- ultima victoria: una por semana
 storageLeaguePotion = 91009
 storageLeagueRevive = 910010
 
@@ -212,13 +215,13 @@ pokemonBeltSlot = CONST_SLOT_ARMOR
 waterIds = {493, 4608, 4609, 4610, 4611, 4612, 4613, 4614, 4615, 4616, 4617, 4618, 4619, 4620, 4621, 4622, 4623, 4624, 4625, 7236, 10499, 15401, 15402, 4820, 4821, 4822, 4823, 4824, 4825, 4664, 4665, 4666}
 
 balls = {
-pokeball = {emptyId = 26662, usedOn = 26661, usedOff = 26672, effectFail = 734, effectSucceed = 735, missile = 55, effectRelease = 308, chanceMultiplier = 1.0},
-greatball = {emptyId = 26660, usedOn = 26663, usedOff = 26675, effectFail = 738, effectSucceed = 739, missile = 57, effectRelease = 309, chanceMultiplier = 1.2},
-superball = {emptyId = 26659, usedOn = 26669, usedOff = 26674, effectFail = 736, effectSucceed = 737, missile = 56, effectRelease = 879, chanceMultiplier = 1.3},
+pokeball = {emptyId = 26662, usedOn = 26661, usedOff = 26672, effectFail = 734, effectSucceed = 735, missile = 55, effectRelease = 308, chanceMultiplier = 0.85},
+greatball = {emptyId = 26660, usedOn = 26663, usedOff = 26675, effectFail = 738, effectSucceed = 739, missile = 57, effectRelease = 309, chanceMultiplier = 1.0},
+superball = {emptyId = 26659, usedOn = 26669, usedOff = 26674, effectFail = 736, effectSucceed = 737, missile = 56, effectRelease = 879, chanceMultiplier = 1.2},
 ultraball = {emptyId = 26688, usedOn = 26670, usedOff = 26681, effectFail = 740, effectSucceed = 741, missile = 58, effectRelease = 311, chanceMultiplier = 1.4},
-premierball = {emptyId = 26683, usedOn = 26666, usedOff = 26678, effectFail = 321, effectSucceed = 322, missile = 129, effectRelease = 310, chanceMultiplier = 1.5},
-safariball = {emptyId = 26685, usedOn = 26667, usedOff = 26679, effectFail = 323, effectSucceed = 324, missile = 128, effectRelease = 315, chanceMultiplier = 1.0},
-lamp = {emptyId = 2272, usedOn = 2325, usedOff = 23255, effectFail = 734, effectSucceed = 735, missile = 55, effectRelease = 308, chanceMultiplier = 1.0}
+premierball = {emptyId = 26683, usedOn = 26666, usedOff = 26678, effectFail = 321, effectSucceed = 322, missile = 129, effectRelease = 310, chanceMultiplier = 1.4},
+safariball = {emptyId = 26685, usedOn = 26667, usedOff = 26679, effectFail = 323, effectSucceed = 324, missile = 128, effectRelease = 315, chanceMultiplier = 0.85},
+lamp = {emptyId = 2272, usedOn = 2325, usedOff = 23255, effectFail = 734, effectSucceed = 735, missile = 55, effectRelease = 308, chanceMultiplier = 0.85}
 }
 
 quests = 
@@ -262,7 +265,6 @@ indigoLeague = {
 				uid = storageLeagueDone,
 				items = {
 					[1] = {item = "indigo league trophy", count = 1}, 
-					[2] = {item = "crystal coin", count = 50}, 
 				},
 				pokes = {
 				},
@@ -1637,8 +1639,8 @@ function Monster.getTotalHealth(self)
 	if self:isPokemon() then
 		local shinyMultiplier = getShinyStatMultiplier(self)
 		local total = math.floor(monsterType:getMaxHealth() * statusGainFormula(self:getMaster():getLevel(), self:getLevel(), self:getBoost(), self:getLove()) * shinyMultiplier)
-		if self:getMaster():getVocation():getName() == "Blocker" then
-			total = total + math.floor(total * (blockerHealthBuff - 1.0))
+		if self:getMaster():getVocation():getName() == "Knight" then
+			total = total + math.floor(total * (knightHealthBuff - 1.0))
 		end
 		local vitamins = self:getUsedVitaminsNumber("hp")
 		if vitamins > 0 then
@@ -1660,8 +1662,8 @@ end
 function Monster.getTotalHealthVocationContribution(self)
 	local monsterType = MonsterType(self:getName())
 	if self:isPokemon() then
-		if self:getMaster():getVocation():getName() == "Blocker" then
-			return math.floor(monsterType:getMaxHealth() * statusGainFormula(self:getMaster():getLevel(), self:getLevel(), self:getBoost(), self:getLove()) * (blockerHealthBuff - 1.0))
+		if self:getMaster():getVocation():getName() == "Knight" then
+			return math.floor(monsterType:getMaxHealth() * statusGainFormula(self:getMaster():getLevel(), self:getLevel(), self:getBoost(), self:getLove()) * (knightHealthBuff - 1.0))
 		end
 	end
 	return 0
@@ -2133,7 +2135,7 @@ function Player.checkMoveExhaustion(self, storage, delay)
 		if os.time() > moveCooldown then
 			item:setSpecialAttribute(move, os.time() + delay)
 		else
-			self:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "You must wait " .. math.floor(item:getSpecialAttribute(move) + 1 - os.time()) .. " seconds to use this move again")
+			self:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, T(self, "move.wait", math.floor(item:getSpecialAttribute(move) + 1 - os.time())))
 			self:getPosition():sendMagicEffect(CONST_ME_POFF)
 			return true		
 		end
@@ -2516,31 +2518,31 @@ function doSummonMove(player, i, quiet)
 
 	local summon = player:getSummon()
 	if not summon then
-		return fail("Sorry, not possible. You need a summon to conjure spells.", "sin pokemon")
+		return fail(T(player, "move.need_summon"), "sin pokemon")
 	end
 
 	local tile = Tile(player:getPosition())
 	if tile and tile:hasFlag(TILESTATE_PROTECTIONZONE) then
-		return fail("Sorry, not possible in protection zone.", "zona protegida")
+		return fail(T(player, "move.pz"), "zona protegida")
 	end
 
 	local summonName = summon:getName()
 	local move = MonsterType(summonName):getMoveList()[i]
 	if not move then
-		return fail("Sorry, not possible.", "no existe")
+		return fail(T(player, "no.generic"), "no existe")
 	end
 
 	local target = summon:getTarget()
 	local needsTarget = moveNeedsTarget(move)
 	local range = tonumber(move.range) or 0
 	if needsTarget and not target then
-		return fail("Sorry, not possible. You need a target.", "sin objetivo")
+		return fail(T(player, "move.target"), "sin objetivo")
 	end
 	if target and needsTarget and range > 0 and getDistanceBetween(summon:getPosition(), target:getPosition()) > range then
-		return fail("Sorry, not possible. You are too far.", "lejos")
+		return fail(T(player, "move.far"), "lejos")
 	end
 	if getCreatureCondition(summon, CONDITION_SLEEP) then
-		return fail("Sorry, not possible. Your pokemon is sleeping.", "dormido")
+		return fail(T(player, "move.asleep"), "dormido")
 	end
 	if quiet then
 		local ball = player:getUsingBall()
@@ -2560,6 +2562,8 @@ end
 -- y el servidor lanza los ataques uno a uno. Al acabar avisa al cliente por opcode 61:
 -- "lanzados|slot:motivo,slot:motivo"
 local SMART_COMBO_GAP = 500
+local COMBO_REASONS = {["sin pokemon"] = "combo.no_pokemon", ["zona protegida"] = "combo.pz", ["no existe"] = "combo.missing",
+	["sin objetivo"] = "combo.no_target", ["lejos"] = "combo.far", ["dormido"] = "combo.asleep", ["recarga"] = "combo.cooldown"}
 local OPCODE_COMBO_DONE = 61
 local smartComboEvents = {}
 
@@ -2578,7 +2582,7 @@ local function smartComboStep(cid, slots, index, cast, skipped)
 				return
 			end
 		else
-			table.insert(skipped, slot .. ":" .. (reason or "?"))
+			table.insert(skipped, slot .. ":" .. (COMBO_REASONS[reason] and T(player, COMBO_REASONS[reason]) or "?"))
 			if reason == "sin pokemon" or reason == "zona protegida" then break end
 		end
 	end
@@ -2729,26 +2733,26 @@ function doReleaseSummon(cid, pos, effect, message, missile)
 	local monsterType = MonsterType(name)
 	if not monsterType:isConvinceable() then
 		print("WARNING: Monster " .. name .. " is not convinceable.")
-		player:sendCancelMessage("Sorry, not possible. This problem was reported.")
+		player:sendCancelMessage(T(player, "no.reported"))
 		ball:setSpecialAttribute("isBeingUsed", 0)
 		return false 
 	end
 	if not monsterType:isIllusionable() then
 		print("WARNING: Monster " .. name .. " is not illusionable.")
-		player:sendCancelMessage("Sorry, not possible. This problem was reported.")
+		player:sendCancelMessage(T(player, "no.reported"))
 		ball:setSpecialAttribute("isBeingUsed", 0)
 		return false 
 	end
 	if not monsterType:isSummonable() then
 		print("WARNING: Monster " .. name .. " is not illusionable.")
-		player:sendCancelMessage("Sorry, not possible. This problem was reported.")
+		player:sendCancelMessage(T(player, "no.reported"))
 		ball:setSpecialAttribute("isBeingUsed", 0)
 		return false 
 	end
 
 	local health = ball:getSpecialAttribute("pokeHealth") or 0
 	if health <= 0 then
-		player:sendCancelMessage("Sorry, not possible. Your summon is dead.")
+		player:sendCancelMessage(T(player, "move.dead"))
 		ball:setSpecialAttribute("isBeingUsed", 0)
 		return true
 	end	
@@ -2781,6 +2785,12 @@ function doReleaseSummon(cid, pos, effect, message, missile)
 			maxHealth = math.floor(maxHealth * (1 + getSummonRuneBonus(monster, "hp")))
 		end
 		monster:setMaxHealth(maxHealth)
+		-- la vida guardada es relativa al maximo que tenia al guardarse. Si desde entonces el maximo ha cambiado
+		-- (nivel del entrenador, runas...) se mantiene el mismo %, que es lo que ensenan la Pokebar y el PC
+		local storedMax = tonumber(ball:getSpecialAttribute("pokeMaxHealth")) or 0
+		if storedMax > 0 then
+			health = math.max(1, math.floor(maxHealth * math.min(1, health / storedMax)))
+		end
 		monster:setHealth(math.min(health, maxHealth))
 		monster:changeSpeed(-monster:getSpeed() + monster:getTotalSpeed())
 		player:registerEvent("RemoveSummon")
@@ -2943,7 +2953,7 @@ function doEvolveSummon(cid, evolutionName, ancient)
 
 		addEvent(doRemoveSummon, 4000, master:getId(), false, nil, false)
 		addEvent(doReleaseSummon, 4001, master:getId(), summonPos, false, false)
-		-- al volver a salir, su vida maxima incluye runas, vitaminas y Blocker (la de arriba no):
+		-- al volver a salir, su vida maxima incluye runas, vitaminas y Knight (la de arriba no):
 		-- sale con la vida llena
 		addEvent(function(masterId)
 			local player = Player(masterId)
@@ -3006,7 +3016,7 @@ function doAddPokeball(cid, name, boost, ballKey, dp, msg)
 		local monsterType = MonsterType(name)
 		if not monsterType then 
 			print("WARNING: Monster " .. name .. " impossible to catch.") 
-			player:sendCancelMessage("Sorry, not possible. This problem was reported.")
+			player:sendCancelMessage(T(player, "no.reported"))
 			return false 
 		end
 		local addBall
@@ -3032,12 +3042,12 @@ function doAddPokeball(cid, name, boost, ballKey, dp, msg)
 			if dp == false then -- try send to CP because BP is full
 				local depot = player:getInbox()
 				addBall = depot:addItem(balls[ballKey].usedOn, 1, INDEX_WHEREEVER, FLAG_NOLIMIT)
-				addEvent(doPlayerSendTextMessage, msg, cid, MESSAGE_EVENT_ADVANCE, "Since you are at maximum capacity, your ball was sent to CP.")
+				addEvent(doPlayerSendTextMessage, msg, cid, MESSAGE_EVENT_ADVANCE, T(Player(cid), "catch.full_to_pc"))
 --				print("WARNING! Player " .. player:getName() .. " sending pokemon " .. name .. " to CP after first try.")
 				dp = true
 			else
 				addBall = player:addItem(balls[ballKey].usedOn, 1)
-				addEvent(doPlayerSendTextMessage, msg, cid, MESSAGE_STATUS_WARNING, "Pokemon lost. Your CP is full!")
+				addEvent(doPlayerSendTextMessage, msg, cid, MESSAGE_STATUS_WARNING, T(Player(cid), "catch.pc_full"))
 				print("WARNING! Player " .. player:getName() .. " lost pokemon " .. name .. " because CP is full.")
 			end
 		end
@@ -3324,7 +3334,7 @@ function Player:flyUp()
 		end 
 		return false
 	else
-		self:sendCancelMessage("You are not flying.")
+		self:sendCancelMessage(T(self, "fly.not_flying"))
 		return false
 	end
 end
@@ -3346,7 +3356,7 @@ function Player:flyDown()
 		end 
 		return false
 	else
-		self:sendCancelMessage("You are not flying.")
+		self:sendCancelMessage(T(self, "fly.not_flying"))
 		return false
 	end
 end
@@ -3425,7 +3435,7 @@ function Player:canUsePotionOnLeague()
 	if self:getStorageValue(storageLeaguePotion) < 0 then self:setStorageValue(storageLeaguePotion, 0) end
 	if self:getStorageValue(storageLeaguePotion) < 25 then
 		self:setStorageValue(storageLeaguePotion, self:getStorageValue(storageLeaguePotion) + 1)
-		self:sendTextMessage(MESSAGE_INFO_DESCR, "Usando potion " .. self:getStorageValue(storageLeaguePotion) .. " de 25.")
+		self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "league.potion_used", self:getStorageValue(storageLeaguePotion)))
 		return true
 	end
 	return false
@@ -3435,7 +3445,7 @@ function Player:canUseReviveOnLeague()
 	if self:getStorageValue(storageLeagueRevive) < 0 then self:setStorageValue(storageLeagueRevive, 0) end
 	if self:getStorageValue(storageLeagueRevive) < 5 then
 		self:setStorageValue(storageLeagueRevive, self:getStorageValue(storageLeagueRevive) + 1)
-		self:sendTextMessage(MESSAGE_INFO_DESCR, "Usando revive " .. self:getStorageValue(storageLeagueRevive) .. " de 5.")
+		self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "league.revive_used", self:getStorageValue(storageLeagueRevive)))
 		return true
 	end
 	return false
@@ -3470,8 +3480,12 @@ function Player:giveQuestPrize(uid, ignore)
 	for key, value in pairs(quests) do
 		for j = 1, #value.prizes do
 			if uid == value.prizes[j].uid then
+				if disabledQuests[key] then
+					self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.empty"))
+					return true
+				end
 				if self:getLevel() < value.level then
-					self:sendTextMessage(MESSAGE_INFO_DESCR, "Necesitas nivel " .. value.level .. " para abrirlo.")
+					self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.need_level", value.level))
 					return true
 				end
 				local weekly = isWeeklyQuest and isWeeklyQuest(key, value) and not ignore
@@ -3487,11 +3501,11 @@ function Player:giveQuestPrize(uid, ignore)
 				if weekly and not firstTime then
 					local wait = weeklyQuestWait(self, value)
 					if wait > 0 then
-						self:sendTextMessage(MESSAGE_INFO_DESCR, "Esta vacio. Vuelve dentro de " .. formatWait(wait) .. ".")
+						self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.empty_wait", formatWait(wait, self)))
 						return true
 					end
 				elseif not firstTime then
-					self:sendTextMessage(MESSAGE_INFO_DESCR, "Esta vacio.")
+					self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.empty"))
 					return true
 				end
 
@@ -3507,9 +3521,9 @@ function Player:giveQuestPrize(uid, ignore)
 							dp = 0
 						end
 						doAddPokeball(self:getId(), prize.pokes[i].name, prize.pokes[i].boost, getBallKey(balls.ultraball.usedOn), dp, 0)
-						local msg = "Has encontrado: " .. prize.pokes[i].name .. " +" .. prize.pokes[i].boost .. "."
+						local msg = T(self, "quest.found_pokemon", prize.pokes[i].name, prize.pokes[i].boost)
 						if dp == 1 then
-							msg = msg .. " Se ha enviado al PC porque no te cabe en la mochila."
+							msg = msg .. T(self, "quest.sent_pc")
 						end
 						self:sendTextMessage(MESSAGE_INFO_DESCR, msg)
 					end
@@ -3518,21 +3532,21 @@ function Player:giveQuestPrize(uid, ignore)
 				local items = weekly and weeklyFilterItems(prize.items, firstTime) or prize.items
 				for i = 1, #items do
 					self:addItem(items[i].item, items[i].count)
-					self:sendTextMessage(MESSAGE_INFO_DESCR, "Has encontrado: " .. items[i].count .. " " .. ItemType(items[i].item):getName() .. ".")
+					self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.found_items", items[i].count, ItemType(items[i].item):getName()))
 				end
 
 				for i = 1, #prize.badges do
 					local item = self:getItemById(prize.badges[i].remove, true)
 					if item then
 						item:transform(prize.badges[i].add)
-						self:sendTextMessage(MESSAGE_INFO_DESCR, "Has conseguido: " .. ItemType(prize.badges[i].add):getName() .. ".")
+						self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.got", ItemType(prize.badges[i].add):getName()))
 					else
 						print("WARNING! Player " .. self:getName() .. " with problems while adding " .. ItemType(prize.badges[i].add):getName() .. ".")
 					end
 				end
 
 				if weekly then
-					giveWeeklyReward(self, value.level, "Quest de nivel " .. value.level)
+					giveWeeklyReward(self, value.level, T(self, "weekly.quest_title", value.level))
 				end
 				-- semanal: se guarda la fecha; normal: 1. En los dos casos cuenta como hecha (> 0)
 				local mark = weekly and os.time() or 1
@@ -3544,7 +3558,7 @@ function Player:giveQuestPrize(uid, ignore)
 		end
 	end
 
-	self:sendTextMessage(MESSAGE_INFO_DESCR, "Esta vacio.")
+	self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.empty"))
 	return false
 end
 
@@ -3672,32 +3686,32 @@ function Player:isSummonBlocked()
 --	end
 
 	if self:getSlotItem(CONST_SLOT_LEFT) == nil then
-		self:sendCancelMessage("Sorry, not possible. You need a wand to control your summon.")
+		self:sendCancelMessage(T(self, "summon.need_wand"))
                 return true
 	end
 
 	if self:getStorageValue(storageRide) == 1 then
-		self:sendCancelMessage("Sorry, not possible while on ride.")
+		self:sendCancelMessage(T(self, "no.while_ride"))
 		return true
 	end
 
 	if self:getStorageValue(storageFly) == 1 then
-		self:sendCancelMessage("Sorry, not possible while on fly.")
+		self:sendCancelMessage(T(self, "no.while_fly"))
 		return true
 	end
 
 	if self:getStorageValue(storageSurf) > 0 then
-		self:sendCancelMessage("Sorry, not possible while on surf.")
+		self:sendCancelMessage(T(self, "no.while_surf"))
 		return true
 	end
 
 	if self:getStorageValue(storageEvent) > 0 then
-		self:sendCancelMessage("Sorry, not possible while on event.")
+		self:sendCancelMessage(T(self, "no.while_event"))
 		return true
 	end
 
 	if self:getStorageValue(storageEvolving) == 1 then
-		self:sendCancelMessage("Sorry, not possible while evolving.")
+		self:sendCancelMessage(T(self, "no.while_evolving"))
 		return true
 	end
 
@@ -3714,7 +3728,7 @@ function Player:canReleaseSummon(pokeName, ownerName)
 	local minimumLevel = getPokemonRequiredLevel(pokeName)
 
 	if playerLevel < minimumLevel then
-		self:sendCancelMessage("Sorry, not possible. You need level " .. minimumLevel .. " to use this pokemon.")
+		self:sendCancelMessage(T(self, "summon.need_level", minimumLevel))
 		return false
 	end
 
@@ -3725,7 +3739,7 @@ function Player:canReleaseSummon(pokeName, ownerName)
 	end
 
 	if ownerName and ownerName ~= self:getName() then
-		self:sendCancelMessage("Sorry, it belongs to " .. ownerName .. ".")
+		self:sendCancelMessage(T(self, "summon.belongs", ownerName))
 		return false
 	end
 
@@ -3764,7 +3778,8 @@ end
 
 function Player:getCatchRemain(table)
 	local catchRemain = 0
-	local msg = "Pokemons que faltam catalogar: \n"
+	local header = T(self, "catch.remaining_list") .. "\n"
+	local msg = header
 	for i = 1, #table do
 		if self:getStorageValue(baseStorageCatches + table[i]) <= 0 then
 			catchRemain = catchRemain + 1
@@ -3772,7 +3787,7 @@ function Player:getCatchRemain(table)
 			msg = msg .. "[" .. table[i] .. "] " .. monstersTable[tonumber(table[i])] .. "\n"
 		end
 	end
-	if msg ~= "Pokemons que faltam catalogar: \n" then
+	if msg ~= header then
 		self:showTextDialog(2263, msg)
 	end
 	return catchRemain

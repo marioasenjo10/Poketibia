@@ -13,7 +13,7 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
 function onThink()                          npcHandler:onThink()                        end
 
-local voices = { {text = 'Estou sempre em busca do melhor catcher.'} }
+local voices = { {key = "julie.voice_line"} }
 npcHandler:addModule(VoiceModule:new(voices))
 
 local function creatureSayCallback(cid, type, msg)
@@ -30,30 +30,29 @@ local function creatureSayCallback(cid, type, msg)
 		local questStorage = player:getStorageValue(storageCatchQuest)
 		if questStorage < 1 then
 			if player:getStorageValue(baseStorageCatches + 19) < 2 then
-				npcHandler:say("Sua primeira missao e capturar {2 rattatas}. Depois disso retorne aqui que te darei um premio.", cid)
+				npcHandler:say(T(player, "julie.first_quest"), cid)
 				npcHandler:releaseFocus(cid)
 			else
-				npcHandler:say("Bom trabalho! Pegue isso como uma recompensa. Tenho outra {quest} para voce.", cid)
+				npcHandler:say(T(player, "julie.reward_more"), cid)
 				player:addItem(2152, math.random(1, 10))
-				player:addItem(26659, 80)
+				player:addItem(26662, 80)
 				player:setStorageValue(storageCatchQuest, 1)
 			end
 		elseif questStorage == 1 then
 			if player:getStorageValue(baseStorageCatches + 69) < 2 then
-				npcHandler:say("Sua proxima missao e capturar {2 bellsprouts}. Depois disso retorne aqui que te darei um premio.", cid)
+				npcHandler:say(T(player, "julie.second_quest"), cid)
 				npcHandler:releaseFocus(cid)
 			else
-				npcHandler:say("Bom trabalho! Pegue isso como uma recompensa. Tenho outra {quest} para voce.", cid)
+				npcHandler:say(T(player, "julie.reward_more"), cid)
 				player:addItem(2152, math.random(1, 15))
-				player:addItem(26688, 30)
-				player:addItem(27634, 1)
+				player:addItem(26660, 30)
 				player:setStorageValue(storageCatchQuest, 2)
 			end
 		elseif questStorage > 1 then
 			local timeSinceLast = os.time() - player:getStorageValue(storageCatchQuestTime)
 			local timeRemaining = timeBetweenQuests - timeSinceLast
 			if (timeSinceLast > timeBetweenQuests) then
-				npcHandler:say("Posso te passar uma missao {facil}, {media} ou {dificil}, mas lembre-se que missoes dificeis geralmente trazem melhores recompensas. Qual prefere?", cid)
+				npcHandler:say(T(player, "julie.choose"), cid)
 				npcHandler.topic[cid] = 1
 			elseif player:getStorageValue(storageCatchQuestDay) == 0 then
 				local pokeNumber = player:getStorageValue(storageCatchQuestPoke)
@@ -63,7 +62,7 @@ local function creatureSayCallback(cid, type, msg)
 				local currentCatch = player:getStorageValue(baseStorageCatches + pokeNumber)
 				local catches = currentCatch - startCatch
 				if catches < number then
-					npcHandler:say("Volte depois de capturar {" .. number .." " .. pokeName .. "} ou daqui " .. timeRemaining .. " segundos.", cid)
+					npcHandler:say(T(player, "julie.come_back", tostring(number), pokeName, timeRemaining), cid)
 					npcHandler:releaseFocus(cid)
 				else
 					local tokens = 1
@@ -75,12 +74,12 @@ local function creatureSayCallback(cid, type, msg)
 						tokens = math.random(7,8)
 					end
 					player:addTokens(tokens)
-					npcHandler:say("Bom trabalho! Pegue " .. tokens .. " tokens como recompensa. Novo saldo: " .. player:getTokens() .. ".", cid)
+					npcHandler:say(T(player, "julie.tokens", tokens, player:getTokens()), cid)
 					player:setStorageValue(storageCatchQuestDay, -1)
 					npcHandler:releaseFocus(cid)
 				end
 			else
-				npcHandler:say("Ja pegou seu premio de hoje. Retorne daqui " .. timeRemaining .. " segundos." , cid)
+				npcHandler:say(T(player, "julie.already", timeRemaining), cid)
 				npcHandler:releaseFocus(cid)
 			end
 		end
@@ -105,7 +104,7 @@ local function creatureSayCallback(cid, type, msg)
 		local monsterType = MonsterType(pokeName)
 		if not monsterType then
 			print("WARNING! Poke " .. pokeName .. " not found on NPC catcher.")
-			npcHandler:say("Encontramos um problema que ja foi reportado para os GMs.", cid)
+			npcHandler:say(T(player, "julie.problem"), cid)
 			npcHandler:releaseFocus(cid)
 			return true
 		end
@@ -114,14 +113,14 @@ local function creatureSayCallback(cid, type, msg)
 		player:setStorageValue(storageCatchQuestNumber, number)
 		player:setStorageValue(storageCatchQuestPoke, pokeNumber)
 		player:setStorageValue(storageCatchQuestStartCatch, startCatch)
-		npcHandler:say("Sei que voce e bom. Vamos ver se hoje voce consegue capturar {" .. number .." " .. pokeName .. "}.", cid)
+		npcHandler:say(T(player, "julie.today", tostring(number), pokeName), cid)
 		npcHandler:releaseFocus(cid)
 	else
 		if npcHandler.topic[cid] == 0 then
-			npcHandler:say("Nao entendi. Gostaria de me {ajudar} com uma {task}?", cid)
+			npcHandler:say(T(player, "julie.help"), cid)
 			return tue
 		elseif npcHandler.topic[cid] == 1 then
-			npcHandler:say("Nao entendi. Gostaria de uma task {facil}, {media} ou {dificil}?", cid)
+			npcHandler:say(T(player, "julie.help_choose"), cid)
 			return tue
 		end
 	end
@@ -132,8 +131,13 @@ end
 local function creatureGreetCallback(cid, message)
 	local player = Player(cid)
 	if player and progressionOnJulieGreet and progressionOnJulieGreet(player) then
-		selfSay("Hola, " .. player:getName() .. "!", cid)
+		selfSay(T(player, "julie.hello", player:getName()), cid)
 		return false
+	end
+	if player then
+		npcHandler:setMessage(MESSAGE_GREET, T(player, "julie.greet"))
+		npcHandler:setMessage(MESSAGE_FAREWELL, T(player, "julie.bye"))
+		npcHandler:setMessage(MESSAGE_WALKAWAY, T(player, "julie.bye"))
 	end
 	return true
 end

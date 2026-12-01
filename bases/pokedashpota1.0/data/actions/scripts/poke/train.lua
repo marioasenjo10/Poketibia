@@ -53,7 +53,7 @@ local function doMoveTrain(cid, pos, trainId)
 					for i = 1, #creaturesOnWay do
 						if creaturesOnWay[i] ~= player then
 							creaturesOnWay[i]:addHealth(-creaturesOnWay[i]:getHealth() + 1)
-							broadcastMessage("Train crashed against " .. creaturesOnWay[i]:getName() .. ", be careful!", MESSAGE_STATUS_WARNING)
+							i18nBroadcast("misc.train_crash", creaturesOnWay[i]:getName())
 						end
 					end
 				end

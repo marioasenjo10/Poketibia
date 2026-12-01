@@ -43,6 +43,7 @@
 		<move name="hydro pump" interval="14000"/>
 		<move name="recover" interval="60000"/>
 		<move name="waterfall" interval="20000"/>
+		<move name="surf" interval="20000"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +59,7 @@
 		<attack name="hydro pump" interval="14000" chance="40"/>
 		<attack name="recover" interval="60000" chance="40"/>
 		<attack name="waterfall" interval="20000" chance="40"/>
+		<attack name="surf" interval="20000" chance="40"/>
 		<attack name="passive water" interval="40000" chance="40"/>
 
 	</attacks>

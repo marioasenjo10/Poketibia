@@ -154,7 +154,7 @@ PokebarWindow < UIWindow
     margin-top: -21
     margin-right: 2
     image-source: /images/statusbar/compact
-    !tooltip: 'Modo compacto'
+    !tooltip: tr('Compact mode')
 
   PokeHeaderButton
     id: lockButton
@@ -163,7 +163,7 @@ PokebarWindow < UIWindow
     margin-top: -21
     margin-right: 6
     image-source: /images/statusbar/unlock
-    !tooltip: 'Bloquear posici' .. string.char(243) .. 'n'
+    !tooltip: tr('Lock position')
 
   Panel
     id: rows

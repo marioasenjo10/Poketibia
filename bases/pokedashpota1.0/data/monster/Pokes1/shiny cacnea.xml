@@ -41,6 +41,7 @@
 		<move name="sand attack" interval="10000"/>
 		<move name="pin missile" interval="5000" isTarget="1"/>
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -55,6 +56,7 @@
 		<attack name="sand attack" interval="10000" chance="40"/>
 		<attack name="pin missile" interval="5000" chance="40" target="1"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="60" >

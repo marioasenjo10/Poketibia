@@ -43,6 +43,7 @@
 		<move name="slam" interval="5000" isTarget="1" range="1"/>
 		<move name="leaf blade" interval="9000"/>
 		<move name="solar beam" interval="17000"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +59,7 @@
 		<attack name="slam" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="leaf blade" interval="9000" chance="40"/>
 		<attack name="solar beam" interval="17000" chance="40"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 		<attack name="passive grass" interval="40000" chance="40"/>
 
 	</attacks>

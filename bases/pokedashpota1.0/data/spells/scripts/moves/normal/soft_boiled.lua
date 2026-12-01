@@ -22,9 +22,9 @@ function onTargetCreature(creature, target)
 	end
 
 	if creature:isPokemon() then
-		if creature:getMaster():getVocation():getName() == "Healer" then
-			min = min * healerHealBuff
-			max = max * healerHealBuff
+		if creature:getMaster():getVocation():getName() == "Druid" then
+			min = min * druidHealBuff
+			max = max * druidHealBuff
 		end
 	end
 

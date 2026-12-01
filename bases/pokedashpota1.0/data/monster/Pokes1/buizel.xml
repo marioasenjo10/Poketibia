@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Buizel" nameDescription="a buizel" race="water" race2="none" experience="33" speed="170" manacost="0">
-	<health now="935" max="935" />
+	<health now="986" max="986" />
 	<look type="3026" head="113" body="57" legs="95" feet="113" corpse="38464" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="22" />
 		<flag moveMagicAttackBase="60" />
-		<flag moveMagicDefenseBase="30" />
+		<flag moveMagicDefenseBase="40" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -53,7 +53,7 @@
 		<attack name="water pulse" interval="17000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="35" >
+	<defenses armor="0" defense="45" >
 
 	</defenses>
 	<elements>

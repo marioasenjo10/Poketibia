@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Purugly" nameDescription="a shiny purugly" race="normal" race2="none" experience="68" speed="336" manacost="0">
-	<health now="1819" max="1819" />
+	<health now="2095" max="2095" />
 	<look type="3311" head="113" body="57" legs="95" feet="113" corpse="38834" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="5" />
-		<flag moveMagicAttackBase="96" />
-		<flag moveMagicDefenseBase="89" />
+		<flag moveMagicAttackBase="105" />
+		<flag moveMagicDefenseBase="106" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -41,22 +41,24 @@
 		<move name="recover" interval="20000"/>
 		<move name="shadow punch" interval="7000" isTarget="1" range="1"/>
 		<move name="dark pulse" interval="17000"/>
+		<move name="egg bomb" interval="14000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-123" max="-123" />
+		<attack name="melee" interval="2000" min="-128" max="-128" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="body slam" interval="9000" chance="40" range="1" target="1"/>
 		<attack name="hyper beam" interval="17000" chance="40"/>
 		<attack name="recover" interval="20000" chance="40"/>
 		<attack name="shadow punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="dark pulse" interval="17000" chance="40"/>
+		<attack name="egg bomb" interval="14000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="96" >
+	<defenses armor="0" defense="105" >
 
 	</defenses>
 	<elements>

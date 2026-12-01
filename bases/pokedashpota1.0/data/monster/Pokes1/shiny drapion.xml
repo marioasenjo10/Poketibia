@@ -42,6 +42,7 @@
 		<move name="poison jab" interval="9000"/>
 		<move name="torment" interval="20000"/>
 		<move name="night slash" interval="17000"/>
+		<move name="poison sting" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="poison jab" interval="9000" chance="40"/>
 		<attack name="torment" interval="20000" chance="40"/>
 		<attack name="night slash" interval="17000" chance="40"/>
+		<attack name="poison sting" interval="3000" chance="40" target="1"/>
 		<attack name="passive poison" interval="40000" chance="40"/>
 
 	</attacks>

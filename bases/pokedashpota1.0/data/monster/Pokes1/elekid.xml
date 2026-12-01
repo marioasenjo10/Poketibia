@@ -37,6 +37,7 @@
 	<moves>
 		<move name="thunder bolt" interval="5000" isTarget="1"/>
 		<move name="quick attack" interval="3000" isTarget="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -47,6 +48,7 @@
 		<attack name="melee" interval="2000" min="-63" max="-63" />
 		<attack name="thunder bolt" interval="5000" chance="40" target="1"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="37" >

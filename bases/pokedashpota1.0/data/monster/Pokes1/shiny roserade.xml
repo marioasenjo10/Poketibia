@@ -43,6 +43,8 @@
 		<move name="petal dance" interval="10000"/>
 		<move name="mega drain" interval="20000" isTarget="1"/>
 		<move name="synthesis" interval="60000"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
+		<move name="poison sting" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +60,8 @@
 		<attack name="petal dance" interval="10000" chance="40"/>
 		<attack name="mega drain" interval="20000" chance="40" target="1"/>
 		<attack name="synthesis" interval="60000" chance="40"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
+		<attack name="poison sting" interval="3000" chance="40" target="1"/>
 		<attack name="passive grass" interval="40000" chance="40"/>
 
 	</attacks>

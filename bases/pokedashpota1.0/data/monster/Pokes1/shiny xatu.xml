@@ -42,6 +42,7 @@
 		<move name="fly" interval="7000" isTarget="1"/>
 		<move name="night shade" interval="20000"/>
 		<move name="psychic" interval="20000"/>
+		<move name="psybeam" interval="8000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="fly" interval="7000" chance="40" target="1"/>
 		<attack name="night shade" interval="20000" chance="40"/>
 		<attack name="psychic" interval="20000" chance="40"/>
+		<attack name="psybeam" interval="8000" chance="40"/>
 		<attack name="passive psychic" interval="40000" chance="40"/>
 
 	</attacks>

@@ -38,6 +38,7 @@
 		<move name="poison sting" interval="3000" isTarget="1"/>
 		<move name="absorb" interval="3000" isTarget="1"/>
 		<move name="leech seed" interval="10000" isTarget="1"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -49,6 +50,7 @@
 		<attack name="poison sting" interval="3000" chance="40" target="1"/>
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
 		<attack name="leech seed" interval="10000" chance="40" target="1"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="40" >

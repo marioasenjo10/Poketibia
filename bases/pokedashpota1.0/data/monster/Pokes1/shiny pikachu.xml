@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Pikachu" nameDescription="a shiny pikachu" race="electric" race2="none" experience="48" speed="270" manacost="0">
-	<health now="1122" max="1122" />
+	<health now="1284" max="1284" />
 	<look type="1196" head="113" body="57" legs="95" feet="113" corpse="27525" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="7" />
 		<flag moveMagicAttackBase="75" />
-		<flag moveMagicDefenseBase="75" />
+		<flag moveMagicDefenseBase="82" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -47,7 +47,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-83" max="-83" />
+		<attack name="melee" interval="2000" min="-91" max="-91" />
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="thunder shock" interval="14000" chance="40"/>
 		<attack name="slam" interval="5000" chance="40" range="1" target="1"/>
@@ -55,7 +55,7 @@
 		<attack name="thunder" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="60" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

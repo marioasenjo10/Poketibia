@@ -7,7 +7,7 @@ function onStepIn(creature, item, position, fromPosition)
 	end
 
 	if creature:getStorageValue(storageBike) > 0 then
-		creature:sendCancelMessage("Sorry, not possible while on bicycle.")
+		creature:sendCancelMessage(T(creature, "surf.bike"))
 		creature:teleportTo(fromPosition, false)
 		return false
 	end
@@ -38,7 +38,7 @@ function onStepIn(creature, item, position, fromPosition)
 			doRemoveSummon(creature:getId(), false, nil, false)
 			creature:say(summonName .. ", let's surf!", TALKTYPE_SAY)
 		else
-			creature:sendCancelMessage("Sorry, not possible. You summon can not surf.")
+			creature:sendCancelMessage(T(creature, "surf.cannot"))
 			creature:teleportTo(fromPosition, false)
 			return false		
 		end
@@ -46,7 +46,7 @@ function onStepIn(creature, item, position, fromPosition)
 	else
 
 		if creature:getStorageValue(storageSurf) == -1 then
-			creature:sendCancelMessage("Sorry, not possible. You need a summon to surf.")
+			creature:sendCancelMessage(T(creature, "surf.need"))
 			creature:teleportTo(fromPosition, false)
 			return false
 		else

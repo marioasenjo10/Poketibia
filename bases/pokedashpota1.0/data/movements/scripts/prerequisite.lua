@@ -17,7 +17,7 @@ function onStepIn(creature, item, position, fromPosition)
 			if aid == prerequisites[i].aid then
 				local preStorage = creature:getStorageValue(prerequisites[i].preStorage)
 				if preStorage <= 0 then
-					creature:sendTextMessage(MESSAGE_INFO_DESCR, "Uma forca mistica te puxa para tras.")
+					creature:sendTextMessage(MESSAGE_INFO_DESCR, T(creature, "tile.force"))
 					creature:teleportTo(fromPosition, true)
 					return false
 				end

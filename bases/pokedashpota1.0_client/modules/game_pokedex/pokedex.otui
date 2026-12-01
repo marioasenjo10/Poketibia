@@ -518,7 +518,7 @@ UIWindow
     margin-left: 8
     font: poppins-bold-16px
     color: #ffffff
-    text: PokeDex
+    !text: tr('Pokedex')
     text-auto-resize: true
     phantom: true
 
@@ -583,7 +583,7 @@ UIWindow
     text-offset: 6 4
     font: poppins-12px
     color: #6c7a8d
-    text: Buscar por nombre o numero...
+    !text: tr('Search by name or number...')
     phantom: true
 
   TextList
@@ -743,7 +743,7 @@ UIWindow
       margin-right: 6
       image-source: /game_pokedex/images/search
       focusable: false
-      tooltip: Ver donde aparece en el mapa
+      !tooltip: tr('See where it appears on the map')
       @onClick: modules.game_pokedex.showAllOnMap()
 
       $hover:
@@ -754,21 +754,21 @@ UIWindow
     anchors.top: headerCard.bottom
     anchors.left: headerCard.left
     margin-top: 10
-    text: Info
+    !text: tr('Info')
     @onClick: modules.game_pokedex.showTab('info')
 
   DexTab
     id: tabMoves
     anchors.top: tabInfo.top
     anchors.left: tabInfo.right
-    text: Ataques
+    !text: tr('Moves')
     @onClick: modules.game_pokedex.showTab('moves')
 
   DexTab
     id: tabLoot
     anchors.top: tabInfo.top
     anchors.left: tabMoves.right
-    text: Botin
+    !text: tr('Loot')
     @onClick: modules.game_pokedex.showTab('loot')
 
   UIWidget
@@ -791,7 +791,7 @@ UIWindow
     text-auto-resize: true
     font: poppins-12px
     color: #6c7a8d
-    text: Elige un pokemon de la lista o usa la pokedex (tecla E) sobre un pokemon.
+    !text: tr('Pick a Pokemon from the list or use the Pokedex (E key) on a Pokemon.')
     phantom: true
 
   DexScroll

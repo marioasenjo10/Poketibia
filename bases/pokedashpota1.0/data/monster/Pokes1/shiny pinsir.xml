@@ -43,6 +43,7 @@
 		<move name="strength" interval="5000" isTarget="1" range="1"/>
 		<move name="struggle bug" interval="7000" isTarget="1" range="1"/>
 		<move name="bug buzz" interval="20000"/>
+		<move name="silver wind" interval="11000"/>
 
 	</moves>
 	<evolutions>
@@ -58,6 +59,7 @@
 		<attack name="strength" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="struggle bug" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="bug buzz" interval="20000" chance="40"/>
+		<attack name="silver wind" interval="11000" chance="40"/>
 
 	</attacks>
 	<defenses armor="0" defense="150" >

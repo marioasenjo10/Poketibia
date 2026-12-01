@@ -447,6 +447,7 @@ end
 
 -- fromClick: desde un clic (casillas de abajo), sin mirar si se esta escribiendo
 function doKeyCombo(keyCombo, fromClick)
+  if modules.client_locales then modules.client_locales.flushLanguage() end
   if not g_game.isOnline() then return end
   local hotKey = hotkeyList[keyCombo]
   if not hotKey then return end

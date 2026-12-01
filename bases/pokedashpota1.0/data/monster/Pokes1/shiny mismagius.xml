@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Mismagius" nameDescription="a shiny mismagius" race="ghost" race2="none" experience="74" speed="316" manacost="0">
-	<health now="1530" max="1530" />
+	<health now="1644" max="1644" />
 	<look type="3308" head="113" body="57" legs="95" feet="113" corpse="38831" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -43,13 +43,14 @@
 		<move name="dream eater" interval="17000" isTarget="1"/>
 		<move name="shadow punch" interval="7000" isTarget="1" range="1"/>
 		<move name="torment" interval="20000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-90" max="-90" />
+		<attack name="melee" interval="2000" min="-105" max="-105" />
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
 		<attack name="night shade" interval="20000" chance="40"/>
 		<attack name="lick" interval="15000" chance="40" target="1"/>
@@ -58,10 +59,11 @@
 		<attack name="dream eater" interval="17000" chance="40" target="1"/>
 		<attack name="shadow punch" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="torment" interval="20000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="passive ghost" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="90" >
+	<defenses armor="0" defense="98" >
 		<defense name="passive ghost" interval="40000" chance="100"/>
 
 	</defenses>

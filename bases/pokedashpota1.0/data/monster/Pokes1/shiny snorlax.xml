@@ -44,6 +44,7 @@
 		<move name="hyper beam" interval="17000"/>
 		<move name="focus punch" interval="20000"/>
 		<move name="hyper voice" interval="20000"/>
+		<move name="quick attack" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -60,6 +61,7 @@
 		<attack name="hyper beam" interval="17000" chance="40"/>
 		<attack name="focus punch" interval="20000" chance="40"/>
 		<attack name="hyper voice" interval="20000" chance="40"/>
+		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="98" >

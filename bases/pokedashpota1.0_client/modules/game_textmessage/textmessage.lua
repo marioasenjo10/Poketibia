@@ -76,6 +76,30 @@ function calculateVisibleTime(text)
   return math.max(#text * 100, 4000)
 end
 
+-- avisos que escribe el propio .exe del servidor, siempre en ingles: se traducen aqui
+local ENGINE_MESSAGES = {
+  ['You may not logout during or immediately after a fight!'] = function() return tr('You may not logout during or immediately after a fight!') end,
+  ['You cannot use this object.'] = function() return tr('You cannot use this object.') end,
+  ['You cannot move this object.'] = function() return tr('You cannot move this object.') end,
+  ['You cannot throw there.'] = function() return tr('You cannot throw there.') end,
+  ['You are too far away.'] = function() return tr('You are too far away.') end,
+  ['Too far away.'] = function() return tr('Too far away.') end,
+  ['Sorry, not possible.'] = function() return tr('Sorry, not possible.') end,
+  ['There is not enough room.'] = function() return tr('There is not enough room.') end,
+  ['You are exhausted.'] = function() return tr('You are exhausted.') end,
+  ['You cannot put more objects in this container.'] = function() return tr('You cannot put more objects in this container.') end,
+}
+
+local function translateEngineText(text)
+  local exact = ENGINE_MESSAGES[text]
+  if exact then return exact() end
+  local amount = text:match('^You gained (%d+) experience points?%.?$')
+  if amount then return tr('You gained %s experience points.', amount) end
+  local from, to = text:match('^You advanced from [Ll]evel (%d+) to [Ll]evel (%d+)%.?$')
+  if from then return tr('You advanced from level %s to level %s.', from, to) end
+  return text
+end
+
 function displayMessage(mode, text)
   if not g_game.isOnline() then return end
 
@@ -89,6 +113,8 @@ function displayMessage(mode, text)
   -- sin los avisos de Tibia al usar objetos con tecla o casilla ("Using one of 79 poke balls...",
   -- "Using the last ..."): se usa y punto
   if mode == MessageModes.HotkeyUse or text:find('^Using one of ') or text:find('^Using the last ') then return end
+
+  text = translateEngineText(text)
 
   if msgtype.consoleTab ~= nil and (msgtype.consoleOption == nil or modules.client_options.getOption(msgtype.consoleOption)) then
     modules.game_console.addText(text, msgtype, tr(msgtype.consoleTab))

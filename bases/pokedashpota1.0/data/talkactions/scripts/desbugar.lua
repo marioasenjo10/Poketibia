@@ -3,7 +3,7 @@ local delay = 12*60*60
 function onSay(player, words, param)
 	local timeSinceLast = os.time() - player:getStorageValue(storageDelayDesbugar)
 	if timeSinceLast < delay then
-		player:sendCancelMessage("Voce precisa aguardar " .. delay - timeSinceLast .. " segundos para desbugar seu char novamente.")
+		player:sendCancelMessage(T(player, "cmd.unstuck_wait", delay - timeSinceLast))
 		return false		
 	end
 

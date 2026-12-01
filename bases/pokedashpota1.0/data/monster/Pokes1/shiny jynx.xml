@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Jynx" nameDescription="a shiny jynx" race="ice" race2="psychic" experience="71" speed="286" manacost="0">
-	<health now="2074" max="2074" />
+	<health now="2125" max="2125" />
 	<look type="1280" head="113" body="57" legs="95" feet="113" corpse="27609" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -50,7 +50,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-75" max="-75" />
+		<attack name="melee" interval="2000" min="-90" max="-90" />
 		<attack name="body slam" interval="7000" chance="40" range="1" target="1"/>
 		<attack name="powder snow" interval="5000" chance="40" target="1"/>
 		<attack name="ice punch" interval="7000" chance="40" range="1" target="1"/>
@@ -63,7 +63,7 @@
 		<attack name="passive ice" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="53" >
+	<defenses armor="0" defense="68" >
 		<defense name="passive ice" interval="40000" chance="100"/>
 
 	</defenses>

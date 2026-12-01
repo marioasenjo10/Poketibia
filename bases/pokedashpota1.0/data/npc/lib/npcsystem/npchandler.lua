@@ -302,8 +302,38 @@ if NpcHandler == nil then
 		return ret
 	end
 
+	-- Mensajes comunes en el idioma de cada jugador (textos en data/lang/npcs.lua). Solo se usan si el NPC
+	-- no ha puesto el suyo (XML o setMessage).
+	NPC_DEFAULT_KEYS = {
+		[MESSAGE_GREET] = "npc.greet", [MESSAGE_FAREWELL] = "npc.farewell", [MESSAGE_BUY] = "npc.buy",
+		[MESSAGE_ONBUY] = "npc.here", [MESSAGE_BOUGHT] = "npc.bought", [MESSAGE_SELL] = "npc.sell",
+		[MESSAGE_ONSELL] = "npc.onsell", [MESSAGE_SOLD] = "npc.sold", [MESSAGE_MISSINGMONEY] = "npc.no_money",
+		[MESSAGE_NEEDMONEY] = "npc.no_money", [MESSAGE_MISSINGITEM] = "npc.missing_item",
+		[MESSAGE_NEEDITEM] = "npc.need_item", [MESSAGE_NEEDSPACE] = "npc.no_space",
+		[MESSAGE_NEEDMORESPACE] = "npc.no_more_space", [MESSAGE_IDLETIMEOUT] = "npc.bye",
+		[MESSAGE_WALKAWAY] = "npc.bye", [MESSAGE_DECLINE] = "npc.decline", [MESSAGE_SENDTRADE] = "npc.trade",
+		[MESSAGE_NOSHOP] = "npc.no_shop", [MESSAGE_ONCLOSESHOP] = "npc.close_shop",
+		[MESSAGE_ALREADYFOCUSED] = "npc.already", [MESSAGE_WALKAWAY_MALE] = "npc.bye",
+		[MESSAGE_WALKAWAY_FEMALE] = "npc.bye"
+	}
+
+	-- Cambia un mensaje de este NPC por una clave traducida (manda sobre el XML).
+	function NpcHandler:localize(id, key)
+		self.localized = self.localized or {}
+		self.localized[id] = key
+	end
+
 	-- Returns the message represented by id.
-	function NpcHandler:getMessage(id)
+	function NpcHandler:getMessage(id, player)
+		if player and T then
+			local key = self.localized and self.localized[id]
+			if not key and rawget(self.messages, id) == nil then
+				key = NPC_DEFAULT_KEYS[id]
+			end
+			if key then
+				return T(player, key)
+			end
+		end
 		local ret = nil
 		if self.messages ~= nil then
 			ret = self.messages[id]
@@ -350,8 +380,8 @@ if NpcHandler == nil then
 		local callback = self:getCallback(CALLBACK_FAREWELL)
 		if callback == nil or callback() then
 			if self:processModuleCallback(CALLBACK_FAREWELL) then
-				local msg = self:getMessage(MESSAGE_FAREWELL)
 				local player = Player(cid)
+				local msg = self:getMessage(MESSAGE_FAREWELL, player)
 				local playerName = player and player:getName() or -1
 				local parseInfo = { [TAG_PLAYERNAME] = playerName }
 				self:resetNpc(cid)
@@ -368,8 +398,8 @@ if NpcHandler == nil then
 			local callback = self:getCallback(CALLBACK_GREET)
 			if callback == nil or callback(cid, message) then
 				if self:processModuleCallback(CALLBACK_GREET, cid) then
-					local msg = self:getMessage(MESSAGE_GREET)
 					local player = Player(cid)
+					local msg = self:getMessage(MESSAGE_GREET, player)
 					local playerName = player and player:getName() or -1
 					local parseInfo = { [TAG_PLAYERNAME] = playerName }
 					msg = self:parseMessage(msg, parseInfo)
@@ -433,10 +463,17 @@ if NpcHandler == nil then
 	--  - NPC sin tienda (enfermera, NPCs de conversacion): como si le hubiesen dicho "hi".
 	NPC_CLICK_WORD = "#npcclick"
 
+	NPC_CLICK_WAIT = 15 -- segundos que se espera a que el jugador llegue andando
+
 	function NpcHandler:onClick(cid)
+		-- el cliente avisa en el momento del clic aunque aun tenga que andar hasta aqui (mas tarde no puede:
+		-- bloquea lo que no sale de un clic o una tecla). Se atiende cuando llegue (onThink).
+		self.pendingClicks = self.pendingClicks or {}
 		if not self:isInRange(cid) then
+			self.pendingClicks[cid] = os.time() + NPC_CLICK_WAIT
 			return
 		end
+		self.pendingClicks[cid] = nil
 
 		if next(self.shopItems) == nil then
 			if not self:isFocused(cid) then
@@ -514,7 +551,7 @@ if NpcHandler == nil then
 					local player = Player(cid)
 					local playerName = player and player:getName() or -1
 					local parseInfo = { [TAG_PLAYERNAME] = playerName }
-					local msg = self:parseMessage(self:getMessage(MESSAGE_ONCLOSESHOP), parseInfo)
+					local msg = self:parseMessage(self:getMessage(MESSAGE_ONCLOSESHOP, player), parseInfo)
 					self:say(msg, cid)
 				end
 			end
@@ -569,6 +606,14 @@ if NpcHandler == nil then
 
 	-- Handles onThink events. If you wish to handle this yourself, please use the CALLBACK_ONTHINK callback.
 	function NpcHandler:onThink()
+		for cid, expires in pairs(self.pendingClicks or {}) do
+			if not Player(cid) or os.time() > expires then
+				self.pendingClicks[cid] = nil
+			elseif self:isInRange(cid) then
+				self:onClick(cid)
+			end
+		end
+
 		local callback = self:getCallback(CALLBACK_ONTHINK)
 		if callback == nil or callback() then
 			if NPCHANDLER_TALKDELAY == TALKDELAY_ONTHINK then
@@ -622,18 +667,18 @@ if NpcHandler == nil then
 			local callback = self:getCallback(CALLBACK_CREATURE_DISAPPEAR)
 			if callback == nil or callback(cid) then --pota
 				if self:processModuleCallback(CALLBACK_CREATURE_DISAPPEAR, cid) then
-					local msg = self:getMessage(MESSAGE_WALKAWAY)
-
 					local player = Player(cid)
+					local msg = self:getMessage(MESSAGE_WALKAWAY, player)
+
 					local playerName = player and player:getName() or -1
 					local playerSex = player and player:getSex() or 0
 
 					local parseInfo = { [TAG_PLAYERNAME] = playerName }
 					local message = self:parseMessage(msg, parseInfo)
 
-					local msg_male = self:getMessage(MESSAGE_WALKAWAY_MALE)
+					local msg_male = self:getMessage(MESSAGE_WALKAWAY_MALE, player)
 					local message_male = self:parseMessage(msg_male, parseInfo)
-					local msg_female = self:getMessage(MESSAGE_WALKAWAY_FEMALE)
+					local msg_female = self:getMessage(MESSAGE_WALKAWAY_FEMALE, player)
 					local message_female = self:parseMessage(msg_female, parseInfo)
 					if message_female ~= message_male then
 						if playerSex == PLAYERSEX_FEMALE then

@@ -19,6 +19,29 @@ ServerListButton < UIButton
   $disabled:
     image-color: #ffffff55
 
+LanguageFlag < UIButton
+  size: 40 28
+  image-size: 32 22
+  image-offset: 4 3
+  image-smooth: true
+  opacity: 0.7
+  border-width: 1
+  border-color: #00000000
+  focusable: false
+
+  $hover:
+    opacity: 0.85
+
+  $on:
+    opacity: 1.0
+    border-color: #f2c14e
+
+LanguageBar < Panel
+  size: 136 28
+  layout:
+    type: horizontalBox
+    spacing: 8
+
 EnterGameWindow
   id: enterGame
   &authenticatorEnabled: false
@@ -182,10 +205,22 @@ EnterGameWindow
     anchors.top: prev.bottom
     margin-top: 2
 
+  LanguageBar
+    id: languageBar
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 6
+
+  MenuLabel
+    !text: tr('Language')
+    anchors.left: parent.left
+    anchors.verticalCenter: languageBar.verticalCenter
+    text-auto-resize: true
+
   HorizontalSeparator
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.top: prev.bottom
+    anchors.top: languageBar.bottom
     margin-top: 6
 
   EnterGameButton

@@ -7,12 +7,12 @@ local nextPosition = nil
 local isChampion = true
 local pokemons =
 {
-	[1] = {name = "Pidgeot", level = 98, hp = 3, damage = 1.7},
-	[2] = {name = "Alakazam", level = 99, hp = 3, damage = 1.7},
-	[3] = {name = "Rhydon", level = 99, hp = 3, damage = 1.7},
-	[4] = {name = "Exeggutor", level = 100, hp = 3, damage = 1.8},
-	[5] = {name = "Shiny Gyarados", level = 100, hp = 3.5, damage = 1.8},
-	[6] = {name = "Shiny Arcanine", level = 102, hp = 4, damage = 1.9},
+	[1] = {name = "Pidgeot", level = 98, hp = 4.5, damage = 2.00},
+	[2] = {name = "Alakazam", level = 99, hp = 4.5, damage = 2.00},
+	[3] = {name = "Rhydon", level = 99, hp = 4.5, damage = 2.00},
+	[4] = {name = "Exeggutor", level = 100, hp = 4.5, damage = 2.00},
+	[5] = {name = "Shiny Gyarados", level = 100, hp = 3.25, damage = 1.80},
+	[6] = {name = "Shiny Arcanine", level = 102, hp = 3.25, damage = 1.80},
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -52,15 +52,21 @@ local function creatureGreetCallback(cid, message)
 		return true
 	end
 	if npcHandler:hasFocus() then
-		selfSay("Espera tu turno, " .. Player(cid):getName() .. "!")
+		selfSay(T(Player(cid), "gym.wait_turn", Player(cid):getName()))
 		return false
+	end
+	local player = Player(cid)
+	if player then
+		npcHandler:setMessage(MESSAGE_GREET, T(player, "league.blue.greet"))
+		npcHandler:setMessage(MESSAGE_FAREWELL, T(player, "league.ready"))
+		npcHandler:setMessage(MESSAGE_WALKAWAY, T(player, "league.ready"))
 	end
 	return true
 end
 
 local function sendToExit(cid)
 	local player = Player(cid)
-	selfSay("Mas suerte la proxima vez, " .. player:getName() .. ". Tendras que empezar la Liga desde el principio.", cid)
+	selfSay(T(player, "league.restart", player:getName()), cid)
 	npcHandler:releaseFocus(cid)
 	leaveLeague(player)
 	return true
@@ -74,19 +80,19 @@ local function creatureSayCallback(cid, type, msg)
 	if not player then
 		return false
 	end
-	if msgcontains(msg, 'rendir') or msgcontains(msg, 'desistir') or msgcontains(msg, 'salir') or msgcontains(msg, 'leave') then
-		selfSay('Vuelve cuando estes preparado.', cid)
+	if msgcontains(msg, 'rendir') or msgcontains(msg, 'desistir') or msgcontains(msg, 'salir') or msgcontains(msg, 'leave') or msgcontains(msg, 'surrender') then
+		selfSay(T(player, "gym.come_back"), cid)
 		npcHandler:releaseFocus(cid)
 		leaveLeague(player)
-	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') then
-		selfSay('Te espero. Recuerda que siempre puedes {rendirte} y salir de la Liga.', cid)
+	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') or msgcontains(msg, 'n\227o') or msgcontains(msg, 'nao') then
+		selfSay(T(player, "league.wait"), cid)
 		npcHandler:releaseFocus(cid)
 	elseif msgcontains(msg, 'yes') or msgcontains(msg, 'si') then
 		if not player:isOnLeague() then
-			selfSay('No estas participando en la Liga. Habla con el portero de la entrada.', cid)
+			selfSay(T(player, "league.not_in"), cid)
 			npcHandler:releaseFocus(cid)
 		else
-			selfSay('Los dos sabemos como va a acabar esto... pero si de verdad quieres intentarlo...', cid)
+			selfSay(T(player, "league.blue.accept"), cid)
 			npcHandler.topic[cid] = 1
 			npcHandler:setMaxIdleTime(600)
 			player:setDuelWithNpc()
@@ -129,23 +135,29 @@ end
 
 local function onVictory(player, cid)
 	if isChampion then
-		selfSay('NO! IMPOSIBLE! Has derrotado a mi mejor equipo... Aunque me cueste admitirlo, eres el nuevo Campeon de la Liga. Enhorabuena.', cid)
+		selfSay(T(player, "league.blue.win"), cid)
+		-- desde aqui cuenta la semana de espera del portero (perder no gasta nada)
+		player:setStorageValue(storageLeagueWinTime, os.time())
 		-- la primera vez: trofeo y tarea de la historia; todas las semanas: premio semanal de nivel 100
 		local firstWin = player:getStorageValue(quests.indigoLeague.prizes[1].uid) <= 0
 		if firstWin then
 			player:giveQuestPrize(quests.indigoLeague.prizes[1].uid)
+			player:addMoney(weeklyReward.leagueFirstWinMoney)
+			player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "league.first_money"))
 			if progressionOnBadge then
 				progressionOnBadge(player, "indigoLeague")
 			end
 		end
 		if giveWeeklyReward then
-			giveWeeklyReward(player, quests.indigoLeague.level, "Liga Pokemon")
+			giveWeeklyReward(player, quests.indigoLeague.level, TPhrase(player, "Liga Pokemon"), weeklyReward.leagueRunes)
 		end
-		Game.broadcastMessage(player:getName() .. (firstWin and " ha derrotado al Alto Mando y es el nuevo Campeon de la Liga Pokemon!" or
-			" ha vuelto a ganar la Liga Pokemon esta semana!"), MESSAGE_EVENT_ADVANCE)
+		i18nBroadcast(firstWin and "league.broadcast_new" or "league.broadcast_again", player:getName())
+		if firstWin then
+			professionOnLeagueWin(player) -- escena del campeon y eleccion de profesion
+		end
 		leaveLeague(player)
 	else
-		selfSay('NO! IMPOSIBLE! Has derrotado a mi mejor equipo... Aunque me cueste admitirlo, eres el nuevo Campeon de la Liga. Enhorabuena.', cid)
+		selfSay(T(player, "league.blue.win"), cid)
 		teleportNear(player, nextPosition)
 	end
 	npcHandler:releaseFocus(cid)
@@ -164,7 +176,7 @@ local function creatureOnThinkCallback()
 				local monster = npc:getSummons()[1]
 				if not monster then
 					if pokemons[duelStatus] then
-						selfSay(pokemons[duelStatus].name .. ", te elijo a ti!")
+						selfSay(T(player, "gym.choose", pokemons[duelStatus].name))
 						npcPosition:getNextPosition(npc:getDirection())
 						monster = Game.createMonster(pokemons[duelStatus].name, npcPosition, false, true, pokemons[duelStatus].level, 0)
 						npcPosition:sendMagicEffect(balls.pokeball.effectRelease)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Beautifly" nameDescription="a shiny beautifly" race="bug" race2="flying" experience="62" speed="196" manacost="0">
-	<health now="1921" max="1921" />
+	<health now="2136" max="2136" />
 	<look type="1758" head="113" body="57" legs="95" feet="113" corpse="28324" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="6" />
 		<flag moveMagicAttackBase="150" />
-		<flag moveMagicDefenseBase="75" />
+		<flag moveMagicDefenseBase="98" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -49,7 +49,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-105" max="-105" />
+		<attack name="melee" interval="2000" min="-120" max="-120" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="poison sting" interval="3000" chance="40" target="1"/>
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
@@ -60,7 +60,7 @@
 		<attack name="bug buzz" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="75" >
+	<defenses armor="0" defense="98" >
 
 	</defenses>
 	<elements>

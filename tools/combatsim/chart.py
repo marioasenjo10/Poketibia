@@ -19,7 +19,7 @@ CH={
 "steel":(["ice","rock","fairy"],["fire","water","electric","steel"],[]),
 "fairy":(["fighting","dragon","dark"],["fire","poison","steel"],[]),
 }
-STRONG=1.5; WEAK=1/1.5; IMM=0.0
+STRONG=1.5; DOUBLE=3.0; WEAK=0.5; IMM=0.0
 def tm(el,d):
     if el=='earth': el='poison'
     st,wk,im=CH.get(el,([],[],[]))
@@ -28,4 +28,6 @@ def tm(el,d):
         if r in im: return IMM
         if r in st: m*=STRONG
         if r in wk: m*=WEAK
+    # los dos tipos debiles (mega eficaz)
+    if d['r1'] in st and d['r2'] in st and d['r1']!=d['r2']: return DOUBLE
     return m

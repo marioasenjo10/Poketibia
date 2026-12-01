@@ -168,7 +168,7 @@ MainWindow
 
     Label
       id: searchHint
-      !text: 'Buscar...'
+      !text: tr('Search...')
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 12
@@ -261,7 +261,7 @@ MainWindow
 
     Label
       id: emptyHint
-      !text: 'Elige un objeto de la lista'
+      !text: tr('Pick an item from the list')
       anchors.left: selCircle.right
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 12

@@ -15,7 +15,7 @@ function onDeath(creature, corpse, killer, mostDamageKiller, unjustified, mostDa
 	local item = player:getUsingBall()
 	if item then
         	item:setSpecialAttribute("pokeHealth", 0)
-       		player:sendCancelMessage("Your pokemon has died.")
+       		player:sendCancelMessage(T(player, "summon.fainted"))
 		creature:unregisterEvent("MonsterDeath")
 		player:say("Thanks, " .. creature:getName() .. "!", TALKTYPE_MONSTER_SAY)
 		item:setSpecialAttribute("isBeingUsed", 0)

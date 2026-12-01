@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="12" />
 		<flag moveMagicAttackBase="105" />
-		<flag moveMagicDefenseBase="52" />
+		<flag moveMagicDefenseBase="60" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -58,7 +58,7 @@
 		<attack name="dark pulse" interval="17000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="52" >
+	<defenses armor="0" defense="55" >
 
 	</defenses>
 	<elements>

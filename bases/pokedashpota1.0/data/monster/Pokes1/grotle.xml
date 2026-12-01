@@ -39,6 +39,7 @@
 		<move name="fire spin" interval="14000"/>
 		<move name="flamethrower" interval="11000"/>
 		<move name="smog" interval="14000"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -51,6 +52,7 @@
 		<attack name="fire spin" interval="14000" chance="40"/>
 		<attack name="flamethrower" interval="11000" chance="40"/>
 		<attack name="smog" interval="14000" chance="40"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="85" >

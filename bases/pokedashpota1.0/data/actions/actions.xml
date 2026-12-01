@@ -3,7 +3,11 @@
 	<!-- PC: abre la ventana de Pokemon y objetos (lib/core/pokepc.lua) en vez del depot -->
 	<action itemid="26699" script="poke/pc.lua" />
 	<action itemid="47000" script="poke/pc.lua" />
+	<action itemid="47001" script="poke/pc.lua" />
 	<action fromid="2589" toid="2592" script="poke/pc.lua" />
+	<!-- Mercado en las tiendas: la maquina abre el mercado y la taquilla abre Recibidos -->
+	<action itemid="34295" script="poke/market.lua" />
+	<action itemid="34296" script="poke/market.lua" />
 	<!-- Quests -->
 	<action itemid="1740" script="quests/quests.lua" />
 	<!-- runas de Pokemon (lib/core/runes.lua): se usan sobre una Pokeball -->
@@ -74,7 +78,7 @@
 	<action fromid="26723" toid="26736" script="poke/evolution.lua" allowfaruse="1" />
 	<action fromid="26742" toid="26748" script="poke/evolution.lua" allowfaruse="1" />
 	<action itemid="26749" script="poke/evolution.lua" allowfaruse="1" />
-	<action fromid="46001" toid="46224" script="poke/shinyevolution.lua" allowfaruse="1" />
+	<action fromid="46001" toid="46246" script="poke/shinyevolution.lua" allowfaruse="1" />
 
 	<action itemid="26693" script="poke/boost.lua" />
 	<action itemid="27634" script="poke/bike.lua" />
@@ -330,4 +334,6 @@
 	<action fromid="18488" toid="18492" script="other/skilltrainer.lua" />
 	<action itemid="3743" script="other/transforms.lua" />
 	<action itemid="4404" script="other/transforms.lua" />
+	<!-- Certificado de profesion: cambiar de profesion (lib/core/professions.lua) -->
+	<action itemid="6499" script="poke/professioncertificate.lua" />
 </actions>

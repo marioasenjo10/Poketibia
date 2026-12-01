@@ -14,32 +14,32 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if fromPosition.x ~= 65535 then
-		player:sendCancelMessage("First pick up the bike.")
+		player:sendCancelMessage(T(player, "bike.pick_up"))
 		return true
 	end
 
 	if player:getStorageValue(storageRide) == 1 then
-		player:sendCancelMessage("Sorry, not possible while on ride.")
+		player:sendCancelMessage(T(player, "no.while_ride"))
 		return true
 	end
 
 	if player:getStorageValue(storageFly) == 1 then
-		player:sendCancelMessage("Sorry, not possible while on fly.")
+		player:sendCancelMessage(T(player, "no.while_fly"))
 		return true
 	end
 
 	if player:getStorageValue(storageSurf) > 0 then
-		player:sendCancelMessage("Sorry, not possible while on surf.")
+		player:sendCancelMessage(T(player, "no.while_surf"))
 		return true
 	end
 
 	if player:getStorageValue(storageDive) > 0 then
-		player:sendCancelMessage("Sorry, not possible while on dive.")
+		player:sendCancelMessage(T(player, "no.while_dive"))
 		return true
 	end
 
 	if player:getStorageValue(storageEvent) > 0 then
-		player:sendCancelMessage("Sorry, not possible while on event.")
+		player:sendCancelMessage(T(player, "no.while_event"))
 		return true
 	end
 

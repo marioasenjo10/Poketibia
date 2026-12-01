@@ -5,7 +5,7 @@ function onStepIn(creature, item, position, fromPosition)
 	end
 
 	if player:getStorageValue(item.actionid) == -1 then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "The door seems to be sealed against unwanted intruders.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "tile.door"))
 		player:teleportTo(fromPosition, true)
 		return false
 	end

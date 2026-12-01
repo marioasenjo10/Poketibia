@@ -12,7 +12,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if target:isItem() and not target:isPokeball() then
-		player:sendCancelMessage("Sorry, not possible. You can only use on pokeballs.")
+		player:sendCancelMessage(T(player, "revive.only_balls"))
 		return true
 	end
 
@@ -20,19 +20,19 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local summonName = target:getSpecialAttribute("pokeName")
 
 	if summonHealth > 0 then
-		player:sendCancelMessage("Sorry, not possible. You can only use on fainted summons.")
+		player:sendCancelMessage(T(player, "revive.only_fainted"))
 		return true
 	end
 
 	if player:isDuelingWithNpc() then
-		player:sendCancelMessage("Sorry, not possible while in duels.")
+		player:sendCancelMessage(T(player, "duel.not_possible"))
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
 		return true
 	end
 
 	if player:isOnLeague() then
 		if not player:canUseReviveOnLeague() then
-			player:sendCancelMessage("Sorry, you can not use revive anymore.")
+			player:sendCancelMessage(T(player, "revive.no_more"))
 			player:getPosition():sendMagicEffect(CONST_ME_POFF)
 			return true
 		end

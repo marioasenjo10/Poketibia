@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Feebas" nameDescription="a shiny feebas" race="water" race2="none" experience="30" speed="240" manacost="0">
-	<health now="646" max="646" />
+	<health now="1412" max="1412" />
 	<look type="1838" head="113" body="57" legs="95" feet="113" corpse="28403" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,7 +25,7 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="10" />
-		<flag moveMagicAttackBase="15" />
+		<flag moveMagicAttackBase="68" />
 		<flag moveMagicDefenseBase="83" />
 	</flags>
 	<script>
@@ -39,6 +39,8 @@
 		<move name="bubble" interval="3000" isTarget="1"/>
 		<move name="water gun" interval="8000"/>
 		<move name="water pulse" interval="17000"/>
+		<move name="clamp" interval="5000" isTarget="1" range="1"/>
+		<move name="scratch" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -46,14 +48,16 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-23" max="-23" />
+		<attack name="melee" interval="2000" min="-84" max="-84" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="bubble" interval="3000" chance="40" target="1"/>
 		<attack name="water gun" interval="8000" chance="40"/>
 		<attack name="water pulse" interval="17000" chance="40"/>
+		<attack name="clamp" interval="5000" chance="40" range="1" target="1"/>
+		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="30" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

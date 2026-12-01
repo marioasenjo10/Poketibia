@@ -9,13 +9,13 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	local summons = player:getSummons()
 	if #summons <= 0 then
-		player:sendCancelMessage("Sorry, not possible. You need a Pokemon to be able to fish.")
+		player:sendCancelMessage(T(player, "misc.fish_need_pokemon"))
 		return true 
 	end
 
 	local summonTile = summons[1]:getTile()
 	if summonTile:getHouse() or summonTile:hasFlag(TILESTATE_PROTECTIONZONE) then
-		player:sendCancelMessage("Sorry, not possible. Your summon must be outside a protection zone.")
+		player:sendCancelMessage(T(player, "misc.fish_pz"))
 		return true 
 	end
 
@@ -26,7 +26,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if targetId == 10499 then
 		local owner = target:getAttribute(ITEM_ATTRIBUTE_CORPSEOWNER)
 		if owner ~= 0 and owner ~= player:getId() then
-			player:sendTextMessage(MESSAGE_STATUS_SMALL, "You are not the owner.")
+			player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "misc.not_owner"))
 			return true
 		end
 
@@ -110,7 +110,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 
 		local monsterType = MonsterType(name)
-		if math.random(1, 100) <= shinyChance then
+		if rollShiny(getShinyChanceAt(player:getPosition())) then
 			if monsterType:hasShiny() > 0 then
 				name = "Shiny " .. name
 				local shinyMonsterType = MonsterType(name)

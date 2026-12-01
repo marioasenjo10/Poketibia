@@ -6,10 +6,11 @@
 -- * Comprar cobra del banco. Al vendedor se le ingresa en el banco (conectado o no) menos la comision,
 --   y le queda un aviso en "Recibidos".
 -- * Lo comprado, lo cancelado y lo caducado va a "Recibidos" (la taquilla): se recoge desde la ventana.
+--   Los Pokemon solo se recogen al cinturon: si esta lleno, se quedan en "Recibidos".
 --
 -- Cliente -> servidor: talkaction "pokemarket ..." (los opcodes cliente->servidor no llegan aqui)
 --   open | list <cat> <pag> [busqueda] | buy <id> <cant> <cat> <pag> [busqueda] | inv
---   sell <n> <cant> <precio> | mine | cancel <id> | locker | take <id|all>
+--   drag <contenedor> <casilla> | sell <n> <cant> <precio> | mine | cancel <id> | locker | take <id|all>
 -- Servidor -> cliente: opcode 77, primera linea "tipo|...", despues una fila por linea (campos con |).
 
 OPCODE_MARKET = 77
@@ -93,8 +94,17 @@ local function loadShops()
 	file:close()
 end
 
+-- maquina o taquilla que ha usado cada jugador: a su lado el mercado funciona aunque no haya tendero cerca
+local usedMachines = {}
+
 local function nearShop(player)
 	if player:getGroup():getAccess() then
+		return true
+	end
+	local machine = usedMachines[player:getGuid()]
+	local here = player:getPosition()
+	if machine and machine.z == here.z and math.abs(machine.x - here.x) <= pokeMarket.shopRadius
+		and math.abs(machine.y - here.y) <= pokeMarket.shopRadius then
 		return true
 	end
 	if not shopPositions then
@@ -198,7 +208,7 @@ local function sellableItems(player)
 				else
 					local itemType = ItemType(item:getId())
 					local inUse = item:getSpecialAttribute("isBeingUsed") == 1 or pokemonOutBallIds[item:getId()]
-					if itemType:isMovable() and not isBadge(item:getId()) and not inUse
+					if itemType:isMovable() and not isBadge(item:getId()) and not inUse and item:getId() ~= BIKE_ID
 						and not COIN_VALUES[item:getId()] then
 						local name, category, icon = describeItem(item)
 						list[#list + 1] = {itemid = item:getId(), count = math.max(1, item:getCount()), special = specialOf(item),
@@ -257,6 +267,101 @@ local function refreshPokemon(player)
 	end
 end
 
+-- ===================== Ficha de un Pokemon (al pasar el raton) =====================
+local BALL_NAMES = {pokeball = "Poke Ball", greatball = "Great Ball", superball = "Super Ball", ultraball = "Ultra Ball",
+	premierball = "Premier Ball", safariball = "Safari Ball"}
+local TYPE_NAMES = {normal = "Normal", fire = "Fuego", water = "Agua", grass = "Planta", electric = "Electrico", ice = "Hielo",
+	fighting = "Lucha", poison = "Veneno", venon = "Veneno", ground = "Tierra", flying = "Volador", psychic = "Psiquico",
+	bug = "Bicho", rock = "Roca", ghost = "Fantasma", dragon = "Dragon", dark = "Siniestro", steel = "Acero", fairy = "Hada"}
+
+-- Avisos y motivos que se guardan en la base de datos: van como "~codigo~dato..." para que cada uno los lea
+-- en su idioma (el vendedor puede estar desconectado). Lo guardado antes (texto normal) se ve tal cual.
+local function marketNote(...)
+	return "~" .. table.concat({...}, "~")
+end
+
+local function marketText(player, stored)
+	if stored:sub(1, 1) ~= "~" then
+		return stored
+	end
+	local parts = {}
+	for part in stored:sub(2):gmatch("[^~]+") do
+		parts[#parts + 1] = part
+	end
+	local code = parts[1]
+	if code == "expired" then
+		return T(player, "market.reason_expired")
+	elseif code == "cancelled" then
+		return T(player, "market.reason_cancelled")
+	elseif code == "sale" then
+		return T(player, "market.reason_sale")
+	elseif code == "bought" then
+		return T(player, "market.reason_bought", parts[2] or "?")
+	elseif code == "sold" then
+		return T(player, "market.note_sold", parts[2] or "?", parts[3] or "?", parts[4] or "?", parts[5] or "?")
+	end
+	return stored
+end
+
+-- texto de la ficha, con las lineas separadas por ";" ("" si el objeto no es un Pokemon).
+-- Sale de lo guardado en la Pokeball, asi que vale tambien para las ofertas de la base de datos.
+local function pokemonInfo(player, itemId, special)
+	local data = special ~= "" and unserializeTable(special)
+	local name = data and data.pokeName
+	if not name or name == "" then
+		return ""
+	end
+	local lines = {}
+	local function add(text)
+		lines[#lines + 1] = (clean(text):gsub(";", ","))
+	end
+	local monsterType = MonsterType(name)
+	if monsterType then
+		local types = {}
+		for _, race in ipairs({monsterType:getRaceName(), monsterType:getRace2Name()}) do
+			if race and race ~= "none" then
+				types[#types + 1] = TYPE_NAMES[race] and TPhrase(player, TYPE_NAMES[race]) or titleCase(race)
+			end
+		end
+		if #types > 0 then
+			add(T(player, "info.type", table.concat(types, " / ")))
+		end
+	end
+	add("Ball: " .. (getBallKey(itemId) == "lamp" and T(player, "info.lamp") or BALL_NAMES[getBallKey(itemId)] or titleCase(getBallKey(itemId))))
+	add(T(player, "info.level", getPokemonRequiredLevel(name)))
+	add("Boost: +" .. (tonumber(data.pokeBoost) or 0))
+	add(T(player, "info.love", tonumber(data.pokeLove) or 0))
+	local health, maxHealth = tonumber(data.pokeHealth) or 0, tonumber(data.pokeMaxHealth) or 0
+	if health <= 0 then
+		add(T(player, "info.fainted"))
+	elseif maxHealth > 0 then
+		add(T(player, "info.health", math.max(1, math.min(100, math.floor(health * 100 / maxHealth)))))
+	end
+	local runes = type(data.runes) == "table" and data.runes or {}
+	local hasRunes = false
+	for _, key in ipairs(runeTypeOrder or {}) do
+		if runes[key] then
+			hasRunes = true
+			add(runeLabel(key, runes[key], player) .. " (" .. runeEffectText(key, runes[key], player) .. ")")
+		end
+	end
+	if not hasRunes then
+		add(T(player, "info.no_runes"))
+	end
+	if monsterType then
+		local moves = {}
+		for i, move in ipairs(monsterType:getMoveList()) do
+			if i > #moveWords then break end
+			moves[#moves + 1] = titleCase(move.name)
+		end
+		-- de tres en tres para que la ficha no salga muy ancha
+		for i = 1, #moves, 3 do
+			add((i == 1 and T(player, "info.moves") or "") .. table.concat(moves, ", ", i, math.min(i + 2, #moves)))
+		end
+	end
+	return table.concat(lines, ";")
+end
+
 -- ===================== Envio al cliente =====================
 local function send(player, kind, header, lines)
 	local out = {kind .. SEP .. table.concat(header or {}, SEP)}
@@ -297,7 +402,7 @@ local function expireOffers()
 		db.query("DELETE FROM `pkd_market_offers` WHERE `id` = " .. offer.id)
 		db.query("INSERT INTO `pkd_market_locker` (`player_id`, `itemid`, `count`, `special`, `name`, `reason`, `created`) VALUES (" ..
 			offer.player_id .. ", " .. offer.itemid .. ", " .. offer.count .. ", " .. db.escapeString(offer.special) .. ", " ..
-			db.escapeString(offer.name) .. ", 'Oferta caducada', " .. now .. ")")
+			db.escapeString(offer.name) .. ", " .. db.escapeString(marketNote("expired")) .. ", " .. now .. ")")
 	end
 end
 
@@ -346,32 +451,49 @@ function Player.sendMarketList(self, category, page, search)
 	for _, o in ipairs(offers) do
 		local icon = o.category == "pokemon" and (o.name:match("^(.-) %+%d+$") or o.name) or ""
 		lines[#lines + 1] = {o.id, clientId(o.itemid), clean(o.name), clean(o.player_name), o.count, o.price,
-			timeLeft(o.created), o.category, clean(icon), o.player_id == self:getGuid() and 1 or 0}
+			timeLeft(o.created), o.category, clean(icon), o.player_id == self:getGuid() and 1 or 0, pokemonInfo(self, o.itemid, o.special)}
 	end
 	send(self, "list", {category, page, pages, total, self:getBankBalance(), lockerCount(self), clean(search)}, lines)
 end
 
 local marketSnapshots = {}
 
-function Player.sendMarketInventory(self)
+-- dragged: objeto arrastrado a la ventana; se devuelve su fila para dejarla elegida
+function Player.sendMarketInventory(self, dragged)
 	local items = sellableItems(self)
 	marketSnapshots[self:getGuid()] = items
-	local lines = {}
+	local lines, picked = {}, 0
 	for index, item in ipairs(items) do
-		lines[#lines + 1] = {index, clientId(item.itemid), clean(item.name), item.count, item.category, clean(item.icon)}
+		if dragged and picked == 0 and item.itemid == dragged:getId() and item.special == specialOf(dragged)
+			and item.count == math.max(1, dragged:getCount()) then
+			picked = index
+		end
+		lines[#lines + 1] = {index, clientId(item.itemid), clean(item.name), item.count, item.category, clean(item.icon),
+			pokemonInfo(self, item.itemid, item.special)}
 	end
-	send(self, "inv", {self:getBankBalance(), pokeMarket.tax}, lines)
+	send(self, "inv", {self:getBankBalance(), pokeMarket.tax, picked}, lines)
+	return picked
+end
+
+-- objeto arrastrado desde una mochila abierta o desde el cinturon de Pokemon
+local function marketDrag(player, containerId, slot)
+	containerId, slot = tonumber(containerId), tonumber(slot)
+	local container = containerId and player:getContainerById(containerId)
+	local item = container and slot and container:getItem(slot)
+	if player:sendMarketInventory(item) == 0 then
+		sendMessage(player, T(player, "market.cant_sell"))
+	end
 end
 
 function Player.sendMarketOwnOffers(self)
 	ensureTables()
 	expireOffers()
-	local offers = readAll("SELECT `id`, `itemid`, `count`, `name`, `category`, `price`, `created` FROM `pkd_market_offers` WHERE `player_id` = " ..
-		self:getGuid() .. " ORDER BY `created` DESC", {id = "n", itemid = "n", count = "n", name = "s", category = "s", price = "n", created = "n"})
+	local offers = readAll("SELECT `id`, `itemid`, `count`, `special`, `name`, `category`, `price`, `created` FROM `pkd_market_offers` WHERE `player_id` = " ..
+		self:getGuid() .. " ORDER BY `created` DESC", {id = "n", itemid = "n", count = "n", special = "s", name = "s", category = "s", price = "n", created = "n"})
 	local lines = {}
 	for _, o in ipairs(offers) do
 		local icon = o.category == "pokemon" and (o.name:match("^(.-) %+%d+$") or o.name) or ""
-		lines[#lines + 1] = {o.id, clientId(o.itemid), clean(o.name), o.count, o.price, timeLeft(o.created), clean(icon)}
+		lines[#lines + 1] = {o.id, clientId(o.itemid), clean(o.name), o.count, o.price, timeLeft(o.created), clean(icon), pokemonInfo(self, o.itemid, o.special)}
 	end
 	send(self, "mine", {#offers, pokeMarket.maxOffers}, lines)
 end
@@ -379,12 +501,12 @@ end
 function Player.sendMarketLocker(self)
 	ensureTables()
 	expireOffers()
-	local items = readAll("SELECT `id`, `itemid`, `count`, `name`, `reason`, `created` FROM `pkd_market_locker` WHERE `player_id` = " ..
-		self:getGuid() .. " ORDER BY `created` DESC LIMIT 100", {id = "n", itemid = "n", count = "n", name = "s", reason = "s", created = "n"})
+	local items = readAll("SELECT `id`, `itemid`, `count`, `special`, `name`, `reason`, `created` FROM `pkd_market_locker` WHERE `player_id` = " ..
+		self:getGuid() .. " ORDER BY `created` DESC LIMIT 100", {id = "n", itemid = "n", count = "n", special = "s", name = "s", reason = "s", created = "n"})
 	local lines = {}
 	for _, l in ipairs(items) do
-		lines[#lines + 1] = {l.id, l.itemid > 0 and clientId(l.itemid) or 0, clean(l.name), l.count, clean(l.reason),
-			os.date("%d/%m %H:%M", l.created)}
+		lines[#lines + 1] = {l.id, l.itemid > 0 and clientId(l.itemid) or 0, clean(marketText(self, l.name)), l.count, clean(marketText(self, l.reason)),
+			os.date("%d/%m %H:%M", l.created), l.itemid > 0 and pokemonInfo(self, l.itemid, l.special) or ""}
 	end
 	send(self, "locker", {#items}, lines)
 end
@@ -394,15 +516,15 @@ local function marketSell(player, index, count, price)
 	local snapshot = marketSnapshots[player:getGuid()]
 	local entry = snapshot and snapshot[index]
 	if not entry then
-		return sendMessage(player, "Ese objeto ya no esta. Vuelve a abrir la pestana Vender.")
+		return sendMessage(player, T(player, "market.item_gone"))
 	end
 	count = math.floor(tonumber(count) or 0)
 	price = math.floor(tonumber(price) or 0)
 	if count < 1 or count > entry.count then
-		return sendMessage(player, "Cantidad no valida (maximo " .. entry.count .. ").")
+		return sendMessage(player, T(player, "market.bad_count", entry.count))
 	end
 	if price < 1 or price > pokeMarket.maxPrice then
-		return sendMessage(player, "Precio no valido.")
+		return sendMessage(player, T(player, "market.bad_price"))
 	end
 	local resultId = db.storeQuery("SELECT COUNT(*) AS `n` FROM `pkd_market_offers` WHERE `player_id` = " .. player:getGuid())
 	local current = 0
@@ -411,15 +533,15 @@ local function marketSell(player, index, count, price)
 		result.free(resultId)
 	end
 	if current >= pokeMarket.maxOffers then
-		return sendMessage(player, "Ya tienes " .. pokeMarket.maxOffers .. " ofertas. Cancela alguna para poner otra.")
+		return sendMessage(player, T(player, "market.max_offers", pokeMarket.maxOffers))
 	end
 	local item = findItem(player, entry.itemid, entry.special, count)
 	if not item then
-		return sendMessage(player, "No encuentro ese objeto en tu mochila. Vuelve a abrir la pestana Vender.")
+		return sendMessage(player, T(player, "market.not_found"))
 	end
 	local isPokemon = entry.category == "pokemon"
 	if not item:remove(count) then
-		return sendMessage(player, "No se ha podido quitar el objeto.")
+		return sendMessage(player, T(player, "market.remove_failed"))
 	end
 	db.query("INSERT INTO `pkd_market_offers` (`player_id`, `player_name`, `itemid`, `count`, `special`, `name`, `category`, `price`, `created`) VALUES (" ..
 		player:getGuid() .. ", " .. db.escapeString(player:getName()) .. ", " .. entry.itemid .. ", " .. count .. ", " ..
@@ -428,20 +550,20 @@ local function marketSell(player, index, count, price)
 	if isPokemon then
 		refreshPokemon(player)
 	end
-	sendMessage(player, "Has puesto a la venta " .. count .. "x " .. entry.name .. " a " .. formatMoney(price) .. " cada uno.", true)
+	sendMessage(player, T(player, "market.listed", count, entry.name, formatMoney(price)), true)
 	player:sendMarketInventory()
 end
 
-local function payOwner(sellerId, sellerName, amount, text)
+local function payOwner(sellerId, sellerName, amount, note)
 	local seller = Player(sellerName)
 	if seller and seller:getGuid() == sellerId then
 		seller:addMoney(amount)
-		seller:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Mercado] " .. text)
+		seller:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(seller, "market.tag", marketText(seller, note)))
 	else
 		db.query("UPDATE `players` SET `balance` = `balance` + " .. amount .. " WHERE `id` = " .. sellerId)
 	end
 	db.query("INSERT INTO `pkd_market_locker` (`player_id`, `itemid`, `count`, `special`, `name`, `reason`, `created`) VALUES (" ..
-		sellerId .. ", 0, 0, '', " .. db.escapeString(text) .. ", 'Venta', " .. os.time() .. ")")
+		sellerId .. ", 0, 0, '', " .. db.escapeString(note) .. ", " .. db.escapeString(marketNote("sale")) .. ", " .. os.time() .. ")")
 end
 
 local function marketBuy(player, offerId, count)
@@ -449,10 +571,10 @@ local function marketBuy(player, offerId, count)
 	local offer = readAll("SELECT `id`, `player_id`, `player_name`, `itemid`, `count`, `special`, `name`, `category`, `price` FROM `pkd_market_offers` WHERE `id` = " ..
 		math.floor(tonumber(offerId) or 0), {id = "n", player_id = "n", player_name = "s", itemid = "n", count = "n", special = "s", name = "s", category = "s", price = "n"})[1]
 	if not offer then
-		return sendMessage(player, "Esa oferta ya no existe: alguien se ha adelantado.")
+		return sendMessage(player, T(player, "market.taken"))
 	end
 	if offer.player_id == player:getGuid() then
-		return sendMessage(player, "No puedes comprar tu propia oferta. Cancelala en Mis ofertas.")
+		return sendMessage(player, T(player, "market.own_offer"))
 	end
 	count = math.floor(tonumber(count) or offer.count)
 	if count < 1 or count > offer.count then
@@ -463,7 +585,7 @@ local function marketBuy(player, offerId, count)
 	end
 	local total = offer.price * count
 	if not player:removeMoney(total) then
-		return sendMessage(player, "No tienes " .. formatMoney(total) .. " en el banco.")
+		return sendMessage(player, T(player, "market.no_money", formatMoney(total)))
 	end
 	if count == offer.count then
 		db.query("DELETE FROM `pkd_market_offers` WHERE `id` = " .. offer.id)
@@ -472,11 +594,10 @@ local function marketBuy(player, offerId, count)
 	end
 	db.query("INSERT INTO `pkd_market_locker` (`player_id`, `itemid`, `count`, `special`, `name`, `reason`, `created`) VALUES (" ..
 		player:getGuid() .. ", " .. offer.itemid .. ", " .. count .. ", " .. db.escapeString(offer.special) .. ", " ..
-		db.escapeString(offer.name) .. ", " .. db.escapeString("Comprado a " .. offer.player_name) .. ", " .. os.time() .. ")")
+		db.escapeString(offer.name) .. ", " .. db.escapeString(marketNote("bought", offer.player_name)) .. ", " .. os.time() .. ")")
 	local net = math.floor(total * (1 - pokeMarket.tax))
-	payOwner(offer.player_id, offer.player_name, net, "Vendido " .. count .. "x " .. offer.name .. " a " .. player:getName() ..
-		": " .. formatMoney(net) .. " ingresados en tu banco")
-	sendMessage(player, "Has comprado " .. count .. "x " .. offer.name .. " por " .. formatMoney(total) .. ". Lo tienes en Recibidos.", true)
+	payOwner(offer.player_id, offer.player_name, net, marketNote("sold", count, offer.name, player:getName(), formatMoney(net)))
+	sendMessage(player, T(player, "market.bought", count, offer.name, formatMoney(total)), true)
 end
 
 local function marketCancel(player, offerId)
@@ -485,22 +606,37 @@ local function marketCancel(player, offerId)
 		math.floor(tonumber(offerId) or 0) .. " AND `player_id` = " .. player:getGuid(),
 		{id = "n", itemid = "n", count = "n", special = "s", name = "s"})[1]
 	if not offer then
-		return sendMessage(player, "Esa oferta ya no existe (puede que se haya vendido).")
+		return sendMessage(player, T(player, "market.gone"))
 	end
 	db.query("DELETE FROM `pkd_market_offers` WHERE `id` = " .. offer.id)
 	db.query("INSERT INTO `pkd_market_locker` (`player_id`, `itemid`, `count`, `special`, `name`, `reason`, `created`) VALUES (" ..
 		player:getGuid() .. ", " .. offer.itemid .. ", " .. offer.count .. ", " .. db.escapeString(offer.special) .. ", " ..
-		db.escapeString(offer.name) .. ", 'Oferta cancelada', " .. os.time() .. ")")
-	sendMessage(player, "Oferta cancelada. " .. offer.name .. " esta en Recibidos.", true)
+		db.escapeString(offer.name) .. ", " .. db.escapeString(marketNote("cancelled")) .. ", " .. os.time() .. ")")
+	sendMessage(player, T(player, "market.cancelled", offer.name), true)
 	player:sendMarketOwnOffers()
 end
 
+local function isPokemonEntry(entry)
+	return entry.itemid > 0 and entry.special:find("pokeName", 1, true) ~= nil
+end
+
+-- devuelve true si se ha recogido; false y "belt" si es un Pokemon y no hay hueco en el cinturon
 local function takeOne(player, entry)
 	if entry.itemid == 0 then
 		db.query("DELETE FROM `pkd_market_locker` WHERE `id` = " .. entry.id)
 		return true
 	end
-	local item = player:addItem(entry.itemid, entry.count, false)
+	local item
+	if isPokemonEntry(entry) then
+		-- nunca a la mochila
+		local belt = player:getPokemonBelt()
+		if not belt or belt:getEmptySlots() < 1 then
+			return false, "belt"
+		end
+		item = belt:addItem(entry.itemid, entry.count)
+	else
+		item = player:addItem(entry.itemid, entry.count, false)
+	end
 	if not item then
 		return false
 	end
@@ -516,13 +652,16 @@ local function marketTake(player, which)
 	local filter = which == "all" and "" or (" AND `id` = " .. math.floor(tonumber(which) or 0))
 	local entries = readAll("SELECT `id`, `itemid`, `count`, `special`, `name` FROM `pkd_market_locker` WHERE `player_id` = " ..
 		player:getGuid() .. filter .. " ORDER BY `created` ASC LIMIT 100", {id = "n", itemid = "n", count = "n", special = "s", name = "s"})
-	local taken, failed, pokemon = 0, 0, false
+	local taken, failed, noBelt, pokemon = 0, 0, 0, false
 	for _, entry in ipairs(entries) do
-		if takeOne(player, entry) then
+		local ok, reason = takeOne(player, entry)
+		if ok then
 			if entry.itemid > 0 then
 				taken = taken + 1
-				pokemon = pokemon or entry.special:find("pokeName", 1, true) ~= nil
+				pokemon = pokemon or isPokemonEntry(entry)
 			end
+		elseif reason == "belt" then
+			noBelt = noBelt + 1
 		else
 			failed = failed + 1
 		end
@@ -530,12 +669,30 @@ local function marketTake(player, which)
 	if pokemon then
 		refreshPokemon(player)
 	end
-	if failed > 0 then
-		sendMessage(player, "Has recogido " .. taken .. ". No te caben " .. failed .. ": haz sitio en la mochila.")
-	elseif taken > 0 then
-		sendMessage(player, "Has recogido " .. taken .. (taken == 1 and " objeto." or " objetos."), true)
-	end
 	player:sendMarketLocker()
+	if noBelt > 0 or failed > 0 then
+		local text = T(player, "market.taken_some", taken)
+		if noBelt > 0 then
+			text = text .. T(player, "market.belt_full", noBelt)
+		end
+		if failed > 0 then
+			text = text .. T(player, "market.no_room", failed)
+		end
+		sendMessage(player, text)
+	elseif taken > 0 then
+		sendMessage(player, T(player, taken == 1 and "market.took_one" or "market.took_many", taken), true)
+	end
+end
+
+-- ===================== Maquina y taquilla (actions/scripts/poke/market.lua) =====================
+function Player.openPokeMarket(self, position, locker)
+	ensureTables()
+	usedMachines[self:getGuid()] = position
+	if locker then
+		self:sendMarketLocker()
+	else
+		self:sendMarketList("todo", 1, "")
+	end
 end
 
 -- ===================== Peticiones del cliente =====================
@@ -547,7 +704,7 @@ function onPokeMarketRequest(player, param)
 	end
 	local action = (words[1] or ""):lower()
 	if action ~= "list" and action ~= "mine" and action ~= "locker" and not nearShop(player) then
-		send(player, "away", {clean("El mercado solo se puede usar en una tienda (el icono de la bolsa en el mapa).")})
+		send(player, "away", {clean(T(player, "market.only_shop"))})
 		return
 	end
 	if action == "open" or action == "list" then
@@ -557,6 +714,8 @@ function onPokeMarketRequest(player, param)
 		player:sendMarketList(words[4], words[5], table.concat(words, " ", 6))
 	elseif action == "inv" then
 		player:sendMarketInventory()
+	elseif action == "drag" then
+		marketDrag(player, words[2], words[3])
 	elseif action == "sell" then
 		marketSell(player, tonumber(words[2]), words[3], words[4])
 	elseif action == "mine" then

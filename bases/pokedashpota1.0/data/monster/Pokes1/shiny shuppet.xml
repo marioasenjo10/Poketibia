@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Shuppet" nameDescription="a shiny shuppet" race="ghost" race2="none" experience="45" speed="160" manacost="0">
-	<health now="1411" max="1411" />
+	<health now="1450" max="1450" />
 	<look type="1841" head="113" body="57" legs="95" feet="113" corpse="28406" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="8" />
 		<flag moveMagicAttackBase="95" />
-		<flag moveMagicDefenseBase="50" />
+		<flag moveMagicDefenseBase="61" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -40,6 +40,7 @@
 		<move name="curse" interval="10000" isTarget="1"/>
 		<move name="confuse ray" interval="10000" isTarget="1"/>
 		<move name="shadow ball" interval="5000" isTarget="1"/>
+		<move name="lick" interval="3000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -53,9 +54,10 @@
 		<attack name="curse" interval="10000" chance="40" target="1"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
+		<attack name="lick" interval="3000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="53" >
+	<defenses armor="0" defense="61" >
 
 	</defenses>
 	<elements>

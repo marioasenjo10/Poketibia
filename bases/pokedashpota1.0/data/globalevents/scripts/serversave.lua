@@ -17,17 +17,17 @@ local function serverSave()
 end
 
 local function secondServerSaveWarning()
-	broadcastMessage("Server is saving game in one minute. Please mind it may freeze.", MESSAGE_STATUS_WARNING)
+	i18nBroadcast("server.saving_one")
 	addEvent(serverSave, 60000)
 end
 
 local function firstServerSaveWarning()
-	broadcastMessage("Server is saving game in 3 minutes. Please mind it may freeze.", MESSAGE_STATUS_WARNING)
+	i18nBroadcast("server.saving", 3)
 	addEvent(secondServerSaveWarning, 120000)
 end
 
 function onThink(interval)
-	broadcastMessage("Server is saving game in 5 minutes. Please mind it may freeze.", MESSAGE_STATUS_WARNING)
+	i18nBroadcast("server.saving", 5)
 --	Game.setGameState(GAME_STATE_STARTUP)
 	addEvent(firstServerSaveWarning, 120000)
 	return not shutdownAtServerSave

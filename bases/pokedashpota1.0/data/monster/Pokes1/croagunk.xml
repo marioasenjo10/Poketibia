@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Croagunk" nameDescription="a croagunk" race="poison" race2="fighting" experience="30" speed="160" manacost="0">
-	<health now="816" max="816" />
+	<health now="878" max="878" />
 	<look type="3061" head="113" body="57" legs="95" feet="113" corpse="38499" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="24" />
 		<flag moveMagicAttackBase="61" />
-		<flag moveMagicDefenseBase="40" />
+		<flag moveMagicDefenseBase="45" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -53,7 +53,7 @@
 		<attack name="sludge wave" interval="17000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="40" >
+	<defenses armor="0" defense="45" >
 
 	</defenses>
 	<elements>

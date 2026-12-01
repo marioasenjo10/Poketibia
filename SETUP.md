@@ -6,11 +6,20 @@ Guía paso a paso para quien quiera ayudar con el proyecto. Servidor: PokeDash P
 
 1. Instala **Git**, **XAMPP** y el **Visual C++ Redistributable 2022 x64**.
 2. `git clone` del repositorio.
-3. En la raíz del proyecto ejecuta `powershell -ExecutionPolicy Bypass -File .\descargar.ps1` (baja los sprites desde la Release `datos-v1`).
+3. En la raíz del proyecto ejecuta `powershell -ExecutionPolicy Bypass -File .\descargar.ps1` (baja los sprites desde la Release que indica el propio script).
 4. Abre XAMPP y arranca solo **MySQL**. En phpMyAdmin crea la base `pokedashpota` e importa `bases/pokedashpota1.0/schema.sql`.
 5. En `bases/pokedashpota1.0/config.lua` pon tu usuario y contraseña de MySQL (en XAMPP suele ser `root` y contraseña vacía).
 6. Arranca `bases/pokedashpota1.0/pokedashpota_win64.exe`.
 7. Abre el cliente y entra en `127.0.0.1` con la cuenta `gm` y el personaje **GOD Pota** (ver sección 5).
+
+## Si ya lo tenías: actualizar
+
+1. Cierra el servidor y el juego.
+2. En la raíz del proyecto: `git pull`
+3. `powershell -ExecutionPolicy Bypass -File .\descargar.ps1` (si cambiaron los sprites, baja los nuevos y guarda
+   los antiguos como `Tibia.spr.anterior`).
+4. Arranca MySQL, el servidor y el juego. No hace falta volver a importar `schema.sql`: las tablas nuevas las
+   crea el servidor y tus personajes se conservan.
 
 ## 1. Qué viene en git y qué no
 

@@ -37,6 +37,7 @@
 	<moves>
 		<move name="bubble" interval="3000" isTarget="1"/>
 		<move name="water gun" interval="8000"/>
+		<move name="clamp" interval="5000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -47,6 +48,7 @@
 		<attack name="melee" interval="2000" min="-40" max="-40" />
 		<attack name="bubble" interval="3000" chance="40" target="1"/>
 		<attack name="water gun" interval="8000" chance="40"/>
+		<attack name="clamp" interval="5000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="70" >

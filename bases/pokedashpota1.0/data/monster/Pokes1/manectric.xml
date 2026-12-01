@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Manectric" nameDescription="a manectric" race="electric" race2="none" experience="49" speed="210" manacost="0">
-	<health now="1496" max="1496" />
+	<health now="1511" max="1511" />
 	<look type="1491" head="113" body="57" legs="95" feet="113" corpse="27882" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="12" />
 		<flag moveMagicAttackBase="105" />
-		<flag moveMagicDefenseBase="60" />
+		<flag moveMagicDefenseBase="65" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -47,7 +47,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-75" max="-75" />
+		<attack name="melee" interval="2000" min="-80" max="-80" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="thunder wave" interval="11000" chance="40"/>
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
@@ -57,7 +57,7 @@
 		<attack name="passive electric" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="60" >
+	<defenses armor="0" defense="65" >
 		<defense name="passive electric" interval="40000" chance="100"/>
 
 	</defenses>

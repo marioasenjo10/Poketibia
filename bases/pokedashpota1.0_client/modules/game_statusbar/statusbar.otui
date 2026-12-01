@@ -83,3 +83,32 @@ StaminaLine < UIWidget
   ThinBar
     id: staminaBar
     fill-color: #3d5f8c
+
+// aviso de combate, encima del anillo de vida: se ve mientras no se puede salir del juego
+CombatBadge < UIWidget
+  size: 108 28
+  background-color: #3a1214e6
+  border-width: 1
+  border-color: #e0483f
+  phantom: false
+
+  UIWidget
+    id: swords
+    size: 18 18
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    image-source: /images/game/states/logout_block
+    phantom: true
+
+  Label
+    id: text
+    anchors.left: swords.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    margin-right: 4
+    text-align: center
+    font: poppins-semibold-11px
+    color: #ffffff
+    phantom: true

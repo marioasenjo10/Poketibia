@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <globalevents>
+	<globalevent name="Guaridas" interval="2000" script="guaridas.lua" />
 	<globalevent type="startup" name="ServerStartup" script="startup.lua" />
 	<globalevent type="record" name="PlayerRecord" script="record.lua" />
 	<globalevent name="Server Save" interval="3600000" script="serversave.lua" />
 	<globalevent name="Town Discovery" interval="2000" script="towndiscovery.lua" />
 	<globalevent name="Summon Follow" interval="1000" script="summonfollow.lua" />
+	<!-- Eventos DESACTIVADOS el 30/11/2026 hasta revisarlos uno a uno (TODO.md). Para activar uno, sacar sus
+	     lineas de este comentario.
 	<globalevent name="Bag Event" time="17:00:00" script="bagevent.lua" />
 	<globalevent name="Bag Event 2" time="17:30:00" script="bagevent.lua" />
 	<globalevent name="Bag Event 3" time="18:00:00" script="bagevent.lua" />
@@ -15,4 +18,5 @@
 	<globalevent name="Arena Event 4" time="18:30:00" script="arenaevent.lua" />
 	<globalevent name="Soccer Event" time="19:30:00" script="soccerevent.lua" />
 	<globalevent name="Arena Pvp Event" time="20:00:00" script="pvparenaevent.lua" />
+	-->
 </globalevents>

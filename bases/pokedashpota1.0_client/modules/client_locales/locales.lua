@@ -47,8 +47,32 @@ function selectFirstLocale(name)
 end
 
 -- hooked functions
+local languagePending = false
+
 function onGameStart()
   sendLocale(currentLocale.name)
+  -- en este servidor el opcode puede no llegar: se manda tambien con la orden oculta "pkdlang", pero
+  -- g_game.talk solo funciona dentro de un clic o una tecla (ver flushLanguage)
+  languagePending = true
+end
+
+-- la llaman el clic en el mapa, la consola y los atajos antes de hacer lo suyo
+function flushLanguage()
+  if languagePending and g_game.isOnline() and currentLocale then
+    languagePending = false
+    g_game.talk('pkdlang ' .. currentLocale.name)
+  end
+end
+
+-- selector de la pantalla de entrada: cambia el idioma y recarga las ventanas
+function selectLanguage(name)
+  if currentLocale and currentLocale.name == name then return end
+  scheduleEvent(function()
+    if setLocale(name) then
+      g_settings.save()
+      g_modules.reloadModules()
+    end
+  end, 50)
 end
 
 function onExtendedLocales(protocol, opcode, buffer)
@@ -62,6 +86,8 @@ end
 function init()
   installedLocales = {}
 
+  -- solo los idiomas que tiene traducidos el juego
+  _G.allowedLocales = {en = true, es = true, pt = true}
   installLocales('/locales')
 
   local userLocaleName = g_settings.get('locale', 'false')

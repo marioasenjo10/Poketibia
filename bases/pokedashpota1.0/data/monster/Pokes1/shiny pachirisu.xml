@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Pachirisu" nameDescription="a shiny pachirisu" race="electric" race2="none" experience="60" speed="286" manacost="0">
-	<health now="1530" max="1530" />
+	<health now="1902" max="1902" />
 	<look type="3296" head="113" body="57" legs="95" feet="113" corpse="38819" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,7 +25,7 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="6" />
-		<flag moveMagicAttackBase="68" />
+		<flag moveMagicAttackBase="98" />
 		<flag moveMagicDefenseBase="135" />
 	</flags>
 	<script>
@@ -40,21 +40,27 @@
 		<move name="thunder wave" interval="11000"/>
 		<move name="shock wave" interval="17000"/>
 		<move name="spark" interval="10000"/>
+		<move name="thunder punch" interval="7000" isTarget="1" range="1"/>
+		<move name="thunder shock" interval="14000"/>
+		<move name="thunder" interval="20000"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-68" max="-68" />
+		<attack name="melee" interval="2000" min="-106" max="-106" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="thunder bolt" interval="5000" chance="40" target="1"/>
 		<attack name="thunder wave" interval="11000" chance="40"/>
 		<attack name="shock wave" interval="17000" chance="40"/>
 		<attack name="spark" interval="10000" chance="40"/>
+		<attack name="thunder punch" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="thunder shock" interval="14000" chance="40"/>
+		<attack name="thunder" interval="20000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="105" >
+	<defenses armor="0" defense="112" >
 
 	</defenses>
 	<elements>

@@ -51,6 +51,7 @@ function UIGameMap:onDrop(widget, mousePos)
 end
 
 function UIGameMap:onMousePress()
+  if modules.client_locales then modules.client_locales.flushLanguage() end
   if not self:isDragging() then
     self.allowNextRelease = true
   end

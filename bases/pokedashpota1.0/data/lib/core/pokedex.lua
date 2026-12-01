@@ -632,11 +632,35 @@ TOWN_DISCOVERED_STORAGE = 72000 -- + id de la ciudad
 local TOWN_DISCOVER_RANGE = 35
 local townCache
 
+-- destinos que no son ciudades del mapa (el .otbm no los tiene). El id no puede chocar con una ciudad.
+-- pos: donde apareces; range: hay que llegar a ese piso y a esa distancia para descubrirlo
+EXTRA_TOWNS = {
+	{ id = 100, name = "indigo plateau", pos = Position(261, 1069, 7), range = 15 }, -- Centro Pokemon de la Liga
+}
+
+-- por nombre o por numero, con los mismos metodos que usa !teleport de una ciudad
+function findExtraTown(param)
+	local key = tostring(param or ""):lower()
+	for _, t in ipairs(EXTRA_TOWNS) do
+		if t.name == key or tostring(t.id) == key then
+			return {
+				getId = function() return t.id end,
+				getName = function() return t.name end,
+				getTemplePosition = function() return Position(t.pos.x, t.pos.y, t.pos.z) end,
+			}
+		end
+	end
+	return nil
+end
+
 local function townsWithTemple()
 	if not townCache then
 		townCache = {}
 		for _, town in ipairs(Game.getTowns()) do
 			townCache[#townCache + 1] = { id = town:getId(), name = town:getName(), pos = town:getTemplePosition() }
+		end
+		for _, t in ipairs(EXTRA_TOWNS) do
+			townCache[#townCache + 1] = { id = t.id, name = t.name, pos = t.pos, range = t.range, floor = true }
 		end
 	end
 	return townCache
@@ -652,13 +676,18 @@ end
 
 -- se llama cada pocos segundos (globalevents/scripts/towndiscovery.lua) y al entrar
 function Player.checkTownDiscovery(self)
+	-- Johto cerrado hasta el capitulo 2 (progression.lua): antes de que descubra nada alli
+	if progressionJohtoGate and progressionJohtoGate(self) then
+		return
+	end
 	local pos = self:getPosition()
 	for _, t in ipairs(townsWithTemple()) do
-		if math.abs(t.pos.z - pos.z) <= 1 and math.abs(t.pos.x - pos.x) <= TOWN_DISCOVER_RANGE
-				and math.abs(t.pos.y - pos.y) <= TOWN_DISCOVER_RANGE
+		local range = t.range or TOWN_DISCOVER_RANGE
+		if math.abs(t.pos.z - pos.z) <= (t.floor and 0 or 1) and math.abs(t.pos.x - pos.x) <= range
+				and math.abs(t.pos.y - pos.y) <= range
 				and self:getStorageValue(TOWN_DISCOVERED_STORAGE + t.id) ~= 1 then
 			self:setStorageValue(TOWN_DISCOVERED_STORAGE + t.id, 1)
-			self:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Has descubierto " .. t.name .. ". Ya puedes teletransportarte aqui desde el mapa.")
+			self:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(self, "town.discovered", t.name))
 			self:sendTownList()
 			if progressionOnTownDiscovered then
 				progressionOnTownDiscovered(self)
@@ -669,10 +698,10 @@ end
 
 function Player.sendTownList(self)
 	local parts = {}
-	for _, town in ipairs(Game.getTowns()) do
-		local pos = town:getTemplePosition()
-		local discovered = self:hasDiscoveredTown(town:getId()) and 1 or 0
-		parts[#parts + 1] = clean(town:getName()) .. ":" .. pos.x .. ":" .. pos.y .. ":" .. pos.z .. ":" .. discovered
+	for _, town in ipairs(townsWithTemple()) do
+		local pos = town.pos
+		local discovered = self:hasDiscoveredTown(town.id) and 1 or 0
+		parts[#parts + 1] = clean(town.name) .. ":" .. pos.x .. ":" .. pos.y .. ":" .. pos.z .. ":" .. discovered
 	end
 	self:sendExtendedOpcode(OPCODE_TOWNS, table.concat(parts, ";"))
 end

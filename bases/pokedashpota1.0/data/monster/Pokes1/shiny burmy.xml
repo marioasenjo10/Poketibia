@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Burmy" nameDescription="a shiny burmy" race="bug" race2="none" experience="33" speed="160" manacost="0">
-	<health now="1020" max="1020" />
+	<health now="1390" max="1390" />
 	<look type="3291" head="113" body="57" legs="95" feet="113" corpse="38814" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="44" />
-		<flag moveMagicDefenseBase="68" />
+		<flag moveMagicAttackBase="68" />
+		<flag moveMagicDefenseBase="83" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -38,6 +38,7 @@
 		<move name="string shot" interval="18000" isTarget="1"/>
 		<move name="bug bite" interval="5000" isTarget="1" range="1"/>
 		<move name="pin missile" interval="5000" isTarget="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -45,13 +46,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-44" max="-44" />
+		<attack name="melee" interval="2000" min="-76" max="-76" />
 		<attack name="string shot" interval="18000" chance="40" target="1"/>
 		<attack name="bug bite" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="pin missile" interval="5000" chance="40" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="68" >
+	<defenses armor="0" defense="76" >
 
 	</defenses>
 	<elements>

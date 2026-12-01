@@ -7,9 +7,9 @@
 # el resultado de:  (Get-FileHash .\bases\pokedashpota1.0_client\data\things\1098\Tibia.spr).Hash
 
 $Repo   = "marioasenjo10/Poketibia"
-$Tag    = "datos-v2"
+$Tag    = "datos-v3"
 $Nombre = "Tibia.spr"
-$Sha256 = "A3B24A0E10D01F57EBA2A586C0C7AF3384CD5B29B4218908E4E7F2F0B1C7A490"
+$Sha256 = "3F76DB61F24E25ECB63C98566CB1BAF3D891B0078264BA1C1C69C1865512D21B"
 
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"   # con la barra, PowerShell 5.1 descarga muchisimo mas lento
@@ -22,11 +22,11 @@ $temporal = "$ruta.descargando"
 if (Test-Path $ruta) {
     if ((Get-FileHash $ruta -Algorithm SHA256).Hash -eq $Sha256) {
         Write-Host "Ya tienes los sprites de la release $Tag." -ForegroundColor Green
-    } else {
-        Write-Host "Ya existe $Nombre pero no es el de la release $Tag, y no se toca." -ForegroundColor Yellow
-        Write-Host "Si quieres el de la release, renombra el tuyo y vuelve a ejecutar este script."
+        exit 0
     }
-    exit 0
+    # hay una version anterior: se guarda a un lado (no se borra) y se baja la nueva
+    Write-Host "Tienes unos sprites anteriores: se guardan como $Nombre.anterior y se descargan los de $Tag." -ForegroundColor Yellow
+    Move-Item $ruta "$ruta.anterior" -Force
 }
 
 New-Item -ItemType Directory -Force -Path $carpeta | Out-Null

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Seedot" nameDescription="a shiny seedot" race="grass" race2="none" experience="35" speed="160" manacost="0">
-	<health now="1275" max="1275" />
+	<health now="1476" max="1476" />
 	<look type="1764" head="113" body="57" legs="95" feet="113" corpse="28330" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="45" />
-		<flag moveMagicDefenseBase="45" />
+		<flag moveMagicAttackBase="68" />
+		<flag moveMagicDefenseBase="68" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -39,6 +39,8 @@
 		<move name="synthesis" interval="60000"/>
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
 		<move name="leaf blade" interval="9000"/>
+		<move name="razor leaf" interval="5000" isTarget="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -46,11 +48,13 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-60" max="-60" />
+		<attack name="melee" interval="2000" min="-82" max="-82" />
 		<attack name="pound" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="synthesis" interval="60000" chance="40"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="leaf blade" interval="9000" chance="40"/>
+		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
 	<defenses armor="0" defense="75" >

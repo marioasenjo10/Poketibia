@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Tyrogue" nameDescription="a shiny tyrogue" race="fighting" race2="none" experience="32" speed="160" manacost="0">
-	<health now="1122" max="1122" />
+	<health now="1458" max="1458" />
 	<look type="1709" head="113" body="57" legs="95" feet="113" corpse="28205" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="53" />
-		<flag moveMagicDefenseBase="53" />
+		<flag moveMagicAttackBase="76" />
+		<flag moveMagicDefenseBase="76" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,14 +48,14 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-53" max="-53" />
+		<attack name="melee" interval="2000" min="-83" max="-83" />
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="headbutt" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="strength" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="rock smash" interval="3000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="53" >
+	<defenses armor="0" defense="76" >
 
 	</defenses>
 	<elements>

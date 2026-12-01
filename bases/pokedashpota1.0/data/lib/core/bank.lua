@@ -57,7 +57,7 @@ function Player.addItem(self, itemId, ...)
 		local count = ...
 		local amount = math.max(1, tonumber(count) or 1) * value
 		self:addMoney(amount)
-		self:sendTextMessage(MESSAGE_INFO_DESCR, "Se han ingresado $" .. amount .. " en tu banco.")
+		self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "bank.deposit", amount))
 		return true
 	end
 	-- se pasan los argumentos tal cual (un nil explicito cambiaria los valores por defecto del motor)
@@ -69,6 +69,6 @@ function Player.convertCoinsToBank(self)
 	local coins = BankRaw.getMoney(self)
 	if coins > 0 and BankRaw.removeMoney(self, coins) then
 		self:addMoney(coins)
-		self:sendTextMessage(MESSAGE_INFO_DESCR, "Tus monedas ($" .. coins .. ") se han ingresado en tu banco.")
+		self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "bank.coins", coins))
 	end
 end

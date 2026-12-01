@@ -102,8 +102,46 @@ local function onUpdateNeeded(protocol, signature)
 end
 
 -- public functions
+-- selector de idioma dentro de la ventana de la cuenta; el elegido se recuerda para la proxima vez
+-- al cambiarlo se recargan las ventanas, asi que lo que ya se habia escrito se guarda un momento en memoria
+local function chooseLanguage(code)
+  local current = modules.client_locales.getCurrentLocale()
+  if current and current.name == code then return end
+  _G.loginDraft = {
+    account = enterGame:getChildById('accountNameTextEdit'):getText(),
+    password = enterGame:getChildById('accountPasswordTextEdit'):getText(),
+    remember = enterGame:getChildById('rememberPasswordBox'):isChecked(),
+    autologin = enterGame:getChildById('autoLoginBox'):isChecked(),
+  }
+  modules.client_locales.selectLanguage(code)
+end
+
+local function createLanguageFlags()
+  local bar = enterGame:getChildById('languageBar')
+  local current = modules.client_locales.getCurrentLocale()
+  local names = {es = 'Espa\241ol', pt = 'Portugu\234s', en = 'English'}
+  for _, code in ipairs({'es', 'pt', 'en'}) do
+    local flag = g_ui.createWidget('LanguageFlag', bar)
+    flag:setImageSource('/images/flags/' .. code)
+    flag:setTooltip(names[code])
+    flag:setOn(current ~= nil and current.name == code)
+    flag.onClick = function() chooseLanguage(code) end
+  end
+end
+
+local function restoreLoginDraft()
+  local draft = _G.loginDraft
+  if not draft then return end
+  _G.loginDraft = nil
+  enterGame:getChildById('accountNameTextEdit'):setText(draft.account)
+  enterGame:getChildById('accountPasswordTextEdit'):setText(draft.password)
+  enterGame:getChildById('rememberPasswordBox'):setChecked(draft.remember)
+  enterGame:getChildById('autoLoginBox'):setChecked(draft.autologin)
+end
+
 function EnterGame.init()
   enterGame = g_ui.displayUI('entergame')
+  createLanguageFlags()
   enterGameButton = modules.client_topmenu.addLeftButton('enterGameButton', tr('Login') .. ' (Ctrl + G)', '/images/topbuttons/login', EnterGame.openWindow)
   motdButton = modules.client_topmenu.addLeftButton('motdButton', tr('Message of the day'), '/images/topbuttons/motd', EnterGame.displayMotd)
   motdButton:hide()
@@ -148,6 +186,7 @@ function EnterGame.init()
     enterGame:show()
   end
   EnterGame.setUniqueServer(serverIp, 7171, 1098)
+  restoreLoginDraft()
 end
 
 function EnterGame.firstShow()
@@ -411,7 +450,7 @@ function EnterGame.setUniqueServer(host, port, protocol, windowWidth, windowHeig
 
   if not windowWidth then windowWidth = 236 end
   enterGame:setWidth(windowWidth)
-  if not windowHeight then windowHeight = 210 end
+  if not windowHeight then windowHeight = 244 end
   enterGame:setHeight(windowHeight)
 end
 

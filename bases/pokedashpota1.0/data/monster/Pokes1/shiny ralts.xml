@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Ralts" nameDescription="a shiny ralts" race="psychic" race2="fairy" experience="30" speed="160" manacost="0">
-	<health now="901" max="901" />
+	<health now="1445" max="1445" />
 	<look type="1771" head="113" body="57" legs="95" feet="113" corpse="28337" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="1" />
 		<flag catchchance="10" />
-		<flag moveMagicAttackBase="68" />
-		<flag moveMagicDefenseBase="53" />
+		<flag moveMagicAttackBase="76" />
+		<flag moveMagicDefenseBase="76" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -39,6 +39,7 @@
 		<move name="magical leaf" interval="14000"/>
 		<move name="future sight" interval="14000" isTarget="1"/>
 		<move name="hypnosis" interval="15000"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -46,14 +47,15 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-38" max="-38" />
+		<attack name="melee" interval="2000" min="-84" max="-84" />
 		<attack name="confusion" interval="14000" chance="40"/>
 		<attack name="magical leaf" interval="14000" chance="40"/>
 		<attack name="future sight" interval="14000" chance="40" target="1"/>
 		<attack name="hypnosis" interval="15000" chance="40"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="38" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

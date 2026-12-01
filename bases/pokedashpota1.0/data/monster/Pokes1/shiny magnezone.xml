@@ -42,6 +42,9 @@
 		<move name="thunder" interval="20000"/>
 		<move name="metal claw" interval="7000"/>
 		<move name="gyro ball" interval="17000"/>
+		<move name="thunder shock" interval="14000"/>
+		<move name="heavy slam" interval="7000" isTarget="1" range="1"/>
+		<move name="shock wave" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +59,9 @@
 		<attack name="thunder" interval="20000" chance="40"/>
 		<attack name="metal claw" interval="7000" chance="40"/>
 		<attack name="gyro ball" interval="17000" chance="40"/>
+		<attack name="thunder shock" interval="14000" chance="40"/>
+		<attack name="heavy slam" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="shock wave" interval="17000" chance="40"/>
 		<attack name="passive electric" interval="40000" chance="40"/>
 
 	</attacks>

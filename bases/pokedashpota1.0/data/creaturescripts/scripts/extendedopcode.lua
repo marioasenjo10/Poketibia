@@ -4,11 +4,8 @@ local OPCODE_ACTIVE_REQUEST = 71
 
 function onExtendedOpcode(player, opcode, buffer)
 	if opcode == OPCODE_LANGUAGE then
-		-- otclient language
-		if buffer == 'en' or buffer == 'pt' then
-			-- example, setting player language, because otclient is multi-language...
-			-- player:setStorageValue(SOME_STORAGE_ID, SOME_VALUE)
-		end
+		-- idioma del cliente (lib/core/i18n.lua). En este servidor suele llegar por la talkaction pkdlang
+		player:setLanguage(buffer)
 	elseif opcode == OPCODE_SKILLBAR then
 		-- Smart Combo: el cliente manda el numero del ataque (1..12)
 		local i = tonumber(buffer)

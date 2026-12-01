@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Zigzagoon" nameDescription="a shiny zigzagoon" race="normal" race2="none" experience="36" speed="180" manacost="0">
-	<health now="1207" max="1207" />
+	<health now="1447" max="1447" />
 	<look type="1754" head="113" body="57" legs="95" feet="113" corpse="28320" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="45" />
-		<flag moveMagicDefenseBase="62" />
+		<flag moveMagicAttackBase="68" />
+		<flag moveMagicDefenseBase="76" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-45" max="-45" />
+		<attack name="melee" interval="2000" min="-75" max="-75" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="sand attack" interval="10000" chance="40"/>
 		<attack name="headbutt" interval="5000" chance="40" range="1" target="1"/>
@@ -57,7 +57,7 @@
 		<attack name="slash" interval="5000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="62" >
+	<defenses armor="0" defense="76" >
 
 	</defenses>
 	<elements>

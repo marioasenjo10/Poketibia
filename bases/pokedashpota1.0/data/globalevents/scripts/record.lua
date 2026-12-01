@@ -1,4 +1,4 @@
 function onRecord(current, old)
-	addEvent(broadcastMessage, 150, "New record: " .. current .. " players are logged in.", MESSAGE_STATUS_DEFAULT)
+	addEvent(i18nBroadcast, 150, "misc.record", current)
 	return true
 end

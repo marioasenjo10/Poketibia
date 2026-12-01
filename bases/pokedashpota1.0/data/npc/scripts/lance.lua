@@ -7,11 +7,11 @@ local nextPosition = Position(194, 1071, 7) -- sala del campeon
 local isChampion = false
 local pokemons =
 {
-	[1] = {name = "Gyarados", level = 97, hp = 3, damage = 1.7},
-	[2] = {name = "Dragonair", level = 97, hp = 3, damage = 1.7},
-	[3] = {name = "Dragonair", level = 98, hp = 3, damage = 1.7},
-	[4] = {name = "Aerodactyl", level = 98, hp = 3, damage = 1.7},
-	[5] = {name = "Shiny Dragonite", level = 100, hp = 4, damage = 1.8},
+	[1] = {name = "Gyarados", level = 97, hp = 5.5, damage = 2.50},
+	[2] = {name = "Dragonair", level = 97, hp = 5.5, damage = 2.50},
+	[3] = {name = "Dragonair", level = 98, hp = 5.5, damage = 2.50},
+	[4] = {name = "Aerodactyl", level = 98, hp = 5.5, damage = 2.50},
+	[5] = {name = "Shiny Dragonite", level = 100, hp = 4, damage = 2.00},
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -51,15 +51,21 @@ local function creatureGreetCallback(cid, message)
 		return true
 	end
 	if npcHandler:hasFocus() then
-		selfSay("Espera tu turno, " .. Player(cid):getName() .. "!")
+		selfSay(T(Player(cid), "gym.wait_turn", Player(cid):getName()))
 		return false
+	end
+	local player = Player(cid)
+	if player then
+		npcHandler:setMessage(MESSAGE_GREET, T(player, "league.lance.greet"))
+		npcHandler:setMessage(MESSAGE_FAREWELL, T(player, "league.ready"))
+		npcHandler:setMessage(MESSAGE_WALKAWAY, T(player, "league.ready"))
 	end
 	return true
 end
 
 local function sendToExit(cid)
 	local player = Player(cid)
-	selfSay("Mas suerte la proxima vez, " .. player:getName() .. ". Tendras que empezar la Liga desde el principio.", cid)
+	selfSay(T(player, "league.restart", player:getName()), cid)
 	npcHandler:releaseFocus(cid)
 	leaveLeague(player)
 	return true
@@ -73,23 +79,23 @@ local function creatureSayCallback(cid, type, msg)
 	if not player then
 		return false
 	end
-	if msgcontains(msg, 'rendir') or msgcontains(msg, 'desistir') or msgcontains(msg, 'salir') or msgcontains(msg, 'leave') then
-		selfSay('Vuelve cuando estes preparado.', cid)
+	if msgcontains(msg, 'rendir') or msgcontains(msg, 'desistir') or msgcontains(msg, 'salir') or msgcontains(msg, 'leave') or msgcontains(msg, 'surrender') then
+		selfSay(T(player, "gym.come_back"), cid)
 		npcHandler:releaseFocus(cid)
 		leaveLeague(player)
-	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') then
-		selfSay('Te espero. Recuerda que siempre puedes {rendirte} y salir de la Liga.', cid)
+	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') or msgcontains(msg, 'n\227o') or msgcontains(msg, 'nao') then
+		selfSay(T(player, "league.wait"), cid)
 		npcHandler:releaseFocus(cid)
 	elseif msgcontains(msg, 'yes') or msgcontains(msg, 'si') then
 		if not player:isOnLeague() then
-			selfSay('No estas participando en la Liga. Habla con el portero de la entrada.', cid)
+			selfSay(T(player, "league.not_in"), cid)
 			npcHandler:releaseFocus(cid)
 		elseif isChampion and player:getStorageValue(quests.indigoLeague.prizes[1].uid) > 0 then
-			selfSay('Ya eres el campeon. No hay nada que demostrar.', cid)
+			selfSay(T(player, "league.already_champion"), cid)
 			npcHandler:releaseFocus(cid)
 			leaveLeague(player)
 		else
-			selfSay('Tu desafio en la Liga termina aqui y ahora!', cid)
+			selfSay(T(player, "league.lance.accept"), cid)
 			npcHandler.topic[cid] = 1
 			npcHandler:setMaxIdleTime(600)
 			player:setDuelWithNpc()
@@ -132,15 +138,15 @@ end
 
 local function onVictory(player, cid)
 	if isChampion then
-		selfSay('Odio admitirlo, pero podrias llegar a ser un Maestro Pokemon. Te queda un ultimo combate: el campeon. Suerte.', cid)
+		selfSay(T(player, "league.lance.win"), cid)
 		player:giveQuestPrize(quests.indigoLeague.prizes[1].uid)
 		if progressionOnBadge then
 			progressionOnBadge(player, "indigoLeague")
 		end
-		Game.broadcastMessage(player:getName() .. " ha derrotado al Alto Mando y es el nuevo Campeon de la Liga Pokemon!", MESSAGE_EVENT_ADVANCE)
+		i18nBroadcast("league.broadcast_new", player:getName())
 		leaveLeague(player)
 	else
-		selfSay('Odio admitirlo, pero podrias llegar a ser un Maestro Pokemon. Te queda un ultimo combate: el campeon. Suerte.', cid)
+		selfSay(T(player, "league.lance.win"), cid)
 		teleportNear(player, nextPosition)
 	end
 	npcHandler:releaseFocus(cid)
@@ -159,7 +165,7 @@ local function creatureOnThinkCallback()
 				local monster = npc:getSummons()[1]
 				if not monster then
 					if pokemons[duelStatus] then
-						selfSay(pokemons[duelStatus].name .. ", te elijo a ti!")
+						selfSay(T(player, "gym.choose", pokemons[duelStatus].name))
 						npcPosition:getNextPosition(npc:getDirection())
 						monster = Game.createMonster(pokemons[duelStatus].name, npcPosition, false, true, pokemons[duelStatus].level, 0)
 						npcPosition:sendMagicEffect(balls.pokeball.effectRelease)

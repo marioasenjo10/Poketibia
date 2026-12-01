@@ -24,29 +24,29 @@ end
 local function buildActions()
   local sections = {}
 
-  local moves = { title = 'Ataques del Pok' .. E .. 'mon', actions = {} }
+  local moves = { title = tr('Pokemon moves'), actions = {} }
   for i = 1, 12 do
-    moves.actions[#moves.actions + 1] = { name = 'Ataque ' .. i, value = 'm' .. i }
+    moves.actions[#moves.actions + 1] = { name = tr('Move %d', i), value = 'm' .. i }
   end
   moves.actions[#moves.actions + 1] = { name = 'Smart Combo', value = 'combo' }
   sections[#sections + 1] = moves
 
-  local team = { title = 'Equipo', actions = {} }
+  local team = { title = tr('Team'), actions = {} }
   for i = 1, 6 do
-    team.actions[#team.actions + 1] = { name = 'Sacar Pok' .. E .. 'mon ' .. i, value = '!p ' .. i }
+    team.actions[#team.actions + 1] = { name = tr('Send out Pokemon %d', i), value = '!p ' .. i }
   end
   sections[#sections + 1] = team
 
-  sections[#sections + 1] = { title = 'Volar', actions = {
-    { name = 'Subir un piso', value = '!up' },
-    { name = 'Bajar un piso', value = '!down' },
+  sections[#sections + 1] = { title = tr('Fly'), actions = {
+    { name = tr('Go up a floor'), value = '!up' },
+    { name = tr('Go down a floor'), value = '!down' },
   } }
 
-  local items = { title = 'Objetos', actions = {
-    { name = 'Pok' .. E .. 'dex', itemId = POKEDEX_CLIENT_ID, useType = HOTKEY_MANAGER_USEWITH },
-    { name = 'Orden', itemId = ORDER_CLIENT_ID, useType = HOTKEY_MANAGER_USEWITH },
+  local items = { title = tr('Items'), actions = {
+    { name = tr('Pokedex'), itemId = POKEDEX_CLIENT_ID, useType = HOTKEY_MANAGER_USEWITH },
+    { name = tr('Order'), itemId = ORDER_CLIENT_ID, useType = HOTKEY_MANAGER_USEWITH },
   } }
-  for _, info in ipairs({ { 'slot9', 'Cuerda' }, { 'slot2', 'Ca\241a' }, { 'slot8', 'Medallas' } }) do
+  for _, info in ipairs({ { 'slot9', tr('Rope') }, { 'slot2', tr('Fishing rod') }, { 'slot8', tr('Badges') } }) do
     local id, multiUse = inventoryItemId(info[1])
     if id then
       items.actions[#items.actions + 1] = { name = info[2], itemId = id,
@@ -131,13 +131,13 @@ local ITEM_SLOT_KEYS = { ['1'] = true, ['2'] = true, ['3'] = true, ['4'] = true,
 
 local function describe(label)
   if label.itemId then
-    if label.useType == HOTKEY_MANAGER_USEONPOKEMON then return 'Objeto (en tu Pok' .. E .. 'mon)' end
-    if label.useType == HOTKEY_MANAGER_USEWITH then return 'Objeto (con mira)' end
-    if label.useType == HOTKEY_MANAGER_USEONSELF then return 'Objeto (en ti)' end
-    if label.useType == HOTKEY_MANAGER_USEONTARGET then return 'Objeto (en el objetivo)' end
-    return 'Objeto'
+    if label.useType == HOTKEY_MANAGER_USEONPOKEMON then return tr('Item (on your Pokemon)') end
+    if label.useType == HOTKEY_MANAGER_USEWITH then return tr('Item (with crosshair)') end
+    if label.useType == HOTKEY_MANAGER_USEONSELF then return tr('Item (on yourself)') end
+    if label.useType == HOTKEY_MANAGER_USEONTARGET then return tr('Item (on the target)') end
+    return tr('Item')
   end
-  return 'Texto: ' .. (label.value or '')
+  return tr('Text: %s', label.value or '')
 end
 
 local function shortKey(k)
@@ -160,7 +160,7 @@ local function onKeyCellClick(action, slot, mouseButton)
   if action.slotKey then return end
   captureAction, captureSlot = action, slot
   local capture = actionsWindow:getChildById('capture')
-  capture:getChildById('captureText'):setText('Pulsa la tecla para "' .. action.name .. '"\n\n(Esc para cancelar)')
+  capture:getChildById('captureText'):setText(tr('Press the key for "%s"\n\n(Esc to cancel)', action.name))
   capture:show()
   capture:raise()
   capture:focus()
@@ -206,7 +206,7 @@ refreshActions = function()
   list:destroyChildren()
   local sections = buildActions()
   -- atajos que no son de ninguna accion ni de las casillas 1-0
-  local others = { title = 'Otros', actions = {} }
+  local others = { title = tr('Others'), actions = {} }
   for _, label in ipairs(currentHotkeys:getChildren()) do
     local key = label.keyCombo
     if key and not ITEM_SLOT_KEYS[key] and (label.itemId or (label.value and label.value ~= '')) then
@@ -226,11 +226,11 @@ refreshActions = function()
     sections[#sections + 1] = others
   end
   -- casillas de la barra de abajo: se ven y se borran con clic derecho
-  local slots = { title = 'Casillas de abajo (1-0)', actions = {} }
+  local slots = { title = tr('Bottom slots (1-0)'), actions = {} }
   for _, key in ipairs({ '1', '2', '3', '4', '5', '6', '7', '8', '9', '0' }) do
     local label = getHotkey(key)
     if label and (label.itemId or (label.value and label.value ~= '')) then
-      slots.actions[#slots.actions + 1] = { name = 'Casilla ' .. key .. ': ' .. describe(label), slotKey = key }
+      slots.actions[#slots.actions + 1] = { name = tr('Slot %s: %s', key, describe(label)), slotKey = key }
     end
   end
   if #slots.actions > 0 then
@@ -276,7 +276,7 @@ function showActions()
       if not captureAction then hideActions() end
     end, actionsWindow)
     actionsWindow:getChildById('footer'):getChildById('hint'):setText(
-      'Clic: cambiar tecla  -  Clic derecho: borrarla  -  Teclas 1-0: casillas de abajo')
+      tr('Click: change key  -  Right click: delete it  -  Keys 1-0: bottom slots'))
   end
   refreshActions()
   actionsWindow:show()

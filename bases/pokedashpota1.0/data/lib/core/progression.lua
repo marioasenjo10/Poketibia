@@ -21,6 +21,7 @@ OPCODE_TASK_DONE = 92 -- ventana de "mision completada" + la siguiente (cliente:
 -- aspecto de quien da cada mision (para la ventana): el principio del texto "giver" -> outfit del NPC
 progressionGiverOutfits = {
 	{prefix = "Profesor Oak", look = {1987}},
+	{prefix = "Profesor Elm", look = {2029}},
 	{prefix = "Julie", look = {138, 96, 118, 81, 95}},
 	{prefix = "Brock", look = {2593}},
 	{prefix = "Misty", look = {2715}},
@@ -61,75 +62,7 @@ progressionLevelCaps = {
 	{badge = "earthBadge", maxLevel = 90, medal = "Medalla Tierra", leader = "Giovanni", city = "Ciudad Verde"},
 }
 
--- ===================== Experiencia =====================
--- Objetivo: ~30 minutos de juego entre gimnasios (10 niveles), contando tareas, capturas y caza.
--- Herramienta para ver el reparto por tramo: python tools/combatsim/expcurve.py [derrotas_por_minuto]
---
--- Derrotas: la experiencia de un salvaje es su experiencia base x multiplicador. El multiplicador
--- crece con el nivel del entrenador para que un Pokemon "normal" (experiencia base expReferenceBase)
--- valga siempre 1/expKillsPerLevel de un nivel. Nunca baja de los stages de data/XML/stages.xml.
---   Subes demasiado rapido al probar -> sube expKillsPerLevel. Demasiado lento -> bajalo.
-expKillsPerLevel = 12
--- Salvajes evolucionados: dan mas experiencia segun su fuerza (events/scripts/player.lua).
--- Extra = (fuerza) ^ este numero. 1 = proporcional (Gloom x2.9); 0.6 = suavizado (Gloom x1.9, ~4000 a nivel 22).
-wildExpStrengthExponent = 0.6
-expReferenceBase = 33
--- Capturas (actions/scripts/poke/catch.lua): la primera de cada especie da esta fraccion de tu nivel
--- actual x el factor de su tier (T7 x1, T6 x2 ... T1 x8, legendario x15). Las repetidas, el 20 %.
-catchExpLevelFraction = 0.10
-
-local function experienceForLevel(level)
-	return getNeededExp(level + 1) - getNeededExp(level)
-end
-
--- A partir del nivel expKillsGrowFrom hacen falta mas derrotas por nivel (+expKillsGrowPerLevel por
--- nivel, hasta expKillsMax): a nivel 38 un Sandshrew da la mitad que antes (~2700 en vez de 5500).
-expKillsGrowFrom = 25
-expKillsGrowPerLevel = 0.8
-expKillsMax = 40
-
-function getExpKillsPerLevel(level)
-	local kills = expKillsPerLevel + expKillsGrowPerLevel * math.max(0, level - expKillsGrowFrom)
-	return math.min(kills, math.max(expKillsPerLevel, expKillsMax))
-end
-
-function getExperienceMultiplier(level)
-	local multiplier = Game.getExperienceStage(level)
-	if expKillsPerLevel and expKillsPerLevel > 0 then
-		multiplier = math.max(multiplier, experienceForLevel(level) / (getExpKillsPerLevel(level) * expReferenceBase))
-	end
-	return multiplier
-end
-
--- Salvajes muy por debajo de tu nivel dan menos (un Weedle a nivel 40 ~750 en vez de 3700).
--- "Nivel" del salvaje: su nivel de fuerza si es evolucionado; si es basico, (exp. base - 20) x 2
--- (Weedle 0, Pidgey 12, Sandshrew 22, Voltorb 28). Sin castigo hasta ese nivel + expLowLevelGrace;
--- por encima, x (nivel salvaje + margen) / tu nivel, nunca menos de expLowLevelMin.
-expLowLevelGrace = 15
-expLowLevelMin = 0.2
-
-function getWildExpLevel(monster)
-	local power = monster.getPowerLevel and monster:getPowerLevel() or 0
-	if power and power > 0 then
-		return power
-	end
-	local mType = monster:getType()
-	local base = mType and mType:getExperience() or 0
-	return math.max(0, (base - 20) * 2)
-end
-
-function getLowLevelExpFactor(playerLevel, wildLevel)
-	local limit = wildLevel + expLowLevelGrace
-	if playerLevel <= limit then
-		return 1
-	end
-	return math.max(expLowLevelMin, limit / playerLevel)
-end
-
--- experiencia de la primera captura de una especie (sin tier = x1)
-function getCatchLevelExperience(level, tierFactor)
-	return math.floor(experienceForLevel(level) * catchExpLevelFraction * (tierFactor or 1))
-end
+-- La experiencia (derrotas y capturas) esta en lib/core/experience.lua
 
 -- Gimnasios de Kanto en orden: el primero sin medalla sale en el mapa como "siguiente gimnasio".
 -- No es el orden oficial: Sabrina va antes que Koga porque Ciudad Fucsia queda muy lejos.
@@ -179,13 +112,13 @@ progressionTasks = {
 		id = "julie_rattata", kind = "catch", species = {"Rattata"}, count = 2, giver = "Julie, del club de capturadores",
 		title = "Primeras capturas",
 		text = "Debilita a un Rattata y lanzale una Poke Ball. Captura 2. Corretean por la hierba de las afueras de Pueblo Paleta.",
-		reward = {exp = 4000, money = 600, items = {{id = 26659, count = 80}}},
+		reward = {exp = 4000, money = 600, items = {{id = 26662, count = 80}, {id = 27645, count = 3}}},
 	},
 	{
 		id = "julie_bellsprout", kind = "catch", species = {"Bellsprout"}, count = 2, giver = "Julie, del club de capturadores",
 		title = "Captura plantas",
 		text = "Captura 2 Bellsprout. Crecen en la hierba alrededor de Pueblo Paleta y en la Ruta 2.",
-		reward = {exp = 5000, money = 900, items = {{id = 26688, count = 30}, {id = 27634, count = 1}}},
+		reward = {exp = 5000, money = 900, items = {{id = 26660, count = 30}}},
 		onComplete = function(player)
 			-- el NPC Julie pasa directamente a sus tareas diarias
 			if player:getStorageValue(storageCatchQuest) < 2 then
@@ -211,7 +144,7 @@ progressionTasks = {
 		id = "forest_defeat", kind = "defeat", count = 15, giver = "Guardabosques del Bosque Verde",
 		title = "Limpia el Bosque Verde",
 		text = "Los Pokemon salvajes del Bosque Verde estan muy alterados. Derrota a 15 en la Ruta 2 o en el bosque, camino de Ciudad Plateada.",
-		reward = {exp = 10000, money = 800, items = {{id = 27642, count = 10}}},
+		reward = {exp = 10000, money = 800, items = {{id = 27642, count = 10}, {id = 27645, count = 3}}},
 	},
 	{
 		id = "go_pewter", kind = "reach", town = "pewter", giver = "Profesor Oak",
@@ -231,20 +164,20 @@ progressionTasks = {
 		text = "Desafia a Brock en el Gimnasio de Ciudad Plateada. Sus Pokemon son Geodude y Onix. Recomendado: nivel 18-20 y un Pokemon de tipo Agua, Planta o Lucha.",
 		reward = {exp = 0, money = 3000},
 		rewardText = "Medalla Roca, 1 piedra roca, sin tope de nivel 20 y +5% de dano y defensa a tus Pokemon de tipo Roca",
-		map = {{699, 823, 7, "Brock, Gimnasio de Ciudad Plateada"}},
+		map = {{703, 825, 7, "Brock, Gimnasio de Ciudad Plateada"}},
 	},
 	-- ===== Ruta a Ciudad Celeste (Misty) =====
 	{
 		id = "mtmoon_clefairy", kind = "catch", species = {"Clefairy"}, count = 1, giver = "Profesor Oak",
 		title = "La leyenda de Mt. Moon",
 		text = "Dicen que unos Pokemon llegaron de la luna y viven en los prados al este de Ciudad Plateada, camino de Mt. Moon. Captura un Clefairy. Pulsa Ver en el mapa para saber donde buscar.",
-		reward = {exp = 20000, money = 1500, items = {{id = 26659, count = 40}}},
+		reward = {exp = 20000, money = 1500, items = {{id = 26660, count = 40}}},
 	},
 	{
 		id = "go_cerulean", kind = "reach", town = "cerulean", giver = "Profesor Oak",
 		title = "Rumbo a Ciudad Celeste",
 		text = "Cruza Mt. Moon y sigue por la Ruta 4 hacia el este hasta Ciudad Celeste. Alli te espera Misty, la Lider de Gimnasio.",
-		reward = {exp = 20000, money = 1500, items = {{id = 27642, count = 15}}},
+		reward = {exp = 20000, money = 1500, items = {{id = 27642, count = 15}, {id = 27645, count = 3}}},
 	},
 	{
 		id = "cerulean_psyduck", optional = true, kind = "defeat", species = {"Psyduck"}, count = 15, giver = "Misty, Lider de Gimnasio",
@@ -258,20 +191,20 @@ progressionTasks = {
 		text = "Desafia a Misty en el Gimnasio de Ciudad Celeste. Sus Pokemon son Shiny Staryu, Golduck, Quagsire y Starmie. Recomendado: nivel 30 y Pokemon de tipo Planta o Electrico (ojo: Quagsire es inmune a la electricidad).",
 		reward = {exp = 0, money = 5000},
 		rewardText = "Medalla Cascada, 1 piedra agua, sin tope de nivel 30 y +5% de dano y defensa a tus Pokemon de tipo Agua",
-		map = {{1095, 896, 7, "Misty, Gimnasio de Ciudad Celeste"}},
+		map = {{1098, 900, 7, "Misty, Gimnasio de Ciudad Celeste"}},
 	},
 	-- ===== Ruta a Ciudad Carmin (Teniente Surge) =====
 	{
 		id = "cerulean_ground", kind = "catch", species = {"Diglett", "Sandshrew"}, count = 1, giver = "Profesor Oak",
 		title = "Tierra contra el rayo",
 		text = "El siguiente Lider, el Teniente Surge, usa Pokemon de tipo Electrico, y a los de tipo Tierra la electricidad no les hace nada. Al este de Ciudad Celeste hay muchos Diglett y Sandshrew: captura uno. Pulsa Ver en el mapa para saber donde estan.",
-		reward = {exp = 41000, money = 2000, items = {{id = 26688, count = 20}}},
+		reward = {exp = 41000, money = 2000, items = {{id = 26660, count = 20}}},
 	},
 	{
 		id = "go_vermilion", kind = "reach", town = "vermilion", giver = "Profesor Oak",
 		title = "Rumbo a Ciudad Carmin",
 		text = "Ve hacia el sur, pasando por Ciudad Azafran, hasta Ciudad Carmin, el gran puerto de Kanto. Alli esta el gimnasio del Teniente Surge. Lleva un Spearow: en el Centro Pokemon de Carmin, el pescador Ramon lo cambia por su Farfetch'd, que puede llevarte volando.",
-		reward = {exp = 41000, money = 2000, items = {{id = 27643, count = 15}}},
+		reward = {exp = 41000, money = 2000, items = {{id = 27643, count = 15}, {id = 27645, count = 5}}},
 	},
 	{
 		-- opensWith: se abre a la vez que "Rumbo a Ciudad Carmin" (la Central esta de camino), no con el gimnasio
@@ -296,14 +229,14 @@ progressionTasks = {
 		species = {"Noctowl", "Hoothoot"}, count = 25, giver = "Profesor Oak",
 		title = "Contra las plantas",
 		text = "La siguiente Lider, Erika, usa Pokemon de tipo Planta, y los de tipo Volador les hacen mucho dano. Para entender como luchan, derrota 25 Pokemon de tipo Volador: al norte de Ciudad Carmin, de camino a Azulona, hay Noctowl y Hoothoot. Usa un Pokemon de tipo Electrico, que es muy eficaz contra ellos.",
-		reward = {exp = 72000, money = 3000, items = {{id = 26688, count = 20}}},
+		reward = {exp = 72000, money = 3000, items = {{id = 26659, count = 20}}},
 		map = {{1011, 1150, 7, "Noctowl y Hoothoot, al norte de Ciudad Carmin"}},
 	},
 	{
 		id = "go_celadon", kind = "reach", town = "celadon", giver = "Profesor Oak",
 		title = "Rumbo a Ciudad Azulona",
 		text = "Ve hacia el oeste desde Ciudad Azafran hasta Ciudad Azulona, la ciudad de los grandes almacenes. Alli esta el gimnasio de Erika.",
-		reward = {exp = 72000, money = 3000, items = {{id = 27643, count = 20}}},
+		reward = {exp = 72000, money = 3000, items = {{id = 27643, count = 20}, {id = 27645, count = 5}}},
 	},
 	{
 		id = "celadon_grass", optional = true, kind = "defeat", types = {"grass"}, species = {"Tangela", "Oddish", "Bellsprout"}, count = 15,
@@ -327,7 +260,7 @@ progressionTasks = {
 		orCatch = {"Haunter"}, giver = "Profesor Oak",
 		title = "La Torre Pokemon",
 		text = "Sabrina, la Lider de Ciudad Azafran, usa Pokemon Psiquicos y es muy fuerte. Los Pokemon de tipo Fantasma y Bicho son los que mejor le plantan cara. Ve a Pueblo Lavanda y elige: derrota 25 Pokemon Fantasma o captura un Haunter, que te servira contra ella. Ojo: los fantasmas de Kanto tambien son de tipo Veneno y los ataques psiquicos les hacen mucho dano. Cuidado con los Gengar!",
-		reward = {exp = 160000, money = 4000, items = {{id = 26688, count = 20}}},
+		reward = {exp = 160000, money = 4000, items = {{id = 26659, count = 20}}},
 	},
 	{
 		id = "saffron_psychic", optional = true, kind = "defeat", types = {"psychic"}, species = {"Exeggcute", "Slowpoke"}, count = 15,
@@ -352,7 +285,7 @@ progressionTasks = {
 		area = {fromX = 1090, toX = 1340, fromY = 1240, toY = 1500, fromZ = 6, toZ = 8},
 		title = "Entrenamiento en el Safari",
 		text = "El siguiente Lider, Koga, es un maestro ninja del tipo Veneno. Antes de retarle, entrena en los alrededores de Ciudad Fucsia: derrota 50 Pokemon entre Doduo, Dodrio, Tauros, Scyther, Scizor, Hitmonlee, Hitmonchan, Hitmontop y Tyrogue. Pulsa Ver en el mapa para saber donde estan.",
-		reward = {exp = 157000, money = 5000, items = {{id = 26688, count = 25}}},
+		reward = {exp = 157000, money = 5000, items = {{id = 26659, count = 25}}},
 		map = {{1142, 1313, 7, "Zona Safari: Doduo, Dodrio y Tauros"}, {1130, 1430, 6, "Scyther y Scizor"},
 			{1195, 1450, 8, "Cueva: Hitmonlee, Hitmonchan, Hitmontop y Tyrogue"}},
 	},
@@ -360,7 +293,7 @@ progressionTasks = {
 		id = "go_fuchsia", kind = "reach", town = "fuchsia", giver = "Profesor Oak",
 		title = "Rumbo a Ciudad Fucsia",
 		text = "Ciudad Fucsia esta en el sureste de Kanto, junto a la Zona Safari. El camino es largo: llevate pociones. Pulsa Ver en el mapa para ver donde esta.",
-		reward = {exp = 157000, money = 5000, items = {{id = 27643, count = 25}}},
+		reward = {exp = 157000, money = 5000, items = {{id = 27643, count = 25}, {id = 27645, count = 8}}},
 	},
 	{
 		id = "fuchsia_poison", optional = true, kind = "defeat", types = {"poison"}, species = {"Koffing", "Grimer", "Ekans", "Venonat"}, count = 15,
@@ -395,7 +328,7 @@ progressionTasks = {
 		id = "go_cinnabar", kind = "reach", town = "cinnabar", giver = "Profesor Oak",
 		title = "Rumbo a Isla Canela",
 		text = "Puedes ir volando con un Pokemon que sepa volar, o surfeando: saca un Pokemon que sepa surfear, camina hacia el agua y navega desde Pueblo Paleta hacia el sur hasta Isla Canela.",
-		reward = {exp = 212000, money = 6000, items = {{id = 27641, count = 25}}},
+		reward = {exp = 212000, money = 6000, items = {{id = 27641, count = 25}, {id = 27645, count = 10}}},
 	},
 	{
 		-- desactivada: sobraba con "Preparacion contra Blaine" (se deja para no mover los indices)
@@ -439,7 +372,7 @@ progressionTasks = {
 		giver = "Profesor Oak",
 		title = "La Calle Victoria",
 		text = "Tienes las 8 medallas! Para entrar en la Liga Pokemon necesitas nivel 100. Al oeste de Ciudad Verde, Simon el guardia te dejara pasar a la Calle Victoria: derrota 25 de sus Pokemon (Graveler, Machoke, Golbat, Onix, Rhyhorn, Arbok).",
-		reward = {exp = 1082000, money = 10000, items = {{id = 27641, count = 30}}},
+		reward = {exp = 1082000, money = 10000, items = {{id = 27647, count = 30}, {id = 27645, count = 15}}},
 		map = {{538, 1094, 7, "Simon, entrada de la Calle Victoria"}, {478, 1087, 8, "Calle Victoria (subterraneo -1)"}, {430, 1117, 9, "Calle Victoria (subterraneo -2)"}},
 	},
 	{
@@ -447,8 +380,23 @@ progressionTasks = {
 		title = "La Liga Pokemon",
 		text = "Habla con el portero de la Meseta Anil y desafia al Alto Mando: Lorelei (Hielo), Bruno (Lucha), Agatha (Fantasma), Lance (Dragon) y, por ultimo, el campeon. Solo tendras 25 pociones y 5 revivir para todos los combates.",
 		reward = {exp = 0, money = 50000},
-		rewardText = "Trofeo de la Liga Indigo, 50 crystal coins y tu nombre en el Salon de la Fama",
+		rewardText = "Trofeo de la Liga Indigo, 500.000 de gold y tu nombre en el Salon de la Fama",
 		map = {{260, 1074, 7, "Portero de la Liga Pokemon"}},
+	},
+	-- ===== Capitulo 2: Johto. Se abre sola al ganar la Liga (y al entrar, a quien ya la tenia) =====
+	{
+		id = "oak_league", kind = "talk", npc = "Professor Oak", giver = "Profesor Oak",
+		title = "Vuelve con el Profesor Oak",
+		text = "Eres el Campeon de la Liga. El Profesor Oak quiere verte en su laboratorio de Pueblo Paleta. Ve a hablar con el (di hi).",
+		reward = {items = {{id = 26688, count = 50}}},
+		map = {{720, 1193, 7, "Profesor Oak"}},
+	},
+	{
+		id = "elm_meet", kind = "talk", npc = "Professor Elm", giver = "Profesor Oak",
+		title = "El Profesor Elm",
+		text = "Elm, un amigo de Oak, investiga en Pueblo Primavera, en Johto. Habla con Oak (di hi y despues johto) para que te mande alli, y busca a Elm en el Centro Pokemon.",
+		reward = {exp = 100000, money = 100000},
+		map = {{720, 1193, 7, "Profesor Oak"}, {3222, 1295, 7, "Profesor Elm"}},
 	},
 }
 
@@ -510,19 +458,17 @@ function Player.sendBadgeBonuses(self)
 	local lines = {}
 	for _, bonus in ipairs(badgeBonuses) do
 		if hasBadge(self, bonus.badge) then
-			lines[#lines + 1] = "- " .. bonus.medal .. ": +" .. percent .. "% de dano y defensa a tus Pokemon de tipo " .. bonus.typeName
+			lines[#lines + 1] = T(self, "badge.line", TPhrase(self, bonus.medal), percent, TPhrase(self, bonus.typeName))
 		end
 	end
 	local message
 	if #lines == 0 then
-		message = "Aun no tienes medallas.\n\nCada Lider de Gimnasio que derrotes te dara una medalla, y cada medalla hace " ..
-			"mas fuertes a tus Pokemon de su tipo (+" .. percent .. "% de dano y defensa). La primera es la de Brock, en Ciudad Plateada."
+		message = T(self, "badge.none", percent)
 	else
-		message = "Tus medallas:\n\n" .. table.concat(lines, "\n") ..
-			"\n\nLos bonos se suman: un Pokemon de dos tipos puede llevar el de dos medallas."
+		message = T(self, "badge.list", table.concat(lines, "\n"))
 	end
-	local window = ModalWindow(6120, "Medallas", message)
-	window:addButton(1, "Cerrar")
+	local window = ModalWindow(6120, T(self, "badge.title"), message)
+	window:addButton(1, T(self, "badge.close"))
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(1)
 	window:sendToPlayer(self)
@@ -535,11 +481,10 @@ local function announceBadgeBonus(player, badgeKey)
 		return
 	end
 	local percent = math.floor(badgeBonusPercent * 100 + 0.5)
-	local window = ModalWindow(6121, bonus.medal .. "!",
-		"Has conseguido la " .. bonus.medal .. "!\n\n" ..
-		"A partir de ahora tus Pokemon de tipo " .. bonus.typeName .. " hacen un " .. percent .. "% mas de dano " ..
-		"y aguantan un " .. percent .. "% mas.\n\nDi !medallas para ver todas tus medallas y sus bonos.")
-	window:addButton(1, "Genial!")
+	local medal = TPhrase(player, bonus.medal)
+	local window = ModalWindow(6121, T(player, "badge.won_title", medal),
+		T(player, "badge.won", medal, TPhrase(player, bonus.typeName), percent, percent))
+	window:addButton(1, T(player, "badge.great"))
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(1)
 	window:sendToPlayer(player)
@@ -627,9 +572,9 @@ local function nextMainTask(index)
 	return nil, nil, optionalTask
 end
 
-local function rewardText(task)
+local function rewardText(task, player)
 	if task.rewardText then
-		return task.rewardText
+		return TTask(player, task, "rewardText")
 	end
 	local parts = {}
 	local reward = task.reward or {}
@@ -674,7 +619,7 @@ function taskMapPoints(task, player)
 	if task.map then
 		for _, p in ipairs(task.map) do
 			-- p[5] (opcional): Pokemon cuyo retrato usa ese marcador
-			parts[#parts + 1] = p[1] .. ":" .. p[2] .. ":" .. p[3] .. ":" .. mapText(p[4] or task.title)
+			parts[#parts + 1] = p[1] .. ":" .. p[2] .. ":" .. p[3] .. ":" .. mapText(p[4] and TPhrase(player, p[4]) or TTask(player, task, "title"))
 				.. (p[5] and (":" .. mapText(p[5])) or "")
 		end
 	elseif (task.kind == "catch" or task.kind == "defeat") and task.species and pokedexGetLocationString then
@@ -684,7 +629,7 @@ function taskMapPoints(task, player)
 				local x, y, z, count, town = zone:match("^(%-?%d+):(%-?%d+):(%-?%d+):(%d+):(.*)$")
 				if x then
 					zones[#zones + 1] = {x = tonumber(x), y = tonumber(y), z = tonumber(z),
-						text = mapText(species .. ": " .. count .. (town ~= "" and (" cerca de " .. town) or ""))}
+						text = mapText(T(player, town ~= "" and "story.zone_near" or "story.zone", species, count, town))}
 				end
 			end
 		end
@@ -766,7 +711,7 @@ function Player.sendTasks(self)
 	local lines = {}
 	local cap = progressionGetLevelCap(self)
 	if cap then
-		lines[1] = "cap|" .. cap.maxLevel .. "|" .. clean("Nivel maximo " .. cap.maxLevel .. " hasta conseguir la " .. cap.medal)
+		lines[1] = "cap|" .. cap.maxLevel .. "|" .. clean(T(self, "story.cap_panel", cap.maxLevel, TPhrase(self, cap.medal)))
 	else
 		lines[1] = "cap|0|"
 	end
@@ -779,9 +724,9 @@ function Player.sendTasks(self)
 			if state == 1 then
 				mapPoints, mapIcon = taskMapPoints(task, self)
 			end
-			lines[#lines + 1] = table.concat({index, state, task.kind, clean(task.giver), clean(task.title),
+			lines[#lines + 1] = table.concat({index, state, task.kind, clean(TPhrase(self, task.giver)), clean(TTask(self, task, "title")),
 				-- las hechas van sin descripcion: con todas, el mensaje pasaba del tope y no llegaba
-				state == 1 and clean(task.text) or "", progress, total, clean(rewardText(task)), mapPoints, mapIcon,
+				state == 1 and clean(TTask(self, task, "text")) or "", progress, total, clean(rewardText(task, self)), mapPoints, mapIcon,
 				task.optional and 1 or 0}, "|")
 		end
 	end
@@ -831,20 +776,32 @@ function progressionSendTaskDone(player, task, index)
 			end
 		end
 	end
-	local fields = {clean(task.title), clean(rewardText(task))}
+	local fields = {clean(TTask(player, task, "title")), clean(rewardText(task, player))}
 	if nextIndex then
 		local points = taskMapPoints(nextTask, player)
 		fields[#fields + 1] = nextTask.kind
-		fields[#fields + 1] = clean(nextTask.giver)
-		fields[#fields + 1] = clean(nextTask.title)
-		fields[#fields + 1] = clean(nextTask.text)
+		fields[#fields + 1] = clean(TPhrase(player, nextTask.giver))
+		fields[#fields + 1] = clean(TTask(player, nextTask, "title"))
+		fields[#fields + 1] = clean(TTask(player, nextTask, "text"))
 		fields[#fields + 1] = giverLook(nextTask.giver)
 		fields[#fields + 1] = points ~= "" and "1" or "0"
 	else
 		for _ = 1, 6 do fields[#fields + 1] = "" end
 	end
 	-- campo 9: tarea opcional que se abre a la vez (p. ej. el entrenamiento antes del gimnasio)
-	fields[#fields + 1] = optionalTask and clean(optionalTask.title .. ": " .. optionalTask.text) or ""
+	fields[#fields + 1] = optionalTask and clean(TTask(player, optionalTask, "title") .. ": " .. TTask(player, optionalTask, "text")) or ""
+	-- campo 10, solo la Liga: ventana de campeon con "gold;experiencia;runas;gold semanal" (primera victoria)
+	if task.id == "league" and weeklyReward then
+		local level = quests.indigoLeague.level
+		local weeklyGold = math.floor(weeklyReward.moneyPerLevel * level)
+		local weeklyExp = math.floor(getNeededExp(level + weeklyReward.expLevels) - getNeededExp(level))
+		local reward = task.reward or {}
+		fields[#fields + 1] = table.concat({
+			formatNumber(weeklyReward.leagueFirstWinMoney + weeklyGold + (reward.money or 0)),
+			formatNumber(weeklyExp + (reward.exp or 0)),
+			weeklyReward.leagueRunes, formatNumber(weeklyGold),
+		}, ";")
+	end
 	player:sendExtendedOpcode(OPCODE_TASK_DONE, table.concat(fields, "|"))
 end
 
@@ -859,18 +816,18 @@ local function activateTask(player, index)
 	player:setStorageValue(PROGRESSION_TASK_PROGRESS + index, 0)
 	if task.optional then
 		-- la opcional se queda abierta y se activa tambien la siguiente principal
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Tarea opcional: " .. task.title)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.optional_task", TTask(player, task, "title")))
 		progressionActivateNext(player, index)
 		return
 	end
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Nueva tarea: " .. task.title)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.new_task", TTask(player, task, "title")))
 	-- opcionales que se abren a la vez que esta principal (opensWith = su id)
 	for optionalIndex, optionalTask in ipairs(progressionTasks) do
 		if optionalTask.opensWith == task.id and not optionalTask.disabled
 			and taskState(player, optionalIndex) ~= 1 and taskState(player, optionalIndex) ~= 2 then
 			player:setStorageValue(PROGRESSION_TASK_STATE + optionalIndex, 1)
 			player:setStorageValue(PROGRESSION_TASK_PROGRESS + optionalIndex, 0)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Tarea opcional: " .. optionalTask.title)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.optional_task", TTask(player, optionalTask, "title")))
 		end
 	end
 	if not checkTaskDone(player, index) then
@@ -897,7 +854,7 @@ local function completeTask(player, index)
 	if task.onComplete then
 		task.onComplete(player)
 	end
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Tarea completada: " .. task.title .. "! Recompensa: " .. rewardText(task))
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.task_done", TTask(player, task, "title"), rewardText(task, player)))
 	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 	-- el aviso va antes de activar la siguiente: si esa se completa sola, su aviso llega despues (en orden)
 	progressionSendTaskDone(player, task, index)
@@ -1068,7 +1025,7 @@ local function catchTaskProgress(player, index, task, name)
 	player:setStorageValue(PROGRESSION_TASK_PROGRESS + index, progress)
 	local total = task.count or 1
 	if progress < total then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, task.title .. ": " .. progress .. "/" .. total)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, TTask(player, task, "title") .. ": " .. progress .. "/" .. total)
 		player:sendTasks()
 	else
 		checkTaskDone(player, index)
@@ -1135,7 +1092,7 @@ local function defeatTaskProgress(player, index, task, name)
 	local total = task.count or 1
 	if progress < total then
 		if progress % 5 == 0 or total - progress <= 3 then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, task.title .. ": " .. progress .. "/" .. total)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, TTask(player, task, "title") .. ": " .. progress .. "/" .. total)
 		end
 		player:sendTasks()
 	else
@@ -1174,23 +1131,15 @@ function progressionOnJulieGreet(player)
 	local message
 	if task.id == "julie_meet" then
 		completeTask(player, index)
-		message = "Hola! Asi que tu eres el nuevo entrenador del Profesor Oak. Yo soy Julie, del club de capturadores.\n\n" ..
-			"Capturar es facil: debilita a un Pokemon salvaje y, cuando caiga, lanza una Poke Ball sobre el. " ..
-			"Cuanto mejor sea la Poke Ball, mas facil sera.\n\n" ..
-			"Empieza por algo sencillo: captura 2 Rattata.\n\n" ..
-			"Truco: abre tu Pokedex (tecla E o el boton de la barra de abajo), busca Rattata y pulsa la lupa. " ..
-			"Te marcara en el mapa donde aparece. Al sur de Pueblo Paleta hay muchos!"
+		message = T(player, "julie.meet")
 	elseif task.id == "julie_rattata" or task.id == "julie_bellsprout" then
-		local where = task.id == "julie_rattata" and "Los Rattata abundan al sur de Pueblo Paleta." or
-			"Los Bellsprout crecen al norte de Pueblo Paleta, camino de la Ruta 1."
-		message = "Como vas? Te faltan " .. ((task.count or 1) - taskProgress(player, index)) .. " " ..
-			task.species[1] .. ". Recuerda: debilitalo y lanza la Poke Ball sobre el.\n\n" .. where ..
-			" Si no lo encuentras, abre la Pokedex, busca " .. task.species[1] .. " y pulsa la lupa para verlo en el mapa."
+		local where = T(player, task.id == "julie_rattata" and "julie.where_rattata" or "julie.where_bellsprout")
+		message = T(player, "julie.progress", (task.count or 1) - taskProgress(player, index), task.species[1], where, task.species[1])
 	else
 		return false
 	end
 	local window = ModalWindow(MODAL_JULIE, "Julie", message)
-	window:addButton(1, "Entendido")
+	window:addButton(1, T(player, "julie.got_it"))
 	window:setDefaultEnterButton(1)
 	window:setDefaultEscapeButton(1)
 	window:sendToPlayer(player)
@@ -1238,7 +1187,7 @@ function progressionCompleteThroughBadge(player, badgeIndex)
 		local task = progressionTasks[index]
 		if task.optional and taskState(player, index) == 1 then
 			player:setStorageValue(PROGRESSION_TASK_STATE + index, 2)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Tarea opcional sin hacer: " .. task.title)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.optional_skipped", TTask(player, task, "title")))
 		end
 	end
 	for _ = 1, #progressionTasks do
@@ -1247,11 +1196,107 @@ function progressionCompleteThroughBadge(player, badgeIndex)
 			break
 		end
 		if index < badgeIndex then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Con la victoria sobre el lider se da por cumplida: " .. task.title)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.done_by_victory", TTask(player, task, "title")))
 		end
 		completeTask(player, index)
 	end
 	player:sendTasks()
+end
+
+-- ===================== Capitulo 2: Johto =====================
+-- Johto no se une andando a Kanto: se va con Oak ("johto") y se vuelve con Elm ("kanto"). Esta cerrado
+-- hasta tener la mision del Profesor Elm; quien llegue de otra forma vuelve a Pueblo Paleta.
+JOHTO_AREA = {fromX = 2050, toX = 3360, fromY = 850, toY = 1560}
+local JOHTO_TASK = "elm_meet"
+local MODAL_OAK, MODAL_ELM = 6111, 6112
+
+local function taskIndexById(id)
+	for index, task in ipairs(progressionTasks) do
+		if task.id == id then
+			return index
+		end
+	end
+	return nil
+end
+
+function progressionHasJohto(player)
+	if not player:isOnProgression() or player:getGroup():getAccess() then
+		return true
+	end
+	local state = taskState(player, taskIndexById(JOHTO_TASK))
+	return state == 1 or state == 2
+end
+
+-- true si estaba en Johto sin poder y se le ha devuelto (pokedex.lua: checkTownDiscovery)
+function progressionJohtoGate(player)
+	local position = player:getPosition()
+	if position.x < JOHTO_AREA.fromX or position.x > JOHTO_AREA.toX or position.y < JOHTO_AREA.fromY
+			or position.y > JOHTO_AREA.toY or progressionHasJohto(player) then
+		return false
+	end
+	local town = findTown(progressionStartTown)
+	if not town then
+		return false
+	end
+	player:teleportTo(town:getTemplePosition())
+	town:getTemplePosition():sendMagicEffect(CONST_ME_TELEPORT)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "johto.locked"))
+	return true
+end
+
+-- viaje con un Profesor: "johto" (Oak) o "kanto" (Elm)
+function progressionTravel(player, region)
+	if region == "johto" and not progressionHasJohto(player) then
+		return false
+	end
+	local town = findTown(region == "johto" and "new bark" or progressionStartTown)
+	if not town then
+		return false
+	end
+	local destination = town:getTemplePosition()
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	player:teleportTo(destination)
+	destination:sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+
+-- al saludar a un Profesor con su mision activa: la cumple y la cuenta en una ventana
+local function professorMeet(player, taskId, title, textKey, modalId)
+	if not player:isOnProgression() then
+		return false
+	end
+	local index, task = progressionGetActiveTask(player)
+	if not index or task.id ~= taskId then
+		return false
+	end
+	local message = T(player, textKey, player:getName())
+	completeTask(player, index)
+	local window = ModalWindow(modalId, title, message)
+	window:addButton(1, T(player, "julie.got_it"))
+	window:setDefaultEnterButton(1)
+	window:setDefaultEscapeButton(1)
+	window:sendToPlayer(player)
+	return true
+end
+
+function progressionOnOakGreet(player)
+	return professorMeet(player, "oak_league", "Profesor Oak", "johto.oak_story", MODAL_OAK)
+end
+
+function progressionOnElmGreet(player)
+	return professorMeet(player, JOHTO_TASK, "Profesor Elm", "johto.elm_story", MODAL_ELM)
+end
+
+-- al entrar: quien gano la Liga antes de existir el capitulo 2 recibe la primera mision
+function progressionContinueStory(player)
+	local league, first = taskIndexById("league"), taskIndexById("oak_league")
+	if not league or not first or taskState(player, league) ~= 2 then
+		return
+	end
+	local state = taskState(player, first)
+	if state ~= 1 and state ~= 2 then
+		progressionActivateNext(player, league)
+	end
 end
 
 -- ===================== Tope de nivel =====================
@@ -1281,8 +1326,8 @@ function progressionCapExperience(player, exp)
 		local now = os.time()
 		if now - player:getStorageValue(PROGRESSION_CAPMSG_STORAGE) >= 300 then
 			player:setStorageValue(PROGRESSION_CAPMSG_STORAGE, now)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Has llegado al nivel " .. cap.maxLevel ..
-				", el maximo sin la " .. cap.medal .. ". Derrota a " .. cap.leader .. " en " .. cap.city .. " para seguir subiendo.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.cap_reached", cap.maxLevel, TPhrase(player, cap.medal),
+				TPhrase(player, cap.leader), TPhrase(player, cap.city)))
 		end
 		return math.max(0, room)
 	end
@@ -1487,7 +1532,7 @@ function progressionOnModalWindow(player, modalWindowId, buttonId, choiceId)
 		elseif buttonId == BUTTON_OK then
 			showChoose(player)
 		else
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Habla con el Profesor Oak (di hi) cuando quieras elegir tu Pokemon.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "oak.talk_later"))
 		end
 	elseif modalWindowId == MODAL_CONFIRM then
 		local index = pendingStarter[player:getId()]
@@ -1549,7 +1594,7 @@ function Player.sendNextGym(self)
 		self:sendExtendedOpcode(OPCODE_NEXT_GYM, "")
 		return
 	end
-	self:sendExtendedOpcode(OPCODE_NEXT_GYM, table.concat({pos.x, pos.y, pos.z, mapText(gym.leader),
-		mapText(gym.city), mapText(gym.medal), mapText(gym.type)}, ":"))
+	self:sendExtendedOpcode(OPCODE_NEXT_GYM, table.concat({pos.x, pos.y, pos.z, mapText(TPhrase(self, gym.leader)),
+		mapText(TPhrase(self, gym.city)), mapText(TPhrase(self, gym.medal)), mapText(TPhrase(self, gym.type))}, ":"))
 end
 

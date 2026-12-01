@@ -19,7 +19,7 @@ hidePartyButton = nil
 
 function init()
   g_ui.importStyle('battlebutton')
-  battleButton = modules.client_topmenu.addRightGameToggleButton('battleButton', 'Combate', '/images/topmenu/battle', toggle)
+  battleButton = modules.client_topmenu.addRightGameToggleButton('battleButton', tr('Battle'), '/images/topmenu/battle', toggle)
   battleButton:setOn(true)
   battleWindow = g_ui.loadUI('battle', modules.game_interface.getRightPanel())
   -- sin Ctrl+B (choca con andar en WASD): g_keyboard.bindKeyDown('Ctrl+B', toggle)
@@ -52,10 +52,10 @@ function init()
 
   battleWindow:setContentMinimumHeight(80)
 
-  sortTypeBox:addOption('Name', 'name')
-  sortTypeBox:addOption('Distance', 'distance')
-  sortTypeBox:addOption('Age', 'age')
-  sortTypeBox:addOption('Health', 'health')
+  sortTypeBox:addOption(tr('Name'), 'name')
+  sortTypeBox:addOption(tr('Distance'), 'distance')
+  sortTypeBox:addOption(tr('Age'), 'age')
+  sortTypeBox:addOption(tr('Health'), 'health')
   sortTypeBox:setCurrentOptionByData(getSortType())
   sortTypeBox.onOptionChange = onChangeSortType
 
@@ -135,7 +135,7 @@ hideOwnButton = nil
 function updateOwnButton()
   if not hideOwnButton then return end
   hideOwnButton:setImageSource('/images/statusbar/' .. (hideOwnPokemon and 'ownmon_off' or 'ownmon_on'))
-  hideOwnButton:setTooltip(hideOwnPokemon and 'Mostrar mi Pok\233mon' or 'Ocultar mi Pok\233mon')
+  hideOwnButton:setTooltip(hideOwnPokemon and tr('Show my Pokemon') or tr('Hide my Pokemon'))
 end
 
 function toggleOwnPokemon()

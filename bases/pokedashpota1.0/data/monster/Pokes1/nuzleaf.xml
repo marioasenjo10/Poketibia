@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Nuzleaf" nameDescription="a nuzleaf" race="grass" race2="dark" experience="35" speed="160" manacost="0">
-	<health now="1496" max="1496" />
+	<health now="1567" max="1567" />
 	<look type="1455" head="113" body="57" legs="95" feet="113" corpse="27846" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="20" />
-		<flag moveMagicAttackBase="60" />
-		<flag moveMagicDefenseBase="40" />
+		<flag moveMagicAttackBase="80" />
+		<flag moveMagicDefenseBase="70" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -39,6 +39,9 @@
 		<move name="razor leaf" interval="5000" isTarget="1"/>
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
 		<move name="leaf blade" interval="9000"/>
+		<move name="bite" interval="3000" isTarget="1" range="1"/>
+		<move name="crunch" interval="7000" isTarget="1" range="1"/>
+		<move name="solar beam" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -46,14 +49,17 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-70" max="-70" />
+		<attack name="melee" interval="2000" min="-90" max="-90" />
 		<attack name="pound" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="razor leaf" interval="5000" chance="40" target="1"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="leaf blade" interval="9000" chance="40"/>
+		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="crunch" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="solar beam" interval="17000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="40" >
+	<defenses armor="0" defense="65" >
 
 	</defenses>
 	<elements>

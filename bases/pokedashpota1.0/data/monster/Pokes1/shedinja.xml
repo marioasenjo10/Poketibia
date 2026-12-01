@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shedinja" nameDescription="a shedinja" race="bug" race2="dark" experience="33" speed="160" manacost="0">
-	<health now="1292" max="1292" />
+	<health now="1513" max="1513" />
 	<look type="1473" head="113" body="57" legs="95" feet="113" corpse="27864" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="22" />
-		<flag moveMagicAttackBase="50" />
-		<flag moveMagicDefenseBase="30" />
+		<flag moveMagicAttackBase="80" />
+		<flag moveMagicDefenseBase="70" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -42,13 +42,14 @@
 		<move name="fury attack" interval="3000" isTarget="1"/>
 		<move name="confuse ray" interval="10000" isTarget="1"/>
 		<move name="shadow ball" interval="5000" isTarget="1"/>
+		<move name="fury cutter" interval="9000"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-90" max="-90" />
+		<attack name="melee" interval="2000" min="-95" max="-95" />
 		<attack name="harden" interval="10000" chance="40"/>
 		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="absorb" interval="3000" chance="40" target="1"/>
@@ -56,9 +57,10 @@
 		<attack name="fury attack" interval="3000" chance="40" target="1"/>
 		<attack name="confuse ray" interval="10000" chance="40" target="1"/>
 		<attack name="shadow ball" interval="5000" chance="40" target="1"/>
+		<attack name="fury cutter" interval="9000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="45" >
+	<defenses armor="0" defense="70" >
 
 	</defenses>
 	<elements>

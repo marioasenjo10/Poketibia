@@ -1,11 +1,11 @@
 local multiplier = 5 -- how many times more exp than killing the monster the player will get when using dex on it for the first time
 local pokedexId = 2263
 
-function Monster.getSummonStatus(self)
-	local output = "Status of " .. self:getName()	
+function Monster.getSummonStatus(self, viewer)
+	local output = T(viewer, "sheet.status", self:getName())
 	if self:isPokemon() then
 		local master = self:getMaster()
-		output = output ..  " that belongs to " .. master:getName() 
+		output = output .. T(viewer, "sheet.owner", master:getName())
 	end
 
 	local monsterType = MonsterType(self:getName())
@@ -15,20 +15,16 @@ function Monster.getSummonStatus(self)
 	if race2 ~= "none" then
 		raceName = raceName .. "/" .. race2
 	end
-	output = output .. "\nRace: \t" .. raceName .. "\nRequired level: \t" .. getPokemonRequiredLevel(self:getName()) .. "\nBoost: \t+" .. self:getBoost() .. "\nLove: \t" .. self:getLove()
-	output = output .. "\n\nStats:\n"
-	output = output .. "\nHealth: \t" .. self:getTotalHealth() 
-			.. "\nAttack: \t" .. self:getTotalMeleeAttack() 
-			.. "\nMagic Attack: \t" .. self:getTotalMagicAttack() 
-			.. "\nMagic Defense: \t" .. self:getTotalMagicDefense() 
-			.. "\nArmor: \t" .. self:getTotalDefense() 
+	output = output .. T(viewer, "sheet.base", raceName, getPokemonRequiredLevel(self:getName()), self:getBoost(), self:getLove())
+	output = output .. T(viewer, "sheet.stats", self:getTotalHealth(), self:getTotalMeleeAttack(), self:getTotalMagicAttack(),
+		self:getTotalMagicDefense(), self:getTotalDefense())
 	local moveList = monsterType:getMoveList()
 	if #moveList >= 1 then
-		output = output .. "\n\nMoves:" .. "\n"
+		output = output .. T(viewer, "sheet.moves")
 		for i = 1, #moveList do
 			local move = moveList[i]
 			if move then
-				output = output .. "\n" .. moveWords[i] .. " - \t" .. move.name .. ". Cooldown: \t" .. move.speed / 1000 .. " seconds."
+				output = output .. T(viewer, "sheet.move", moveWords[i], move.name, math.floor(move.speed / 1000))
 			else
 				break
 			end
@@ -36,22 +32,22 @@ function Monster.getSummonStatus(self)
 	end
 	local evolutionList = monsterType:getEvolutionList()
 	if #evolutionList >= 1 then
-		output = output .. "\n\nEvolutions:" .. "\n"
+		output = output .. T(viewer, "sheet.evolutions")
 		for i = 1, #evolutionList do
 			local evolution = evolutionList[i]
 			local evolutionName = evolution.name
 			if evolutionName ~= "" then
-				output = output .. "\nEvolves to " .. evolutionName
+				output = output .. T(viewer, "sheet.evolves", evolutionName)
 				if evolution.itemName then
-					output = output .. " by using " .. evolution.count .. " " .. evolution.itemName
+					output = output .. T(viewer, "sheet.evolves_with", evolution.count, evolution.itemName)
 				end
 			end
 		end
 	else
-		output = output .. "\n\nThis monster does not evolve."
+		output = output .. T(viewer, "sheet.no_evolution")
 	end
 	if monsterType:isFlyable() > 0 or monsterType:isRideable() > 0 or monsterType:isSurfable() > 0 or monsterType:canTeleport() > 0 or race == "rock" or race2 == "rock" or race == "grass" or race2 == "grass" or race == "ground" or race2 == "ground" or race == "fighting" or race2 == "fighting" or self:getName() == "Ditto" or self:getName() == "Shiny Ditto" then
-		output = output .. "\n\nHabilities:" .. "\n"
+		output = output .. T(viewer, "sheet.abilities")
 		if monsterType:isFlyable() > 0 then 
 			output = output .. "\nFly"
 		end
@@ -77,14 +73,14 @@ function Monster.getSummonStatus(self)
 			output = output .. "\nTransform"
 		end
 	else
-		output = output .. "\n\nThis monster has no habilities."
+		output = output .. T(viewer, "sheet.no_abilities")
 	end
 
 	return output
 end
 
 function Player.getPokedexStatus(self, firstStorage)
-	local output = "Status of " .. self:getName() .. ".\n\n[id]Pokemon Tries/Catch-Shiny Tries/Catch\n\n"
+	local output = T(self, "sheet.list", self:getName())
 	for i,v in pairs(monstersTable) do
 		if self:getStorageValue(firstStorage + i) ~= -1 then
 			if i <= 1000 or i > 3000 then
@@ -156,7 +152,7 @@ local function useOnItem(player, target)
 		player:setStorageValue(storage, 0)
 		player:getPosition():sendMagicEffect(329)
 		player:addExperience(givenExp, true)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, monsterType:getName() .. " registered in your pokedex!")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "dex.registered", monsterType:getName()))
 	else
 		player:getPosition():sendMagicEffect(300)
 	end
@@ -204,7 +200,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		local monsterNumber = MonsterType(target:getName()):dexEntry() --target:getMonsterNumber() 
 		if monsterNumber == 0 then
 			print("WARNING: Monster " .. target:getName() .. " does not have info entry.")
-			player:sendCancelMessage("Sorry, not possible. This problem was reported.")			
+			player:sendCancelMessage(T(player, "no.reported"))			
 			return true
 		end
 		local storage = baseStorageDex + monsterNumber
@@ -214,7 +210,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			getPlayerPosition(player):sendMagicEffect(329)
 			player:addExperience(givenExp, true)
 			if player:isUsingOtClient() then
-				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, target:getName() .. " registered in your pokedex!")
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "dex.registered", target:getName()))
 				player:openPokedex(monsterNumber)
 			end
 		else -- open status of monster
@@ -228,7 +224,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			local portraitId = monsterType:portraitId()
 			local portraitItemType = ItemType(portraitId)
 			if portraitId == 0 or portraitItemType:getId() == 0 then portraitId = pokedexId end
-			player:showTextDialog(portraitId, target:getSummonStatus())
+			player:showTextDialog(portraitId, target:getSummonStatus(player))
 		end -- add tries after this
 --	else -- open dex general dialog
 --		player:showTextDialog(pokedexId, player:getPokedexStatus(baseStorageDex))

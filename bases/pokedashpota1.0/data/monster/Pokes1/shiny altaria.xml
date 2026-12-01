@@ -42,6 +42,7 @@
 		<move name="sky attack" interval="7000" isTarget="1"/>
 		<move name="aerial ace" interval="11000"/>
 		<move name="hurricane" interval="20000"/>
+		<move name="drill peck" interval="5000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="sky attack" interval="7000" chance="40" target="1"/>
 		<attack name="aerial ace" interval="11000" chance="40"/>
 		<attack name="hurricane" interval="20000" chance="40"/>
+		<attack name="drill peck" interval="5000" chance="40" target="1"/>
 		<attack name="passive flying" interval="40000" chance="40"/>
 
 	</attacks>

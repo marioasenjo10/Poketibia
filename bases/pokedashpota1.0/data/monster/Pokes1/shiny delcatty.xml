@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Delcatty" nameDescription="a shiny delcatty" race="normal" race2="none" experience="62" speed="270" manacost="0">
-	<health now="2227" max="2227" />
+	<health now="2300" max="2300" />
 	<look type="1790" head="113" body="57" legs="95" feet="113" corpse="28356" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="6" />
-		<flag moveMagicAttackBase="83" />
-		<flag moveMagicDefenseBase="83" />
+		<flag moveMagicAttackBase="106" />
+		<flag moveMagicDefenseBase="106" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -41,22 +41,26 @@
 		<move name="feint attack" interval="5000" isTarget="1" range="1"/>
 		<move name="soft boiled" interval="14000"/>
 		<move name="hyper voice" interval="20000"/>
+		<move name="hyper beam" interval="17000"/>
+		<move name="egg bomb" interval="14000" isTarget="1"/>
 
 	</moves>
 	<evolutions>
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-98" max="-98" />
+		<attack name="melee" interval="2000" min="-113" max="-113" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="sing" interval="20000" chance="40"/>
 		<attack name="double slap" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="feint attack" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="soft boiled" interval="14000" chance="40"/>
 		<attack name="hyper voice" interval="20000" chance="40"/>
+		<attack name="hyper beam" interval="17000" chance="40"/>
+		<attack name="egg bomb" interval="14000" chance="40" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="98" >
+	<defenses armor="0" defense="113" >
 
 	</defenses>
 	<elements>

@@ -69,7 +69,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			if stone:getName() == stoneName or stone:getName() == stone2Name then
 				local currentBoost = ball:getSpecialAttribute("pokeBoost") or 0
 				if currentBoost >= maxBoost then
-					player:sendCancelMessage("Sorry, not possible. Your pokemon is at the maximum boost.")
+					player:sendCancelMessage(T(player, "boost.max"))
 					return true
 				end
 				local newBoost = currentBoost + 1
@@ -81,22 +81,22 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 					ball:setSpecialAttribute("pokeBoost", newBoost)
 					addEvent(doChangeBackBoostMachine, 3000, buttonMachinePos, ballMachinePos, stoneMachinePos)
 				else
-					player:sendCancelMessage("Sorry, not possible. You need " .. neededStones .. " stones to boost this pokemon.")
+					player:sendCancelMessage(T(player, "boost.need_count", neededStones))
 					return true
 				end
 			else
 				local word = stoneName
-				if race2 ~= nil and race2 ~= "none" and race2 ~= race then word = word .. " or " .. stone2Name end
-				player:sendCancelMessage("Sorry, not possible. You need " .. word .." to boost this pokemon.")
+				if race2 ~= nil and race2 ~= "none" and race2 ~= race then word = word .. T(player, "boost.or") .. stone2Name end
+				player:sendCancelMessage(T(player, "boost.need_stone", word))
 				return true
 			end
 		else
-			player:sendCancelMessage("Sorry, not possible. Please use the correct items.")
+			player:sendCancelMessage(T(player, "boost.wrong_items"))
 			return true
 		end
 	else
 		print("WARNING: Boost machine not working.")
-		player:sendCancelMessage("Sorry, not possible. This problem was reported.")
+		player:sendCancelMessage(T(player, "no.reported"))
 		return true
 	end
 	return true

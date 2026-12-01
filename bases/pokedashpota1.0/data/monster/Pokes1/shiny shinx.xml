@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Shinx" nameDescription="a shiny shinx" race="electric" race2="none" experience="39" speed="160" manacost="0">
-	<health now="1156" max="1156" />
+	<health now="1428" max="1428" />
 	<look type="3283" head="113" body="57" legs="95" feet="113" corpse="38805" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="9" />
-		<flag moveMagicAttackBase="60" />
-		<flag moveMagicDefenseBase="51" />
+		<flag moveMagicAttackBase="75" />
+		<flag moveMagicDefenseBase="75" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -37,6 +37,8 @@
 	<moves>
 		<move name="spark" interval="10000"/>
 		<move name="bite" interval="3000" isTarget="1" range="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
+		<move name="scratch" interval="3000" isTarget="1" range="1"/>
 
 	</moves>
 	<evolutions>
@@ -47,9 +49,11 @@
 		<attack name="melee" interval="2000" min="-98" max="-98" />
 		<attack name="spark" interval="10000" chance="40"/>
 		<attack name="bite" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="scratch" interval="3000" chance="40" range="1" target="1"/>
 
 	</attacks>
-	<defenses armor="0" defense="51" >
+	<defenses armor="0" defense="68" >
 
 	</defenses>
 	<elements>

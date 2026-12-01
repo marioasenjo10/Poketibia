@@ -7,7 +7,7 @@ function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
 function onCreatureSay(cid, type, msg)		npcHandler:onCreatureSay(cid, type, msg)		end
 function onThink()				npcHandler:onThink()					end
 
-local voices = { {text = 'Eventos sao comigo mesmo!'} }
+local voices = { {key = "events.voice"} }
 npcHandler:addModule(VoiceModule:new(voices))
 
 ipsSub = {}
@@ -21,7 +21,7 @@ local function creatureSayCallback(cid, type, msg)
 	local playerIp = player:getIp()
 
 	if isInArray(ipsSub, playerIp) then
-		npcHandler:say("Eh permitido que apenas 1 IP esteja inscrito em eventos.", cid)
+		npcHandler:say(T(player, "events.one_ip"), cid)
 		npcHandler:releaseFocus(cid)
 		npcHandler:resetNpc(cid)
 		return false
@@ -30,23 +30,23 @@ local function creatureSayCallback(cid, type, msg)
 		if bagEventIsOpen then
 			if player:getLevel() >= 5 then
 				if player:getStorageValue(storageBagEvent) < 0 then
-					npcHandler:say("Voce foi inscrito com sucesso. Agora basta aguardar que sera transportado automaticamente ao evento.", cid)
+					npcHandler:say(T(player, "events.signed"), cid)
 					player:setStorageValue(storageBagEvent, 1)
 					ipsSub[#ipsSub + 1] = playerIp
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				else
-					npcHandler:say("Voce ja esta inscrito!", cid)
+					npcHandler:say(T(player, "events.already"), cid)
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				end
 			else
-				npcHandler:say("Voce precisa ter no minimo level 5 para participar!", cid)
+				npcHandler:say(T(player, "events.level"), cid)
 				npcHandler:releaseFocus(cid)
 				npcHandler:resetNpc(cid)
 			end
 		else
-			npcHandler:say("Este evento nao esta atualmente aberto!", cid)
+			npcHandler:say(T(player, "events.closed"), cid)
 			npcHandler:releaseFocus(cid)
 			npcHandler:resetNpc(cid)
 		end
@@ -54,23 +54,23 @@ local function creatureSayCallback(cid, type, msg)
 		if arenaEventIsOpen then
 			if player:getLevel() >= 5 then
 				if player:getStorageValue(storageArenaEvent) < 0 then
-					npcHandler:say("Voce foi inscrito com sucesso. Agora basta aguardar que sera transportado automaticamente ao evento.", cid)
+					npcHandler:say(T(player, "events.signed"), cid)
 					player:setStorageValue(storageArenaEvent, 1)
 					ipsSub[#ipsSub + 1] = playerIp
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				else
-					npcHandler:say("Voce ja esta inscrito!", cid)
+					npcHandler:say(T(player, "events.already"), cid)
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				end
 			else
-				npcHandler:say("Voce precisa ter no minimo level 5 para participar!", cid)
+				npcHandler:say(T(player, "events.level"), cid)
 				npcHandler:releaseFocus(cid)
 				npcHandler:resetNpc(cid)
 			end
 		else
-			npcHandler:say("Este evento nao esta atualmente aberto!", cid)
+			npcHandler:say(T(player, "events.closed"), cid)
 			npcHandler:releaseFocus(cid)
 			npcHandler:resetNpc(cid)
 		end
@@ -78,57 +78,59 @@ local function creatureSayCallback(cid, type, msg)
 		if arenaPvpEventIsOpen then
 			if player:getLevel() >= 5 then
 				if player:getStorageValue(storageArenaPvpEvent) < 0 then
-					npcHandler:say("Voce foi inscrito com sucesso. Agora basta aguardar que sera transportado automaticamente ao evento.", cid)
+					npcHandler:say(T(player, "events.signed"), cid)
 					player:setStorageValue(storageArenaPvpEvent, 1)
 					ipsSub[#ipsSub + 1] = playerIp
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				else
-					npcHandler:say("Voce ja esta inscrito!", cid)
+					npcHandler:say(T(player, "events.already"), cid)
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				end
 			else
-				npcHandler:say("Voce precisa ter no minimo level 5 para participar!", cid)
+				npcHandler:say(T(player, "events.level"), cid)
 				npcHandler:releaseFocus(cid)
 				npcHandler:resetNpc(cid)
 			end
 		else
-			npcHandler:say("Este evento nao esta atualmente aberto!", cid)
+			npcHandler:say(T(player, "events.closed"), cid)
 			npcHandler:releaseFocus(cid)
 			npcHandler:resetNpc(cid)
 		end
-	elseif msgcontains(msg, "futebol") then
+	elseif msgcontains(msg, "futebol") or msgcontains(msg, "futbol") or msgcontains(msg, "soccer") then
 		if soccerEventIsOpen then
 			if player:getLevel() >= 5 then
 				if player:getStorageValue(storageSoccerEvent) < 0 then
-					npcHandler:say("Voce foi inscrito com sucesso. Agora basta aguardar que sera transportado automaticamente ao evento.", cid)
+					npcHandler:say(T(player, "events.signed"), cid)
 					player:setStorageValue(storageSoccerEvent, 1)
 					ipsSub[#ipsSub + 1] = playerIp
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				else
-					npcHandler:say("Voce ja esta inscrito!", cid)
+					npcHandler:say(T(player, "events.already"), cid)
 					npcHandler:releaseFocus(cid)
 					npcHandler:resetNpc(cid)
 				end
 			else
-				npcHandler:say("Voce precisa ter no minimo level 5 para participar!", cid)
+				npcHandler:say(T(player, "events.level"), cid)
 				npcHandler:releaseFocus(cid)
 				npcHandler:resetNpc(cid)
 			end
 		else
-			npcHandler:say("Este evento nao esta atualmente aberto!", cid)
+			npcHandler:say(T(player, "events.closed"), cid)
 			npcHandler:releaseFocus(cid)
 			npcHandler:resetNpc(cid)
 		end
 	elseif msgcontains(msg, "bye") then
-		npcHandler:say("Hm ... tchau.", cid)
+		npcHandler:say(T(player, "npc.bye"), cid)
 		npcHandler:releaseFocus(cid)
 		npcHandler:resetNpc(cid)
 	end
 	return true
 end
 
+npcHandler:localize(MESSAGE_GREET, "events.greet")
+npcHandler:localize(MESSAGE_FAREWELL, "npc.bye")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

@@ -28,10 +28,10 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 	if target:isCreature() then
 		if item.type == 0 then
-			player:sendTextMessage(MESSAGE_STATUS_SMALL, "It is empty.")
+			player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "misc.empty"))
 		elseif target == player then
 			if item.type == 10 then
-				player:sendCancelMessage("Players can recover health by eating or visiting a nurse.")
+				player:sendCancelMessage(T(player, "misc.eat_or_nurse"))
 				return true
 			end
 			item:transform(item:getId(), 0)
@@ -59,7 +59,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		if fluidSource ~= 0 then
 			item:transform(item:getId(), fluidSource)
 		elseif item.type == 0 then
-			player:sendTextMessage(MESSAGE_STATUS_SMALL, "It is empty.")
+			player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "misc.empty"))
 		else
 			if toPosition.x == CONTAINER_POSITION then
 				toPosition = player:getPosition()

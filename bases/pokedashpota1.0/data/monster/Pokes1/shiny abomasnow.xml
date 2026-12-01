@@ -42,6 +42,7 @@
 		<move name="leaf storm" interval="20000"/>
 		<move name="aurora beam" interval="17000"/>
 		<move name="avalanche" interval="14000" isTarget="1"/>
+		<move name="solar beam" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="leaf storm" interval="20000" chance="40"/>
 		<attack name="aurora beam" interval="17000" chance="40"/>
 		<attack name="avalanche" interval="14000" chance="40" target="1"/>
+		<attack name="solar beam" interval="17000" chance="40"/>
 		<attack name="passive ice" interval="40000" chance="40"/>
 
 	</attacks>

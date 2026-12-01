@@ -112,7 +112,8 @@ function onContainerOpen(container, previousContainer)
 
   local name = container:getName()
   name = name:sub(1,1):upper() .. name:sub(2)
-  containerWindow:setText(name)
+  -- 'Backpack', 'Badge bag'...: traducido si esta en la lista; los demas se quedan igual
+  containerWindow:setText(name:find('%%') and name or tr(name))
 
   containerItemWidget:setItem(container:getContainerItem())
 

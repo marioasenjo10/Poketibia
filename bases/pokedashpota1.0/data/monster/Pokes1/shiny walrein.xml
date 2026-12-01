@@ -42,6 +42,7 @@
 		<move name="rest" interval="60000"/>
 		<move name="aurora beam" interval="17000"/>
 		<move name="blizzard" interval="20000"/>
+		<move name="ice beam" interval="8000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="rest" interval="60000" chance="40"/>
 		<attack name="aurora beam" interval="17000" chance="40"/>
 		<attack name="blizzard" interval="20000" chance="40"/>
+		<attack name="ice beam" interval="8000" chance="40"/>
 		<attack name="passive ice" interval="40000" chance="40"/>
 
 	</attacks>

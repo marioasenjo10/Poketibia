@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Shiny Staraptor" nameDescription="a shiny staraptor" race="normal" race2="flying" experience="72" speed="300" manacost="0">
-	<health now="2176" max="2176" />
+	<health now="2253" max="2253" />
 	<look type="3278" head="113" body="57" legs="95" feet="113" corpse="38800" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -25,8 +25,8 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="4" />
-		<flag moveMagicAttackBase="75" />
-		<flag moveMagicDefenseBase="90" />
+		<flag moveMagicAttackBase="98" />
+		<flag moveMagicDefenseBase="105" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -40,6 +40,11 @@
 		<move name="quick attack" interval="3000" isTarget="1"/>
 		<move name="dragon breath" interval="11000"/>
 		<move name="peck" interval="3000" isTarget="1" range="1"/>
+		<move name="tackle" interval="3000" isTarget="1" range="1"/>
+		<move name="body slam" interval="7000" isTarget="1" range="1"/>
+		<move name="wing attack" interval="9000"/>
+		<move name="aerial ace" interval="11000"/>
+		<move name="gust" interval="8000"/>
 
 	</moves>
 	<evolutions>
@@ -52,10 +57,15 @@
 		<attack name="quick attack" interval="3000" chance="40" target="1"/>
 		<attack name="dragon breath" interval="11000" chance="40"/>
 		<attack name="peck" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
+		<attack name="body slam" interval="7000" chance="40" range="1" target="1"/>
+		<attack name="wing attack" interval="9000" chance="40"/>
+		<attack name="aerial ace" interval="11000" chance="40"/>
+		<attack name="gust" interval="8000" chance="40"/>
 		<attack name="passive flying" interval="40000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="105" >
+	<defenses armor="0" defense="112" >
 		<defense name="passive flying" interval="40000" chance="100"/>
 
 	</defenses>

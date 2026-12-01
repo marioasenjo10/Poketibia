@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <monster name="Chatot" nameDescription="a chatot" race="normal" race2="flying" experience="41" speed="182" manacost="0">
-	<health now="1292" max="1292" />
+	<health now="1319" max="1319" />
 	<look type="3049" head="113" body="57" legs="95" feet="113" corpse="38487" />
 	<targetchange interval="5000" chance="0" />
 	<flags>
@@ -26,7 +26,7 @@
 		<flag canteleport="0" />
 		<flag catchchance="17" />
 		<flag moveMagicAttackBase="92" />
-		<flag moveMagicDefenseBase="42" />
+		<flag moveMagicDefenseBase="55" />
 	</flags>
 	<script>
         	<event name="MonsterHealthChange"/>
@@ -48,7 +48,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-65" max="-65" />
+		<attack name="melee" interval="2000" min="-70" max="-70" />
 		<attack name="tackle" interval="3000" chance="40" range="1" target="1"/>
 		<attack name="wing attack" interval="10000" chance="40"/>
 		<attack name="rest" interval="60000" chance="40"/>
@@ -58,7 +58,7 @@
 		<attack name="air cutter" interval="11000" chance="40"/>
 
 	</attacks>
-	<defenses armor="0" defense="45" >
+	<defenses armor="0" defense="55" >
 
 	</defenses>
 	<elements>

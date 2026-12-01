@@ -42,6 +42,7 @@
 		<move name="headbutt" interval="5000" isTarget="1" range="1"/>
 		<move name="dynamic punch" interval="11000"/>
 		<move name="focus punch" interval="20000"/>
+		<move name="solar beam" interval="17000"/>
 
 	</moves>
 	<evolutions>
@@ -56,6 +57,7 @@
 		<attack name="headbutt" interval="5000" chance="40" range="1" target="1"/>
 		<attack name="dynamic punch" interval="11000" chance="40"/>
 		<attack name="focus punch" interval="20000" chance="40"/>
+		<attack name="solar beam" interval="17000" chance="40"/>
 		<attack name="passive grass" interval="40000" chance="40"/>
 
 	</attacks>

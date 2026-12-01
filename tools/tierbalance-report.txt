@@ -1,0 +1,375 @@
+Referencia por tier (mediana): T1 vida 1598 golpe 100 atq 92 defesp 85 def 80 | T2 vida 1598 golpe 92 atq 85 defesp 80 def 75 | T3 vida 1598 golpe 83 atq 76 defesp 80 def 76 | T4 vida 1377 golpe 75 atq 65 defesp 70 def 70 | T5 vida 1071 golpe 60 atq 50 defesp 53 def 50 | T6 vida 952 golpe 50 atq 45 defesp 50 def 49 | T7 vida 850 golpe 45 atq 35 defesp 37 def 35
+
+== T1: 7 de 30 cambian (5 con estadisticas, 3 con ataques)
+froslass | fuerza 0.82 -> 0.92: vida 1190->1372, golpe 80->90, ataque 80->90, def_esp 70->80, defensa 70->75
+honchkrow | fuerza 0.88 -> 0.91: def_esp 52->60, defensa 52->55
+luxray | ataques 4 -> 6: +thunder punch, +tackle
+mismagius (no sale en el mapa) | fuerza 0.87 -> 0.91: vida 1020->1096, golpe 60->70, defensa 60->65
+rotom | fuerza 0.79 -> 0.92: vida 850->1232, golpe 50->80, def_esp 77->85, defensa 77->80
+staraptor (no sale en el mapa) | fuerza 0.84 -> 0.91: vida 1445->1496, ataque 50->65, def_esp 60->70, defensa 70->75 | ataques 5 -> 6: +tackle
+torterra | ataques 5 -> 6: +razor leaf
+
+== T2: 22 de 87 cambian (13 con estadisticas, 10 con ataques)
+absol | ataques 6 -> 7: +dark pulse
+ambipom | fuerza 0.85 -> 0.92: vida 1275->1376, ataque 60->70, def_esp 66->75, defensa 66->70
+banette | ataques 6 -> 7: +night shade
+dusclops | ataques 6 -> 7: +night shade
+exploud | ataques 5 -> 6: +hyper beam
+floatzel | fuerza 0.83 -> 0.92: vida 1445->1501, def_esp 50->65, defensa 55->65
+jynx | fuerza 0.87 -> 0.92: vida 1377->1411, golpe 50->60, defensa 35->45
+manectric | fuerza 0.88 -> 0.92: vida 1496->1511, golpe 75->80, def_esp 60->65, defensa 60->65
+mawile | ataques 5 -> 6: +gyro ball
+mightyena | fuerza 0.87 -> 0.94: vida 1496->1523, golpe 90->95, ataque 60->70, def_esp 60->70, defensa 70->75
+ninjask | fuerza 0.70 -> 0.91: vida 1292->1495, golpe 90->95, ataque 50->75, def_esp 50->70, defensa 45->65
+nuzleaf | fuerza 0.68 -> 0.92: vida 1496->1567, golpe 70->90, ataque 60->80, def_esp 40->70, defensa 40->65 | ataques 4 -> 5: +bite
+pachirisu | fuerza 0.80 -> 0.92: vida 1020->1268, golpe 45->70, ataque 45->65, defensa 70->75
+sableye | ataques 5 -> 6: +dark pulse
+seviper | ataques 5 -> 6: +smog
+sharpedo | fuerza 0.80 -> 0.91: vida 1496->1538, def_esp 40->60, defensa 40->55
+shedinja | fuerza 0.64 -> 0.94: vida 1292->1513, golpe 90->95, ataque 50->80, def_esp 30->70, defensa 45->70
+smeargle | fuerza 0.50 -> 0.92: vida 1173->1514, golpe 20->80, ataque 20->75, def_esp 45->75, defensa 35->70
+swellow | fuerza 0.78 -> 0.93: vida 1275->1451, golpe 85->90, ataque 75->85, def_esp 50->70, defensa 60->70
+ursaring | ataques 6 -> 7: +hyper beam
+wobbuffet | ataques 3 -> 5: +psyshock, +future sight
+zangoose | fuerza 0.87 -> 0.92: vida 1547->1556, ataque 60->65, def_esp 60->65, defensa 60->65
+
+== T3: 16 de 61 cambian (8 con estadisticas, 11 con ataques)
+beautifly | fuerza 0.79 -> 0.92: vida 1275->1418, golpe 70->80, def_esp 50->65, defensa 50->65
+bibarel | fuerza 0.81 -> 0.91: vida 1343->1460, ataque 55->65, def_esp 60->70, defensa 60->70 | ataques 4 -> 5: +body slam
+chimecho | ataques 4 -> 5: +zen headbutt
+delcatty | fuerza 0.81 -> 0.94: vida 1496->1545, golpe 65->75, ataque 55->70, def_esp 55->70, defensa 65->75 | ataques 5 -> 6: +hyper beam
+dustox | fuerza 0.87 -> 0.93: vida 1275->1338, golpe 50->60, ataque 50->60, defensa 70->75
+gabite | fuerza 0.78 -> 0.92: vida 1156->1383, ataque 50->65, def_esp 55->70, defensa 65->75
+illumise | ataques 4 -> 5: +bug bite
+luvdisc | fuerza 0.64 -> 0.94: vida 918->1410, golpe 30->70, ataque 40->70, def_esp 65->80, defensa 55->75 | ataques 4 -> 5: +bubble
+nidoking | ataques 7 -> 8: +sand attack
+nidoqueen | ataques 7 -> 8: +sand attack
+pinsir | ataques 6 -> 7: +silver wind
+purugly | fuerza 0.81 -> 0.91: vida 1207->1390, golpe 82->85, ataque 64->70, def_esp 59->70, defensa 64->70
+roselia | fuerza 0.82 -> 0.91: vida 1071->1263, golpe 60->70, defensa 45->60
+tauros | ataques 6 -> 7: +hyper beam
+volbeat | ataques 4 -> 5: +bug bite
+xatu | ataques 5 -> 6: +psybeam
+
+== T4: 31 de 73 cambian (11 con estadisticas, 25 con ataques)
+arbok | ataques 5 -> 6: +poison powder
+chansey | ataques 6 -> 7: +hyper beam
+chatot | fuerza 0.83 -> 0.93: vida 1292->1319, golpe 65->70, def_esp 42->55, defensa 45->55
+clefable | ataques 4 -> 5: +hyper beam
+delibird | fuerza 0.71 -> 0.93: vida 952->1231, golpe 55->70, def_esp 45->65, defensa 45->65
+dodrio | ataques 5 -> 6: +wing attack
+dugtrio | fuerza 0.83 -> 0.92: vida 748->965, ataque 50->60, defensa 50->60
+furret | ataques 4 -> 5: +hyper beam
+grotle | ataques 4 -> 5: +razor leaf
+grovyle | fuerza 0.86 -> 0.93: vida 1071->1142, golpe 65->70, def_esp 65->70, defensa 45->55
+hitmonchan | ataques 6 -> 7: +dynamic punch
+hitmonlee | ataques 6 -> 7: +dynamic punch
+hitmontop | ataques 6 -> 7: +dynamic punch
+kirlia | fuerza 0.65 -> 0.92: vida 816->1216, golpe 35->65, def_esp 55->70, defensa 35->60 | ataques 4 -> 5: +zen headbutt
+lickitung | ataques 5 -> 6: +hyper beam
+lombre | fuerza 0.86 -> 0.93: vida 1275->1306, golpe 50->60, ataque 60->65, defensa 50->60 | ataques 5 -> 6: +water gun
+loudred | ataques 4 -> 5: +hyper beam
+mime jr (no sale en el mapa) | fuerza 0.72 -> 0.92: vida 340->858, golpe 25->55, defensa 45->60 | ataques 3 -> 5: +confusion, +future sight
+minun | ataques 4 -> 5: +thunder punch
+monferno | fuerza 0.85 -> 0.92: vida 1088->1171, def_esp 52->60, defensa 52->60 | ataques 4 -> 5: +fireball
+munchlax (no sale en el mapa) | ataques 3 -> 5: +hyper beam, +quick attack
+persian | ataques 5 -> 6: +hyper beam
+plusle | ataques 4 -> 5: +thunder punch
+primeape | ataques 5 -> 6: +dynamic punch
+prinplup | ataques 4 -> 5: +clamp
+spinda | fuerza 0.87 -> 0.93: vida 1275->1296, golpe 60->65, ataque 60->65, def_esp 60->65, defensa 60->65
+staravia (no sale en el mapa) | fuerza 0.69 -> 0.94: vida 935->1234, golpe 75->80, ataque 40->60, def_esp 40->65, defensa 50->65 | ataques 4 -> 5: +tackle
+vibrava | fuerza 0.76 -> 0.93: vida 1071->1248, golpe 70->75, ataque 50->60, def_esp 50->65, defensa 50->65
+vigoroth | ataques 4 -> 5: +hyper beam
+wailmer | ataques 3 -> 5: +bubble, +clamp
+wigglytuff | ataques 4 -> 5: +hyper beam
+
+== T5: 54 de 105 cambian (26 con estadisticas, 45 con ataques)
+anorith | ataques 3 -> 4: +rock throw
+bagon | ataques 3 -> 4: +tackle
+baltoy | ataques 3 -> 4: +mud shot
+barboach | fuerza 0.87 -> 0.93: golpe 48->55, ataque 46->50, def_esp 41->45, defensa 43->45 | ataques 3 -> 4: +bubble
+beldum | ataques 2 -> 4: +iron tail, +future sight
+bonsly | ataques 3 -> 4: +tackle
+buizel | fuerza 0.82 -> 0.93: vida 935->986, def_esp 30->40, defensa 35->45
+burmy | fuerza 0.73 -> 0.94: vida 680->927, golpe 29->50, ataque 29->45, def_esp 45->55, defensa 45->50 | ataques 3 -> 4: +tackle
+cacnea | ataques 3 -> 4: +razor leaf
+carvanha | fuerza 0.77 -> 0.92: vida 952->1000, def_esp 20->35, defensa 20->35 | ataques 3 -> 4: +bubble
+clamperl | ataques 2 -> 4: +bubble, +tackle
+combee | fuerza 0.66 -> 0.92: vida 510->904, golpe 30->55, ataque 30->45, def_esp 42->50, defensa 42->50 | ataques 3 -> 4: +string shot
+corphish | ataques 3 -> 4: +clamp
+croagunk | fuerza 0.86 -> 0.92: vida 816->878, def_esp 40->45, defensa 40->45
+dratini | ataques 3 -> 4: +tackle
+duskull | ataques 3 -> 4: +lick
+electrike | fuerza 0.84 -> 0.92: vida 850->915, golpe 45->50, def_esp 40->45, defensa 40->45 | ataques 3 -> 4: +scratch
+feebas | fuerza 0.51 -> 0.93: vida 425->929, golpe 15->55, ataque 10->45, defensa 20->45 | ataques 2 -> 4: +clamp, +scratch
+gible | ataques 3 -> 4: +mud shot
+glameow | fuerza 0.80 -> 0.96: vida 833->953, golpe 55->60, ataque 42->50, def_esp 37->50, defensa 42->50
+gulpin | ataques 3 -> 4: +poison sting
+happiny | fuerza 0.78 -> 0.93: golpe 5->25, ataque 15->30, defensa 5->20 | ataques 3 -> 4: +scratch
+kricketune | ataques 3 -> 4: +bug bite
+lileep | ataques 3 -> 4: +rock throw
+lotad | fuerza 0.75 -> 0.94: vida 850->984, golpe 30->50, ataque 40->50, def_esp 50->55, defensa 30->45 | ataques 2 -> 4: +clamp, +razor leaf
+makuhita | fuerza 0.82 -> 0.95: ataque 20->30, def_esp 30->40, defensa 30->40 | ataques 3 -> 4: +low kick
+mantyke | ataques 3 -> 4: +clamp
+meditite | fuerza 0.87 -> 0.91: vida 646->727, golpe 40->45, ataque 40->45 | ataques 3 -> 4: +low kick
+numel | ataques 3 -> 4: +fireball
+pikachu | fuerza 0.85 -> 0.93: vida 748->856, golpe 55->60, def_esp 50->55, defensa 40->45
+poochyena | fuerza 0.68 -> 0.95: vida 748->970, golpe 55->60, ataque 30->45, def_esp 30->50, defensa 35->50
+porygon | ataques 3 -> 4: +scratch
+ralts | fuerza 0.59 -> 0.92: vida 595->954, golpe 25->55, ataque 45->50, def_esp 35->50, defensa 25->45 | ataques 2 -> 4: +future sight, +tackle
+seedot | fuerza 0.75 -> 0.92: vida 850->984, golpe 40->55, ataque 30->45, def_esp 30->45 | ataques 2 -> 4: +razor leaf, +tackle
+shinx (no sale en el mapa) | fuerza 0.74 -> 0.94: vida 765->945, ataque 40->50, def_esp 34->50, defensa 34->45 | ataques 2 -> 4: +tackle, +scratch
+shuppet | fuerza 0.86 -> 0.93: vida 935->961, def_esp 33->40, defensa 35->40 | ataques 3 -> 4: +lick
+skitty | fuerza 0.82 -> 0.94: golpe 45->55, ataque 35->45, def_esp 35->45, defensa 45->50 | ataques 3 -> 4: +scratch
+slakoth | ataques 2 -> 4: +tackle, +quick attack
+snorunt | ataques 3 -> 4: +tackle
+snover | ataques 3 -> 4: +powder snow
+spheal | ataques 3 -> 4: +bubble
+spoink | ataques 3 -> 4: +confusion
+surskit | fuerza 0.79 -> 0.94: vida 850->966, golpe 30->50, def_esp 52->55, defensa 32->45 | ataques 2 -> 4: +bug bite, +string shot
+swablu | ataques 3 -> 4: +drill peck
+taillow | fuerza 0.68 -> 0.93: vida 850->1003, golpe 55->60, ataque 30->45, def_esp 30->50, defensa 30->45
+teddiursa | ataques 3 -> 4: +tackle
+togetic | ataques 3 -> 4: +drill peck
+trapinch | ataques 3 -> 4: +mud slap
+tyrogue | fuerza 0.68 -> 0.95: vida 748->972, golpe 35->55, ataque 35->50, def_esp 35->50, defensa 35->50
+unown | ataques 1 -> 4: +confusion, +future sight, +tackle
+whismur | fuerza 0.77 -> 0.92: golpe 51->55, def_esp 23->40, defensa 23->35 | ataques 3 -> 4: +tackle
+wingull | fuerza 0.69 -> 0.91: vida 850->994, golpe 30->50, def_esp 30->45, defensa 30->45
+wynaut | ataques 1 -> 4: +confusion, +future sight, +tackle
+zigzagoon | fuerza 0.73 -> 0.93: vida 816->978, golpe 30->50, ataque 30->45, def_esp 41->50, defensa 41->50
+
+== T6: 22 de 80 cambian (17 con estadisticas, 7 con ataques)
+abra | fuerza 0.83 -> 0.93: vida 527->608, golpe 20->30, defensa 15->25 | ataques 2 -> 3: +confusion
+bidoof | fuerza 0.88 -> 0.95: golpe 45->50, ataque 35->40, def_esp 40->45, defensa 40->45
+budew | ataques 2 -> 3: +razor leaf
+cascoon | fuerza 0.84 -> 0.93: golpe 35->40, ataque 25->35, def_esp 25->35
+diglett | fuerza 0.65 -> 0.93: vida 221->729, ataque 35->45, def_esp 45->50, defensa 25->45
+elekid | ataques 2 -> 3: +tackle
+gastly | fuerza 0.86 -> 0.94: vida 646->686, golpe 35->40, def_esp 35->40, defensa 30->35
+hoppip | fuerza 0.86 -> 0.93: vida 748->798, golpe 35->40, ataque 35->40, defensa 40->45
+horsea | ataques 2 -> 3: +clamp
+kakuna | fuerza 0.76 -> 0.92: golpe 25->40, ataque 25->40, def_esp 25->40
+magby | ataques 2 -> 3: +fireball
+meowth | fuerza 0.83 -> 0.94: vida 850->894, golpe 45->50, ataque 40->45, def_esp 40->45, defensa 35->45
+metapod | fuerza 0.81 -> 0.92: golpe 20->35, ataque 25->35, def_esp 25->35
+pichu | fuerza 0.56 -> 0.95: vida 425->833, golpe 40->50, ataque 35->45, def_esp 35->50, defensa 15->45 | ataques 2 -> 3: +scratch
+poliwag | fuerza 0.86 -> 0.94: vida 850->878, ataque 40->45, def_esp 40->45, defensa 40->45
+riolu | fuerza 0.85 -> 0.94: vida 680->743, ataque 35->40, def_esp 40->45, defensa 40->45
+silcoon | fuerza 0.84 -> 0.93: golpe 35->40, ataque 25->35, def_esp 25->35
+starly (no sale en el mapa) | fuerza 0.70 -> 0.93: vida 680->854, ataque 30->40, def_esp 30->45, defensa 30->45
+swinub | fuerza 0.84 -> 0.93: ataque 30->35, def_esp 30->40, defensa 40->45
+togepi | ataques 1 -> 3: +tackle, +scratch
+wooper | fuerza 0.84 -> 0.96: golpe 45->50, ataque 25->35, def_esp 25->35, defensa 45->50
+wurmple | fuerza 0.75 -> 0.94: golpe 45->50, ataque 20->40, def_esp 30->45, defensa 35->45
+
+== T7: 6 de 20 cambian (3 con estadisticas, 5 con ataques)
+caterpie | fuerza 0.82 -> 0.95: golpe 30->40, ataque 20->30, def_esp 20->30 | ataques 2 -> 3: +bug bite
+cleffa | ataques 2 -> 3: +tackle
+igglybuff | ataques 2 -> 3: +tackle
+kricketot | ataques 1 -> 3: +string shot, +bug bite
+sunkern | fuerza 0.79 -> 0.94: vida 646->751, golpe 30->40, ataque 30->35, def_esp 30->35, defensa 30->35
+weedle | fuerza 0.77 -> 0.97: golpe 35->45, ataque 20->30, def_esp 20->35, defensa 30->35 | ataques 2 -> 3: +bug bite
+
+Referencia por tier (mediana): T1 vida 1598 golpe 100 atq 92 defesp 85 def 80 | T2 vida 1598 golpe 95 atq 85 defesp 80 def 75 | T3 vida 1598 golpe 84 atq 76 defesp 80 def 76 | T4 vida 1377 golpe 75 atq 65 defesp 70 def 70 | T5 vida 1071 golpe 60 atq 50 defesp 55 def 50 | T6 vida 952 golpe 50 atq 45 defesp 50 def 50 | T7 vida 850 golpe 45 atq 35 defesp 37 def 35
+
+== T1: 12 de 30 cambian (0 con estadisticas, 12 con ataques)
+dusknoir | ataques 6 -> 7: +lick
+froslass | ataques 6 -> 7: +powder snow
+infernape | ataques 6 -> 7: +ember
+lickilicky | ataques 6 -> 7: +quick attack
+luxray | ataques 6 -> 7: +body slam
+probopass | ataques 6 -> 7: +smack down
+rotom | ataques 6 -> 7: +thunder punch
+staraptor (no sale en el mapa) | ataques 6 -> 7: +body slam
+togekiss | ataques 6 -> 7: +fly
+torterra | ataques 6 -> 7: +mud slap
+vespiquen (no sale en el mapa) | ataques 6 -> 7: +string shot
+yanmega (no sale en el mapa) | ataques 6 -> 7: +string shot
+
+== T2: 15 de 87 cambian (0 con estadisticas, 15 con ataques)
+altaria | ataques 5 -> 6: +drill peck
+camerupt | ataques 5 -> 6: +fire punch
+glaceon | ataques 5 -> 6: +powder snow
+hariyama | ataques 5 -> 6: +low kick
+leafeon | ataques 5 -> 6: +tackle
+nuzleaf | ataques 5 -> 6: +crunch
+pachirisu | ataques 5 -> 6: +thunder punch
+sharpedo | ataques 5 -> 6: +bubble
+slaking | ataques 5 -> 6: +tackle
+sudowoodo | ataques 5 -> 6: +stone edge
+swalot | ataques 5 -> 6: +poison sting
+torkoal | ataques 5 -> 6: +fire punch
+wailord | ataques 5 -> 6: +bubble
+wobbuffet | ataques 5 -> 6: +psystrike
+zangoose | ataques 5 -> 6: +tackle
+
+== T3: 0 de 61 cambian (0 con estadisticas, 0 con ataques)
+
+== T4: 0 de 73 cambian (0 con estadisticas, 0 con ataques)
+
+== T5: 0 de 105 cambian (0 con estadisticas, 0 con ataques)
+
+== T6: 0 de 80 cambian (0 con estadisticas, 0 con ataques)
+
+== T7: 0 de 20 cambian (0 con estadisticas, 0 con ataques)
+
+Referencia por tier (mediana): T1 vida 1598 golpe 100 atq 92 defesp 85 def 80 | T2 vida 1598 golpe 95 atq 85 defesp 80 def 75 | T3 vida 1598 golpe 84 atq 76 defesp 80 def 76 | T4 vida 1377 golpe 75 atq 65 defesp 70 def 70 | T5 vida 1071 golpe 60 atq 50 defesp 55 def 50 | T6 vida 952 golpe 50 atq 45 defesp 50 def 50 | T7 vida 850 golpe 45 atq 35 defesp 37 def 35
+
+== super rare: 27 de 43 cambian (0 con estadisticas, 27 con ataques)
+shiny abomasnow (no sale en el mapa) | ataques 7 -> 8: +solar beam
+shiny ambipom (no sale en el mapa) | ataques 6 -> 8: +quick attack, +scratch
+shiny bronzong (no sale en el mapa) | ataques 7 -> 8: +metal claw
+shiny drapion (no sale en el mapa) | ataques 7 -> 8: +poison sting
+shiny drifloon (no sale en el mapa) | ataques 4 -> 8: +shadow ball, +peck, +lick, +fly
+shiny dusknoir (no sale en el mapa) | ataques 7 -> 8: +night shade
+shiny empoleon (no sale en el mapa) | ataques 7 -> 8: +water gun
+shiny froslass (no sale en el mapa) | ataques 7 -> 8: +aurora beam
+shiny garchomp (no sale en el mapa) | ataques 7 -> 8: +dragon rage
+shiny gliscor (no sale en el mapa) | ataques 7 -> 8: +sand attack
+shiny hippowdon (no sale en el mapa) | ataques 6 -> 8: +mud slap, +mud shot
+shiny infernape (no sale en el mapa) | ataques 7 -> 8: +fire spin
+shiny lileep (no sale en el mapa) | ataques 6 -> 8: +ancient power, +razor leaf
+shiny lopunny (no sale en el mapa) | ataques 7 -> 8: +quick attack
+shiny luxray (no sale en el mapa) | ataques 7 -> 8: +thunder bolt
+shiny misdreavus (no sale en el mapa) | ataques 6 -> 8: +lick, +shadow punch
+shiny pachirisu (no sale en el mapa) | ataques 6 -> 8: +thunder shock, +thunder
+shiny probopass (no sale en el mapa) | ataques 7 -> 8: +ancient power
+shiny rotom (no sale en el mapa) | ataques 7 -> 8: +thunder shock
+shiny scyther (no sale en el mapa) | ataques 6 -> 8: +bug bite, +peck
+shiny swellow (no sale en el mapa) | ataques 7 -> 8: +quick attack
+shiny tangrowth (no sale en el mapa) | ataques 7 -> 8: +magical leaf
+shiny tauros (no sale en el mapa) | ataques 7 -> 8: +quick attack
+shiny torterra (no sale en el mapa) | ataques 7 -> 8: +vine whip
+shiny toxicroak (no sale en el mapa) | ataques 6 -> 8: +poison sting, +submission
+shiny walrein (no sale en el mapa) | ataques 7 -> 8: +ice beam
+shiny wobbuffet (no sale en el mapa) | ataques 7 -> 8: +psybeam
+
+== ultra rare: 21 de 22 cambian (0 con estadisticas, 21 con ataques)
+shiny blaziken (no sale en el mapa) | ataques 8 -> 9: +scratch
+shiny electabuzz | ataques 8 -> 9: +zap cannon
+shiny exploud (no sale en el mapa) | ataques 7 -> 9: +tackle, +quick attack
+shiny gallade (no sale en el mapa) | ataques 7 -> 9: +confusion, +dynamic punch
+shiny gardevoir (no sale en el mapa) | ataques 7 -> 9: +zen headbutt, +psybeam
+shiny glalie (no sale en el mapa) | ataques 7 -> 9: +aurora beam, +ice punch
+shiny honchkrow (no sale en el mapa) | ataques 7 -> 9: +bite, +peck
+shiny kricketune (no sale en el mapa) | ataques 4 -> 9: +string shot, +pin missile, +struggle bug, +signal beam, +tackle
+shiny manectric (no sale en el mapa) | ataques 7 -> 9: +thunder shock, +shock wave
+shiny mightyena (no sale en el mapa) | ataques 7 -> 9: +tackle, +feint attack
+shiny milotic | ataques 8 -> 9: +surf
+shiny mismagius (no sale en el mapa) | ataques 8 -> 9: +tackle
+shiny rampardos (no sale en el mapa) | ataques 8 -> 9: +ancient power
+shiny salamence (no sale en el mapa) | ataques 8 -> 9: +peck
+shiny sceptile (no sale en el mapa) | ataques 8 -> 9: +razor leaf
+shiny swalot (no sale en el mapa) | ataques 7 -> 9: +acid, +poison powder
+shiny swampert (no sale en el mapa) | ataques 8 -> 9: +bubble
+shiny torkoal (no sale en el mapa) | ataques 7 -> 9: +fire blast, +fireball
+shiny tropius (no sale en el mapa) | ataques 8 -> 9: +vine whip
+shiny vespiquen (no sale en el mapa) | ataques 7 -> 9: +silver wind, +peck
+shiny weavile (no sale en el mapa) | ataques 6 -> 9: +bite, +powder snow, +feint attack
+
+== legendary: 23 de 23 cambian (0 con estadisticas, 23 con ataques)
+mega charizard x (no sale en el mapa) | ataques 0 -> 10: +ember, +peck, +flamethrower, +wing attack, +fire spin, +fly, +fire blast, +aerial ace, +fireball, +gust
+mega venusaur | ataques 0 -> 10: +razor leaf, +poison sting, +solar beam, +acid, +vine whip, +poison powder, +leaf storm, +sludge bomb, +magical leaf, +smog
+shiny absol (no sale en el mapa) | ataques 8 -> 10: +slash, +feint attack
+shiny aerodactyl (no sale en el mapa) | ataques 9 -> 10: +slash
+shiny alakazam (no sale en el mapa) | ataques 8 -> 10: +psyshock, +psystrike
+shiny flygon (no sale en el mapa) | ataques 8 -> 10: +mud slap, +twister
+shiny gengar (no sale en el mapa) | ataques 8 -> 10: +poison sting, +acid
+shiny glaceon (no sale en el mapa) | ataques 6 -> 10: +aurora beam, +icy wind, +tackle, +quick attack
+shiny gyarados (no sale en el mapa) | ataques 9 -> 10: +water gun
+shiny leafeon (no sale en el mapa) | ataques 6 -> 10: +vine whip, +leaf blade, +petal dance, +quick attack
+shiny lickilicky (no sale en el mapa) | ataques 7 -> 10: +scratch, +body slam, +hyper beam
+shiny lucario (no sale en el mapa) | ataques 7 -> 10: +submission, +heavy slam, +double kick
+shiny magmar (no sale en el mapa) | ataques 8 -> 10: +fireball, +overheat
+shiny magnezone (no sale en el mapa) | ataques 7 -> 10: +thunder shock, +heavy slam, +shock wave
+shiny mamoswine (no sale en el mapa) | ataques 7 -> 10: +powder snow, +dig, +ice beam
+shiny porygon-z (no sale en el mapa) | ataques 7 -> 10: +tackle, +quick attack, +scratch
+shiny rhyperior (no sale en el mapa) | ataques 7 -> 10: +sand attack, +ancient power, +mud slap
+shiny roserade (no sale en el mapa) | ataques 8 -> 10: +razor leaf, +poison sting
+shiny scizor (no sale en el mapa) | ataques 8 -> 10: +bug bite, +gyro ball
+shiny snorlax (no sale en el mapa) | ataques 9 -> 10: +quick attack
+shiny staraptor (no sale en el mapa) | ataques 7 -> 10: +wing attack, +aerial ace, +gust
+shiny togekiss (no sale en el mapa) | ataques 7 -> 10: +wing attack, +gust, +drill peck
+shiny yanmega (no sale en el mapa) | ataques 7 -> 10: +silver wind, +peck, +wing attack
+
+== mythic: 3 de 5 cambian (0 con estadisticas, 3 con ataques)
+shiny electivire (no sale en el mapa) | ataques 7 -> 10: +thunder shock, +spark, +zap cannon
+shiny magmortar (no sale en el mapa) | ataques 9 -> 10: +fireball
+shiny slaking (no sale en el mapa) | ataques 7 -> 10: +quick attack, +body slam, +pound
+
+Referencia por tier (mediana): T1 vida 1598 golpe 100 atq 92 defesp 85 def 80 | T2 vida 1598 golpe 95 atq 85 defesp 80 def 75 | T3 vida 1598 golpe 84 atq 76 defesp 80 def 76 | T4 vida 1377 golpe 75 atq 65 defesp 70 def 70 | T5 vida 1071 golpe 60 atq 50 defesp 55 def 50 | T6 vida 952 golpe 50 atq 45 defesp 50 def 50 | T7 vida 850 golpe 45 atq 35 defesp 37 def 35
+
+== area: 33 de 332 cambian (0 con estadisticas, 33 con ataques)
+aggron | ataques 7 -> 8: +ancient power
+altaria | ataques 6 -> 7: +wing attack
+ambipom | ataques 6 -> 7: +egg bomb
+banette | ataques 7 -> 8: +hyper beam
+breloom | ataques 7 -> 8: +solar beam
+cacturne | ataques 6 -> 7: +solar beam
+cradily | ataques 6 -> 7: +ancient power
+crawdaunt | ataques 6 -> 7: +water gun
+exploud | ataques 6 -> 7: +egg bomb
+gengar | ataques 7 -> 8: +poison powder
+hariyama | ataques 6 -> 7: +brick break
+jynx | ataques 7 -> 8: +aurora beam
+ludicolo | ataques 6 -> 7: +water gun
+machamp | ataques 7 -> 8: +brick break
+mawile | ataques 6 -> 7: +metal claw
+nuzleaf | ataques 6 -> 7: +solar beam
+sableye | ataques 6 -> 7: +torment
+shedinja | ataques 7 -> 8: +fury cutter
+slaking | ataques 6 -> 7: +egg bomb
+staraptor (no sale en el mapa) | ataques 7 -> 8: +wing attack
+sudowoodo | ataques 6 -> 7: +ancient power
+ursaring | ataques 7 -> 8: +egg bomb
+zangoose | ataques 6 -> 7: +hyper beam
+shiny ambipom (no sale en el mapa) | ataques 8 -> 9: +egg bomb
+shiny banette (no sale en el mapa) | ataques 7 -> 8: +hyper beam
+shiny croagunk (no sale en el mapa) | ataques 4 -> 5: +poison powder
+shiny gengar (no sale en el mapa) | ataques 10 -> 11: +poison powder
+shiny kricketot (no sale en el mapa) | ataques 3 -> 5: +fury cutter, +silver wind
+shiny lileep (no sale en el mapa) | ataques 8 -> 9: +rollout
+shiny nidoqueen (no sale en el mapa) | ataques 9 -> 10: +earthquake
+shiny staravia (no sale en el mapa) | ataques 5 -> 6: +wing attack
+shiny tauros (no sale en el mapa) | ataques 8 -> 9: +egg bomb
+shiny zangoose (no sale en el mapa) | ataques 7 -> 8: +hyper beam
+Siguen con menos de 2 de area: []
+
+Referencia por tier (mediana): T1 vida 1598 golpe 100 atq 92 defesp 85 def 80 | T2 vida 1598 golpe 95 atq 85 defesp 80 def 75 | T3 vida 1598 golpe 84 atq 76 defesp 80 def 76 | T4 vida 1377 golpe 75 atq 65 defesp 70 def 70 | T5 vida 1071 golpe 60 atq 50 defesp 55 def 50 | T6 vida 952 golpe 50 atq 45 defesp 50 def 50 | T7 vida 850 golpe 45 atq 35 defesp 37 def 35
+
+== area: 32 de 332 cambian (0 con estadisticas, 32 con ataques)
+dusknoir | ataques 7 -> 8: +night shade
+gallade | ataques 7 -> 8: +confusion
+lickilicky | ataques 7 -> 8: +hyper beam
+staraptor (no sale en el mapa) | ataques 8 -> 9: +aerial ace
+vespiquen (no sale en el mapa) | ataques 7 -> 8: +silver wind
+shiny banette (no sale en el mapa) | ataques 8 -> 9: +egg bomb
+shiny blissey (no sale en el mapa) | ataques 8 -> 9: +skull bash
+shiny breloom (no sale en el mapa) | ataques 7 -> 8: +solar beam
+shiny cacturne (no sale en el mapa) | ataques 8 -> 9: +vine whip
+shiny crawdaunt (no sale en el mapa) | ataques 7 -> 8: +water gun
+shiny croagunk (no sale en el mapa) | ataques 5 -> 6: +sludge bomb
+shiny delcatty | ataques 7 -> 8: +egg bomb
+shiny dodrio (no sale en el mapa) | ataques 7 -> 8: +gust
+shiny dusclops (no sale en el mapa) | ataques 8 -> 9: +hyper beam
+shiny hariyama (no sale en el mapa) | ataques 7 -> 8: +brick break
+shiny hitmonchan (no sale en el mapa) | ataques 7 -> 8: +focus punch
+shiny hitmonlee (no sale en el mapa) | ataques 8 -> 9: +focus punch
+shiny hitmontop (no sale en el mapa) | ataques 8 -> 9: +focus punch
+shiny kecleon (no sale en el mapa) | ataques 7 -> 8: +hyper beam
+shiny ludicolo (no sale en el mapa) | ataques 8 -> 9: +water gun
+shiny mawile (no sale en el mapa) | ataques 7 -> 8: +metal claw
+shiny miltank (no sale en el mapa) | ataques 7 -> 8: +egg bomb
+shiny nidoking (no sale en el mapa) | ataques 9 -> 10: +earthquake
+shiny nidoqueen (no sale en el mapa) | ataques 10 -> 11: +dig
+shiny purugly (no sale en el mapa) | ataques 6 -> 7: +egg bomb
+shiny sableye (no sale en el mapa) | ataques 8 -> 9: +torment
+shiny shedinja (no sale en el mapa) | ataques 8 -> 9: +sand attack
+shiny skuntank (no sale en el mapa) | ataques 6 -> 7: +poison powder
+shiny sudowoodo (no sale en el mapa) | ataques 8 -> 9: +ancient power
+shiny umbreon (no sale en el mapa) | ataques 8 -> 9: +sand attack
+shiny ursaring (no sale en el mapa) | ataques 8 -> 9: +egg bomb
+shiny zangoose (no sale en el mapa) | ataques 8 -> 9: +egg bomb
+Siguen por debajo de su minimo de area: []
