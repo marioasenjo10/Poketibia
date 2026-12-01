@@ -24,7 +24,9 @@ function createWindow()
   local count = 0
   for name,locale in pairs(installedLocales) do
     local widget = g_ui.createWidget('LocalesButton', localesPanel)
-    widget:setImageSource('/images/flags/' .. name .. '')
+    -- bandera grande (flags/big) si la hay; las demas, la de siempre
+    local big = '/images/flags/big/' .. name
+    widget:setImageSource(g_resources.fileExists(big .. '.png') and big or ('/images/flags/' .. name .. ''))
     widget:setText(locale.languageName)
     widget.onClick = function() selectFirstLocale(name) end
     count = count + 1

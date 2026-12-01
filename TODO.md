@@ -384,6 +384,10 @@ Ya no son objetos (1/12): son casillas de la barra de abajo, tras Medallas (tecl
 - [ ] Mario pidió la sala un poco más grande. Vista previa en `screenshots/guarida-sala-grande.png` (escala 1,35:
   de 1.018 a 1.843 casillas de suelo). Al montarla: las dos salas, entrada, salida, caja y 60 puntos nuevos.
 
+## Banderas del selector de idioma (1/12)
+- [ ] Rehechas a 192x128 (`tools/pokeassets/Banderas.ps1`, vista en `screenshots/banderas-idioma.png`). Verlas en el juego
+  (borrando el idioma guardado para que salga el selector) y subirlas a git.
+
 ## Drops de los Pokémon
 
 - [ ] **Revisar los drops** de todos los Pokémon (qué sueltan, cantidades y probabilidades).

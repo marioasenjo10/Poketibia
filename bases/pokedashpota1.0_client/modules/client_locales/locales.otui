@@ -2,10 +2,10 @@ LocalesMainLabel < Label
   font: sans-bold-16px
 
 LocalesButton < UIWidget
-  size: 96 96
-  image-size: 96 96
+  size: 120 80
+  image-size: 120 80
   image-smooth: true
-  text-offset: 0 96
+  text-offset: 0 92
   font: verdana-11px-antialised
 
 UIWindow
@@ -30,6 +30,6 @@ UIWindow
     anchors.bottom: parent.bottom
     layout:
       type: grid
-      cell-size: 96 128
+      cell-size: 120 128
       cell-spacing: 32
       flow: true
