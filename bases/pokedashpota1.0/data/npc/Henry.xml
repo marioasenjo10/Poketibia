@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Henry" script="default.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="130" head="0" body="109" legs="128" feet="128" addons="0" />
+	<look type="458" addons="0" />
 	<parameters>
 		<parameter key="message_greet" value="Hello |PLAYERNAME|. I {trade} essential stuff." />
 		<parameter key="message_decline" value="Is |TOTALCOST| gold coins too much for you? Get out of here!" />

@@ -181,7 +181,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	if player:isDuelingWithNpc() then
-		player:sendCancelMessage(T(player, "duel.not_possible"))
+		player:sendCancelMessage(T(player, "potion.in_gym"))
 		return true
 	end
 

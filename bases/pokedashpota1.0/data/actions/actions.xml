@@ -336,4 +336,9 @@
 	<action itemid="4404" script="other/transforms.lua" />
 	<!-- Certificado de profesion: cambiar de profesion (lib/core/professions.lua) -->
 	<action itemid="6499" script="poke/professioncertificate.lua" />
+	<!-- Archivador de cartas TCG: abre el album (lib/core/tcgcards.lua) -->
+	<action itemid="10308" script="tcg/binder.lua" />
+	<!-- Cuadro del Salon de Torneos: abre la ventana del torneo (lib/core/tcgtournament.lua) -->
+	<action itemid="47732" script="tcg/torneo.lua" />
+	<action actionid="47732" script="tcg/torneo.lua" />
 </actions>

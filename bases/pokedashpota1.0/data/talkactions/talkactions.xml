@@ -96,4 +96,10 @@
 	<talkaction words="pkdlang" separator=" " script="language.lua" />
 	<talkaction words="!idioma" separator=" " script="language.lua" />
 	<talkaction words="progressionintro" separator=" " script="progressionintro.lua" />
+	<talkaction words="tcgalbum" separator=" " script="tcgalbum.lua" />
+	<talkaction words="tcgduelo" separator=" " script="tcgduelo.lua" />
+	<talkaction words="premiodiario" separator=" " script="dailyreward.lua" />
+	<talkaction words="/cartas" separator=" " script="tcgadmin.lua" />
+	<talkaction words="/torneo" separator=" " script="torneo.lua" />
+	<talkaction words="/salon" separator=" " script="salon.lua" />
 </talkactions>

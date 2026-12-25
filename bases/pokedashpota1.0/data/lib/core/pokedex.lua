@@ -630,6 +630,7 @@ end
 -- Ciudades descubiertas: solo te puedes teletransportar a las que ya has visitado
 TOWN_DISCOVERED_STORAGE = 72000 -- + id de la ciudad
 local TOWN_DISCOVER_RANGE = 35
+local TOWN_RANGES = {["viridian"] = 22} -- mas cerca: con 35 se descubria aun en la Ruta 1
 local townCache
 
 -- destinos que no son ciudades del mapa (el .otbm no los tiene). El id no puede chocar con una ciudad.
@@ -682,12 +683,12 @@ function Player.checkTownDiscovery(self)
 	end
 	local pos = self:getPosition()
 	for _, t in ipairs(townsWithTemple()) do
-		local range = t.range or TOWN_DISCOVER_RANGE
+		local range = t.range or TOWN_RANGES[t.name:lower():match("^%a+") or ""] or TOWN_DISCOVER_RANGE
 		if math.abs(t.pos.z - pos.z) <= (t.floor and 0 or 1) and math.abs(t.pos.x - pos.x) <= range
 				and math.abs(t.pos.y - pos.y) <= range
 				and self:getStorageValue(TOWN_DISCOVERED_STORAGE + t.id) ~= 1 then
 			self:setStorageValue(TOWN_DISCOVERED_STORAGE + t.id, 1)
-			self:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(self, "town.discovered", t.name))
+			self:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(self, "town.discovered", TTown(self, t.name)))
 			self:sendTownList()
 			if progressionOnTownDiscovered then
 				progressionOnTownDiscovered(self)

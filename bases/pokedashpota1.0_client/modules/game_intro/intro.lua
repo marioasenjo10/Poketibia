@@ -100,6 +100,7 @@ local function setButtons(primaryText, primaryAction, secondaryText, secondaryAc
   else
     secondary:hide()
   end
+  primary:setMarginRight(secondaryText and 0 or 86) -- solo, va centrado
   enterAction = primaryAction
 end
 
@@ -192,8 +193,8 @@ showPage = function(name)
     child('stepLabel'):setText('')
     bigArt:show()
     setArt(bigArt, doneName)
-    message:setHeight(120)
-    message:setText(tr('%s looks very happy to go with you!\n\nI am also giving you Poke Balls and potions. Before going into the grass, visit Julie at the Pokemon Center in Pallet Town: she will teach you how to catch.\n\nYour goals are in the Tasks panel (top bar). One last thing: how do you look?', doneName or ''))
+    message:setHeight(144)
+    message:setText(doneText and doneText ~= '' and doneText or '')
     setButtons(tr('Choose my look'), function()
       g_game.talk('progressionintro aspecto')
       hide()

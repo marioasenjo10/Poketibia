@@ -1,11 +1,5 @@
 deathWindow = nil
 
-local deathTexts = {
-  regular = {text = 'Alas! Brave adventurer, you have met a sad fate.\nBut do not despair, for the gods will bring you back\ninto this world in exchange for a small sacrifice\n\nSimply click on Ok to resume your journeys!', height = 140, width = 0},
-  unfair = {text = 'Alas! Brave adventurer, you have met a sad fate.\nBut do not despair, for the gods will bring you back\ninto this world in exchange for a small sacrifice\n\nThis death penalty has been reduced by %i%%\nbecause it was an unfair fight.\n\nSimply click on Ok to resume your journeys!', height = 185, width = 0},
-  blessed = {text = 'Alas! Brave adventurer, you have met a sad fate.\nBut do not despair, for the gods will bring you back into this world\n\nThis death penalty has been reduced by 100%\nbecause you are blessed with the Adventurer\'s Blessing\n\nSimply click on Ok to resume your journeys!', height = 170, width = 90}
-}
-
 function init()
   g_ui.importStyle('deathwindow')
 
@@ -47,22 +41,9 @@ function openWindow(deathType, penalty)
 
   deathWindow = g_ui.createWidget('DeathWindow', rootWidget)
 
-  local textLabel = deathWindow:getChildById('labelText')
-  if deathType == DeathType.Regular then
-    if penalty == 100 then
-      textLabel:setText(deathTexts.regular.text)
-      deathWindow:setHeight(deathWindow.baseHeight + deathTexts.regular.height)
-      deathWindow:setWidth(deathWindow.baseWidth + deathTexts.regular.width)
-    else
-      textLabel:setText(string.format(deathTexts.unfair.text, 100 - penalty))
-      deathWindow:setHeight(deathWindow.baseHeight + deathTexts.unfair.height)
-      deathWindow:setWidth(deathWindow.baseWidth + deathTexts.unfair.width)
-    end
-  elseif deathType == DeathType.Blessed then
-    textLabel:setText(deathTexts.blessed.text)
-    deathWindow:setHeight(deathWindow.baseHeight + deathTexts.blessed.height)
-    deathWindow:setWidth(deathWindow.baseWidth + deathTexts.blessed.width)
-  end
+  deathWindow:raise()
+  deathWindow:focus()
+  deathWindow:getChildById('labelText'):setText(tr('A wild Pokemon was too strong this time. You will wake up at the Pokemon Center of your city: heal your team there before going out again.'))
 
   local okButton = deathWindow:getChildById('buttonOk')
   local cancelButton = deathWindow:getChildById('buttonCancel')

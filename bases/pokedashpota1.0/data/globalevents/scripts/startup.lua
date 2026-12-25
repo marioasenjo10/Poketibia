@@ -1,5 +1,51 @@
+-- Centro Pokemon de Pueblo Paleta: rellena de alfombra el hueco del medio (el mapa no se toca)
+local CARPET_ID = 4398
+local carpetHoles = {
+	{x1 = 683, y1 = 1196, x2 = 688, y2 = 1201, z = 7}
+}
+
+local function fillCarpetHoles()
+	for _, hole in ipairs(carpetHoles) do
+		for x = hole.x1, hole.x2 do
+			for y = hole.y1, hole.y2 do
+				local pos = Position(x, y, hole.z)
+				local tile = Tile(pos)
+				if tile and tile:getGround() and tile:getItemCountById(CARPET_ID) == 0 then
+					-- lo que ya hay (las maquinas de las esquinas) se aparta y vuelve encima de la alfombra
+					local above = {}
+					for _, item in ipairs(tile:getItems() or {}) do
+						above[#above + 1] = item
+					end
+					local aside = Position(x == hole.x1 and x + 1 or x - 1, y, hole.z)
+					for i = 1, #above do
+						above[i]:moveTo(aside)
+					end
+					Game.createItem(CARPET_ID, 1, pos)
+					for i = #above, 1, -1 do
+						above[i]:moveTo(pos)
+					end
+				end
+			end
+		end
+	end
+end
+
+-- Tejados de las ciudades: claraboyas, aires, jardineras, chimeneas... (la lista esta en data/lib/core/tejados_datos.lua)
+-- Solo se ponen al arrancar, el mapa no se toca. Para quitarlos basta con vaciar esa lista.
+local function decorateRoofs()
+	for _, decor in ipairs(ROOF_DECOR or {}) do
+		local pos = Position(decor[1], decor[2], decor[3])
+		local tile = Tile(pos)
+		if tile and tile:getGround() and not tile:getHouse() and tile:getItemCountById(decor[4]) == 0 then
+			Game.createItem(decor[4], 1, pos)
+		end
+	end
+end
+
 function onStartup()
 	math.randomseed(os.mtime())
+	fillCarpetHoles()
+	decorateRoofs()
 
 	db.query("TRUNCATE TABLE `players_online`")
 	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")

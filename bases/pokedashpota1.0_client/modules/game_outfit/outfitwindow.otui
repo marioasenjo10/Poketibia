@@ -1,98 +1,186 @@
+// Aspecto del entrenador: vista previa grande a la izquierda y colores a la derecha.
+// outfit.lua busca los widgets como hijos directos de la ventana: no meterlos en paneles.
 NextOutfitButton < NextButton
 PrevOutfitButton < PreviousButton
 NextMountButton < NextButton
 PrevMountButton < PreviousButton
 
-MainWindow
-  !text: tr('Select Outfit')
-  size: 338 375
+OutfitAction < UIButton
+  height: 34
+  image-source: /game_pokedex/images/chip
+  image-border: 8
+  image-color: #2c3039
+  font: poppins-semibold-13px
+  color: #ffffff
+  focusable: false
+
+  $hover:
+    image-color: #3a3f47
+
+UIWindow
+  size: 612 346
+  anchors.centerIn: parent
+  image-source: /game_pokedex/images/panel
+  image-border: 16
 
   @onEnter: modules.game_outfit.accept()
   @onEscape: modules.game_outfit.destroy()
 
-  // Creature Boxes
-  Creature
-    id: outfitCreatureBox
+  Label
+    id: titleLabel
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-top: 15
+    margin-top: 16
     margin-left: 22
-    padding: 4 4 4 4
-    fixed-creature-size: true
+    font: poppins-bold-16px
+    color: #ffffff
+    !text: tr('Your look')
+    text-auto-resize: true
+    phantom: true
+
+  // vista previa
+  UIWidget
+    id: previewBox
+    size: 220 220
+    anchors.top: titleLabel.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 20
+    background-color: #1b1e24
+    border-width: 1
+    border-color: #2c3039
+    phantom: true
+
+  UICreature
+    id: outfitCreatureBox
+    size: 160 160
+    anchors.centerIn: previewBox
+    margin-bottom: 14
+    margin-right: 40
+    phantom: true
 
   Label
     id: outfitName
     !text: tr('No Outfit')
-    width: 115
-    anchors.bottom: prev.top
-    anchors.left: prev.left
-    margin-bottom: 2
-
-  NextOutfitButton
-    id: outfitNextButton
-    anchors.left: outfitCreatureBox.right
-    anchors.verticalCenter: outfitCreatureBox.verticalCenter
-    margin-left: 3
-    enabled: true
-    @onClick: modules.game_outfit.nextOutfitType()
+    anchors.left: previewBox.left
+    anchors.right: previewBox.right
+    anchors.bottom: previewBox.bottom
+    margin-bottom: 8
+    height: 18
+    text-align: center
+    font: poppins-semibold-13px
+    color: #ffffff
+    phantom: true
 
   PrevOutfitButton
     id: outfitPrevButton
-    anchors.right: outfitCreatureBox.left
-    anchors.verticalCenter: outfitCreatureBox.verticalCenter
-    margin-right: 3
-    enabled: true
+    anchors.left: previewBox.left
+    anchors.verticalCenter: previewBox.verticalCenter
+    margin-left: 8
     @onClick: modules.game_outfit.previousOutfitType()
 
-  Creature
+  NextOutfitButton
+    id: outfitNextButton
+    anchors.right: previewBox.right
+    anchors.verticalCenter: previewBox.verticalCenter
+    margin-right: 8
+    @onClick: modules.game_outfit.nextOutfitType()
+
+  // montura (solo si el servidor la manda)
+  UICreature
     id: mountCreatureBox
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: 15
+    size: 56 56
+    anchors.top: previewBox.top
+    anchors.right: previewBox.right
+    margin-top: 6
     margin-right: 22
-    padding: 4 4 4 4
-    fixed-creature-size: true
+    phantom: true
 
   Label
     id: mountName
     !text: tr('No Mount')
-    width: 115
-    anchors.bottom: prev.top
-    anchors.left: prev.left
-    margin-bottom: 2
-
-  NextMountButton
-    id: mountNextButton
-    anchors.left: mountCreatureBox.right
-    anchors.verticalCenter: mountCreatureBox.verticalCenter
-    margin-left: 3
-    enabled: true
-    @onClick: modules.game_outfit.nextMountType()
+    anchors.top: mountCreatureBox.bottom
+    anchors.horizontalCenter: mountCreatureBox.horizontalCenter
+    width: 90
+    text-align: center
+    font: poppins-12px
+    color: #c9d1dc
+    phantom: true
 
   PrevMountButton
     id: mountPrevButton
     anchors.right: mountCreatureBox.left
     anchors.verticalCenter: mountCreatureBox.verticalCenter
-    margin-right: 3
-    enabled: true
     @onClick: modules.game_outfit.previousMountType()
 
-  // Addon Check Boxes
+  NextMountButton
+    id: mountNextButton
+    anchors.left: mountCreatureBox.right
+    anchors.verticalCenter: mountCreatureBox.verticalCenter
+    @onClick: modules.game_outfit.nextMountType()
 
+  // parte que se pinta
+  ButtonBox
+    id: head
+    !text: tr('Head')
+    anchors.top: previewBox.top
+    anchors.left: previewBox.right
+    margin-left: 20
+    checked: true
+    size: 81 28
+
+  ButtonBox
+    id: primary
+    !text: tr('Primary')
+    anchors.top: prev.top
+    anchors.left: prev.right
+    margin-left: 6
+    size: 81 28
+
+  ButtonBox
+    id: secondary
+    !text: tr('Secondary')
+    anchors.top: prev.top
+    anchors.left: prev.right
+    margin-left: 6
+    size: 81 28
+
+  ButtonBox
+    id: detail
+    !text: tr('Detail')
+    anchors.top: prev.top
+    anchors.left: prev.right
+    margin-left: 6
+    size: 81 28
+
+  Panel
+    id: colorBoxPanel
+    anchors.top: head.bottom
+    anchors.left: head.left
+    margin-top: 14
+    width: 342
+    height: 126
+    layout:
+      type: grid
+      cell-size: 16 16
+      cell-spacing: 2
+      num-columns: 19
+      num-lines: 7
+
+  // complementos (se activan los que tenga ese aspecto)
   CheckBox
     id: addon1
     !text: tr('Addon 1')
-    width: 80
-    anchors.top: outfitCreatureBox.bottom
-    anchors.left: parent.left
-    margin-top: 6
-    margin-left: 2
+    width: 108
+    anchors.top: colorBoxPanel.bottom
+    anchors.left: head.left
+    margin-top: 16
     enabled: false
 
   CheckBox
     id: addon2
     !text: tr('Addon 2')
-    width: 80
+    width: 108
     anchors.top: prev.top
     anchors.left: prev.right
     enabled: false
@@ -100,92 +188,52 @@ MainWindow
   CheckBox
     id: addon3
     !text: tr('Addon 3')
-    width: 80
+    width: 108
     anchors.top: prev.top
     anchors.left: prev.right
     enabled: false
 
-  // Body Selection Buttons
-
-  ButtonBox
-    id: head
-    !text: tr('Head')
-    anchors.top: addon1.bottom
-    anchors.left: addon1.left
-    margin-top: 5
-    checked: true
-    width: 76
-
-  ButtonBox
-    id: primary
-    !text: tr('Primary')
-    anchors.top: prev.top
-    anchors.left: prev.right
-    width: 76
-
-  ButtonBox
-    id: secondary
-    !text: tr('Secondary')
-    anchors.top: prev.top
-    anchors.left: prev.right
-    width: 76
-
-  ButtonBox
-    id: detail
-    !text: tr('Detail')
-    anchors.top: prev.top
-    anchors.left: prev.right
-    width: 76
-
-  // Color Panel
-
-  Panel
-    id: colorBoxPanel
-    anchors.top: head.bottom
-    anchors.left: head.left
-    margin-top: 3
-    margin-right: 20
-    width: 302
-    height: 119
-    layout:
-      type: grid
-      cell-size: 14 14
-      cell-spacing: 2
-      num-columns: 19
-      num-lines: 7
-
-  // Action Button Section
-
-  Button
+  OutfitAction
     id: randomizeButton
     !text: tr('Randomize')
     !tooltip: tr('Randomize characters outfit')
-    width: 75
-    anchors.left: prev.left
-    anchors.top: prev.bottom
-    margin-right: 16
+    width: 130
+    anchors.left: previewBox.left
+    anchors.bottom: parent.bottom
+    margin-bottom: 18
     @onClick: modules.game_outfit.randomize()
 
-  HorizontalSeparator
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.bottom: next.top
-    margin-bottom: 10
-    margin-top: 5
-
-  Button
-    id: outfitOkButton
-    !text: tr('Ok')
-    width: 64
-    anchors.right: next.left
+  // vuelve a los colores originales del traje (solo en los trajes nuevos)
+  OutfitAction
+    id: defaultColorsButton
+    !text: tr('Default colors')
+    width: 130
+    anchors.left: prev.right
     anchors.bottom: parent.bottom
-    margin-right: 16
+    margin-left: 10
+    margin-bottom: 18
+    @onClick: modules.game_outfit.defaultColors()
+
+  OutfitAction
+    id: outfitOkButton
+    !text: tr('Save look')
+    image-color: #2f6fd6
+    width: 170
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 20
+    margin-bottom: 18
     @onClick: modules.game_outfit.accept()
 
-  Button
+    $hover:
+      image-color: #4285f4
+
+  OutfitAction
     id: outfitCancelButton
     !text: tr('Cancel')
-    width: 64
-    anchors.right: parent.right
+    width: 110
+    anchors.right: prev.left
     anchors.bottom: parent.bottom
+    margin-right: 10
+    margin-bottom: 18
     @onClick: modules.game_outfit.destroy()

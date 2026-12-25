@@ -8,6 +8,20 @@ ADDON_SETS = {
   [7] = { 1, 2, 3 }
 }
 
+-- colores de serie de los trajes nuevos (los mismos que creaturescripts/scripts/firstitems.lua del servidor)
+DEFAULT_COLORS = {
+  [1970] = { 50, 87, 50, 94 },
+  [1971] = { 77, 66, 50, 78 },
+  [1982] = { 94, 46, 20, 58 },
+  [1984] = { 77, 46, 20, 58 },
+  [2011] = { 76, 0, 76, 77 },
+  [2012] = { 77, 0, 76, 77 },
+  [1977] = { 78, 50, 57, 94 },
+  [1978] = { 77, 50, 57, 94 }
+}
+-- colores de cada traje mientras la ventana esta abierta
+colorsByType = {}
+
 outfitWindow = nil
 outfit = nil
 outfits = nil
@@ -78,7 +92,7 @@ function create(creatureOutfit, outfitList, creatureMount, mountList)
   end
 
   local mountCreatureBox = outfitWindow:getChildById('mountCreatureBox')
-  if mountCreature then
+  if mountCreature and #mountList > 0 then
     mount = mountCreature:getOutfit()
     mountCreatureBox:setCreature(mountCreature)
   else
@@ -87,6 +101,8 @@ function create(creatureOutfit, outfitList, creatureMount, mountList)
     outfitWindow:getChildById('mountNextButton'):hide()
     outfitWindow:getChildById('mountPrevButton'):hide()
   end
+
+  if not mountCreature or #mountList == 0 then mount = nil end
 
   -- set addons
   addons = {
@@ -138,6 +154,7 @@ function create(creatureOutfit, outfitList, creatureMount, mountList)
       break
     end
   end
+  colorsByType = {}
   currentMount = 1
   for i=1,#mountList do
     if mount and mountList[i][1] == mount.type then
@@ -295,7 +312,7 @@ function updateOutfit()
     return
   end
   local nameWidget = outfitWindow:getChildById('outfitName')
-  nameWidget:setText(outfits[currentOutfit][2])
+  nameWidget:setText(tr(outfits[currentOutfit][2]))
 
   local availableAddons = outfits[currentOutfit][3]
 
@@ -304,17 +321,58 @@ function updateOutfit()
     prevAddons[k] = addon.widget:isChecked()
     addon.widget:setChecked(false)
     addon.widget:setEnabled(false)
+    addon.widget:hide()
   end
   outfit.addons = 0
 
   if availableAddons > 0 then
     for _, i in pairs(ADDON_SETS[availableAddons]) do
       addons[i].widget:setEnabled(true)
+      addons[i].widget:show()
       addons[i].widget:setChecked(true)
     end
   end
 
-  outfit.type = outfits[currentOutfit][1]
+  local newType = outfits[currentOutfit][1]
+  if newType ~= outfit.type then
+    -- cada traje nuevo se ensena con sus colores de serie, o con los que ya le hayas puesto
+    colorsByType[outfit.type] = { outfit.head, outfit.body, outfit.legs, outfit.feet }
+    outfit.type = newType
+    setColors(colorsByType[newType] or DEFAULT_COLORS[newType])
+  end
+  outfitCreature:setOutfit(outfit)
+
+  local defaultButton = outfitWindow:getChildById('defaultColorsButton')
+  if defaultButton then
+    defaultButton:setVisible(DEFAULT_COLORS[newType] ~= nil)
+  end
+end
+
+function setColors(colors)
+  if not colors then
+    return
+  end
+  outfit.head, outfit.body, outfit.legs, outfit.feet = colors[1], colors[2], colors[3], colors[4]
+
+  -- marca en la paleta el color de la pestana abierta
+  local parts = { head = outfit.head, primary = outfit.body, secondary = outfit.legs, detail = outfit.feet }
+  local box = outfitWindow:recursiveGetChildById('colorBox' .. parts[currentClotheButtonBox:getId()])
+  if box and currentColorBox and box ~= currentColorBox then
+    currentColorBox.onCheckChange = nil
+    currentColorBox:setChecked(false)
+    currentColorBox.onCheckChange = onColorCheckChange
+    currentColorBox = box
+    box.onCheckChange = nil
+    box:setChecked(true)
+    box.onCheckChange = onColorCheckChange
+  end
+end
+
+function defaultColors()
+  if not outfit or not DEFAULT_COLORS[outfit.type] then
+    return
+  end
+  setColors(DEFAULT_COLORS[outfit.type])
   outfitCreature:setOutfit(outfit)
 end
 

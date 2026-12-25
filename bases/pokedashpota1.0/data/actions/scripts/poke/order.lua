@@ -28,7 +28,7 @@ local function walkToPosition(cid, path, count, extra)
 				if player then
 					player:setStorageValue(extra.storage, 1)
 					doRemoveSummon(extra.playerId, false)
-					doChangeOutfit(extra.playerId, extra.outfit)
+					doChangeOutfit(extra.playerId, player:getRideOutfit(extra.look))
 					-- volar y montar: x2 de tu velocidad, igual que la bici (bike.lua, bonusSpeed = 1.0)
 					player:changeSpeed(math.floor(player:getSpeed() * 1.0))
 				end
@@ -268,7 +268,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				return true
 			end
 
-			summon:walk(toPosition, 1, {action = "mount", playerId = player:getId(), outfit = outfit, speed = summonSpeed, storage = storage})
+			summon:walk(toPosition, 1, {action = "mount", playerId = player:getId(), look = outfit.lookType, speed = summonSpeed, storage = storage})
 			player:say(msg, TALKTYPE_SAY)
 		end
 	end

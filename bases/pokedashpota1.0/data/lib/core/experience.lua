@@ -30,6 +30,12 @@ expBySpecies = {}
 -- capturas: valen tantas derrotas de ese Pokemon (con el mismo multiplicador). catch.lua pone ademas un
 -- tope de 2 niveles por captura (5 si es shiny).
 catchFirstKills = 10  -- primera captura de la especie
+-- al principio valen menos: casi todo lo que se captura es nuevo y se llegaba al nivel 20 (tope de Brock)
+-- antes de pisar Ciudad Plateada. {hasta este nivel, derrotas}; por encima, catchFirstKills
+catchFirstStages = {
+	{20, 4},
+	{30, 7},
+}
 catchRepeatKills = 2  -- las siguientes
 
 function getServerExpRate(level)
@@ -86,5 +92,15 @@ function getWildExp(level, name, baseExp)
 end
 
 function getCatchExp(level, name, baseExp, first)
-	return getWildExp(level, name, baseExp) * (first and catchFirstKills or catchRepeatKills)
+	local kills = catchRepeatKills
+	if first then
+		kills = catchFirstKills
+		for _, stage in ipairs(catchFirstStages) do
+			if level <= stage[1] then
+				kills = stage[2]
+				break
+			end
+		end
+	end
+	return getWildExp(level, name, baseExp) * kills
 end

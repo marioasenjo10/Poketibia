@@ -24,6 +24,7 @@ local barSlots = {
   { id = 'slot12', icon = 'pokedex' },
   { id = 'slot11', icon = 'order' },
   { id = 'slot7', icon = 'bike', node = 'bike_hotkey', key = 'V' },
+  { id = 'slot1', icon = 'cards' }, -- archivador de cartas TCG
   { id = 'slot9', icon = 'rope', node = 'rope_hotkey', key = 'R' },
   { id = 'slot2', icon = 'rod', node = 'rod_hotkey', key = 'Z' },
   { id = 'slot8', icon = 'badges', node = 'badges_hotkey', key = 'B' },

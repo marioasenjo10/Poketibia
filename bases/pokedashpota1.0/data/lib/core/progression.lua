@@ -22,7 +22,7 @@ OPCODE_TASK_DONE = 92 -- ventana de "mision completada" + la siguiente (cliente:
 progressionGiverOutfits = {
 	{prefix = "Profesor Oak", look = {1987}},
 	{prefix = "Profesor Elm", look = {2029}},
-	{prefix = "Julie", look = {138, 96, 118, 81, 95}},
+	{prefix = "Julie", look = {3918}},
 	{prefix = "Brock", look = {2593}},
 	{prefix = "Misty", look = {2715}},
 	{prefix = "Teniente Surge", look = {2602}},
@@ -104,7 +104,7 @@ progressionTasks = {
 	{
 		id = "julie_meet", kind = "talk", npc = "Julie", giver = "Profesor Oak",
 		title = "Conoce a Julie",
-		text = "Julie, del club de capturadores, esta en el Centro Pokemon de Pueblo Paleta. Ella te ensenara a capturar Pokemon. Ve a hablar con ella (di hi).",
+		text = "Julie, del club de capturadores, esta en el Centro Pokemon de Pueblo Paleta. Ella te ensenara a capturar Pokemon. Ve a hablar con ella (di hola).",
 		reward = {exp = 500},
 		map = {{690, 1190, 7, "Julie"}},
 	},
@@ -112,13 +112,13 @@ progressionTasks = {
 		id = "julie_rattata", kind = "catch", species = {"Rattata"}, count = 2, giver = "Julie, del club de capturadores",
 		title = "Primeras capturas",
 		text = "Debilita a un Rattata y lanzale una Poke Ball. Captura 2. Corretean por la hierba de las afueras de Pueblo Paleta.",
-		reward = {exp = 4000, money = 600, items = {{id = 26662, count = 80}, {id = 27645, count = 3}}},
+		reward = {exp = 2000, money = 600, items = {{id = 26662, count = 80}, {id = 27645, count = 3}}},
 	},
 	{
 		id = "julie_bellsprout", kind = "catch", species = {"Bellsprout"}, count = 2, giver = "Julie, del club de capturadores",
 		title = "Captura plantas",
 		text = "Captura 2 Bellsprout. Crecen en la hierba alrededor de Pueblo Paleta y en la Ruta 2.",
-		reward = {exp = 5000, money = 900, items = {{id = 26660, count = 30}}},
+		reward = {exp = 2500, money = 900, items = {{id = 26660, count = 30}}},
 		onComplete = function(player)
 			-- el NPC Julie pasa directamente a sus tareas diarias
 			if player:getStorageValue(storageCatchQuest) < 2 then
@@ -130,7 +130,7 @@ progressionTasks = {
 		id = "go_viridian", kind = "reach", town = "viridian", giver = "Profesor Oak",
 		title = "Rumbo a Ciudad Verde",
 		text = "Ya sabes capturar. Sal de Pueblo Paleta por la Ruta 1, hacia el norte, hasta llegar a Ciudad Verde.",
-		reward = {exp = 5000, money = 500},
+		reward = {exp = 2500, money = 500},
 	},
 	{
 		-- desactivada: justo despues de capturar 2 Bellsprout pedia otro Pokemon de tipo Planta/Agua...
@@ -144,26 +144,27 @@ progressionTasks = {
 		id = "forest_defeat", kind = "defeat", count = 15, giver = "Guardabosques del Bosque Verde",
 		title = "Limpia el Bosque Verde",
 		text = "Los Pokemon salvajes del Bosque Verde estan muy alterados. Derrota a 15 en la Ruta 2 o en el bosque, camino de Ciudad Plateada.",
-		reward = {exp = 10000, money = 800, items = {{id = 27642, count = 10}, {id = 27645, count = 3}}},
+		reward = {exp = 5000, money = 800, items = {{id = 27642, count = 10}, {id = 27645, count = 3}}},
+		map = {{752, 1008, 7, "Bosque Verde", "Weedle"}, {670, 950, 7, "Bosque Verde", "Caterpie"}},
 	},
 	{
 		id = "go_pewter", kind = "reach", town = "pewter", giver = "Profesor Oak",
 		title = "Ciudad Plateada",
 		text = "Sigue hacia el norte por la Ruta 2 y el Bosque Verde hasta Ciudad Plateada.",
-		reward = {exp = 8000, money = 1000},
+		reward = {exp = 4000, money = 1000},
 	},
 	{
 		id = "pewter_geodude", optional = true, kind = "defeat", species = {"Geodude"}, count = 15, giver = "Brock, Lider de Gimnasio",
 		title = "Entrenamiento de roca",
 		text = "Antes de retarme, demuestra que sabes luchar contra el tipo Roca: derrota 15 Geodude en los alrededores de Ciudad Plateada. Pulsa Ver en el mapa para saber donde estan. (Si te ves fuerte, puedes retar a Brock directamente.)",
-		reward = {exp = 14000, money = 1000},
+		reward = {exp = 10000, money = 1000},
 	},
 	{
 		id = "brock", kind = "badge", badge = "boulderBadge", giver = "Brock, Lider de Gimnasio",
 		title = "La Medalla Roca",
 		text = "Desafia a Brock en el Gimnasio de Ciudad Plateada. Sus Pokemon son Geodude y Onix. Recomendado: nivel 18-20 y un Pokemon de tipo Agua, Planta o Lucha.",
 		reward = {exp = 0, money = 3000},
-		rewardText = "Medalla Roca, 1 piedra roca, sin tope de nivel 20 y +5% de dano y defensa a tus Pokemon de tipo Roca",
+		rewardText = "Medalla Roca, 1 sobre de cartas, 1 piedra roca, sin tope de nivel 20 y +5% de dano y defensa a tus Pokemon de tipo Roca",
 		map = {{703, 825, 7, "Brock, Gimnasio de Ciudad Plateada"}},
 	},
 	-- ===== Ruta a Ciudad Celeste (Misty) =====
@@ -387,16 +388,24 @@ progressionTasks = {
 	{
 		id = "oak_league", kind = "talk", npc = "Professor Oak", giver = "Profesor Oak",
 		title = "Vuelve con el Profesor Oak",
-		text = "Eres el Campeon de la Liga. El Profesor Oak quiere verte en su laboratorio de Pueblo Paleta. Ve a hablar con el (di hi).",
+		text = "Eres el Campeon de la Liga. El Profesor Oak quiere verte en su laboratorio de Pueblo Paleta. Ve a hablar con el (di hola).",
 		reward = {items = {{id = 26688, count = 50}}},
 		map = {{720, 1193, 7, "Profesor Oak"}},
 	},
 	{
 		id = "elm_meet", kind = "talk", npc = "Professor Elm", giver = "Profesor Oak",
 		title = "El Profesor Elm",
-		text = "Elm, un amigo de Oak, investiga en Pueblo Primavera, en Johto. Habla con Oak (di hi y despues johto) para que te mande alli, y busca a Elm en el Centro Pokemon.",
+		text = "Elm, un amigo de Oak, investiga en Pueblo Primavera, en Johto. Habla con Oak (di hola y despues johto) para que te mande alli, y busca a Elm en el Centro Pokemon.",
 		reward = {exp = 100000, money = 100000},
 		map = {{720, 1193, 7, "Profesor Oak"}, {3222, 1295, 7, "Profesor Elm"}},
+	},
+	-- ===== Cartas: se abre al conocer a Julie, junto con "Primeras capturas" =====
+	{
+		-- se cumple al terminar un duelo de practica, se gane o se pierda (progressionOnPracticeDuel)
+		id = "first_duel", optional = true, opensWith = "julie_rattata", kind = "duel", giver = "Profesor Oak",
+		title = "Tu primer duelo de cartas",
+		text = "Cada especie de Kanto que captures por primera vez te da su carta. Para aprender a jugar no te hace falta ninguna: abre el archivador (icono de cartas de arriba), entra en Barajas y pulsa Practicar. Te prestamos la baraja.",
+		reward = {exp = 500, packs = 1},
 	},
 }
 
@@ -586,8 +595,11 @@ local function rewardText(task, player)
 	end
 	for _, item in ipairs(reward.items or {}) do
 		local itemType = ItemType(item.id)
-		local name = itemType and itemType:getName() or ("item " .. item.id)
+		local name = itemType and TItem(player, itemType:getName()) or ("item " .. item.id)
 		parts[#parts + 1] = item.count .. "x " .. name
+	end
+	if reward.packs then
+		parts[#parts + 1] = T(player, "packs.reward", reward.packs)
 	end
 	return table.concat(parts, ", ")
 end
@@ -629,7 +641,7 @@ function taskMapPoints(task, player)
 				local x, y, z, count, town = zone:match("^(%-?%d+):(%-?%d+):(%-?%d+):(%d+):(.*)$")
 				if x then
 					zones[#zones + 1] = {x = tonumber(x), y = tonumber(y), z = tonumber(z),
-						text = mapText(T(player, town ~= "" and "story.zone_near" or "story.zone", species, count, town))}
+						text = mapText(T(player, town ~= "" and "story.zone_near" or "story.zone", species, count, TTown(player, town)))}
 				end
 			end
 		end
@@ -651,7 +663,7 @@ function taskMapPoints(task, player)
 		local town = findTown(task.town)
 		if town then
 			local pos = town:getTemplePosition()
-			parts[#parts + 1] = pos.x .. ":" .. pos.y .. ":" .. pos.z .. ":" .. mapText(town:getName())
+			parts[#parts + 1] = pos.x .. ":" .. pos.y .. ":" .. pos.z .. ":" .. mapText(TTown(player, town:getName()))
 		end
 	end
 	return table.concat(parts, ";"), mapText(icon)
@@ -847,6 +859,9 @@ local function completeTask(player, index)
 	end
 	for _, item in ipairs(reward.items or {}) do
 		player:addItem(item.id, item.count)
+	end
+	if reward.packs and TCG_ENABLED then
+		tcgGivePacks(player, reward.packs)
 	end
 	if reward.exp and reward.exp > 0 then
 		player:addExperience(reward.exp, true)
@@ -1118,6 +1133,18 @@ function progressionOnDefeat(player, name, position)
 	end
 end
 
+-- al terminar un duelo de cartas de practica (tcgduelnet.lua)
+function progressionOnPracticeDuel(player)
+	if not player:isOnProgression() then
+		return
+	end
+	for _, entry in ipairs(progressionGetActiveTasks(player)) do
+		if entry.task.kind == "duel" then
+			completeTask(player, entry.index)
+		end
+	end
+end
+
 -- Julie (npc/scripts/catcher.lua) al saludar: devuelve true si se encarga ella de la conversacion
 local MODAL_JULIE = 6110
 function progressionOnJulieGreet(player)
@@ -1157,7 +1184,11 @@ function progressionOnTownDiscovered(player)
 end
 
 function progressionOnBadge(player, badgeKey)
-	announceBadgeBonus(player, badgeKey)
+	tcgCheckBadgePacks(player) -- un sobre de cartas por lider (lib/core/tcgpacks.lua)
+	-- en la historia, la escena de victoria y la ventana de la mision ya cuentan la medalla, su bono y el sobre
+	if not player:isOnProgression() then
+		announceBadgeBonus(player, badgeKey)
+	end
 	if player.sendNextGym then
 		player:sendNextGym()
 	end
@@ -1395,16 +1426,11 @@ end
 
 -- escena de la intro en el cliente (game_intro): textos e iniciales los manda el servidor
 -- formato: show|textoBienvenida|textoAventura|nombre;tipos;texto|nombre;tipos;texto...
-local INTRO_WELCOME = "Hola! Bienvenido al mundo de los Pokemon. Me llamo Oak, pero todos me llaman el Profesor Pokemon.\n\n" ..
-	"Este mundo esta lleno de criaturas llamadas Pokemon. Algunos las tienen de companeras, otros combaten con ellas... y yo me dedico a estudiarlas."
-local INTRO_ADVENTURE = "Hoy empieza tu aventura. Tu objetivo: recorrer Kanto ciudad a ciudad, vencer a los Lideres de Gimnasio y ganar sus medallas.\n\n" ..
-	"Pero no puedes ir solo: la hierba alta esta llena de Pokemon salvajes. Tengo cuatro Pokemon conmigo. Elige a tu companero."
-
 function progressionShowOakIntro(player)
 	if progressionIntroScene then
-		local parts = {"show", INTRO_WELCOME, INTRO_ADVENTURE}
+		local parts = {"show", T(player, "intro.welcome"), T(player, "intro.adventure")}
 		for _, starter in ipairs(progressionStarters) do
-			parts[#parts + 1] = starter.name .. ";" .. starter.types .. ";" .. starter.text
+			parts[#parts + 1] = starter.name .. ";" .. starter.types .. ";" .. starter.text -- los traduce el cliente
 		end
 		player:sendExtendedOpcode(OPCODE_INTRO, table.concat(parts, "|"))
 		return
@@ -1483,10 +1509,20 @@ giveStarter = function(player, index)
 	ball:setSpecialAttribute("pokeMaxHealth", maxHealth)
 	ball:setSpecialAttribute("pokeHealth", maxHealth)
 	ball:setSpecialAttribute("pokeLove", 0)
+	-- marca del inicial: se queda en la ball aunque evolucione; no se puede vender en el mercado (pokemarket.lua)
+	ball:setSpecialAttribute("pokeStarter", 1)
 	for _, item in ipairs(progressionStarterItems) do
 		player:addItem(item.id, item.count)
 	end
 	player:setStorageValue(PROGRESSION_STARTER_STORAGE, 1)
+	-- cuenta como capturado en la Pokedex
+	local caught = baseStorageCatches + monsterType:getNumber()
+	if player:getStorageValue(caught) < 1 then
+		player:setStorageValue(caught, 1)
+	end
+	-- Oak da tambien el archivador de cartas (lib/core/tcgcards.lua)
+	player:ensureTcgBinder()
+	tcgOnCatch(player, monsterType:getNumber())
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	if player.refreshPokemonBar then
 		player:refreshPokemonBar({}, {})
@@ -1495,9 +1531,7 @@ giveStarter = function(player, index)
 	if taskState(player, 1) == 1 then
 		completeTask(player, 1)
 	end
-	local farewell = name .. " parece muy contento de ir contigo!\n\n" ..
-		"Te doy tambien Poke Balls y pociones. Antes de salir a la hierba, ve a ver a Julie al Centro Pokemon de Pueblo Paleta: " ..
-		"ella te ensenara a capturar.\n\nTus objetivos estan en el panel de Tareas (barra superior). Ah, y una ultima cosa: como te ves?"
+	local farewell = T(player, "intro.farewell", name)
 	if progressionIntroScene then
 		player:sendExtendedOpcode(OPCODE_INTRO, "done|" .. name .. "|" .. farewell)
 		return true

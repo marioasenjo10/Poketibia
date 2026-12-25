@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Architect" script="default.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100" />
-	<look type="133" head="19" body="76" legs="60" feet="1" addons="0" />
+	<look type="591" addons="0" />
 	<parameters>
 		<parameter key="message_greet" value="Ola |PLAYERNAME|. Eu faco {trade} com moveis para casa." />
 		<parameter key="message_decline" value="|TOTALCOST| e muito para voce? Saia ja daqui!" />

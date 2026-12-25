@@ -44,4 +44,4 @@ i18nAdd("oak.catalog_already", "Ya me ayudaste antes. ¡Gracias!", "Você já me
 i18nAdd("oak.catalog_accept", "¡Muchas gracias! Vuelve cuando los hayas capturado todos y te daré un premio.",
 	"Muito obrigado! Volte quando tiver capturado todos que eu te darei um prêmio.",
 	"Thank you very much! Come back when you have caught them all and I'll give you a prize.")
-i18nAdd("oak.talk_later", "Habla con el Profesor Oak (di hi) cuando quieras elegir tu Pokémon.", "Fale com o Professor Oak (diga hi) quando quiser escolher seu Pokémon.", "Talk to Professor Oak (say hi) whenever you want to choose your Pokémon.")
+i18nAdd("oak.talk_later", "Habla con el Profesor Oak (di hola) cuando quieras elegir tu Pokémon.", "Fale com o Professor Oak (diga hi) quando quiser escolher seu Pokémon.", "Talk to Professor Oak (say hi) whenever you want to choose your Pokémon.")

@@ -1,5 +1,5 @@
 CharacterWidget < UIWidget
-  height: 14
+  height: 24
   background-color: alpha
   &updateOnStates: |
     function(self)
@@ -12,17 +12,17 @@ CharacterWidget < UIWidget
   @onSetup: self:updateOnStates()
 
   $focus:
-    background-color: #ffffff22
+    background-color: #2f6fd6
 
   Label
     id: name
     color: #bbbbbb
     anchors.top: parent.top
     anchors.left: parent.left
-    font: verdana-11px-monochrome
+    font: poppins-12px
     text-auto-resize: true
     background-color: alpha
-    text-offset: 2 0
+    text-offset: 6 3
 
     $on:
       color: #ffffff
@@ -33,9 +33,10 @@ CharacterWidget < UIWidget
     anchors.top: parent.top
     anchors.right: parent.right
     margin-right: 5
-    font: verdana-11px-monochrome
+    font: poppins-12px
     text-auto-resize: true
     background-color: alpha
+    text-offset: 0 3
     &baseText: '(%s)'
 
     $on:
@@ -58,7 +59,6 @@ MainWindow
 
   TextList
     id: characters
-    background-color: #565656
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: characterListScrollBar.left

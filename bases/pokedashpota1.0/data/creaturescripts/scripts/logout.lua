@@ -2,6 +2,8 @@ function onLogout(player)
 	local playerId = player:getId()
 	-- guaridas: se sale de la sala antes de guardar
 	guaridaOnLogout(player)
+	-- quien se va en mitad de un duelo de cartas, lo pierde
+	tcgDuelOnLogout(player)
 	if nextUseStaminaTime[playerId] ~= nil then
 		nextUseStaminaTime[playerId] = nil
 	end

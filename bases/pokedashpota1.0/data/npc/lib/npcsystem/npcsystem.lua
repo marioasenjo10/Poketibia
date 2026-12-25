@@ -23,8 +23,8 @@ if NpcSystem == nil then
 	-- Global npc constants:
 
 	-- Greeting and unGreeting keywords. For more information look at the top of modules.lua
-	FOCUS_GREETWORDS = {'hi', 'hello'}
-	FOCUS_FAREWELLWORDS = {'bye', 'farewell'}
+	FOCUS_GREETWORDS = {'hi', 'hello', 'hola', 'buenas', 'ola', 'oi'}
+	FOCUS_FAREWELLWORDS = {'bye', 'farewell', 'adios', 'adi\243s', 'chao', 'tchau'}
 
 	-- The word for requesting trade window. For more information look at the top of modules.lua
 	SHOP_TRADEREQUEST = {'trade'}

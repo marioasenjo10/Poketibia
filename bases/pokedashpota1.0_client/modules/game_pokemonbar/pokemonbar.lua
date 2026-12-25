@@ -13,6 +13,11 @@ local ROW_HEIGHT = 56 -- capsula de 52 + 4 de separacion
 local ICONS = '/game_pokemonbar/bar_icon/'
 
 local pokebarWindow
+
+-- la barra de ataques (game_pokemonmoves) la usa para no ponerse encima
+function getPokebarWindow()
+  return pokebarWindow
+end
 local pokebarButton
 local pokebarHidden = false -- oculta con el boton de arriba (se recuerda)
 local pokes = {}       -- {name, health, used, total, cdEnd = {ms...}}

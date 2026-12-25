@@ -7,7 +7,7 @@ local rightGameButtonsPanel
 
 -- barra limpia en partida: solo estos botones y en este orden
 local gameButtonOrder = {
-  'inventoryButton', 'lootButton', 'pokemonBeltButton', 'pokebarButton', 'battleButton', 'pokedexButton', 'questLogButton', 'worldMapButton',
+  'inventoryButton', 'lootButton', 'pokemonBeltButton', 'pokebarButton', 'battleButton', 'pokedexButton', 'tcgCardsButton', 'dailyRewardButton', 'questLogButton', 'worldMapButton',
   'skillsButton', 'combatControlsButton', 'vipListButton', 'optionsButton', 'logoutButton',
 }
 local allowedGameButtons = {}

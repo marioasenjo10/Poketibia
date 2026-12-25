@@ -10,6 +10,17 @@ local function doPlayerSendEffect(cid, effect)
 	return true
 end
 
+-- aviso de captura en el cliente (game_tcgcards/catchtoast.lua), por el opcode de las cartas:
+--   catch|1|nombre|primera vez 1/0|experiencia|carta (0 = ninguna)|cartas del album|total|tiene carta en la coleccion 1/0
+--   catch|0|nombre
+local function sendCatchToast(cid, fields)
+	local player = Player(cid)
+	if player then
+		player:sendExtendedOpcode(TCG_OPCODE, "catch|" .. table.concat(fields, "|"))
+	end
+	return true
+end
+
 local function doPlayerAddExperience(cid, exp)
 	local player = Player(cid)
 	if player then
@@ -120,7 +131,8 @@ end
 function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local tile = Tile(toPosition)
 	if not tile or not tile:getTopDownItem() or not ItemType(tile:getTopDownItem():getId()):isCorpse() then
-		return false
+		player:sendCancelMessage(T(player, "catch.no_target"))
+		return true
 	end
 	local targetCorpse = tile:getTopDownItem()
 
@@ -253,9 +265,9 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		local givenExp = math.min(getCatchExp(playerLevel, name, monsterType:getExperience(), isFirstCatch),
 			isShinyCatch and maxExpShiny or maxExp)
 		if isFirstCatch then
-			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_EVENT_ADVANCE, T(player, "catch.first_bonus", name))
+			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_STATUS_CONSOLE_BLUE, T(player, "catch.first_bonus", name))
 		elseif isShinyCatch then
-			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_EVENT_ADVANCE, T(player, "catch.shiny_bonus"))
+			addEvent(doPlayerSendTextMessage, delayMessage + 1000, player:getId(), MESSAGE_STATUS_CONSOLE_BLUE, T(player, "catch.shiny_bonus"))
 		end
 
 		givenExp = math.floor(givenExp)
@@ -265,6 +277,17 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		else
 			player:setStorageValue(storageCatch, player:getStorageValue(storageCatch) + 1)
 		end
+		-- la primera captura de cada especie da su carta (lib/core/tcgcards.lua)
+		-- y el aviso con el Pokemon, la experiencia y esa carta
+		addEvent(function(playerId, number, shownName, first, exp)
+			local catcher = Player(playerId)
+			if catcher then
+				local card = tcgOnCatch(catcher, number, true)
+				local dex = number > 2000 and number - 2000 or number
+				sendCatchToast(playerId, {1, shownName, first and 1 or 0, exp, card or 0, catcher:getTcgCollected(),
+					tcgCardSet and tcgCardSet.total or 0, tcgRegularByDex[dex] and 1 or 0})
+			end
+		end, delayMessage + 200, player:getId(), monsterNumber, name, isFirstCatch, givenExp)
 		-- tareas de captura (panel de tareas)
 		if progressionOnCatch then
 			addEvent(progressionOnCatchById, delayMessage + 500, player:getId(), name)
@@ -272,7 +295,7 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 		addEvent(doPlayerAddExperience, delayMessage, player:getId(), givenExp)
 		addEvent(doSendMagicEffect, delay, toPosition, balls[ballKey].effectSucceed)
-		addEvent(doPlayerSendTextMessage, delayMessage, player:getId(), MESSAGE_EVENT_ADVANCE, T(player, "catch.caught", name))
+		addEvent(doPlayerSendTextMessage, delayMessage, player:getId(), MESSAGE_STATUS_CONSOLE_BLUE, T(player, "catch.caught", name))
 		addEvent(doPlayerSendEffect, delayMessage, player:getId(), 297)
 	else -- missed
 		if pityStorage then
@@ -280,6 +303,8 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 		addEvent(doSendMagicEffect, delay, toPosition, balls[ballKey].effectFail)
 		addEvent(doPlayerSendEffect, delayMessage, player:getId(), 286)
+		addEvent(doPlayerSendTextMessage, delayMessage, player:getId(), MESSAGE_STATUS_CONSOLE_BLUE, T(player, "catch.failed", name))
+		addEvent(sendCatchToast, delayMessage, player:getId(), {0, name})
 		return true
 	end	
 

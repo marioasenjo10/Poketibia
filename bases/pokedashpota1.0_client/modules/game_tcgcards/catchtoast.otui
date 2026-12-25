@@ -1,0 +1,119 @@
+// Aviso de captura: el Pokemon, la experiencia y su carta. Lo usa catchtoast.lua
+CatchToast < UIWidget
+  id: catchToast
+  size: 430 156
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 64
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+  focusable: false
+
+  UIWidget
+    id: art
+    size: 116 116
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    image-smooth: true
+    phantom: true
+
+  UIWidget
+    id: card
+    size: 92 128
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 16
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: header
+    anchors.top: parent.top
+    anchors.left: art.right
+    anchors.right: card.left
+    margin-top: 20
+    margin-left: 14
+    height: 16
+    font: poppins-semibold-11px
+    color: #ffd54a
+    phantom: true
+
+  Label
+    id: name
+    anchors.top: header.bottom
+    anchors.left: header.left
+    anchors.right: header.right
+    margin-top: 2
+    height: 24
+    font: poppins-bold-16px
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: exp
+    anchors.top: name.bottom
+    anchors.left: header.left
+    anchors.right: header.right
+    margin-top: 2
+    height: 18
+    font: poppins-semibold-13px
+    color: #8fd16a
+    phantom: true
+
+  Label
+    id: info
+    anchors.top: exp.bottom
+    anchors.left: header.left
+    anchors.right: header.right
+    margin-top: 6
+    margin-right: 8
+    height: 36
+    font: poppins-12px
+    color: #c9d1dc
+    text-wrap: true
+    text-align: topLeft
+    phantom: true
+
+CatchMissToast < UIWidget
+  id: catchMissToast
+  size: 300 66
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 64
+  image-source: /images/ui/window_headless
+  image-border: 9
+  focusable: false
+
+  UIWidget
+    id: art
+    size: 48 48
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    image-smooth: true
+    opacity: 0.8
+    phantom: true
+
+  Label
+    id: header
+    anchors.top: parent.top
+    anchors.left: art.right
+    anchors.right: parent.right
+    margin-top: 13
+    margin-left: 12
+    height: 18
+    font: poppins-semibold-13px
+    color: #ff9d94
+    phantom: true
+
+  Label
+    id: info
+    anchors.top: header.bottom
+    anchors.left: header.left
+    anchors.right: parent.right
+    margin-top: 1
+    height: 18
+    font: poppins-12px
+    color: #c9d1dc
+    phantom: true

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <globalevents>
 	<globalevent name="Guaridas" interval="2000" script="guaridas.lua" />
+	<globalevent name="Torneos de cartas" interval="1000" script="tcgtournament.lua" />
 	<globalevent type="startup" name="ServerStartup" script="startup.lua" />
 	<globalevent type="record" name="PlayerRecord" script="record.lua" />
 	<globalevent name="Server Save" interval="3600000" script="serversave.lua" />

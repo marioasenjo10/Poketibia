@@ -323,8 +323,8 @@ function Monster:onSpawn(position, startup, artificial)
 					print("WARNING! " .. shinyName .. " not found for respawn.")
 				else
 					local shiny = Game.createMonster(shinyName, position, false, false, 0, 0)
-					if shiny and seen then
-						makeWildPassive(shiny)
+					if shiny and (seen or isStartZone(position)) then
+						makeWildPassive(shiny, isStartZone(position))
 					end
 					return false
 				end

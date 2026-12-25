@@ -6,6 +6,14 @@ TextMessageLabel < UILabel
   margin-bottom: 2
   visible: false
 
+// avisos del centro: texto claro sobre una franja oscura
+CenterMessageLabel < TextMessageLabel
+  font: poppins-semibold-13px
+  image-source: /images/ui/window_headless
+  image-border: 9
+  padding: 7 14 7 14
+  margin-bottom: 6
+
 Panel
   anchors.fill: gameMapPanel
   anchors.bottom: gameBottomPanel.top
@@ -16,14 +24,17 @@ Panel
     layout:
       type: verticalBox
       fit-children: true
-    width: 360
-    anchors.centerIn: parent
+    width: 420
+    // arriba, para no tapar al entrenador; deja sitio al aviso de captura
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 178
 
-    TextMessageLabel
+    CenterMessageLabel
       id: highCenterLabel
-    TextMessageLabel
+    CenterMessageLabel
       id: middleCenterLabel
-    TextMessageLabel
+    CenterMessageLabel
       id: lowCenterLabel
 
   TextMessageLabel

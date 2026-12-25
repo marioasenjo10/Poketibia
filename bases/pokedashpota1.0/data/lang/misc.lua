@@ -137,7 +137,7 @@ i18nAdd("tutorial.5", "Con los Revive de tu mochila puedes revivir a tus Pokémo
 	"With the Revives in your backpack you can revive your Pokemon: right-click a Revive, then click its Poke Ball.")
 i18nAdd("tutorial.6", "Usa tus Ultimate Potion para curarte a ti y a tu Pokémon durante el combate.",
 	"Use suas Ultimate Potions para curar você e seu Pokémon durante a batalha.", "Use your Ultimate Potions to heal yourself and your Pokemon in battle.")
-i18nAdd("tutorial.7", "Para curarte a ti y a tus Pokémon gratis, habla con la enfermera del Centro Pokémon (di hi).",
+i18nAdd("tutorial.7", "Para curarte a ti y a tus Pokémon gratis, habla con la enfermera del Centro Pokémon (di hola).",
 	"Para curar você e seus Pokémon de graça, fale hi com a enfermeira do Centro Pokémon.",
 	"To heal yourself and your Pokemon for free, say hi to the nurse at the Pokemon Center.")
 i18nAdd("tutorial.8", "¡Buena suerte en tu aventura! Para repetir este tutorial escribe !tutorial.",

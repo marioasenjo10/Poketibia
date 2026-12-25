@@ -4,9 +4,9 @@ MoveableTabBarPanel < Panel
 MoveableTabBarButton < UIButton
   size: 20 21
   image-source: /images/ui/tabbutton_square
-  image-color: #dfdfdf
+  image-color: #ffffff
   image-clip: 0 0 20 21
-  image-border: 3
+  image-border: 5
   image-border-bottom: 0
   icon-color: #dfdfdf
   color: #dfdfdf
@@ -38,10 +38,9 @@ TabBarPanel < Panel
 TabBarButton < UIButton
   size: 20 21
   image-source: /images/ui/tabbutton_square
-  image-source: /images/ui/tabbutton_square
-  image-color: #dfdfdf
+  image-color: #ffffff
   image-clip: 0 0 20 21
-  image-border: 3
+  image-border: 5
   image-border-bottom: 0
   icon-color: #dfdfdf
   color: #dfdfdf
@@ -123,6 +122,6 @@ TabBarVerticalButton < UIButton
     icon-color: #333333
   $checked:
     icon-color: #ffffff
-    color: #80c7f8
+    color: #7fb2ff
   $on !checked:
     color: #F55E5E

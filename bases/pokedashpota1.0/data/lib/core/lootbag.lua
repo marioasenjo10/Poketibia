@@ -147,8 +147,8 @@ function lootBag.take(player, itemId, amount)
 	return moved
 end
 
-local function itemName(itemId)
-	return (ItemType(itemId):getName():gsub("[|\n\r]", " "))
+local function itemName(player, itemId)
+	return (TItem(player, ItemType(itemId):getName()):gsub("[|\n\r]", " "))
 end
 
 -- todo lo que hay, ordenado por nombre (opcional: solo lo que contenga "search")
@@ -158,7 +158,7 @@ function lootBag.list(player, search)
 	for slot = 1, top(player) do
 		local id, count = entry(player, slot)
 		if id then
-			local name = itemName(id)
+			local name = itemName(player, id)
 			if search == "" or name:lower():find(search, 1, true) then
 				rows[#rows + 1] = {id = id, count = count, name = name}
 			end
@@ -226,9 +226,9 @@ function onLootBagRequest(player, param)
 			if moved < 1 then
 				sendMessage(player, T(player, "lootbag.no_room"), false)
 			elseif moved < wanted then
-				sendMessage(player, T(player, "lootbag.partial", moved, itemName(id)), false)
+				sendMessage(player, T(player, "lootbag.partial", moved, itemName(player, id)), false)
 			else
-				sendMessage(player, T(player, "lootbag.taken", moved, itemName(id)), true)
+				sendMessage(player, T(player, "lootbag.taken", moved, itemName(player, id)), true)
 			end
 		end
 		sendList(player, page or 1, search or "")

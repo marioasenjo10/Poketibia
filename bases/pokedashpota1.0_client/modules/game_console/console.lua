@@ -1044,6 +1044,17 @@ function applyMessagePrefixies(name, level, message)
   return message
 end
 
+-- "Bulbasaur, use Tackle!" y parecidos en el idioma del jugador
+function translateOrder(text)
+  local pokemon, move = text:match('^(.-), use (.+)!$')
+  if pokemon then return tr('%s, use %s!', pokemon, (move:gsub('^%l', string.upper))) end
+  pokemon = text:match('^(.-), I need your help!$')
+  if pokemon then return tr('Go, %s!', pokemon) end
+  pokemon = text:match('^Thanks, (.-)!$')
+  if pokemon then return tr('Good job, %s!', pokemon) end
+  return text
+end
+
 function onTalk(name, level, mode, message, channelId, creaturePos)
   if mode == MessageModes.GamemasterBroadcast then
     modules.game_textmessage.displayBroadcastMessage(name .. ': ' .. message)
@@ -1095,6 +1106,9 @@ function onTalk(name, level, mode, message, channelId, creaturePos)
         end
       end
       staticText:setColor(speaktype.color)
+    end
+    if not isNpcMode then
+      staticMessage = translateOrder(staticMessage)
     end
     staticText:addMessage(name, mode, staticMessage)
     g_map.addThing(staticText, creaturePos, -1)

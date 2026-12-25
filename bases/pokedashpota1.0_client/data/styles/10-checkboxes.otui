@@ -39,13 +39,13 @@ ColorBox < UICheckBox
     image-clip: 0 0 16 16
 
 ButtonBox < UICheckBox
-  font: verdana-11px-antialised
-  color: #dfdfdfff
+  font: poppins-semibold-11px
+  color: #dfe5ee
   size: 106 23
   text-offset: 0 0
   text-align: center
   image-source: /images/ui/button
-  image-color: #dfdfdf
+  image-color: #ffffff
   image-clip: 0 0 22 23
   image-border: 3
 
@@ -54,7 +54,8 @@ ButtonBox < UICheckBox
 
   $checked:
     image-clip: 0 46 22 23
-    color: #dfdfdf
+    image-color: #7fb2ff
+    color: #ffffff
 
   $disabled:
     color: #dfdfdf88

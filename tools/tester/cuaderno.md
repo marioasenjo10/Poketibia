@@ -162,3 +162,21 @@ La Pokebar cuelga de la raiz de la interfaz (no de la pantalla del juego): lo qu
 del juego no la ve. El 1/12 las pociones sobre la Pokebar fallaron por eso aunque la simulacion pasaba.
 
 **1/12, Liga.** Mario: «Lorelei está ok de fuerza» (jugando, con los números reforzados del 30/11: vida 6,75, daño 2,60; Shiny Lapras 5 / 2,55). No tocarla; sirve de referencia para comparar el resto del Alto Mando.
+
+### 25/12 — Cuenta nueva: de Oak a la medalla de Brock (Claude)
+
+Jugado con Claude Novato (nivel 1 a 20, 1 hora): Oak, Bulbasaur, Ruta, Bosque Verde, Ciudad Plateada y Brock, con el
+combo en Espacio. Informe completo en el documento del proyecto `claude/prueba-inicio-hasta-brock.md`. No se toco codigo.
+Tiempos: nivel 12 a los 15 min, 16 a los 27, llegada a Plateada a los 40, tope 20 antes de llegar.
+Ojo al probar: la ventanita de iconos ocultos de Windows puede quedarse invisible sobre la esquina superior derecha y
+robar los clics (cartas, premio diario, mapa, ajustes, salir, minimapa). Parece un fallo del juego y no lo es: reducir
+la ventana del cliente y repetir el clic antes de apuntarlo.
+Entrar con otra cuenta sin marcar "Recordar contraseña" borra el inicio de sesion guardado.
+
+### 25/12 (madrugada) — Arreglos de la prueba, experiencia, captura y ventanas (Claude)
+
+Jugado con Claude Novata (nivel 1 a 9) y Claude Novato (nivel 20). Visto en juego: "hola", botones de los NPC, aviso de
+captura con carta, captura fallida, primer duelo de cartas, combo por defecto, ventana de derrota y vuelta al centro.
+Sin ver: escena de victoria con "+1 sobre", inicial en la Pokedex y ritmo real hasta el nivel 20.
+Instalar cambios de golpe: cerrar cliente y servidor y abrir `instalar-y-abrir.bat` (usa `backups/instalar.zip`).
+Originales de todo lo cambiado: `backups/antes-25-12.zip`. Los salvajes tranquilos solo pegan si se les ataca antes.

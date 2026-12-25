@@ -1,0 +1,748 @@
+-- Duelo de cartas TCG: dibuja lo que manda el servidor (data/lib/core/tcgduelnet.lua, opcode 98) y envia las jugadas.
+-- El servidor decide todo; aqui no hay reglas. Imagenes y datos de las cartas: modules/game_tcgcards.
+-- Ordenes: talkaction "tcgduelo ..." (g_game.talk solo funciona dentro de un clic).
+--
+-- Mensaje: una linea por dato, campos separados por |
+--   state|id|mi turno|me toca|segundos|numero de turno|estadio      side|1 yo 2 rival|nombre|baraja|descarte|ultima|premios|mano
+--   mon|lado|casilla|carta|PS|PS max|energia|estados|herramienta     hand|carta~se puede~motivo;...
+--   act|orden|tipo|carta|ataque|se puede|motivo|coste                ask|texto|se puede pasar     opt|n|carta|texto|lado
+--   hit|lado|casilla|dano      log|0/1/2|texto      over|1 gano|motivo      invite|nombre|segundos|1 si es un intercambio      none
+--   ranked|mi elo|elo del rival|1 si puntua      elo|puntos|elo|rango antes|rango ahora   (clasificatorias)
+--   title|ronda del torneo      watch|ganador   (lo ve alguien del publico: sin manos ni jugadas; ver tcgtour.lua)
+--   stake|win/back/lose|poke/card/money|nombre o carta|cantidad|icono   (con over: que se gana o se pierde)
+-- La mesa de apuestas (mensajes bet..., bpicks..., bfree..., betend) esta en tcgbet.lua.
+
+local OPCODE = 98
+local W, H = 1240, 820
+local MAT_X, MAT_Y = 0, 50
+
+local ENERGY_COLORS = { Planta = '#6cc36a', Fuego = '#f08a4b', Agua = '#6fb4f0', Rayo = '#f2c14e', Lucha = '#c98a5a', Oscura = '#8a86a8', Incolora = '#d9dee6' }
+local CONDITIONS = { psn = '#b06ad0', brn = '#f08a4b', slp = '#7f95ad', par = '#f2c14e', cnf = '#e07aa8' }
+
+window = nil
+local board, panel, popup
+local returnButton, inviteWindow, inviteEvent
+local scale = 1
+local view = nil          -- ultimo estado recibido
+local selected = nil      -- posicion de la carta de la mano elegida
+local deadline = 0
+local clockLabel, clockEvent
+local previewImage
+local leftDuel = nil      -- duelo de otros que se ha dejado de mirar
+
+-- ===================== Ayudas =====================
+local function say(text)
+  g_game.talk('tcgduelo ' .. text)
+end
+
+local function cards()
+  return modules.game_tcgcards.tcgCards or {}
+end
+
+local function cardImage(n)
+  local path = string.format('/game_tcgcards/cards/low/%03d.png', n)
+  if g_resources.fileExists(path) then return path end
+  return '/game_tcgcards/images/back'
+end
+
+local function px(value)
+  return math.floor(value * scale + 0.5)
+end
+
+local function place(widget, x, y, w, h)
+  widget:breakAnchors()
+  widget:addAnchor(AnchorTop, 'parent', AnchorTop)
+  widget:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+  widget:setMarginLeft(px(x))
+  widget:setMarginTop(px(y))
+  widget:setSize({ width = px(w), height = px(h) })
+  return widget
+end
+
+local function make(style, parent, x, y, w, h)
+  return place(g_ui.createWidget(style, parent), x, y, w, h)
+end
+
+local function label(parent, x, y, w, h, text, options)
+  options = options or {}
+  local widget = make('DuelLabel', parent, x, y, w, h)
+  if options.font then widget:setFont(options.font) end
+  if options.color then widget:setColor(options.color) end
+  if options.align then widget:setTextAlign(options.align) end
+  if options.wrap then widget:setTextWrap(true) end
+  widget:setText(text)
+  return widget
+end
+
+local function button(parent, x, y, w, h, enabled, callback)
+  local widget = make('DuelButton', parent, x, y, w, h)
+  if enabled then
+    widget:setBackgroundColor('#f2c14e')
+    widget:setBorderColor('#f2c14e')
+    widget.onClick = callback
+  end
+  return widget
+end
+
+local function showPreview(n)
+  if previewImage and n and n > 0 then
+    previewImage:setImageSource(cardImage(n))
+  end
+end
+
+local function previewOnHover(widget, n)
+  widget.onHoverChange = function(_, hovered)
+    if hovered then showPreview(n) elseif view then showPreview(view.previewCard) end
+  end
+end
+
+local function typeOf(n)
+  local card = cards()[n]
+  return card and card.types and card.types[1] or 'Incolora'
+end
+
+function pokemonIcon(name)
+  local path = '/game_pokemonbar/bar_icon/' .. (name or ''):lower() .. '.png'
+  return name ~= '' and g_resources.fileExists(path) and path or nil
+end
+
+-- rangos de las clasificatorias (tcgranked.lua del servidor)
+function rankName(rank)
+  return ({ 'Pok\233 Ball', 'Super Ball', 'Ultra Ball', 'Master Ball' })[rank] or ''
+end
+
+function money(n)
+  local text = tostring(math.floor(tonumber(n) or 0)):reverse():gsub('(%d%d%d)', '%1.'):reverse()
+  return '$' .. text:gsub('^%.', '')
+end
+
+-- ===================== Leer el mensaje =====================
+local function split(line)
+  local parts = {}
+  for part in (line .. '|'):gmatch('(.-)|') do parts[#parts + 1] = part end
+  return parts
+end
+
+local function parse(buffer)
+  local v = { sides = { {}, {} }, mons = { {}, {} }, hand = {}, acts = {}, options = {}, hits = {}, log = {}, stakes = {} }
+  for line in (buffer .. '\n'):gmatch('(.-)\n') do
+    local p = split(line)
+    local kind = p[1]
+    if kind == 'state' then
+      v.id, v.myTurn, v.waiting = tonumber(p[2]), p[3] == '1', p[4] == '1'
+      v.seconds, v.turnNo, v.stadium = tonumber(p[5]) or 0, tonumber(p[6]) or 0, tonumber(p[7]) or 0
+    elseif kind == 'side' then
+      v.sides[tonumber(p[2])] = { name = p[3], deck = tonumber(p[4]), discard = tonumber(p[5]), top = tonumber(p[6]), prizes = tonumber(p[7]), hand = tonumber(p[8]) }
+    elseif kind == 'mon' then
+      v.mons[tonumber(p[2])][tonumber(p[3])] = { n = tonumber(p[4]), left = tonumber(p[5]), hp = tonumber(p[6]), energy = tonumber(p[7]), conds = p[8] or '', tool = tonumber(p[9]) or 0 }
+    elseif kind == 'hand' then
+      for entry in (p[2] or ''):gmatch('[^;]+') do
+        local n, ok, why = entry:match('^(%d+)~(%d)~(.*)$')
+        if n then v.hand[#v.hand + 1] = { n = tonumber(n), ok = ok == '1', why = why } end
+      end
+    elseif kind == 'act' then
+      v.acts[#v.acts + 1] = { order = p[2], kind = p[3], n = tonumber(p[4]), index = tonumber(p[5]), ok = p[6] == '1', why = p[7] or '', cost = tonumber(p[8]) }
+    elseif kind == 'ask' then
+      v.ask = { text = p[2], pass = p[3] == '1' }
+    elseif kind == 'opt' then
+      v.options[#v.options + 1] = { index = tonumber(p[2]), n = tonumber(p[3]), text = p[4] or '', side = tonumber(p[5]) or 0 }
+    elseif kind == 'hit' then
+      v.hits[#v.hits + 1] = { side = tonumber(p[2]), slot = tonumber(p[3]), amount = tonumber(p[4]) }
+    elseif kind == 'log' then
+      v.log[#v.log + 1] = { side = tonumber(p[2]), text = p[3] or '' }
+    elseif kind == 'over' then
+      v.over = { won = p[2] == '1', reason = p[3] or '' }
+    elseif kind == 'ranked' then
+      v.ranked = { mine = tonumber(p[2]), rival = tonumber(p[3]), counts = p[4] == '1' }
+    elseif kind == 'elo' then
+      v.elo = { change = tonumber(p[2]) or 0, now = tonumber(p[3]) or 0, before = tonumber(p[4]) or 1, rank = tonumber(p[5]) or 1 }
+    elseif kind == 'title' then
+      v.title = p[2]
+    elseif kind == 'watch' then
+      v.watch = true
+    elseif kind == 'stake' then
+      v.stakes[#v.stakes + 1] = { group = p[2], kind = p[3], name = p[4], count = tonumber(p[5]) or 1, icon = p[6] or '' }
+    end
+  end
+  return v
+end
+
+-- ===================== Tapete =====================
+-- bola de energia con borde blanco (images/dot.png es un circulo blanco que se tine)
+local function dot(x, y, size, color)
+  make('DuelImage', board, x, y, size, size):setImageSource('/game_tcgduel/images/dot')
+  local inside = make('DuelImage', board, x + 2, y + 2, size - 4, size - 4)
+  inside:setImageSource('/game_tcgduel/images/dot')
+  inside:setImageColor(color)
+end
+
+-- casilla de un Pokemon: 1 el activo, 2 a 6 la banca
+local function slotRect(side, slot)
+  if slot == 1 then
+    return 420, side == 1 and 306 or 146, 100, 138
+  end
+  return 252 + 90 * (slot - 2), side == 1 and 467 or 18, 76, 105
+end
+
+local function pile(x, y, w, h, image, text, color)
+  local widget = make('DuelImage', board, MAT_X + x, MAT_Y + y, w, h)
+  widget:setImageSource(image)
+  widget:setBorderWidth(2)
+  widget:setBorderColor(color)
+  if text then
+    local bar = make('DuelBox', board, MAT_X + x, MAT_Y + y + h - 20, w, 18)
+    bar:setOpacity(0.92)
+    label(board, MAT_X + x, MAT_Y + y + h - 20, w, 18, text)
+  end
+end
+
+local function drawMon(side, slot, mon)
+  local x, y, w, h = slotRect(side, slot)
+  x, y = x + MAT_X, y + MAT_Y
+  local card = make('DuelCard', board, x, y, w, h)
+  card:setImageSource(cardImage(mon.n))
+  previewOnHover(card, mon.n)
+  -- PS
+  make('DuelBox', board, x, y + h - 24, w, 24)
+  label(board, x, y + h - 24, w, 17, mon.left .. ' / ' .. mon.hp)
+  local back = make('DuelBox', board, x + 5, y + h - 7, w - 10, 4)
+  back:setBackgroundColor('#5b6473')
+  local part = mon.hp > 0 and mon.left / mon.hp or 0
+  if part > 0 then
+    local bar = make('DuelBox', board, x + 5, y + h - 7, (w - 10) * part, 4)
+    bar:setBackgroundColor(part > 0.5 and '#43c46b' or part > 0.25 and '#f2c14e' or '#e4525b')
+  end
+  -- energia: bolas al lado del activo; en la banca, un numero
+  local color = ENERGY_COLORS[typeOf(mon.n)] or '#d88ad8'
+  if mon.energy > 0 then
+    if slot == 1 then
+      for i = 1, math.min(mon.energy, 8) do
+        dot(x + w + 14 + 21 * ((i - 1) % 4), y + 54 + 21 * math.floor((i - 1) / 4), 18, color)
+      end
+    else
+      dot(x + w - 18, y - 6, 24, color)
+      label(board, x + w - 18, y - 5, 24, 22, tostring(mon.energy), { color = '#111820' })
+    end
+  end
+  -- estados y herramienta
+  local row = 0
+  local names = { psn = tr('Poisoned'), brn = tr('Burned'), slp = tr('Asleep'), par = tr('Paralyzed'), cnf = tr('Confused') }
+  for cond in mon.conds:gmatch('%a+') do
+    local tag = make('DuelBox', board, x - 88, y + 30 + row * 21, 82, 18)
+    tag:setBackgroundColor(CONDITIONS[cond] or '#5b6473')
+    label(board, x - 88, y + 30 + row * 21, 82, 18, names[cond] or cond, { color = '#111820' })
+    row = row + 1
+  end
+  if mon.tool > 0 then
+    local tool = make('DuelCard', board, x - 6, y - 6, 26, 36)
+    tool:setImageSource(cardImage(mon.tool))
+    previewOnHover(tool, mon.tool)
+  end
+end
+
+local function drawSide(side)
+  local info = view.sides[side]
+  if not info.name then return end
+  local back = '/game_tcgcards/images/back'
+  local color = side == 1 and '#d9bd82' or '#7fc4e8'
+  local deckX, deckY, dropX, dropY = 24, 135, 24, 18
+  if side == 1 then deckX, deckY, dropX, dropY = 840, 350, 840, 467 end
+  if info.deck > 0 then pile(deckX, deckY, 76, 105, back, tr('Deck %d', info.deck), color) end
+  if info.discard > 0 then
+    pile(dropX, dropY, 76, 105, cardImage(info.top), tr('Discard %d', info.discard), color)
+  end
+  for i = 1, info.prizes do
+    if side == 1 then
+      pile(26, 486 - 92 * (i - 1), 64, 86, back, nil, color)
+    else
+      pile(850, 18 + 92 * (i - 1), 64, 86, back, nil, color)
+    end
+  end
+  local nameX, nameY = 112, 18
+  if side == 1 then nameX, nameY = 700, 542 end
+  local align = side == 1 and AlignRightCenter or AlignLeftCenter
+  label(board, MAT_X + nameX, MAT_Y + nameY, 130, 24, info.name, { font = #info.name > 11 and 'poppins-semibold-13px' or 'poppins-bold-16px', color = side == 1 and '#f2d08a' or '#a9d8f5', align = align })
+  label(board, MAT_X + nameX, MAT_Y + (side == 1 and 480 or 88), 130, 18, tr('Hand: %d', info.hand), { color = '#b4c3d1', align = align })
+  for slot, mon in pairs(view.mons[side]) do
+    drawMon(side, slot, mon)
+  end
+end
+
+local function drawHand()
+  if view.watch then
+    label(board, 0, 700, 940, 30, tr('You are watching this duel. Nobody can see the hands.'), { font = 'poppins-semibold-13px', color = '#b4c3d1' })
+    return
+  end
+  local count = #view.hand
+  if count == 0 then return end
+  local w, h = 110, 152
+  local step = math.min(w + 14, (940 - 40 - w) / math.max(1, count - 1))
+  local x = (940 - (step * (count - 1) + w)) / 2
+  for i, entry in ipairs(view.hand) do
+    local up = selected == i and 8 or 0
+    local card = make('DuelCard', board, x + step * (i - 1), 654 - up, w, h)
+    card:setImageSource(cardImage(entry.n))
+    card:setOpacity((entry.ok or not view.myTurn) and 1 or 0.55)
+    if selected == i then
+      card:setBorderWidth(3)
+      card:setBorderColor('#f2c14e')
+    end
+    previewOnHover(card, entry.n)
+    card.onClick = function()
+      selected = selected ~= i and i or nil
+      addEvent(render)
+    end
+  end
+end
+
+-- ===================== Panel de la derecha =====================
+local PX = 958
+
+local rowHeight = 52 -- mas bajo si hay muchas acciones
+
+local function actionButton(y, act, title, right, sub, tooltip)
+  local h = rowHeight - 6
+  local widget = button(panel, PX, y, 264, h, act.ok, function() say(act.order) end)
+  local color = act.ok and '#221a02' or '#b4c3d1'
+  label(widget, 10, 4, 190, 20, title, { font = 'poppins-semibold-13px', color = color, align = AlignLeftCenter })
+  label(widget, 200, 4, 54, 20, right or '', { font = 'poppins-semibold-13px', color = color, align = AlignRightCenter })
+  if h >= 40 then
+    label(widget, 10, 24, 246, 17, (not act.ok and act.why ~= '') and act.why or sub, { color = color, align = AlignLeftCenter })
+  end
+  if tooltip and tooltip ~= '' then widget:setTooltip(tooltip) end
+  return y + h + 6
+end
+
+local function drawActions(y)
+  rowHeight = math.min(52, math.floor(268 / math.max(1, #view.acts)))
+  for _, act in ipairs(view.acts) do
+    local card = cards()[act.n] or {}
+    if act.kind == 'attack' then
+      local attack = card.attacks and card.attacks[act.index] or {}
+      y = actionButton(y, act, attack.name or '?', attack.damage or '', tr('Energy: %d', act.cost or 0), attack.effect)
+    elseif act.kind == 'ability' then
+      local ability = card.abilities and card.abilities[1] or {}
+      y = actionButton(y, act, ability.name or '?', '', tr('Ability of %s', card.name or ''), ability.effect)
+    elseif act.kind == 'retreat' then
+      y = actionButton(y, act, tr('Retreat'), '', tr('Energy: %d', act.cost or 0))
+    elseif act.kind == 'stadium' then
+      y = actionButton(y, act, card.name or '?', '', tr('1 energy for 1 card'), card.effect)
+    end
+  end
+  return y
+end
+
+local function cardText(card)
+  if card.effect and card.effect ~= '' then return card.effect end
+  if card.evolveFrom then return tr('Evolves from %s', card.evolveFrom) end
+  return tr('Basic Pokemon: goes to your bench.')
+end
+
+local function drawPanel()
+  panel:destroyChildren()
+  local side = make('DuelBox', panel, 940, 50, 298, 768)
+  side:setBackgroundColor('#1a222c')
+  local entry = selected and view.hand[selected]
+  local active = view.mons[1][1] or view.mons[2][1]
+  view.previewCard = entry and entry.n or active and active.n or 0
+  previewImage = make('DuelImage', panel, 1010, 62, 160, 220)
+  previewImage:setImageSource(view.previewCard > 0 and cardImage(view.previewCard) or '/game_tcgcards/images/back')
+
+  local y = 292
+  if entry then
+    local card = cards()[entry.n] or {}
+    label(panel, PX, y, 264, 128, cardText(card), { wrap = true, align = AlignTopLeft, font = 'poppins-12px' })
+    y = y + 132
+    rowHeight = 52
+    local index = selected
+    actionButton(y, { ok = entry.ok, why = entry.why, order = 'mano ' .. index .. ' ' .. entry.n }, tr('Play card'), '', card.name or '')
+    local back = button(panel, PX, y + 52, 264, 32, false)
+    back.onClick = function() selected = nil addEvent(render) end
+    label(back, 0, 6, 264, 20, tr('Back to my active'))
+  else
+    drawActions(y)
+  end
+
+  local finish = make('DuelButton', panel, PX, 566, 264, 40)
+  finish:setVisible(not view.over)
+  local canEnd = view.myTurn and view.waiting and not view.ask and not view.over and view.turnNo > 0
+  finish:setBackgroundColor(canEnd and '#3a6fd0' or '#2a3542')
+  if canEnd then finish.onClick = function() selected = nil say('fin') end end
+  label(finish, 0, 10, 264, 20, canEnd and tr('End turn') or view.over and '' or view.watch and tr('Watching') or view.waiting and tr('Choose') or tr('Waiting for your rival'), { font = 'poppins-semibold-13px', color = canEnd and '#ffffff' or '#b4c3d1' })
+
+  local line = make('DuelBox', panel, 940, 616, 298, 2)
+  line:setBackgroundColor('#3a4756')
+  -- jugadas: las ultimas que quepan
+  local rows = {}
+  for i = math.max(1, #view.log - 9), #view.log do rows[#rows + 1] = view.log[i] end
+  for i, row in ipairs(rows) do
+    label(panel, PX, 624 + (i - 1) * 18, 270, 17, row.text, { align = AlignLeftCenter, color = row.side == 1 and '#f2d08a' or row.side == 2 and '#a9d8f5' or '#e8edf4' })
+  end
+end
+
+-- ===================== Preguntas y final =====================
+-- final con apuesta: que se gana, que vuelve y que se pierde
+local STAKE_GROUPS = {
+  { 'win', '#f2c14e', function() return tr('You win from the bet') end },
+  { 'back', '#8cc4f5', function() return tr('You get back') end },
+  { 'lose', '#ff9d94', function() return tr('You lose from the bet') end },
+}
+
+function drawStakes()
+  local groups, rows = {}, 0
+  local columns = #view.stakes > 21 and 9 or 7
+  for _, info in ipairs(STAKE_GROUPS) do
+    local list = {}
+    for _, stake in ipairs(view.stakes) do
+      if stake.group == info[1] then list[#list + 1] = stake end
+    end
+    if #list > 0 then
+      groups[#groups + 1] = { info = info, list = list }
+      rows = rows + math.ceil(#list / columns)
+    end
+  end
+  local h = 170 + 26 * #groups + 92 * rows
+  local w = 52 + 84 * columns
+  popup = make('DuelPopup', window, (940 - w) / 2, math.max(56, 345 - h / 2), w, h)
+  popup:setBorderColor(view.over.won and '#f2c14e' or '#7f95ad')
+  label(popup, 0, 18, w, 36, view.over.won and tr('You win!') or tr('You lose'), { font = 'poppins-bold-26px', color = view.over.won and '#f2c14e' or '#ffffff' })
+  label(popup, 20, 56, w - 40, 22, view.over.reason, { font = 'poppins-semibold-13px' })
+  local y = 92
+  for _, group in ipairs(groups) do
+    label(popup, 26, y, w - 52, 20, group.info[3](), { font = 'poppins-semibold-13px', color = group.info[2], align = AlignLeftCenter })
+    y = y + 26
+    for i, stake in ipairs(group.list) do
+      drawStake(popup, 26 + 84 * ((i - 1) % columns), y + 92 * math.floor((i - 1) / columns), stake)
+    end
+    y = y + 92 * math.ceil(#group.list / columns)
+  end
+  local close = button(popup, w / 2 - 70, h - 54, 140, 38, true, function() hide() end)
+  label(close, 0, 9, 140, 20, tr('Close'), { font = 'poppins-semibold-13px', color = '#221a02' })
+end
+
+-- una cosa apostada: dibujo de 78x66 y su nombre debajo
+function drawStake(parent, x, y, stake)
+  local box = make('DuelBox', parent, x, y, 78, 66)
+  if stake.kind == 'card' then
+    local n = tonumber(stake.name)
+    make('DuelImage', parent, x + 17, y + 2, 44, 62):setImageSource(cardImage(n))
+    label(parent, x - 3, y + 68, 84, 16, (stake.count > 1 and stake.count .. 'x ' or '') .. ((cards()[n] or {}).name or '?'))
+  elseif stake.kind == 'poke' then
+    local icon = pokemonIcon(stake.icon)
+    if icon then make('DuelImage', parent, x + 15, y + 9, 48, 48):setImageSource(icon) end
+    label(parent, x - 3, y + 68, 84, 16, stake.name)
+  else
+    label(parent, x, y, 78, 66, '$', { font = 'poppins-bold-26px', color = '#f2c14e' })
+    label(parent, x - 3, y + 68, 84, 16, money(stake.count))
+  end
+  return box
+end
+
+local function drawPopup()
+  if popup then
+    popup:destroy()
+    popup = nil
+  end
+  if view.over and view.watch then
+    popup = make('DuelPopup', window, 270, 260, 400, 180)
+    label(popup, 0, 26, 400, 36, tr('Duel over'), { font = 'poppins-bold-26px', color = '#f2c14e' })
+    label(popup, 20, 70, 360, 40, view.over.reason, { font = 'poppins-semibold-13px', wrap = true })
+    local close = button(popup, 130, 122, 140, 38, true, function() hide() end)
+    label(close, 0, 9, 140, 20, tr('Close'), { font = 'poppins-semibold-13px', color = '#221a02' })
+    return
+  end
+  if view.over then
+    if #view.stakes > 0 then return drawStakes() end
+    local extra = view.elo and 92 or 0
+    popup = make('DuelPopup', window, 270, 260 - extra / 2, 400, 190 + extra)
+    popup:setBorderColor(view.over.won and '#f2c14e' or '#7f95ad')
+    label(popup, 0, 26, 400, 36, view.over.won and tr('You win!') or tr('You lose'), { font = 'poppins-bold-26px', color = view.over.won and '#f2c14e' or '#ffffff' })
+    label(popup, 20, 74, 360, 40, view.over.reason, { font = 'poppins-semibold-13px', wrap = true })
+    if view.elo then
+      local elo = view.elo
+      make('DuelImage', popup, 78, 118, 72, 72):setImageSource('/game_tcgcards/images/rank' .. elo.rank)
+      label(popup, 166, 118, 220, 34, (elo.change >= 0 and '+' or '') .. elo.change, { font = 'poppins-bold-26px', color = elo.change >= 0 and '#5fd08a' or '#ff9d94', align = AlignLeftCenter })
+      label(popup, 166, 152, 220, 20, tr('Elo %d', elo.now) .. ' - ' .. rankName(elo.rank), { font = 'poppins-semibold-13px', align = AlignLeftCenter })
+      if elo.rank ~= elo.before then
+        label(popup, 166, 172, 220, 18, elo.rank > elo.before and tr('You go up a rank!') or tr('You go down a rank'), { color = elo.rank > elo.before and '#f2c14e' or '#b4c3d1', align = AlignLeftCenter })
+      end
+    end
+    local close = button(popup, 130, 128 + extra, 140, 38, true, function() hide() end)
+    label(close, 0, 9, 140, 20, tr('Close'), { font = 'poppins-semibold-13px', color = '#221a02' })
+    return
+  end
+  if not view.ask then return end
+  local count = #view.options
+  local columns = math.min(9, math.max(3, count))
+  local rows = math.ceil(count / columns)
+  local cw, ch = 84, 116
+  if rows > 2 then cw, ch = 70, 97 end
+  local w = columns * (cw + 10) + 30
+  local h = 52 + rows * (ch + 28) + (view.ask.pass and 48 or 6)
+  popup = make('DuelPopup', window, (940 - w) / 2, math.max(56, 345 - h / 2), w, h)
+  label(popup, 10, 12, w - 20, 24, view.ask.text, { font = 'poppins-semibold-13px' })
+  for i, option in ipairs(view.options) do
+    local x = 20 + ((i - 1) % columns) * (cw + 10)
+    local y = 46 + math.floor((i - 1) / columns) * (ch + 28)
+    local card = make('DuelCard', popup, x, y, cw, ch)
+    card:setImageSource(cardImage(option.n))
+    card:setBorderWidth(2)
+    card:setBorderColor(option.side == 2 and '#7fc4e8' or '#d9bd82')
+    previewOnHover(card, option.n)
+    card.onClick = function() say('elegir ' .. option.index) end
+    if option.text ~= '' then label(popup, x - 5, y + ch + 3, cw + 10, 17, option.text) end
+  end
+  if view.ask.pass then
+    local pass = make('DuelButton', popup, (w - 160) / 2, h - 44, 160, 34)
+    pass.onClick = function() say('elegir 0') end
+    label(pass, 0, 7, 160, 20, tr('Choose none'), { font = 'poppins-semibold-13px' })
+  end
+end
+
+local function drawHits()
+  for i, hit in ipairs(view.hits) do
+    local x, y, w = slotRect(hit.side, hit.slot)
+    -- en la ventana y no en el tapete: asi no se borran al llegar la jugada siguiente
+    local text = label(window, MAT_X + x - 10, MAT_Y + y + 26 + ((i - 1) % 3) * 6, w + 20, 34, '-' .. hit.amount, { font = 'poppins-bold-26px', color = '#ffd84d' })
+    scheduleEvent(function()
+      if not text:isDestroyed() then text:destroy() end
+    end, 1400)
+  end
+end
+
+-- ===================== Dibujar todo =====================
+local function updateClock()
+  if clockLabel and not clockLabel:isDestroyed() and view then
+    local left = math.max(0, math.ceil((deadline - g_clock.millis()) / 1000))
+    clockLabel:setText(view.over and '' or string.format('%d:%02d', math.floor(left / 60), left % 60))
+    clockLabel:setColor(left <= 10 and view.waiting and '#ff9d94' or '#ffffff')
+  end
+  if window and view and not view.over then
+    clockEvent = scheduleEvent(updateClock, 500)
+  end
+end
+
+local function drawTop()
+  local top = make('DuelBox', board, 0, 0, W, 50)
+  top:setBackgroundColor('#202a36')
+  local title = tr('Card duel')
+  if view.ranked then
+    title = tr('Ranked') .. ' - ' .. tr('you %d, rival %d', view.ranked.mine, view.ranked.rival) .. (view.ranked.counts and '' or ' (' .. tr('test match, no points') .. ')')
+  end
+  if view.title then title = tr('Tournament') .. ' - ' .. view.title end
+  label(board, 18, 14, 700, 24, title, { font = 'poppins-bold-16px', align = AlignLeftCenter })
+  local status = view.over and '' or view.watch and tr("%s's turn", view.sides[view.myTurn and 1 or 2].name or '') or view.waiting and (view.myTurn and tr('Your turn') or tr('Choose')) or tr("%s's turn", view.sides[2].name or '')
+  label(board, 780, 14, 240, 24, status, { font = 'poppins-semibold-13px', align = AlignRightCenter, color = view.waiting and '#f2c14e' or '#8cc4f5' })
+  clockLabel = label(board, 1030, 14, 60, 24, '', { font = 'poppins-bold-16px' })
+  if not view.over then
+    local give = make('DuelButton', board, 1100, 10, 84, 30)
+    give:setBackgroundColor('#202a36')
+    give.onClick = view.watch and function() hide() end or askSurrender
+    label(give, 0, 6, 84, 18, view.watch and tr('Leave') or tr('Surrender'), { color = '#ff9d94' })
+  end
+  if view.watch then return end
+  local min = make('DuelButton', board, 1194, 10, 32, 30)
+  min:setBackgroundColor('#202a36')
+  min:setTooltip(tr('Hide (the duel goes on)'))
+  min.onClick = function() hide() end
+  label(min, 0, 4, 32, 20, '_', { font = 'poppins-semibold-13px' })
+end
+
+function render()
+  if not window or not view then return end
+  board:destroyChildren()
+  local mat = make('DuelImage', board, MAT_X, MAT_Y, 940, 590)
+  mat:setImageSource('/game_tcgduel/images/mat')
+  local handBox = make('DuelBox', board, 0, 640, 940, 178)
+  handBox:setBackgroundColor('#111820')
+  drawTop()
+  if view.stadium > 0 then
+    local card = make('DuelCard', board, MAT_X + 690, MAT_Y + 243, 76, 104)
+    card:setImageSource(cardImage(view.stadium))
+    previewOnHover(card, view.stadium)
+  end
+  drawSide(2)
+  drawSide(1)
+  drawHand()
+  drawPanel()
+  drawPopup()
+end
+
+-- la ventana se encoge si no cabe en la pantalla
+function fitWindow(widget, w, h)
+  local screen = rootWidget:getSize()
+  scale = math.min(1, (screen.width - 16) / w, (screen.height - 16) / h)
+  widget:setSize({ width = px(w), height = px(h) })
+end
+
+-- dibuja algo que no se encoge con la ventana del duelo
+local function atFullSize(callback)
+  local old = scale
+  scale = 1
+  callback()
+  scale = old
+end
+
+-- para tcgbet.lua y tcgqueue.lua
+ui = { atFullSize = atFullSize, say = say, cards = cards, cardImage = cardImage, make = make, place = place, label = label, button = button, split = split }
+
+-- ===================== Mostrar y esconder =====================
+function show()
+  if not view then return end
+  if returnButton then returnButton:destroy() returnButton = nil end
+  fitWindow(window, W, H)
+  window:show()
+  window:raise()
+  window:focus()
+  render()
+end
+
+-- el proximo duelo que se mire se ensena aunque sea el mismo que se dejo
+function forgetLeftDuel()
+  leftDuel = nil
+end
+
+function hide()
+  window:hide()
+  if view and view.watch then
+    if not view.over and g_game.isOnline() then
+      leftDuel = view.id
+      say('torneo dejar')
+    end
+    view = nil
+  end
+  if returnButton then returnButton:destroy() returnButton = nil end
+  if view and not view.over then
+    returnButton = g_ui.createWidget('DuelReturnButton', rootWidget)
+    returnButton:setText(tr('Back to the duel'))
+    returnButton.onClick = show
+  else
+    view = nil
+  end
+end
+
+function askSurrender()
+  local box
+  local function no() box:destroy() end
+  local function yes() box:destroy() say('rendirse') end
+  box = displayGeneralBox(tr('Card duel'), tr('Do you want to surrender?'),
+    { { text = tr('Yes'), callback = yes }, { text = tr('No'), callback = no }, anchor = AnchorHorizontalCenter }, yes, no)
+end
+
+local function closeInvite()
+  if inviteEvent then removeEvent(inviteEvent) inviteEvent = nil end
+  if inviteWindow then inviteWindow:destroy() inviteWindow = nil end
+end
+
+local function showInvite(name, seconds, trade)
+  closeInvite()
+  local old = scale
+  scale = 1
+  inviteWindow = g_ui.createWidget('DuelPopup', rootWidget)
+  inviteWindow:setSize({ width = 330, height = 128 })
+  inviteWindow:addAnchor(AnchorTop, 'parent', AnchorTop)
+  inviteWindow:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+  inviteWindow:setMarginTop(110)
+  label(inviteWindow, 10, 14, 310, 44, trade and tr('%s wants to trade with you', name) or tr('%s challenges you to a card duel', name), { font = 'poppins-semibold-13px', wrap = true })
+  local yes = button(inviteWindow, 24, 76, 134, 36, true, function() closeInvite() say('aceptar ' .. name) end)
+  label(yes, 0, 8, 134, 20, tr('Accept'), { font = 'poppins-semibold-13px', color = '#221a02' })
+  local no = button(inviteWindow, 172, 76, 134, 36, false)
+  no.onClick = function() closeInvite() say('rechazar ' .. name) end
+  label(no, 0, 8, 134, 20, tr('Reject'), { font = 'poppins-semibold-13px' })
+  scale = old
+  inviteEvent = scheduleEvent(closeInvite, seconds * 1000)
+end
+
+function onDuelOpcode(protocol, opcode, buffer)
+  local kind = buffer:match('^(%a+)')
+  if onBetMessage(kind, buffer) or onQueueMessage(kind, buffer) or onTourMessage(kind, buffer) then return end
+  if kind == 'invite' then
+    local p = split(buffer)
+    showInvite(p[2], tonumber(p[3]) or 30, p[4] == '1')
+  elseif kind == 'state' then
+    if leftDuel and buffer:find('\nwatch|', 1, true) and buffer:match('^state|(%d+)') == tostring(leftDuel) then return end
+    local fresh = not view or view.over ~= nil
+    local before = view
+    view = parse(buffer)
+    fresh = fresh or before.id ~= view.id
+    deadline = g_clock.millis() + view.seconds * 1000
+    -- si la carta elegida ya no esta en su sitio, se suelta
+    if selected and (fresh or not before.hand[selected] or not view.hand[selected] or before.hand[selected].n ~= view.hand[selected].n or view.ask or not view.myTurn) then
+      selected = nil
+    end
+    closeInvite()
+    if fresh or view.over then
+      show()
+    elseif window:isVisible() then
+      render()
+    end
+    if window:isVisible() then drawHits() end
+    if clockEvent then removeEvent(clockEvent) end
+    updateClock()
+  elseif kind == 'none' then
+    view = nil
+    hide()
+  end
+end
+
+-- ===================== Clic derecho sobre un entrenador =====================
+local function canChallenge(menuPosition, lookThing, useThing, creatureThing)
+  return creatureThing ~= nil and creatureThing:isPlayer() and not creatureThing:isLocalPlayer()
+end
+
+local function challenge(menuPosition, lookThing, useThing, creatureThing)
+  say('retar ' .. creatureThing:getName())
+end
+
+local function trade(menuPosition, lookThing, useThing, creatureThing)
+  say('cambio ' .. creatureThing:getName())
+end
+
+-- desde la ventana de cartas (modules/game_tcgcards)
+function practice()
+  if view and not view.over then return show() end
+  say('practicar')
+end
+
+function onGameEnd()
+  closeInvite()
+  closeBet()
+  closeQueue()
+  closeTour()
+  view = nil
+  selected = nil
+  hide()
+end
+
+function init()
+  window = g_ui.displayUI('tcgduel')
+  window:hide()
+  board = make('DuelBox', window, 0, 0, W, H)
+  board:setBackgroundColor('#00000000')
+  panel = make('DuelBox', window, 0, 0, W, H)
+  panel:setBackgroundColor('#00000000')
+  -- ocupan toda la ventana, tambien cuando se encoge
+  for _, layer in ipairs({ board, panel }) do
+    layer:breakAnchors()
+    layer:fill('parent')
+  end
+  ProtocolGame.registerExtendedOpcode(OPCODE, onDuelOpcode)
+  connect(g_game, { onGameEnd = onGameEnd })
+  modules.game_interface.addMenuHook('tcgduel', tr('Challenge to a card duel'), challenge, canChallenge)
+  modules.game_interface.addMenuHook('tcgduel', tr('Trade cards'), trade, canChallenge)
+end
+
+function terminate()
+  closeBet()
+  closeQueue()
+  closeTour()
+  ProtocolGame.unregisterExtendedOpcode(OPCODE)
+  disconnect(g_game, { onGameEnd = onGameEnd })
+  modules.game_interface.removeMenuHook('tcgduel', tr('Challenge to a card duel'))
+  modules.game_interface.removeMenuHook('tcgduel', tr('Trade cards'))
+  if clockEvent then removeEvent(clockEvent) clockEvent = nil end
+  closeInvite()
+  if returnButton then returnButton:destroy() returnButton = nil end
+  window:destroy()
+  window = nil
+end

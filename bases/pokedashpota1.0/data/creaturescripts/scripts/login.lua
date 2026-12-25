@@ -93,7 +93,7 @@ function onLogin(player)
 			local totalSpeed = player:getStorageValue(storageLogoutSpeed) or 50
 			if totalSpeed < 50 then totalSpeed = 50 end
 			player:changeSpeed(-player:getSpeed() + totalSpeed)
-			doChangeOutfit(player:getId(), {lookType = monsterType:isRideable()})
+			doChangeOutfit(player:getId(), player:getRideOutfit(monsterType:isRideable() > 1 and monsterType:isRideable() or monsterType:getOutfit().lookType))
 		else
 			print("WARNING! Player " .. player:getName() .. " summonName not found onLogin for ride!")
 			player:setStorageValue(storageRide, -1)
@@ -106,7 +106,7 @@ function onLogin(player)
 			local totalSpeed = player:getStorageValue(storageLogoutSpeed) or 50
 			if totalSpeed < 50 then totalSpeed = 50 end
 			player:changeSpeed(-player:getSpeed() + totalSpeed)
-			doChangeOutfit(player:getId(), {lookType = monsterType:isFlyable()})
+			doChangeOutfit(player:getId(), player:getRideOutfit(monsterType:isFlyable() > 1 and monsterType:isFlyable() or monsterType:getOutfit().lookType))
 			player:activateFly()
 		else
 			print("WARNING! Player " .. player:getName() .. " summonName not found onLogin for fly!")
@@ -165,12 +165,23 @@ function onLogin(player)
 		end
 	end
 	local portrait = player:getSlotItem(CONST_SLOT_HEAD)
-	if portrait then
+	-- el archivador de cartas vive en esta casilla: ese no se quita (lib/core/tcgcards.lua)
+	if portrait and portrait:getId() ~= TCG_BINDER_ITEM then
 		removePortrait = player:removeItem(portrait:getId(), 1)
 		if not removePortrait then
 			print("WARNING! Player " .. player:getName() .. " had problems removing portrait from head.")
 		end
 	end
+	-- quien ya tiene inicial pero no archivador, lo recibe al entrar
+	player:ensureTcgBinder()
+	-- lo que tuviera pendiente de una apuesta de cartas (lib/core/tcgbets.lua)
+	tcgBetOnLogin(player)
+	-- cartas de lo ya capturado, sobres pendientes y reparto semanal (lib/core/tcgpacks.lua)
+	tcgPacksOnLogin(player)
+	-- premio por entrar cada dia (lib/core/dailyreward.lua)
+	dailyOnLogin(player)
+	-- premios de torneo pendientes (lib/core/tcgtournament.lua)
+	tcgTourDeliver(player)
 
 	if not monstersTable then
 		buildDex()

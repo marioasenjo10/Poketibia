@@ -17,11 +17,18 @@ IntroButton < UIButton
     color: #6b7280
 
 IntroPrimaryButton < IntroButton
+  image-source: /game_pokedex/images/chip
+  image-border: 8
   image-color: #2f6fd6
+  color: #ffffff
 
   $hover:
-    image-source: /game_pokedex/images/card_hover
+    image-source: /game_pokedex/images/chip
     image-color: #4285f4
+
+  $disabled:
+    image-color: #2c3039
+    color: #8b95a5
 
 IntroTypeChip < Label
   height: 20
@@ -292,15 +299,16 @@ UIWidget
       anchors.horizontalCenter: parent.horizontalCenter
       margin-bottom: 22
       size: 420 34
-      layout:
-        type: horizontalBox
-        spacing: 12
-        align-right: false
 
+      // "Volver" no ocupa nunca el sitio de "Continuar": con un doble clic se volvia atras
       IntroButton
         id: secondaryButton
         width: 160
+        anchors.left: parent.left
+        anchors.top: parent.top
 
       IntroPrimaryButton
         id: primaryButton
         width: 248
+        anchors.right: parent.right
+        anchors.top: parent.top

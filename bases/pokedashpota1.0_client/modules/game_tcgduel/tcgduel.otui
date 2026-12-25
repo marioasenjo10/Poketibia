@@ -1,0 +1,72 @@
+// Duelo de cartas TCG. Las posiciones y tamanos los pone tcgduel.lua (se adaptan a la pantalla).
+
+DuelLabel < Label
+  font: poppins-semibold-11px
+  color: #e8edf4
+  text-align: center
+  phantom: true
+
+DuelImage < UIWidget
+  image-smooth: true
+  phantom: true
+
+DuelCard < UIWidget
+  image-smooth: true
+  focusable: false
+
+DuelBox < UIWidget
+  background-color: #111820
+  phantom: true
+
+DuelButton < UIWidget
+  background-color: #2a3542
+  border-width: 1
+  border-color: #5b6b7d
+  focusable: false
+
+  $hover:
+    border-color: #ffffff
+
+DuelPopup < UIWidget
+  background-color: #1a222cf4
+  border-width: 2
+  border-color: #f2c14e
+  focusable: false
+
+DuelReturnButton < UIButton
+  size: 170 34
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 60
+  background-color: #1a222c
+  border-width: 2
+  border-color: #f2c14e
+  font: poppins-semibold-13px
+  color: #ffffff
+  focusable: false
+
+// campo de dinero de la mesa de apuestas
+DuelEdit < TextEdit
+  font: poppins-semibold-13px
+  color: #ffffff
+  image-source: /game_pokedex/images/chip
+  image-border: 8
+  image-color: #2c3039
+  selection-color: #ffffff
+  selection-background-color: #2f6fd6
+  text-offset: 8 6
+  max-length: 9
+
+DuelBetWindow < UIWindow
+  anchors.centerIn: parent
+  background-color: #161c24
+  border-width: 2
+  border-color: #3a4756
+
+UIWindow
+  id: tcgDuelWindow
+  size: 1240 820
+  anchors.centerIn: parent
+  background-color: #161c24
+  border-width: 2
+  border-color: #3a4756

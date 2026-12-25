@@ -27802,9 +27802,8 @@
 		<attribute key="description" value="It contains a mysterious machine." />
 		<attribute key="weight" value="8000" />
 	</item>
-	<item id="10308" article="a" name="fan club membership card">
-		<attribute key="description" value="The kings fan club premium membership card is issued to 'The Evil Mastermind'." />
-		<attribute key="weight" value="150" />
+	<item id="10308" article="a" name="card binder">
+		<attribute key="slotType" value="head" />
 	</item>
 	<item id="10309" name="claw of 'The Noxious Spawn'">
 		<attribute key="description" value="It feels tight and uncomfortable on your hand." />
@@ -41292,4 +41291,17 @@
 	<!-- gimnasio de Brock: suelos y estandarte (tools/gimnasios) -->
 	<item fromid="47100" toid="47332" name="gym floor" />
 	<item fromid="47400" toid="47627" name="gym floor" />
+	<!-- salon de torneos de cartas (tools/torneo) -->
+	<item fromid="47700" toid="47700" name="bloqueo invisible" />
+	<item fromid="47701" toid="47706" name="mesa de duelo" />
+	<item fromid="47707" toid="47721" name="mesa de la final" />
+	<item fromid="47722" toid="47725" name="butaca" />
+	<item fromid="47726" toid="47727" name="barandilla" />
+	<item fromid="47728" toid="47728" name="pantalla del torneo" />
+	<item fromid="47729" toid="47729" name="estandarte del torneo" />
+	<item fromid="47730" toid="47730" name="rotulo de inscripcion" />
+	<item fromid="47731" toid="47731" name="rotulo de la sala de espera" />
+	<item fromid="47732" toid="47732" name="cuadro del torneo" />
+	<item fromid="47733" toid="47733" name="carta gigante" />
+	<item fromid="47734" toid="47734" name="farol" />
 </items>

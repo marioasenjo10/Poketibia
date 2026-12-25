@@ -13,6 +13,7 @@ local KINDS = {
   catch = {text = tr('Catch'), color = '#e53935'},
   defeat = {text = tr('Defeat'), color = '#6d4c41'},
   badge = {text = tr('Gym'), color = '#f9a825'},
+  duel = {text = tr('Cards'), color = '#00897b'},
 }
 
 window = nil
@@ -73,10 +74,13 @@ local function parseMapPoints(text)
   return points
 end
 
+local closeDone
+
 function showTaskOnMap(task)
   local minimap = modules.game_minimap
   if not task or #task.mapPoints == 0 or not minimap or not minimap.showPositions then return end
   hide()
+  closeDone() -- si no, el aviso de mision completada se quedaba encima del mapa
   minimap.showPositions(task.mapPoints, task.title, mapIconFor(task.mapIcon))
 end
 
@@ -256,7 +260,7 @@ local fadeEvent = nil
 
 -- la ventana de mision completada no se monta encima de otras (intro de Oak, aspecto, dialogos de NPC):
 -- espera a que se cierren y, si una se abre despues, se aparta
-local BLOCKING_WINDOWS = {'introOverlay', 'outfitWindow', 'modalDialog', 'gymScene'}
+local BLOCKING_WINDOWS = {'introOverlay', 'outfitWindow', 'modalDialog', 'gymScene', 'tcgDuelWindow'}
 local doneWatchEvent = nil
 local doneSuspended = false
 
@@ -293,6 +297,12 @@ end
 local function stopDoneWatch()
   if doneWatchEvent then removeEvent(doneWatchEvent) doneWatchEvent = nil end
   doneSuspended = false
+end
+
+closeDone = function()
+  doneQueue = {}
+  stopDoneWatch()
+  if doneWindow then doneWindow:hide() end
 end
 
 local function fadeIn(widget)
@@ -401,6 +411,15 @@ local function fitDoneWindow()
   if missing > 0 then
     doneWindow:setHeight(doneWindow:getHeight() + missing)
   end
+  -- la tarea opcional tambien entera
+  local optional = doneWindow:getChildById('nextOptional')
+  if optional:isVisible() then
+    local extra = optional:getTextSize().height + 4 - optional:getHeight()
+    if extra > 0 then
+      optional:setHeight(optional:getHeight() + extra)
+      doneWindow:setHeight(doneWindow:getHeight() + extra)
+    end
+  end
 end
 
 function showNextDone()
@@ -436,6 +455,7 @@ function showNextDone()
     local optionalLabel = w:getChildById('nextOptional')
     optionalLabel:setText(d.optional ~= '' and tr('Optional - %s', d.optional) or '')
     optionalLabel:setVisible(d.optional ~= '')
+    optionalLabel:setHeight(30)
     local giver = w:getChildById('giver')
     if d.look ~= '' then
       local look = split(d.look, ',')

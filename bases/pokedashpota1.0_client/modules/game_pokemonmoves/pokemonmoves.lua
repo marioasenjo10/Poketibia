@@ -562,6 +562,18 @@ function getSpells(list)
   spellBarWindow:setSize(sbw:getSize())
   refreshKeyLabels()
   updateComboToggle()
+  scheduleEvent(avoidPokebar, 50)
+end
+
+-- si la barra de ataques cae encima de la Pokebar, se pone a su lado
+function avoidPokebar()
+  local bar = modules.game_pokemonbar and modules.game_pokemonbar.getPokebarWindow and modules.game_pokemonbar.getPokebarWindow()
+  if not bar or not bar:isVisible() or not sbw or isDragging then return end
+  local a, b = bar:getRect(), sbw:getRect()
+  if a.x < b.x + b.width and b.x < a.x + a.width and a.y < b.y + b.height and b.y < a.y + a.height then
+    sbw:setPosition({ x = a.x + a.width + 6, y = a.y })
+    sbw:bindRectToParent()
+  end
 end
 
 function useSpell(i)
@@ -662,8 +674,36 @@ end
 
 local function saveCombo()
   if comboKey then
-    g_settings.set(comboKey, table.concat(comboSequence, ','))
+    -- '-' = lo ha vaciado el jugador (sin guardar nada se pone el combo por defecto)
+    g_settings.set(comboKey, #comboSequence > 0 and table.concat(comboSequence, ',') or '-')
   end
+end
+
+-- combo de un Pokemon que el jugador aun no ha tocado: sus ataques de dano, y antes los que mejoran o frenan.
+-- Las curas, los pasivos y los que debilitan al propio Pokemon se quedan fuera.
+local COMBO_SKIP = {['selfdestruct'] = true, ['self-destruct'] = true, ['self destruct'] = true, ['explosion'] = true,
+  ['teleport'] = true, ['rest'] = true, ['healing wish'] = true, ['memento'] = true}
+
+function defaultCombo()
+  local first, damage, melee = {}, {}, {}
+  for i = 1, #spells do
+    local words = spells[i].words
+    local info = infoFor(i)
+    local category, effect = info.category or '', info.effect or ''
+    if not COMBO_SKIP[words:lower()] and category ~= 'passive' then
+      if category ~= '' then
+        -- los de contacto al final: al empezar, el Pokemon aun no ha llegado al salvaje
+        local contact = spells[i].isTarget == 1 and (tonumber(spells[i].range) or 0) <= 1
+        local list = contact and melee or damage
+        list[#list + 1] = words
+      elseif effect == 'buff' or effect == 'slow' then
+        first[#first + 1] = words
+      end
+    end
+  end
+  for _, words in ipairs(damage) do first[#first + 1] = words end
+  for _, words in ipairs(melee) do first[#first + 1] = words end
+  return table.concat(first, ',')
 end
 
 -- Se llama cada vez que el servidor manda la lista de ataques (al sacar un pokemon)
@@ -674,6 +714,7 @@ function onMovesReceived()
 
   comboSequence = {}
   local saved = g_settings.get(comboKey) or ''
+  if saved == '' then saved = defaultCombo() end
   for _, w in ipairs(saved:split(',')) do
     if w ~= '' and findSlot(w) then comboSequence[#comboSequence + 1] = w end
   end

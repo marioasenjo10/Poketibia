@@ -2,8 +2,8 @@
 
 if Modules == nil then
 	-- default words for greeting and ungreeting the npc. Should be a table containing all such words.
-	FOCUS_GREETWORDS = {"hi", "hello"}
-	FOCUS_FAREWELLWORDS = {"bye", "farewell"}
+	FOCUS_GREETWORDS = {"hi", "hello", "hola", "buenas", "ola", "oi"}
+	FOCUS_FAREWELLWORDS = {"bye", "farewell", "adios", "adi\243s", "chao", "tchau"}
 
 	-- The words for requesting trade window.
 	SHOP_TRADEREQUEST = {"trade"}

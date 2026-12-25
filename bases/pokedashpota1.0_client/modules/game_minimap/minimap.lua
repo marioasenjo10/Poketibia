@@ -266,6 +266,15 @@ local TOWN_COLOR_HOVER = '#ffd84a'
 -- La pastilla va en la parte de arriba de un contenedor transparente mas alto: el contenedor
 -- se centra en la ciudad, asi la pastilla queda por encima y no tapa tu posicion.
 local TOWN_LIFT = 20 -- pixeles que sube la pastilla respecto al punto de la ciudad
+-- el nombre del servidor ("viridian") se usa para teletransportarse; este es el que se ensena
+local function townLabel(name)
+  local key = name:lower():gsub(' city$', ''):gsub(' town$', ''):gsub(' island$', '')
+  local known = {pallet = tr('Pallet Town'), viridian = tr('Viridian City'), pewter = tr('Pewter City'), cerulean = tr('Cerulean City'),
+    vermilion = tr('Vermilion City'), celadon = tr('Celadon City'), lavender = tr('Lavender Town'), saffron = tr('Saffron City'),
+    fuchsia = tr('Fuchsia City'), cinnabar = tr('Cinnabar Island'), ['indigo plateau'] = tr('Indigo Plateau')}
+  return known[key] or name
+end
+
 local function createTownLabel(name, discovered)
   local holder = g_ui.createWidget('UIWidget')
   holder:setFocusable(false)
@@ -318,16 +327,17 @@ function onTownsOpcode(protocol, opcode, buffer)
       local discovered = flag ~= '0'
       -- las ciudades cuyo centro no esta en el piso 0 llevan el piso junto al nombre
       local level = 7 - tonumber(z)
-      local shownName = name
+      local niceName = townLabel(name)
+      local shownName = niceName
       if level ~= 0 then
-        shownName = name .. ' (' .. tr('floor %s', (level > 0 and '+' or '') .. level) .. ')'
+        shownName = niceName .. ' (' .. tr('floor %s', (level > 0 and '+' or '') .. level) .. ')'
       end
       local label = createTownLabel(shownName, discovered)
       -- ayuda y clic en la pastilla (el contenedor deja pasar el raton)
       if discovered then
-        label.pill:setTooltip(name .. '\n' .. tr('Click: teleport (you need a Pokemon with Teleport, like Abra or Alakazam)'))
+        label.pill:setTooltip(niceName .. '\n' .. tr('Click: teleport (you need a Pokemon with Teleport, like Abra or Alakazam)'))
       else
-        label.pill:setTooltip(name .. '\n' .. tr('You have not discovered this city yet.\nTalk to Nurse Joy in %s to unlock teleport.', name))
+        label.pill:setTooltip(niceName .. '\n' .. tr('You have not discovered this city yet.\nTalk to Nurse Joy in %s to unlock teleport.', niceName))
       end
       label.pill.onClick = function(widget) askTeleport(name, widget, discovered) end
       minimapWidget:addAlternativeWidget(label, { x = tonumber(x), y = tonumber(y), z = tonumber(z) }, -100)
@@ -343,12 +353,12 @@ end
 
 function askTeleport(townName, widget, discovered)
   if discovered == false then
-    modules.game_textmessage.displayFailureMessage(tr('You have not discovered %s yet. Talk to its Nurse Joy to be able to teleport.', townName))
+    modules.game_textmessage.displayFailureMessage(tr('You have not discovered %s yet. Talk to its Nurse Joy to be able to teleport.', townLabel(townName)))
     return
   end
   local menu = g_ui.createWidget('PopupMenu')
   menu:setGameMenu(true)
-  menu:addOption(tr('Teleport to %s', townName), function()
+  menu:addOption(tr('Teleport to %s', townLabel(townName)), function()
     g_game.talk('!teleport ' .. townName)
     closeFullMap()
   end)

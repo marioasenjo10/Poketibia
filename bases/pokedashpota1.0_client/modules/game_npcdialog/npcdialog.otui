@@ -1,0 +1,97 @@
+// Lo que dice el NPC y las respuestas posibles, para no tener que escribirlas
+
+NpcReplyButton < UIButton
+  height: 30
+  image-source: /game_pokedex/images/chip
+  image-border: 8
+  image-color: #2f6fd6
+  font: poppins-semibold-13px
+  color: #ffffff
+  focusable: false
+
+  $hover:
+    image-color: #4285f4
+
+  $disabled:
+    image-color: #2c3039
+    color: #8b95a5
+
+UIWidget
+  id: npcDialog
+  size: 540 150
+  anchors.bottom: parent.bottom
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-bottom: 104
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+  focusable: false
+
+  UIWidget
+    id: portraitBox
+    size: 76 76
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 16
+    background-color: #1b1e24
+    border-width: 1
+    border-color: #2c3039
+    phantom: true
+
+    UICreature
+      id: portrait
+      size: 72 72
+      anchors.centerIn: parent
+      phantom: true
+
+  Label
+    id: nameLabel
+    anchors.top: parent.top
+    anchors.left: portraitBox.right
+    anchors.right: closeButton.left
+    margin-top: 14
+    margin-left: 14
+    height: 20
+    font: poppins-bold-16px
+    color: #ffd54a
+    phantom: true
+
+  UIButton
+    id: closeButton
+    size: 16 16
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 16
+    margin-right: 16
+    image-source: /game_pokemonmoves/images/close
+    focusable: false
+
+    $hover:
+      image-source: /game_pokemonmoves/images/close_hover
+
+  Label
+    id: message
+    anchors.top: nameLabel.bottom
+    anchors.left: nameLabel.left
+    anchors.right: parent.right
+    margin-top: 4
+    margin-right: 20
+    height: 54
+    font: poppins-12px
+    color: #e6ebf2
+    text-wrap: true
+    text-align: topLeft
+    phantom: true
+
+  UIWidget
+    id: replies
+    anchors.left: nameLabel.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 16
+    margin-bottom: 14
+    height: 30
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 8

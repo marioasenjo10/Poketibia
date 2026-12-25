@@ -2,6 +2,8 @@ Font
   name: verdana-11px-antialised
   texture: verdana-11px-antialised_cp1252
   height: 14
-  glyph-size: 16 16
-  space-width: 4
+  glyph-size: 18 16
+  y-offset: -1
+  spacing: 0 0
+  space-width: 3
   default: true

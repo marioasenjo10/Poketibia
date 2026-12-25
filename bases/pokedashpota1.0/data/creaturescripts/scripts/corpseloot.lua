@@ -72,8 +72,12 @@ function onPostDeath(creature, corpse, killer, mostDamage, unjustified, mostDama
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "loot.shiny_orb", creature:getName()))
 		end
 	end
+	-- cartas TCG: van directas al archivador (lib/core/tcgcards.lua)
+	if player and player:isPlayer() then
+		tcgOnWildDeath(creature, player)
+	end
 	if player and player:isPlayer() and player:isAutoLooting() then
-		local msg = "[AUTOLOOT] "
+		local msg = T(player, "loot.auto") .. " "
 		local nItems = 0
 		local nUnits, nBag = 0, 0
 		for i = corpse:getSize() - 1, 0, -1 do
@@ -88,7 +92,7 @@ function onPostDeath(creature, corpse, killer, mostDamage, unjustified, mostDama
 					nUnits = nUnits + (ItemType(itemName):isStackable() and itemCount or 1)
 				end
 				if stored or giveLootItem(player, item) then
-					msg = msg .. itemCount .. " " .. itemName .. ", "
+					msg = msg .. itemCount .. " " .. TItem(player, itemName) .. ", "
 					nItems = nItems + 1
 					if isInArray(stones, itemName) then
 						doSendMultipleEffects(corpse:getPosition(), 56, 10, 600)

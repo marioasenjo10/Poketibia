@@ -237,6 +237,12 @@ function addPokedexHotkey()
   -- volar: RePag sube un piso y AvPag lo baja (se cambian en la ventana de atajos)
   addDefaultTextHotkey('flyup_hotkey', 'PageUp', '!up')
   addDefaultTextHotkey('flydown_hotkey', 'PageDown', '!down')
+  -- Espacio lanza el combo (si el jugador no lo tiene ya en otra tecla)
+  local hasCombo = false
+  for _, hotkey in pairs(hotkeyList) do
+    if tostring(hotkey.value or ''):lower():trim() == 'combo' then hasCombo = true end
+  end
+  if not hasCombo then addDefaultTextHotkey('combo_hotkey', 'Space', 'combo') end
 end
 
 function unload()

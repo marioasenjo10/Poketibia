@@ -3532,14 +3532,14 @@ function Player:giveQuestPrize(uid, ignore)
 				local items = weekly and weeklyFilterItems(prize.items, firstTime) or prize.items
 				for i = 1, #items do
 					self:addItem(items[i].item, items[i].count)
-					self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.found_items", items[i].count, ItemType(items[i].item):getName()))
+					self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.found_items", items[i].count, TItem(self, ItemType(items[i].item):getName())))
 				end
 
 				for i = 1, #prize.badges do
 					local item = self:getItemById(prize.badges[i].remove, true)
 					if item then
 						item:transform(prize.badges[i].add)
-						self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.got", ItemType(prize.badges[i].add):getName()))
+						self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.got", TItem(self, ItemType(prize.badges[i].add):getName())))
 					else
 						print("WARNING! Player " .. self:getName() .. " with problems while adding " .. ItemType(prize.badges[i].add):getName() .. ".")
 					end

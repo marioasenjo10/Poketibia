@@ -54,9 +54,6 @@ PcEdit < TextEdit
   height: 26
   font: poppins-12px
   color: #ffffff
-  background-color: #14161b
-  border-width: 1
-  border-color: #2c3039
   text-offset: 6 5
 
 PcTitle < Label

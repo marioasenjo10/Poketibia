@@ -21,7 +21,7 @@ Window < UIWindow
 
 HeadlessWindow < UIWindow
   image-source: /images/ui/window_headless
-  image-border: 5
+  image-border: 9
   padding: 5
 
 MainWindow < Window

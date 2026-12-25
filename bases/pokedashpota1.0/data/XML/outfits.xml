@@ -4,12 +4,12 @@
 	<!--Unlocked outfits-->
 
 	<outfit type="0" looktype="1971" name="Pokemon Trainer" premium="no" unlocked="yes" enabled="yes" />
-	<outfit type="0" looktype="1980" name="Bug Catcher" premium="no" unlocked="yes" enabled="yes" />
-	<outfit type="0" looktype="2012" name="Elite Trainer" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="0" looktype="1984" name="Hiker" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="0" looktype="1978" name="Bird Keeper" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="0" looktype="2006" name="Super Nerd" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="0" looktype="1973" name="Beauty" premium="yes" unlocked="yes" enabled="yes" />
+	<outfit type="0" looktype="1980" name="Bug Catcher" premium="no" unlocked="yes" enabled="no" />
+	<outfit type="0" looktype="2012" name="Urban" premium="yes" unlocked="yes" enabled="yes" />
+	<outfit type="0" looktype="1984" name="Explorer" premium="no" unlocked="yes" enabled="yes" />
+	<outfit type="0" looktype="1978" name="Rescue" premium="yes" unlocked="yes" enabled="yes" />
+	<outfit type="0" looktype="2006" name="Super Nerd" premium="yes" unlocked="yes" enabled="no" />
+	<outfit type="0" looktype="1973" name="Beauty" premium="yes" unlocked="yes" enabled="no" />
 
 	<!--Npc outfits-->
 	<outfit type="0" looktype="1961" name="Adventurer" premium="yes" unlocked="no" enabled="yes" />
@@ -60,12 +60,12 @@
 
 	<!--Unlocked outfits-->
 	<outfit type="1" looktype="1970" name="Pokemon Trainer" premium="no" unlocked="yes" enabled="yes" />
-	<outfit type="1" looktype="1979" name="Bug Catcher" premium="no" unlocked="yes" enabled="yes" />
-	<outfit type="1" looktype="2011" name="Elite Trainer" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="1" looktype="1982" name="Hiker" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="1" looktype="1977" name="Bird Keeper" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="1" looktype="2005" name="Super Nerd" premium="yes" unlocked="yes" enabled="yes" />
-	<outfit type="1" looktype="1974" name="Gentleman" premium="yes" unlocked="yes" enabled="yes" />
+	<outfit type="1" looktype="1979" name="Bug Catcher" premium="no" unlocked="yes" enabled="no" />
+	<outfit type="1" looktype="2011" name="Urban" premium="yes" unlocked="yes" enabled="yes" />
+	<outfit type="1" looktype="1982" name="Explorer" premium="no" unlocked="yes" enabled="yes" />
+	<outfit type="1" looktype="1977" name="Rescue" premium="yes" unlocked="yes" enabled="yes" />
+	<outfit type="1" looktype="2005" name="Super Nerd" premium="yes" unlocked="yes" enabled="no" />
+	<outfit type="1" looktype="1974" name="Gentleman" premium="yes" unlocked="yes" enabled="no" />
 
 	<!--Npc outfits-->
 	<outfit type="1" looktype="1960" name="Adventurer" premium="yes" unlocked="no" enabled="yes" />

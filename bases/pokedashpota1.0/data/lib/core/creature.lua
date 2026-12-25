@@ -41,6 +41,19 @@ function Creature.getClosestFreePosition(self, position, maxRadius, mustBeReacha
 	return Position()
 end
 
+-- El cliente recibe si algo bloquea el paso al crearlo, y en ese momento el Pokemon aun no tiene dueno. Se lo corregimos
+-- a los que lo ven: los Pokemon de jugador se atraviesan (la regla del servidor esta en tools/atravesar).
+local function sendWalkthrough(creature, walkthrough)
+	for _, spectator in ipairs(Game.getSpectators(creature:getPosition(), true, true)) do
+		local msg = NetworkMessage()
+		msg:addByte(0x92)
+		msg:addU32(creature:getId())
+		msg:addByte(walkthrough and 0x00 or 0x01)
+		msg:sendToPlayer(spectator)
+		msg:delete()
+	end
+end
+
 function Creature:addSummon(monster) --pota tfs 1.3
 	local summon = Monster(monster)
 	if not summon then
@@ -52,6 +65,9 @@ function Creature:addSummon(monster) --pota tfs 1.3
 	summon:setDropLoot(false)
 --	summon:setSkillLoss(false)
 	summon:setMaster(self)
+	if self:isPlayer() then
+		sendWalkthrough(summon, true)
+	end
 
 	return true
 end
@@ -67,6 +83,7 @@ function Creature:removeSummon(monster) --pota tfs 1.3
 	summon:setDropLoot(true)
 --	summon:setSkillLoss(true)
 	summon:setMaster(nil)
+	sendWalkthrough(summon, false)
 
 	return true
 end

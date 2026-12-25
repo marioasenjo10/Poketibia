@@ -33,7 +33,7 @@ function onStepIn(creature, item, position, fromPosition)
 			if surfOutfit > 1 then outfit = surfOutfit end
 			creature:changeSpeed(summonSpeed)
 			creature:setStorageValue(storageSurf, outfit)
-			condition:setOutfit({lookType = outfit})
+			condition:setOutfit(creature:getRideOutfit(outfit))
 			creature:addCondition(condition)
 			doRemoveSummon(creature:getId(), false, nil, false)
 			creature:say(summonName .. ", let's surf!", TALKTYPE_SAY)
@@ -51,7 +51,7 @@ function onStepIn(creature, item, position, fromPosition)
 			return false
 		else
 			local surfOutfit = creature:getStorageValue(storageSurf)
-			condition:setOutfit({lookType = surfOutfit})
+			condition:setOutfit(creature:getRideOutfit(surfOutfit))
 			creature:addCondition(condition)			
 		end
 

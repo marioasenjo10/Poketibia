@@ -76135,4 +76135,8 @@
 	<spawn centerx="1275" centery="1406" centerz="6" radius="3">
 		<monster name="Pinsir" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
+	<!-- Salon de Torneos: mostrador de inscripcion -->
+	<spawn centerx="494" centery="1447" centerz="10" radius="1">
+		<npc name="Carlota" x="0" y="0" z="10" spawntime="60" />
+	</spawn>
 </spawns>

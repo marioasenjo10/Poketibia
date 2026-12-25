@@ -12,6 +12,7 @@ local CATEGORIES = {
   {id = 'stones', text = tr('Stones')},
   {id = 'potions', text = tr('Potions')},
   {id = 'runas', text = tr('Runes')},
+  {id = 'cartas', text = tr('Cards')},
   {id = 'otros', text = tr('Others')},
 }
 
@@ -27,7 +28,7 @@ local COLUMNS = {
     {tr('Date'), 508, 80, 'right'}},
 }
 
-local CATEGORY_NAMES = {pokemon = 'Pok\233mon', balls = 'Pok\233 Ball', stones = tr('Stone'), potions = tr('Potion'), runas = tr('Rune'), otros = tr('Other')}
+local CATEGORY_NAMES = {pokemon = 'Pok\233mon', balls = 'Pok\233 Ball', stones = tr('Stone'), potions = tr('Potion'), runas = tr('Rune'), cartas = tr('Card'), otros = tr('Other')}
 
 window = nil
 marketButton = nil
@@ -38,6 +39,8 @@ local page, pages = 1, 1
 local search = ''
 local rowsData = {}
 local selected = nil
+local sellFilter = 'todo' -- categoria que se ve en Vender (se filtra aqui, sin pedir nada)
+local pickedIndex = 0      -- objeto arrastrado a la ventana
 local taxRate = 0.05
 local lockerCount = 0
 
@@ -65,8 +68,15 @@ local function money(n)
   return '$' .. formatted:gsub('^%.', '')
 end
 
+-- icono de una fila: el Pokemon, o la imagen de la carta si el servidor manda "card:<numero>"
+local function cardNumber(name)
+  return name and tonumber(name:match('^card:(%d+)$')) or nil
+end
+
 local function pokemonIcon(name)
   if not name or name == '' then return nil end
+  local card = cardNumber(name)
+  if card then return string.format('/game_tcgcards/cards/low/%03d', card) end
   local path = '/game_pokemonbar/bar_icon/' .. name:lower() .. '.png'
   if g_resources.fileExists(path) then return path end
   return nil
@@ -76,6 +86,12 @@ local function setStatus(text, ok)
   local label = child('statusLabel')
   label:setText(text or '')
   label:setColor(ok == nil and '#8b95a5' or (ok and '#43a047' or '#e53935'))
+end
+
+-- lo que se escribe al llegar una lista no tapa la respuesta a lo que se acaba de hacer (llegan juntas)
+local messageAt = -10000
+local function setListStatus(text)
+  if g_clock.millis() - messageAt > 1500 then setStatus(text) end
 end
 
 local function setBalance(amount)
@@ -119,7 +135,7 @@ local function selectRow(row, data)
   if tab == 'sell' then
     modules.game_pokemarket.showSellItem(data)
   elseif tab == 'buy' then
-    child('countEdit'):setText(data.category == 'pokemon' and '1' or tostring(data.count))
+    child('countEdit'):setText((data.category == 'pokemon' or data.category == 'cartas') and '1' or tostring(data.count))
   end
 end
 
@@ -150,6 +166,10 @@ local function addRow(data, cells, clientId, iconName)
   local icon = pokemonIcon(iconName)
   if icon then
     row:getChildById('pokemon'):setImageSource(icon)
+    if cardNumber(iconName) then
+      row:getChildById('pokemon'):setSize({width = 25, height = 34})
+      row:getChildById('pokemon'):setMarginLeft(47)
+    end
     row:getChildById('pokemon'):show()
     row:getChildById('item'):hide()
   elseif clientId and clientId > 0 then
@@ -180,7 +200,8 @@ local function layoutTab()
     child(id):setOn(tab == name)
   end
   local isBuy, isSell = tab == 'buy', tab == 'sell'
-  child('categoryPanel'):setVisible(isBuy)
+  child('categoryPanel'):setVisible(isBuy or isSell)
+  markCategory()
   child('searchEdit'):setVisible(isBuy)
   child('searchHint'):setVisible(isBuy and child('searchEdit'):getText() == '')
   child('searchButton'):setVisible(isBuy)
@@ -209,16 +230,27 @@ function selectTab(name)
   tab = name
   layoutTab()
   clearRows()
+  messageAt = -10000
   setStatus(tr('Loading...'))
   if name == 'buy' then
     request('list ' .. category .. ' ' .. page .. (search ~= '' and (' ' .. search) or ''))
   elseif name == 'sell' then
+    sellFilter = 'todo'
+    markCategory()
     showSellItem(nil)
     request('inv')
   elseif name == 'mine' then
     request('mine')
   elseif name == 'locker' then
     request('locker')
+  end
+end
+
+-- deja marcada la categoria que toca en cada pestana
+function markCategory()
+  local current = tab == 'sell' and sellFilter or category
+  for i, button in ipairs(child('categoryPanel'):getChildren()) do
+    button:setOn(CATEGORIES[i].id == current)
   end
 end
 
@@ -230,6 +262,12 @@ local function buildCategories()
     button:setText(cat.text)
     button:setOn(cat.id == category)
     button.onClick = function()
+      if tab == 'sell' then
+        sellFilter = cat.id
+        markCategory()
+        filterSell()
+        return
+      end
       category = cat.id
       page = 1
       for _, other in ipairs(panel:getChildren()) do other:setOn(other == button) end
@@ -279,6 +317,9 @@ end
 -- ===================== Vender =====================
 function showSellItem(data)
   local itemWidget, pokeWidget = child('sellItem'), child('sellPokemon')
+  local preview = child('sellCard')
+  local card = data and cardNumber(data.icon)
+  preview:setVisible(card ~= nil)
   if not data then
     itemWidget:setItemId(0)
     pokeWidget:hide()
@@ -291,8 +332,12 @@ function showSellItem(data)
     return
   end
   local icon = pokemonIcon(data.icon)
+  if card then
+    preview:setImageSource(icon)
+  end
   if icon then
     pokeWidget:setImageSource(icon)
+    pokeWidget:setSize({width = card and 24 or 32, height = card and 33 or 32})
     pokeWidget:show()
     itemWidget:hide()
   else
@@ -301,7 +346,7 @@ function showSellItem(data)
     pokeWidget:hide()
   end
   child('sellName'):setText(data.name)
-  child('sellCount'):setText(tostring(data.count))
+  child('sellCount'):setText(data.category == 'cartas' and '1' or tostring(data.count))
   child('sellCount'):setEnabled(data.category ~= 'pokemon' and data.count > 1)
   child('sellButton'):setEnabled(true)
   updateSellInfo()
@@ -377,10 +422,42 @@ local function onList(header, lines)
   child('prevButton'):setEnabled(page > 1)
   child('nextButton'):setEnabled(page < pages)
   child('lastButton'):setEnabled(page < pages)
-  for _, button in ipairs(child('categoryPanel'):getChildren()) do
-    button:setOn(button:getText() == (function() for _, c in ipairs(CATEGORIES) do if c.id == category then return c.text end end end)())
+  markCategory()
+  setListStatus(tr('%d offers', tonumber(header[5]) or 0))
+end
+
+-- en Vender solo se ven las filas de la categoria elegida
+function filterSell()
+  local shown = 0
+  for i, row in ipairs(child('rowList'):getChildren()) do
+    local visible = sellFilter == 'todo' or rowsData[i].category == sellFilter
+    row:setVisible(visible)
+    if visible then shown = shown + 1 end
+    if not visible and selected == rowsData[i] then
+      row:setOn(false)
+      selected = nil
+      showSellItem(nil)
+    end
   end
-  setStatus(tr('%d offers', tonumber(header[5]) or 0))
+  showEmpty(shown == 0)
+end
+
+local function addSellRows(lines)
+  for _, line in ipairs(lines) do
+    local f = split(line, '|')
+    local data = {index = tonumber(f[1]), clientId = tonumber(f[2]), name = f[3], count = tonumber(f[4]) or 1, category = f[5], icon = f[6]}
+    local row = addRow(data, {data.name, tostring(data.count), CATEGORY_NAMES[data.category] or ''}, data.clientId, data.icon)
+    rowsData[#rowsData + 1] = data
+    setInfo(row, data.name, f[7])
+    if data.index == pickedIndex then
+      sellFilter = 'todo'
+      markCategory()
+      selectRow(row, data)
+      child('rowList'):ensureChildVisible(row)
+      child('sellPrice'):focus()
+    end
+  end
+  filterSell()
 end
 
 local function onInventory(header, lines)
@@ -390,25 +467,11 @@ local function onInventory(header, lines)
     tab = 'sell'
     layoutTab()
   end
-  clearRows(tr('You have nothing sellable in your backpack.'))
+  clearRows(tr('You have nothing to sell here.'))
   showSellItem(nil)
-  local picked, pickedRow, pickedData = tonumber(header[4]) or 0, nil, nil
-  for _, line in ipairs(lines) do
-    local f = split(line, '|')
-    local data = {index = tonumber(f[1]), clientId = tonumber(f[2]), name = f[3], count = tonumber(f[4]) or 1, category = f[5], icon = f[6]}
-    local row = addRow(data, {data.name, tostring(data.count), CATEGORY_NAMES[data.category] or ''}, data.clientId, data.icon)
-    setInfo(row, data.name, f[7])
-    if data.index == picked then
-      pickedRow, pickedData = row, data
-    end
-  end
-  showEmpty(#lines == 0)
-  setStatus(tr('Pick what to sell or drag it here. Pokemon that are out are not listed.'))
-  if pickedRow then
-    selectRow(pickedRow, pickedData)
-    child('rowList'):ensureChildVisible(pickedRow)
-    child('sellPrice'):focus()
-  end
+  pickedIndex = tonumber(header[4]) or 0
+  setListStatus(tr('Pick what to sell or drag it here. Pokemon that are out, and cards bound to you or used in your decks, are not listed.'))
+  addSellRows(lines)
 end
 
 local function onOwnOffers(header, lines)
@@ -424,7 +487,7 @@ local function onOwnOffers(header, lines)
     setInfo(row, data.name, f[8])
   end
   showEmpty(#lines == 0)
-  setStatus(tr('%d of %d offers', tonumber(header[2]) or 0, tonumber(header[3]) or 20))
+  setListStatus(tr('%d of %d offers', tonumber(header[2]) or 0, tonumber(header[3]) or 20))
 end
 
 local function onLocker(header, lines)
@@ -439,14 +502,14 @@ local function onLocker(header, lines)
     local data = {id = tonumber(f[1]), clientId = tonumber(f[2]), name = f[3], count = tonumber(f[4]) or 0}
     local isNote = data.clientId == 0
     local row = addRow(data, {data.name, isNote and '' or tostring(data.count), f[5], f[6]}, data.clientId,
-      not isNote and f[3]:match('^(.-) %+%d+$') or (not isNote and f[3]) or nil)
+      f[8] and f[8] ~= '' and f[8] or not isNote and f[3]:match('^(.-) %+%d+$') or (not isNote and f[3]) or nil)
     setInfo(row, data.name, f[7])
     if isNote then
       row:getChildren()[3]:setColor('#f2c14e')
     end
   end
   showEmpty(#lines == 0)
-  setStatus(#lines > 0 and tr('Collect what you bought, cancelled or expired. Sale notices disappear when collected.') or '')
+  setListStatus(#lines > 0 and tr('Collect what you bought, cancelled or expired. Sale notices disappear when collected.') or '')
 end
 
 function onMarketOpcode(protocol, opcode, buffer)
@@ -459,14 +522,18 @@ function onMarketOpcode(protocol, opcode, buffer)
     end
     return
   end
-  if not window:isVisible() and kind ~= 'msg' then
+  if not window:isVisible() and kind ~= 'msg' and kind ~= 'invmore' then
     show()
   end
   if kind == 'list' then onList(header, lines)
   elseif kind == 'inv' then onInventory(header, lines)
+  elseif kind == 'invmore' then
+    if tab == 'sell' then addSellRows(lines) end
   elseif kind == 'mine' then onOwnOffers(header, lines)
   elseif kind == 'locker' then onLocker(header, lines)
-  elseif kind == 'msg' then setStatus(header[3] or '', header[2] == '1')
+  elseif kind == 'msg' then
+    messageAt = g_clock.millis()
+    setStatus(header[3] or '', header[2] == '1')
   end
 end
 

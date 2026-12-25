@@ -606,7 +606,7 @@ i18nAdd("loot.stone", "¡%s ha soltado: %s!",
 i18nAdd("loot.shiny_orb", "¡%s ha soltado un orbe raro de evolución shiny!",
 	"%s deixou cair um orbe raro de evolução shiny!",
 	"%s dropped a rare shiny evolution item!")
-i18nAdd("login.no_pokemon", "Todavía no tienes Pokémon. Habla con el Profesor Oak en Pueblo Paleta (di hi).",
+i18nAdd("login.no_pokemon", "Todavía no tienes Pokémon. Habla con el Profesor Oak en Pueblo Paleta (di hola).",
 	"Você ainda não tem Pokémon. Fale com o Professor Oak em Pallet Town (diga hi).",
 	"You don't have a Pokémon yet. Talk to Professor Oak in Pallet Town (say hi).")
 i18nAdd("login.welcome", "¡Bienvenido a %s!",
@@ -750,6 +750,9 @@ i18nAdd("look.battle_owner", "%s, de %s.",
 i18nAdd("move_item.belt_only", "En el Trainer Belt solo van Pokémon.",
 	"No Trainer Belt só entram Pokémon.",
 	"Only Pokemon can go in the Trainer Belt.")
+i18nAdd("starter.bound", "Tu Pokémon inicial es solo tuyo: no se puede vender, intercambiar ni dejar en el suelo.",
+	"Seu Pokémon inicial é só seu: não pode ser vendido, trocado nem deixado no chão.",
+	"Your starter Pokémon is yours alone: it can't be sold, traded or dropped.")
 i18nAdd("move_item.belt_or_pc", "Los Pokémon solo pueden ir en tu Trainer Belt o en el PC.",
 	"Pokémon só podem ficar no Trainer Belt ou no PC.",
 	"Pokemon can only go in your Trainer Belt or the PC.")

@@ -29,9 +29,9 @@ i18nTask("pewter_geodude",
 	{"Rock training", "Before you challenge me, show that you can fight the Rock type: defeat 15 Geodude around Pewter City. Press Show on map to see where they are. (If you feel strong, you can challenge Brock right away.)"})
 i18nTask("brock",
 	{"A Insígnia da Rocha", "Desafie o Brock no Ginásio de Pewter City. Os Pokémon dele são Geodude e Onix. Recomendado: nível 18-20 e um Pokémon do tipo Água, Planta ou Lutador.",
-		"Insígnia da Rocha, 1 pedra de rocha, fim do limite de nível 20 e +5% de dano e defesa para seus Pokémon do tipo Pedra"},
+		"Insígnia da Rocha, 1 pacote de cartas, 1 pedra de rocha, fim do limite de nível 20 e +5% de dano e defesa para seus Pokémon do tipo Pedra"},
 	{"The Boulder Badge", "Challenge Brock at the Pewter City Gym. His Pokemon are Geodude and Onix. Recommended: level 18-20 and a Water, Grass or Fighting Pokemon.",
-		"Boulder Badge, 1 rock stone, no more level 20 cap and +5% damage and defense for your Rock-type Pokemon"})
+		"Boulder Badge, 1 card pack, 1 rock stone, no more level 20 cap and +5% damage and defense for your Rock-type Pokemon"})
 i18nTask("mtmoon_clefairy",
 	{"A lenda do Mt. Moon", "Dizem que uns Pokémon vieram da lua e vivem nos campos a leste de Pewter City, a caminho do Mt. Moon. Capture um Clefairy. Aperte Ver no mapa para saber onde procurar."},
 	{"The legend of Mt. Moon", "They say some Pokemon came from the moon and live in the meadows east of Pewter City, on the way to Mt. Moon. Catch a Clefairy. Press Show on map to see where to look."})
@@ -136,6 +136,10 @@ i18nTask("elm_meet",
 	{"Professor Elm", "Elm, a friend of Oak's, does research in New Bark Town, in Johto. Talk to Oak (say hi, then johto) so he sends you there, and look for Elm at the Pokemon Center."})
 
 -- ===================== Quien da la mision =====================
+i18nTask("first_duel",
+	{"Seu primeiro duelo de cartas", "Cada espécie de Kanto que você captura pela primeira vez dá a carta dela. Para aprender a jogar você não precisa de nenhuma: abra o fichário (ícone de cartas lá em cima), entre em Baralhos e aperte Praticar. Nós emprestamos o baralho."},
+	{"Your first card duel", "Every Kanto species you catch for the first time gives you its card. You don't need any to learn how to play: open the binder (cards icon at the top), go to Decks and press Practice. We lend you the deck."})
+i18nPhrase("Bosque Verde", "Floresta de Viridian", "Viridian Forest")
 i18nPhrase("Profesor Oak", "Professor Oak", "Professor Oak")
 i18nPhrase("Profesor Elm", "Professor Elm", "Professor Elm")
 i18nPhrase("Julie", "Julie", "Julie")

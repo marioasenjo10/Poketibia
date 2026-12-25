@@ -59,6 +59,45 @@ function TPhrase(player, es)
 	return texts and player and texts[player:getLanguage()] or es
 end
 
+-- tildes y enyes del español de la historia (progression.lua esta escrito sin ellas): data/lang/tildes.lua
+function i18nTaskEs(id, title, text, rewardText)
+	i18nTasks[id] = i18nTasks[id] or {}
+	i18nTasks[id].es = {latin1(title), latin1(text), rewardText and latin1(rewardText)}
+end
+
+function i18nPhraseEs(plain, accented)
+	i18nPhrases[plain] = i18nPhrases[plain] or {}
+	i18nPhrases[plain].es = latin1(accented)
+end
+
+i18nItems = {} -- ["nombre en items.xml"] = {es = ..., pt = ...}. El nombre real no se toca: el botin lo usa.
+i18nTowns = {} -- ["viridian"] = {es = ..., pt = ..., en = ...}
+
+function i18nItem(name, es, pt)
+	i18nItems[name] = {es = latin1(es), pt = latin1(pt)}
+end
+
+function i18nTown(key, es, pt, en)
+	i18nTowns[key] = {es = latin1(es), pt = latin1(pt), en = latin1(en)}
+end
+
+-- nombre de un objeto para ensenarlo; sin traduccion, el de items.xml
+function TItem(player, name)
+	local texts = i18nItems[tostring(name):lower()]
+	return texts and player and texts[player:getLanguage()] or name
+end
+
+-- nombre de una ciudad del mapa ("Viridian") para ensenarlo
+function TTown(player, name)
+	local lower = tostring(name):lower()
+	for key, texts in pairs(i18nTowns) do
+		if lower:find(key, 1, true) then
+			return player and texts[player:getLanguage()] or name
+		end
+	end
+	return name
+end
+
 function Player.getLanguage(self)
 	local stored = self:getStorageValue(STORAGE_LANGUAGE)
 	for code, index in pairs(LANGUAGES) do
@@ -119,3 +158,10 @@ dofile("data/lang/pokebar.lua")
 dofile("data/lang/professions.lua")
 dofile("data/lang/profrunes.lua")
 dofile("data/lang/johto.lua")
+dofile("data/lang/cards.lua")
+dofile("data/lang/tcgduel.lua")
+dofile("data/lang/daily.lua")
+dofile("data/lang/tournament.lua")
+dofile("data/lang/intro.lua")
+dofile("data/lang/items.lua")
+dofile("data/lang/tildes.lua")

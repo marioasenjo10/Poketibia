@@ -29,6 +29,14 @@ function onModalDialog(id, title, message, buttons, enterButton, escapeButton, c
   if modalDialog then
     return
   end
+  -- la escena de victoria del gimnasio (game_gymfight) va primero
+  local scene = rootWidget:recursiveGetChildById('gymScene')
+  if scene and scene:isVisible() then
+    scheduleEvent(function()
+      if g_game.isOnline() then onModalDialog(id, title, message, buttons, enterButton, escapeButton, choices, priority) end
+    end, 300)
+    return
+  end
 
   modalDialog = g_ui.createWidget('ModalDialog', rootWidget)
 

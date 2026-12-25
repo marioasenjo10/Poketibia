@@ -1,0 +1,144 @@
+// Calendario del premio diario: 4 semanas de 7 dias
+
+DailyCell < UIWidget
+  size: 84 88
+  background-color: #14161b
+  border-width: 1
+  border-color: #2c3039
+  focusable: false
+
+  Label
+    id: day
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 5
+    margin-left: 7
+    size: 50 16
+    font: poppins-semibold-11px
+    color: #8b95a5
+    text-align: left
+    phantom: true
+
+  UIWidget
+    id: pack
+    size: 34 48
+    anchors.centerIn: parent
+    image-source: /game_tcgcards/images/pack
+    image-smooth: true
+    phantom: true
+    visible: false
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+    visible: false
+
+  Label
+    id: text
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 2
+    height: 15
+    font: poppins-semibold-11px
+    color: #ffffff
+    text-align: center
+    phantom: true
+
+  UIWidget
+    id: tick
+    size: 16 16
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 5
+    margin-right: 6
+    image-source: /game_dailyreward/images/tick
+    image-smooth: true
+    phantom: true
+    visible: false
+
+UIWindow
+  id: dailyWindow
+  size: 660 480
+  anchors.centerIn: parent
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+  @onEscape: modules.game_dailyreward.hide()
+
+  UIWidget
+    id: dailyIcon
+    size: 22 22
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 12
+    margin-left: 14
+    image-source: /game_dailyreward/images/button
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: dailyTitle
+    anchors.left: dailyIcon.right
+    anchors.verticalCenter: dailyIcon.verticalCenter
+    margin-left: 8
+    font: poppins-bold-16px
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  UIButton
+    id: closeButton
+    size: 16 16
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 15
+    margin-right: 16
+    image-source: /game_pokemonmoves/images/close
+    focusable: false
+    @onClick: modules.game_dailyreward.hide()
+
+    $hover:
+      image-source: /game_pokemonmoves/images/close_hover
+
+  Label
+    id: dailyInfo
+    anchors.top: dailyIcon.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+    height: 18
+    font: poppins-12px
+    color: #dfe8f3
+    text-align: left
+    phantom: true
+
+  UIWidget
+    id: dailyGrid
+    anchors.top: dailyInfo.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    size: 624 370
+    layout:
+      type: grid
+      cell-size: 84 88
+      cell-spacing: 6
+      num-columns: 7
+
+  Label
+    id: dailyFoot
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 10
+    height: 16
+    font: poppins-12px
+    color: #8b95a5
+    text-align: center
+    phantom: true

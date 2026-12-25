@@ -573,9 +573,7 @@ UIWindow
     width: 244
     height: 24
     font: poppins-12px
-    background-color: #2a1a1c
-    border-width: 1
-    border-color: #a02020
+    text-offset: 6 5
 
   Label
     id: searchHint

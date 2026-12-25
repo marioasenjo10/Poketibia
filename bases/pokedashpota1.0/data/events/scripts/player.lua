@@ -190,6 +190,11 @@ local function isPokemonBeltPosition(player, position)
 	return false
 end
 
+-- el inicial de cada jugador: no se vende (pokemarket.lua), ni se intercambia, ni se tira
+local function isStarterBall(item)
+	return item:isPokeball() and item:getSpecialAttribute("pokeStarter") == 1
+end
+
 function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, toCylinder)
 	-- cinturon pokemon: no se quita y solo admite pokeballs
 	if item:getId() == pokemonBelt then
@@ -198,6 +203,13 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 	end
 	if isPokemonBeltPosition(self, toPosition) and not item:isPokeball() then
 		self:sendCancelMessage(T(self, "move_item.belt_only"))
+		return false
+	end
+	-- el Pokemon inicial (marca pokeStarter, la pone Oak en progression.lua) no cambia de dueno: solo cinturon, PC
+	-- o casilla de municion; nada de dejarlo en el suelo ni en bolsas de fuera para que lo coja otro
+	if isStarterBall(item) and not isPokemonBeltPosition(self, toPosition)
+		and not (toPosition.x == 65535 and toPosition.y == CONST_SLOT_AMMO) then
+		self:sendCancelMessage(T(self, "starter.bound"))
 		return false
 	end
 	-- y las pokeballs solo van en el Trainer Belt o en el PC: ni en la mochila ni en otras
@@ -218,7 +230,9 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 	end
 	if item:getId() == 2270 or item:getId() == 2263 or item:getId() == 8922 then self:sendCancelMessage(T(self, "no.generic")) return false end
 	-- la bici es fija: ni se saca de su casilla ni se pone otra cosa en ella (lib/core/bike.lua)
-	if item:getId() == BIKE_ID or (toPosition.x == 65535 and toPosition.y == CONST_SLOT_LEGS) then
+	-- igual el archivador de cartas en la casilla de la cabeza (lib/core/tcgcards.lua)
+	if item:getId() == BIKE_ID or item:getId() == TCG_BINDER_ITEM
+		or (toPosition.x == 65535 and (toPosition.y == CONST_SLOT_LEGS or toPosition.y == CONST_SLOT_HEAD)) then
 		self:sendCancelMessage(T(self, "no.generic"))
 		return false
 	end
@@ -313,8 +327,12 @@ function Player:onTurn(direction)
 end
 
 function Player:onTradeRequest(target, item)
-	if item:getId() == BIKE_ID then
+	if item:getId() == BIKE_ID or item:getId() == TCG_BINDER_ITEM then
 		self:sendCancelMessage(T(self, "no.generic"))
+		return false
+	end
+	if isStarterBall(item) then
+		self:sendCancelMessage(T(self, "starter.bound"))
 		return false
 	end
 	if self:isDuelingWithNpc() and item:isPokeball() then
@@ -330,6 +348,10 @@ function Player:onTradeRequest(target, item)
 	if item:isContainer() then
 		local pokeballs = item:getPokeballs()
 		for i = 1, #pokeballs do
+			if isStarterBall(pokeballs[i]) then
+				self:sendCancelMessage(T(self, "starter.bound"))
+				return false
+			end
 			if pokeballs[i]:isBeingUsed() then
 				self:sendCancelMessage(T(self, "move_item.using_ball"))
 				return false

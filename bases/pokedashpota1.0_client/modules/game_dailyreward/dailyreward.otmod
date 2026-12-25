@@ -1,0 +1,10 @@
+Module
+  name: game_dailyreward
+  description: Calendario del premio por entrar cada dia
+  author: Poketibia
+  autoload: true
+  autoload-priority: 1001
+  scripts: [ dailyreward ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

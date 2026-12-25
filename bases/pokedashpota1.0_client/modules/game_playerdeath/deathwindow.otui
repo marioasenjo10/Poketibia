@@ -1,30 +1,78 @@
-DeathWindow < MainWindow
+// Aviso al caer en combate
+DeathButton < UIButton
+  height: 38
+  image-source: /game_pokedex/images/chip
+  image-border: 8
+  image-color: #2c3039
+  font: poppins-semibold-13px
+  color: #ffffff
+  focusable: false
+
+  $hover:
+    image-color: #3a3f47
+
+DeathWindow < UIWindow
   id: deathWindow
-  !text: tr('You are dead')
-  &baseWidth: 350
-  &baseHeight: 15
+  size: 430 236
+  anchors.centerIn: parent
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+
+  UIWidget
+    id: icon
+    size: 34 34
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 20
+    image-source: /game_pokedex/images/pokeball_big
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: titleLabel
+    anchors.top: icon.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 34
+    text-align: center
+    font: poppins-bold-26px
+    color: #ffffff
+    !text: tr('You fainted!')
+    phantom: true
 
   Label
     id: labelText
-    width: 550
-    height: 140
+    anchors.top: titleLabel.bottom
     anchors.left: parent.left
-    anchors.top: parent.top
-    margin-left: 10
-    margin-top: 2
+    anchors.right: parent.right
+    margin: 8 30 0 30
+    height: 54
+    text-align: top
+    text-wrap: true
+    font: poppins-12px
+    color: #c9d1dc
+    phantom: true
 
-  Button
-    id: buttonOk
-    !text: tr('Ok')
-    width: 64
-    anchors.left: parent.left
-    anchors.bottom: parent.bottom
-    margin-left: 160
-
-  Button
+  DeathButton
     id: buttonCancel
-    !text: tr('Cancel')
-    width: 64
-    anchors.left: prev.right
+    !text: tr('Exit')
+    width: 110
+    anchors.left: parent.left
     anchors.bottom: parent.bottom
-    margin-left: 5
+    margin-left: 24
+    margin-bottom: 20
+
+  DeathButton
+    id: buttonOk
+    !text: tr('Back to the Pokemon Center')
+    image-color: #2f6fd6
+    anchors.left: prev.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 10
+    margin-right: 24
+    margin-bottom: 20
+
+    $hover:
+      image-color: #4285f4

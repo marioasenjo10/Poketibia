@@ -78,6 +78,10 @@ local function passiveTick(monsterId, state)
 		return
 	end
 	local players = playersAround(monster:getPosition(), FORGET_X, FORGET_Y)
+	if #players == 0 and state.always then
+		addEvent(passiveTick, 2000, monsterId, state)
+		return
+	end
 	if #players == 0 then
 		passiveWild[monsterId] = nil
 		reactivate(monsterId)
@@ -98,9 +102,17 @@ local function passiveTick(monsterId, state)
 	addEvent(passiveTick, TICK, monsterId, state)
 end
 
-function makeWildPassive(monster)
+-- alrededores de Pueblo Paleta: un shiny no ataca nunca primero (mataba de dos golpes a quien empezaba)
+local START_ZONE = {x = 705, y = 1190, range = 70}
+
+function isStartZone(position)
+	return math.abs(position.x - START_ZONE.x) <= START_ZONE.range and math.abs(position.y - START_ZONE.y) <= START_ZONE.range
+end
+
+-- always: sigue pacifico aunque se quede solo, hasta que le ataquen
+function makeWildPassive(monster, always)
 	local monsterId = monster:getId()
-	local state = {home = monster:getPosition(), wait = math.random(WANDER_MIN_TICKS, WANDER_MAX_TICKS)}
+	local state = {always = always, home = monster:getPosition(), wait = math.random(WANDER_MIN_TICKS, WANDER_MAX_TICKS)}
 	passiveWild[monsterId] = state
 	passiveTick(monsterId, state)
 end

@@ -1,0 +1,10 @@
+Module
+  name: game_tcgcards
+  description: Archivador de cartas TCG (coleccion 151 de TCGdex)
+  author: Poketibia
+  autoload: true
+  autoload-priority: 1000
+  scripts: [ cards_data, catchtoast, tcgcards ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

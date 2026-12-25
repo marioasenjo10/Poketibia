@@ -71,9 +71,6 @@ MarketEdit < TextEdit
   height: 26
   font: poppins-12px
   color: #ffffff
-  background-color: #14161b
-  border-width: 1
-  border-color: #2c3039
   text-offset: 6 5
 
 MarketHeaderLabel < Label
@@ -471,6 +468,16 @@ UIWindow
       color: #8b95a5
       text-wrap: true
       text-align: topLeft
+
+    // la carta elegida, en grande
+    UIWidget
+      id: sellCard
+      size: 106 146
+      anchors.bottom: sellButton.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 2
+      phantom: true
+      visible: false
 
     MarketButton
       id: sellButton

@@ -38,6 +38,19 @@ local function loadMapPois()
 	return table.concat(parts, ";")
 end
 
+-- posiciones de los Centros Pokemon (las usa lib/core/tcgranked.lua)
+local centers = nil
+function getPokemonCenters()
+	if not centers then
+		centers = {}
+		mapPoisData = mapPoisData or loadMapPois()
+		for x, y, z in mapPoisData:gmatch("c:(%d+):(%d+):(%d+)") do
+			centers[#centers + 1] = {x = tonumber(x), y = tonumber(y), z = tonumber(z)}
+		end
+	end
+	return centers
+end
+
 function Player.sendMapPois(self)
 	if not mapPoisData then
 		mapPoisData = loadMapPois()

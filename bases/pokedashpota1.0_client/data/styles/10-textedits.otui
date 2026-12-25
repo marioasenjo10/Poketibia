@@ -1,16 +1,16 @@
 TextEdit < UITextEdit
   font: verdana-11px-antialised
-  color: #272727
+  color: #e8eef7
   size: 86 22
   text-offset: 0 4
   opacity: 1
   padding: 4
   image-source: /images/ui/textedit
-  image-border: 1
-  selection-color: #272727
-  selection-background-color: #cccccc
+  image-border: 6
+  selection-color: #ffffff
+  selection-background-color: #2f6fd6
   $disabled:
-    color: #27272788
+    color: #e8eef766
     opacity: 0.5
 
 PasswordTextEdit < TextEdit

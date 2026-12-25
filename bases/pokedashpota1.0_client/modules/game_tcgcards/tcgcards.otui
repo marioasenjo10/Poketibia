@@ -1,0 +1,836 @@
+// Album de cartas TCG: rejilla de cartas a la izquierda, carta seleccionada a la derecha
+
+TcgCardCell < UIWidget
+  size: 98 152
+  background-color: #1b1e24
+  border-width: 1
+  border-color: #2c3039
+  focusable: false
+
+  $hover:
+    border-color: #5b6473
+
+  $checked:
+    border-color: #f2c14e
+    background-color: #262a31
+
+  UIWidget
+    id: image
+    size: 92 128
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 3
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: number
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 3
+    height: 16
+    text-align: center
+    font: poppins-semibold-11px
+    color: #8b95a5
+    phantom: true
+
+  Label
+    id: count
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 6
+    margin-right: 6
+    height: 18
+    text-auto-resize: true
+    padding: 1 5 1 5
+    background-color: #c62828
+    font: poppins-semibold-11px
+    color: #ffffff
+    phantom: true
+    visible: false
+
+TcgFilterButton < UIButton
+  size: 84 26
+  image-source: /game_pokedex/images/card
+  image-border: 5
+  font: poppins-semibold-11px
+  color: #dfe8f3
+  focusable: false
+
+  $hover:
+    image-source: /game_pokedex/images/card_hover
+    color: #ffffff
+
+  $checked:
+    image-source: /game_pokedex/images/card_hover
+    color: #f2c14e
+
+TcgButton < UIButton
+  height: 28
+  image-source: /game_pokedex/images/card
+  image-border: 5
+  font: poppins-semibold-11px
+  color: #dfe8f3
+  focusable: false
+
+  $hover:
+    image-source: /game_pokedex/images/card_hover
+    color: #ffffff
+
+  $disabled:
+    color: #5b6473
+
+// fila de una baraja: "2x Charmander"
+TcgDeckRow < UIWidget
+  height: 16
+  font: poppins-semibold-11px
+  color: #dfe8f3
+  text-align: left
+  text-offset: 6 0
+  focusable: false
+
+  $hover:
+    background-color: #2c3039
+
+// fila del ranking o de las ultimas partidas
+TcgRankRow < UIWidget
+  height: 38
+  background-color: #14161b
+  focusable: false
+
+  Label
+    id: place
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    size: 26 20
+    text-align: center
+    font: poppins-semibold-13px
+    color: #8b95a5
+    phantom: true
+
+  UIWidget
+    id: medal
+    size: 24 24
+    anchors.left: place.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: medal.right
+    anchors.right: value.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    height: 20
+    font: poppins-semibold-13px
+    color: #ffffff
+    text-align: left
+    phantom: true
+
+  Label
+    id: value
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    size: 50 20
+    font: poppins-semibold-13px
+    color: #ffffff
+    text-align: right
+    phantom: true
+
+// carta de un sobre: dorso que gira
+TcgPackCard < UIWidget
+  size: 158 260
+  background-color: #00000000
+  focusable: false
+
+  UIWidget
+    id: back
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 2
+    height: 256
+    background-color: #1b1e24
+    phantom: true
+
+  UIWidget
+    id: image
+    size: 150 206
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 5
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: rarity.top
+    height: 18
+    text-align: center
+    font: poppins-semibold-11px
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: rarity
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 6
+    height: 16
+    text-align: center
+    font: poppins-semibold-11px
+    color: #8b95a5
+    phantom: true
+
+UIWindow
+  id: tcgWindow
+  size: 920 620
+  anchors.centerIn: parent
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+  @onEscape: modules.game_tcgcards.hide()
+
+  UIWidget
+    id: titleIcon
+    size: 22 22
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 12
+    margin-left: 14
+    image-source: /game_tcgcards/images/button
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: windowTitle
+    anchors.left: titleIcon.right
+    anchors.verticalCenter: titleIcon.verticalCenter
+    margin-left: 8
+    font: poppins-bold-16px
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  UIButton
+    id: closeButton
+    size: 16 16
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 15
+    margin-right: 16
+    image-source: /game_pokemonmoves/images/close
+    focusable: false
+    @onClick: modules.game_tcgcards.hide()
+
+    $hover:
+      image-source: /game_pokemonmoves/images/close_hover
+
+  TcgButton
+    id: packsButton
+    anchors.verticalCenter: titleIcon.verticalCenter
+    anchors.right: closeButton.left
+    margin-right: 16
+    width: 130
+    height: 26
+    @onClick: modules.game_tcgcards.setFilter('packs')
+
+  // ---------- filtros y progreso ----------
+  TcgFilterButton
+    id: filterAll
+    anchors.top: titleIcon.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 14
+    @onClick: modules.game_tcgcards.setFilter('all')
+
+  TcgFilterButton
+    id: filterMine
+    anchors.top: filterAll.top
+    anchors.left: filterAll.right
+    margin-left: 6
+    @onClick: modules.game_tcgcards.setFilter('mine')
+
+  TcgFilterButton
+    id: filterMissing
+    anchors.top: filterAll.top
+    anchors.left: filterMine.right
+    margin-left: 6
+    @onClick: modules.game_tcgcards.setFilter('missing')
+
+  TcgFilterButton
+    id: filterDecks
+    anchors.top: filterAll.top
+    anchors.left: filterMissing.right
+    margin-left: 6
+    @onClick: modules.game_tcgcards.setFilter('decks')
+
+  TcgFilterButton
+    id: filterRanked
+    anchors.top: filterAll.top
+    anchors.left: filterDecks.right
+    margin-left: 6
+    width: 100
+    @onClick: modules.game_tcgcards.setFilter('ranked')
+
+  Label
+    id: progressLabel
+    anchors.verticalCenter: filterAll.verticalCenter
+    anchors.right: cardGrid.right
+    width: 100
+    text-align: right
+    font: poppins-semibold-11px
+    color: #ffffff
+    phantom: true
+
+  UIWidget
+    id: progressBar
+    anchors.verticalCenter: filterAll.verticalCenter
+    anchors.left: filterRanked.right
+    anchors.right: progressLabel.left
+    margin-left: 10
+    margin-right: 10
+    height: 8
+    background-color: #2c3039
+    phantom: true
+
+    UIWidget
+      id: progressFill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      width: 0
+      background-color: #f2c14e
+      phantom: true
+
+  // ---------- rejilla de cartas ----------
+  UIWidget
+    id: cardGrid
+    anchors.top: filterAll.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    margin-left: 14
+    size: 628 472
+    layout:
+      type: grid
+      cell-size: 98 152
+      cell-spacing: 8
+      num-columns: 6
+
+  Label
+    id: emptyLabel
+    anchors.centerIn: cardGrid
+    font: poppins-12px
+    color: #8b95a5
+    text-auto-resize: true
+    visible: false
+
+  TcgButton
+    id: prevButton
+    anchors.top: cardGrid.bottom
+    anchors.left: cardGrid.left
+    margin-top: 10
+    width: 90
+    @onClick: modules.game_tcgcards.changePage(-1)
+
+  TcgButton
+    id: nextButton
+    anchors.top: prevButton.top
+    anchors.right: cardGrid.right
+    width: 90
+    @onClick: modules.game_tcgcards.changePage(1)
+
+  Label
+    id: pageLabel
+    anchors.verticalCenter: prevButton.verticalCenter
+    anchors.left: prevButton.right
+    anchors.right: nextButton.left
+    text-align: center
+    font: poppins-12px
+    color: #8b95a5
+    phantom: true
+
+  // ---------- carta seleccionada ----------
+  UIWidget
+    id: detailPanel
+    anchors.top: filterAll.top
+    anchors.left: cardGrid.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 16
+    margin-right: 14
+    margin-bottom: 14
+    background-color: #1b1e24
+    border-width: 1
+    border-color: #2c3039
+
+  UIWidget
+    id: detailImage
+    size: 200 275
+    anchors.top: detailPanel.top
+    anchors.horizontalCenter: detailPanel.horizontalCenter
+    margin-top: 10
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: detailName
+    anchors.top: detailImage.bottom
+    anchors.left: detailPanel.left
+    anchors.right: detailPanel.right
+    margin-top: 8
+    margin-left: 10
+    margin-right: 10
+    height: 22
+    font: poppins-bold-16px
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: detailInfo
+    anchors.top: detailName.bottom
+    anchors.left: detailName.left
+    anchors.right: detailName.right
+    height: 16
+    font: poppins-semibold-11px
+    phantom: true
+
+  Label
+    id: detailCount
+    anchors.top: detailInfo.bottom
+    anchors.left: detailName.left
+    anchors.right: detailName.right
+    margin-top: 4
+    height: 16
+    font: poppins-semibold-11px
+    phantom: true
+
+  Label
+    id: detailText
+    anchors.top: detailCount.bottom
+    anchors.left: detailName.left
+    anchors.right: detailName.right
+    anchors.bottom: detailIllustrator.top
+    margin-top: 6
+    font: poppins-12px
+    color: #dcdcdc
+    text-wrap: true
+    text-align: topLeft
+    phantom: true
+
+  Label
+    id: detailIllustrator
+    anchors.left: detailName.left
+    anchors.right: detailName.right
+    anchors.bottom: detailPanel.bottom
+    margin-bottom: 10
+    height: 14
+    font: poppins-12px
+    color: #8b95a5
+    phantom: true
+
+  // ---------- barajas (en lugar de la carta seleccionada) ----------
+  UIWidget
+    id: deckPanel
+    anchors.fill: detailPanel
+    background-color: #1b1e24
+    border-width: 1
+    border-color: #2c3039
+    visible: false
+
+    TcgButton
+      id: deckPrev
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 10
+      margin-left: 10
+      size: 28 28
+      text: <
+      @onClick: modules.game_tcgcards.changeDeck(-1)
+
+    TcgButton
+      id: deckNext
+      anchors.top: deckPrev.top
+      anchors.right: parent.right
+      margin-right: 10
+      size: 28 28
+      text: >
+      @onClick: modules.game_tcgcards.changeDeck(1)
+
+    TextEdit
+      id: deckName
+      anchors.top: deckPrev.top
+      anchors.left: deckPrev.right
+      anchors.right: deckNext.left
+      margin-left: 6
+      margin-right: 6
+      height: 28
+      max-length: 20
+      font: poppins-12px
+      color: #ffffff
+      image-source: /game_pokedex/images/chip
+      image-border: 8
+      image-color: #2c3039
+      selection-color: #ffffff
+      selection-background-color: #2f6fd6
+      text-offset: 8 6
+
+      // en las prestadas no se puede escribir: el gris oscuro de siempre no se lee aqui
+      $disabled:
+        color: #dfe8f3
+        opacity: 1
+
+    Label
+      id: deckStatus
+      anchors.top: deckPrev.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      margin-left: 10
+      margin-right: 10
+      height: 32
+      text-wrap: true
+      text-align: topLeft
+      font: poppins-semibold-11px
+      phantom: true
+
+    UIWidget
+      id: deckList
+      anchors.top: deckStatus.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      margin-left: 6
+      margin-right: 6
+      height: 340
+      layout:
+        type: verticalBox
+        spacing: 1
+
+    TcgButton
+      id: deckPractice
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-left: 10
+      margin-right: 10
+      margin-bottom: 10
+      @onClick: modules.game_tcgcards.practice()
+
+    TcgButton
+      id: deckUse
+      anchors.left: deckPractice.left
+      anchors.right: deckPractice.right
+      anchors.bottom: deckPractice.top
+      margin-bottom: 5
+      @onClick: modules.game_tcgcards.useDeck()
+
+    TcgButton
+      id: deckSave
+      anchors.left: deckPractice.left
+      anchors.right: parent.horizontalCenter
+      anchors.bottom: deckUse.top
+      margin-right: 3
+      margin-bottom: 5
+      @onClick: modules.game_tcgcards.saveDeck()
+
+    TcgButton
+      id: deckDelete
+      anchors.left: parent.horizontalCenter
+      anchors.right: deckPractice.right
+      anchors.bottom: deckUse.top
+      margin-left: 3
+      margin-bottom: 5
+      @onClick: modules.game_tcgcards.deleteDeck()
+
+  // ---------- clasificatorias (en lugar de las cartas y de la carta seleccionada) ----------
+  UIWidget
+    id: rankedPanel
+    anchors.top: filterAll.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 14
+    visible: false
+
+    UIWidget
+      id: rankMine
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      width: 280
+      background-color: #1b1e24
+      border-width: 1
+      border-color: #2c3039
+      phantom: true
+
+    UIWidget
+      id: rankImage
+      size: 96 96
+      anchors.top: rankMine.top
+      anchors.horizontalCenter: rankMine.horizontalCenter
+      margin-top: 22
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: rankName
+      anchors.top: rankImage.bottom
+      anchors.left: rankMine.left
+      anchors.right: rankMine.right
+      margin-top: 10
+      margin-left: 16
+      margin-right: 16
+      height: 24
+      font: poppins-bold-16px
+      color: #ffffff
+      text-align: center
+      phantom: true
+
+    Label
+      id: rankElo
+      anchors.top: rankName.bottom
+      anchors.left: rankMine.left
+      anchors.right: rankMine.right
+      margin-top: 2
+      margin-left: 16
+      margin-right: 16
+      height: 34
+      font: poppins-bold-26px
+      color: #f2c14e
+      text-align: center
+      phantom: true
+
+    Label
+      id: rankNext
+      anchors.top: rankElo.bottom
+      anchors.left: rankMine.left
+      anchors.right: rankMine.right
+      margin-top: 2
+      margin-left: 16
+      margin-right: 16
+      height: 18
+      font: poppins-12px
+      color: #8b95a5
+      text-align: center
+      phantom: true
+
+    Label
+      id: rankStats
+      anchors.top: rankNext.bottom
+      anchors.left: rankMine.left
+      anchors.right: rankMine.right
+      margin-top: 16
+      margin-left: 16
+      margin-right: 16
+      height: 76
+      font: poppins-12px
+      color: #dfe8f3
+      text-align: top
+      text-wrap: true
+      phantom: true
+
+    Label
+      id: rankSeason
+      anchors.top: rankStats.bottom
+      anchors.left: rankMine.left
+      anchors.right: rankMine.right
+      margin-top: 4
+      margin-left: 16
+      margin-right: 16
+      height: 36
+      font: poppins-semibold-11px
+      color: #8b95a5
+      text-align: center
+      phantom: true
+
+    TcgButton
+      id: rankSearch
+      anchors.left: rankMine.left
+      anchors.right: rankMine.right
+      anchors.bottom: rankMine.bottom
+      margin-left: 16
+      margin-right: 16
+      margin-bottom: 14
+      height: 38
+      font: poppins-semibold-13px
+      color: #f2c14e
+      @onClick: modules.game_tcgcards.searchRanked()
+
+    Label
+      id: rankRules
+      anchors.left: rankSearch.left
+      anchors.right: rankSearch.right
+      anchors.bottom: rankSearch.top
+      margin-bottom: 10
+      height: 72
+      font: poppins-12px
+      color: #8b95a5
+      text-align: top
+      text-wrap: true
+      phantom: true
+
+    Label
+      id: rankTopTitle
+      anchors.top: parent.top
+      anchors.left: rankMine.right
+      margin-left: 16
+      size: 288 24
+      font: poppins-semibold-13px
+      color: #ffffff
+      text-align: left
+      phantom: true
+
+    UIWidget
+      id: rankTop
+      anchors.top: rankTopTitle.bottom
+      anchors.left: rankTopTitle.left
+      anchors.right: rankTopTitle.right
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      layout:
+        type: verticalBox
+        spacing: 4
+
+    Label
+      id: rankTopEmpty
+      anchors.top: rankTop.top
+      anchors.left: rankTop.left
+      anchors.right: rankTop.right
+      margin-top: 16
+      height: 20
+      font: poppins-12px
+      color: #8b95a5
+      text-align: center
+      phantom: true
+
+    Label
+      id: rankLogTitle
+      anchors.top: parent.top
+      anchors.left: rankTopTitle.right
+      margin-left: 16
+      size: 288 24
+      font: poppins-semibold-13px
+      color: #ffffff
+      text-align: left
+      phantom: true
+
+    UIWidget
+      id: rankLog
+      anchors.top: rankLogTitle.bottom
+      anchors.left: rankLogTitle.left
+      anchors.right: rankLogTitle.right
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      layout:
+        type: verticalBox
+        spacing: 4
+
+    Label
+      id: rankLogEmpty
+      anchors.top: rankLog.top
+      anchors.left: rankLog.left
+      anchors.right: rankLog.right
+      margin-top: 16
+      height: 20
+      font: poppins-12px
+      color: #8b95a5
+      text-align: center
+      phantom: true
+
+  // ---------- sobres ----------
+  UIWidget
+    id: packsPanel
+    anchors.top: filterAll.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 14
+    background-color: #1b1e24
+    border-width: 1
+    border-color: #2c3039
+    visible: false
+
+    Label
+      id: packsCount
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 18
+      height: 26
+      text-align: center
+      font: poppins-bold-16px
+      color: #f2c14e
+      phantom: true
+
+    UIWidget
+      id: packImage
+      size: 180 252
+      anchors.top: packsCount.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 14
+      image-source: /game_tcgcards/images/pack
+      image-smooth: true
+      phantom: true
+
+    UIWidget
+      id: packCards
+      anchors.top: packsCount.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 12
+      size: 830 260
+      layout:
+        type: horizontalBox
+        spacing: 10
+
+    TcgButton
+      id: packOpen
+      anchors.top: packCards.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 16
+      width: 240
+      height: 38
+      font: poppins-semibold-13px
+      color: #f2c14e
+      @onClick: modules.game_tcgcards.openPack()
+
+    Label
+      id: packsInside
+      anchors.top: packOpen.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 14
+      margin-left: 40
+      margin-right: 40
+      height: 36
+      text-align: top
+      text-wrap: true
+      font: poppins-12px
+      color: #dfe8f3
+      phantom: true
+
+    Label
+      id: packsHelp
+      anchors.top: packsInside.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      height: 64
+      text-align: top
+      text-wrap: true
+      font: poppins-12px
+      color: #8b95a5
+      phantom: true

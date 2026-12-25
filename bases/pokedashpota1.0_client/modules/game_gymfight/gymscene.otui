@@ -217,12 +217,40 @@ UIWidget
       font: poppins-bold-26px
       color: #ffffff
 
+    UIWidget
+      id: packRow
+      size: 190 44
+      anchors.top: badgeName.bottom
+      anchors.horizontalCenter: winTitle.horizontalCenter
+      margin-top: 10
+      phantom: true
+
+      UIWidget
+        id: packImage
+        size: 29 42
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        image-source: /game_tcgcards/images/pack
+        image-smooth: true
+        phantom: true
+
+      GymSceneText
+        id: packText
+        anchors.left: packImage.right
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 10
+        height: 20
+        text-align: left
+        color: #ffd54a
+        !text: tr('+1 card pack')
+
     UIButton
       id: continueButton
       size: 180 36
-      anchors.top: badgeName.bottom
+      anchors.top: packRow.bottom
       anchors.horizontalCenter: winTitle.horizontalCenter
-      margin-top: 18
+      margin-top: 14
       image-source: /game_pokedex/images/card
       image-border: 5
       image-color: #2f6fd6
