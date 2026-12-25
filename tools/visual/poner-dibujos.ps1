@@ -20,11 +20,12 @@ try {
 		Add-Type -Path "$root\tools\pokeassets\Otb.cs", "$root\tools\pokeassets\Things.cs", "$PSScriptRoot\DibujosMapa.cs" -ReferencedAssemblies System.Drawing, System.Core
 		$tmp = Join-Path $env:TEMP 'poketibia-dibujos'
 		Expand-Archive -Path "$PSScriptRoot\dibujos.zip" -DestinationPath $tmp -Force
-		# los dibujos vienen en dos mitades (dibujos.zip y dibujos2.zip)
+		# los dibujos vienen en tres trozos (dibujos.zip, dibujos2.zip y dibujos3.zip)
 		if (Test-Path "$PSScriptRoot\dibujos2.zip") {
 			Expand-Archive -Path "$PSScriptRoot\dibujos2.zip" -DestinationPath $tmp -Force
+			Expand-Archive -Path "$PSScriptRoot\dibujos3.zip" -DestinationPath $tmp -Force
 			$sal = [IO.File]::Create("$tmp\dibujos.bin")
-			foreach ($n in 'dibujos.1', 'dibujos.2') { $e = [IO.File]::OpenRead("$tmp\$n"); $e.CopyTo($sal); $e.Close() }
+			foreach ($n in 'dibujos.1', 'dibujos.2', 'dibujos.3') { $e = [IO.File]::OpenRead("$tmp\$n"); $e.CopyTo($sal); $e.Close() }
 			$sal.Close()
 		}
 		$r = [DibujosMapa]::Poner("$c\Tibia.dat", "$c\Tibia.spr", "$tmp\dibujos.bin", "$PSScriptRoot\estado.txt", $copia, [bool]$SinEntrenadores)
