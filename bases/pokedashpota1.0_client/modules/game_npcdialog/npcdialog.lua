@@ -56,6 +56,8 @@ local function addReply(word, label, color)
   local button = g_ui.createWidget('NpcReplyButton', child('replies'))
   button:setText(label)
   button:setWidth(math.max(70, button:getTextSize().width + 28))
+  button:addAnchor(AnchorTop, 'parent', AnchorTop)
+  button:addAnchor(AnchorLeft, 'parent', AnchorLeft)
   if color then button:setImageColor(color) end
   button.onClick = function()
     say(word)
@@ -64,12 +66,27 @@ local function addReply(word, label, color)
   end
 end
 
+-- reparte los botones en filas (el revisor del tren puede ofrecer cinco ciudades). Devuelve lo que ocupan
+local function placeReplies()
+  local replies = child('replies')
+  local x, y, room = 0, 0, dialog:getWidth() - 122
+  for _, button in ipairs(replies:getChildren()) do
+    local width = button:getWidth()
+    if x > 0 and x + width > room then x, y = 0, y + 36 end
+    button:setMarginLeft(x)
+    button:setMarginTop(y)
+    x = x + width + 8
+  end
+  replies:setHeight(y + 30)
+  return y + 44
+end
+
 local function layout()
   if not dialog:isVisible() then return end
   local message = child('message')
   local height = math.max(36, message:getTextSize().height + 4)
   message:setHeight(height)
-  local buttons = child('replies'):isVisible() and 44 or 0
+  local buttons = child('replies'):isVisible() and placeReplies() or 0
   dialog:setHeight(math.max(108, 38 + height + buttons + 16))
 end
 

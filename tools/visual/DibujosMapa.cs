@@ -7,6 +7,26 @@ using System.IO;
 // Si ya estaban puestos, quita los de la vez anterior y pone los de ahora. Usa Things.cs de tools/pokeassets.
 public static class DibujosMapa
 {
+	// pone (o cambia) la luz de un objeto; 22 es la propiedad de luz de Tibia.dat
+	static byte[] ConLuz(byte[] b, int fuerza, int color)
+	{
+		var r = new List<byte>(b);
+		int p = 0;
+		while (r[p] != 0xFF)
+		{
+			int a = r[p], n = 1;
+			switch (a)
+			{
+				case 0: case 8: case 9: case 26: case 29: case 30: case 33: case 35: n += 2; break;
+				case 22: case 25: n += 4; break;
+				case 34: n += 8 + (r[p + 7] | (r[p + 8] << 8)) + 4; break;
+			}
+			if (a == 22) r.RemoveRange(p, n); else p += n;
+		}
+		r.InsertRange(p, new byte[] { 22, (byte)fuerza, (byte)(fuerza >> 8), (byte)color, (byte)(color >> 8) });
+		return r.ToArray();
+	}
+
 	public static string Poner(string datPath, string sprPath, string binPath, string estadoPath, string copiaPath, bool sinEntrenadores)
 	{
 		var dat = Dat.Load(datPath);
@@ -107,6 +127,23 @@ public static class DibujosMapa
 			}
 		}
 
+		// luces.txt (junto a dibujos.bin): "objeto intensidad color" -> esos objetos dan luz de noche
+		int luces = 0;
+		string lucesPath = Path.Combine(Path.GetDirectoryName(binPath), "luces.txt");
+		if (File.Exists(lucesPath)) foreach (var linea in File.ReadAllLines(lucesPath))
+		{
+			var q = linea.Trim().Split(' ');
+			if (q.Length < 3 || q[0].StartsWith("#")) continue;
+			int id = int.Parse(q[0]), fuerza = int.Parse(q[1]), color = int.Parse(q[2]);
+			byte[] b;
+			if (!nuevo.TryGetValue(id, out b))
+			{
+				var t = dat.Items[id]; b = new byte[t.End - t.Start];
+				Array.Copy(dat.Data, t.Start, b, 0, b.Length);
+			}
+			nuevo[id] = ConLuz(b, fuerza, color); luces++;
+		}
+
 		// si el cliente los tiene abiertos, para aqui
 		using (new FileStream(datPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
 		using (new FileStream(sprPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { }
@@ -164,6 +201,6 @@ public static class DibujosMapa
 		File.WriteAllText(estadoPath, count + " " + n + " " + total);
 		File.Copy(sprPath + ".new", sprPath, true); File.Delete(sprPath + ".new");
 		File.Copy(datPath + ".new", datPath, true); File.Delete(datPath + ".new");
-		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + n + " dibujos (" + (total / 1048576) + " MB).";
+		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + luces + " luces, " + n + " dibujos (" + (total / 1048576) + " MB).";
 	}
 }

@@ -309,6 +309,8 @@ function onStartup()
 	print(">> Shadows and roofs placed in " .. (os.mtime() - shadowsAt) .. " ms")
 	decorateRoofs() -- despues de los tejados, para que las chimeneas queden encima
 	decorateWallFeet()
+	placeTrainStaff() -- revisores de las estaciones (lib/core/trenes.lua)
+	startDayLight() -- color del dia y de la noche (lib/core/luzdia.lua)
 
 	db.query("TRUNCATE TABLE `players_online`")
 	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")

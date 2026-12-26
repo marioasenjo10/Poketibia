@@ -248,6 +248,7 @@ modules.client_locales.installLocale({name = 'es', translation = {
     ['Enable audio'] = 'Activar sonido',
     ['Enable dash walking'] = 'Activar paso rápido',
     ['Enable lights'] = 'Activar luces',
+    ['Leaves, fireflies, snow and fog'] = 'Hojas, luciérnagas, nieve y niebla',
     ['Enable music sound'] = 'Activar música',
     ['Hotkey delay: %dms'] = 'Retardo de atajos: %dms',
     ['Hotkey delay: %sms'] = 'Retardo de atajos: %sms',
@@ -826,6 +827,7 @@ modules.client_locales.installLocale({name = 'es', translation = {
 }})
 
 modules.client_locales.installLocale({name = 'pt', translation = {
+    ['Leaves, fireflies, snow and fog'] = 'Folhas, vaga-lumes, neve e neblina',
   ['Your tasks have been updated.'] = 'Suas missões foram atualizadas.',
   ['Randomize'] = 'Aleatório',
   -- 25/12: capturas, NPC, dano, muerte y aspecto

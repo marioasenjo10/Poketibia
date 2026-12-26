@@ -23,6 +23,7 @@ local defaultOptions = {
   musicSoundVolume = 100,
   enableLights = true,
   ambientLight = 25,
+  ambience = true,
   displayNames = true,
   displayHealth = true,
   displayMana = true,
@@ -89,6 +90,12 @@ function init()
   for k,v in pairs(defaultOptions) do
     g_settings.setDefault(k, v)
     options[k] = v
+  end
+
+  -- la noche se ve con el ambiente de luz bajo: quien lo tuviera al maximo de antes pasa una sola vez al valor nuevo
+  if not g_settings.getBoolean('nightLight') then
+    g_settings.set('nightLight', true)
+    g_settings.set('ambientLight', defaultOptions.ambientLight)
   end
 
   optionsWindow = g_ui.displayUI('options')
@@ -219,7 +226,7 @@ function setOption(key, value, force)
     graphicsPanel:getChildById('ambientLightLabel'):setEnabled(value)
   elseif key == 'ambientLight' then
     graphicsPanel:getChildById('ambientLightLabel'):setText(tr('Ambient light: %s%%', value))
-    gameMapPanel:setMinimumAmbientLight(value/100)
+    modules.game_interface.getMapPanel():setMinimumAmbientLight(value/100)
     gameMapPanel:setDrawLights(options['enableLights'] and value < 100)
   elseif key == 'painterEngine' then
     g_graphics.selectPainterEngine(value)

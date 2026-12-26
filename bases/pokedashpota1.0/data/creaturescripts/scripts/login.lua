@@ -210,6 +210,8 @@ function onLogin(player)
 
 	-- campeon de la Liga sin profesion: se la ofrece (lib/core/professions.lua)
 	professionOnLogin(player)
+	-- luz de la hora que es (lib/core/luzdia.lua)
+	player:sendDayLight()
 
 	return true
 end

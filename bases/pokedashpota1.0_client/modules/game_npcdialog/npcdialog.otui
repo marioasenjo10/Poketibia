@@ -92,6 +92,3 @@ UIWidget
     margin-bottom: 14
     height: 30
     phantom: true
-    layout:
-      type: horizontalBox
-      spacing: 8
