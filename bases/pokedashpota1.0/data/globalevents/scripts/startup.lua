@@ -109,12 +109,87 @@ local function decorateGymRooms()
 	end
 end
 
+-- Cripta del final de la Torre de Ciudad Lavanda (datos en data/lib/core/cripta_datos.lua)
+-- Quita lo viejo, pone el suelo donde se anda y el dibujo de fuera donde no. Solo al arrancar: el mapa no se toca.
+local function decorateCrypt()
+	local crypt = CRYPT
+	if not crypt then
+		return
+	end
+	local grounds, keep = {}, {}
+	for _, id in ipairs(crypt.grounds) do grounds[id] = true end
+	for _, id in ipairs(crypt.keep) do keep[id] = true end
+	local function isWalkable(x, y)
+		for _, area in ipairs(crypt.walk) do
+			if x >= area[1] and x <= area[3] and y >= area[2] and y <= area[4] then
+				return true
+			end
+		end
+		return false
+	end
+	-- cada lienzo va en dos partes: la que toca segun la fila
+	local function pick(parts, y)
+		for _, part in ipairs(parts) do
+			if y <= part[2] then
+				return part[1]
+			end
+		end
+	end
+	for x = crypt.x1 - 8, crypt.x2 + 8 do
+		for y = crypt.y1 - 8, crypt.y2 + 8 do
+			local pos = Position(x, y, crypt.z)
+			local tile = Tile(pos)
+			local ground = tile and tile:getGround()
+			if ground then
+				local inside = x >= crypt.x1 and x <= crypt.x2 and y >= crypt.y1 and y <= crypt.y2 and grounds[ground:getId()]
+				for _, item in ipairs(tile:getItems() or {}) do
+					local id = item:getId()
+					if id == crypt.sparkle or (inside and not keep[id]) then
+						item:remove()
+					end
+				end
+				if inside then
+					if isWalkable(x, y) then
+						ground:transform(pick(crypt.floors, y))
+					else
+						ground:transform(crypt.rock)
+						Game.createItem(pick(crypt.veils, y), 1, pos)
+					end
+				end
+			end
+		end
+	end
+	for _, item in ipairs(crypt.items) do
+		Game.createItem(item[1], 1, Position(item[2], item[3], crypt.z))
+	end
+	for _, pos in ipairs(crypt.edge) do
+		Game.createItem(crypt.solid, 1, Position(pos[1], pos[2], crypt.z))
+	end
+	for _, door in ipairs(crypt.doors) do
+		local tile = Tile(Position(door[3], door[4], crypt.z))
+		local item = tile and tile:getItemById(door[1])
+		if item then
+			local actionId = item:getActionId()
+			item:transform(door[2])
+			item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, actionId)
+		end
+	end
+	for _, entry in ipairs(crypt.walls) do
+		local tile = Tile(Position(entry[2], entry[3], entry[4]))
+		local item = tile and tile:getItemById(entry[1])
+		if item then
+			item:remove()
+		end
+	end
+end
+
 function onStartup()
 	math.randomseed(os.mtime())
 	fillCarpetHoles()
 	decorateRoofs()
 	decorateWallFeet()
 	decorateGymRooms()
+	decorateCrypt()
 
 	db.query("TRUNCATE TABLE `players_online`")
 	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")
