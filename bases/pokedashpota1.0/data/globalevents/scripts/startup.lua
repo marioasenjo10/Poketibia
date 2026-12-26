@@ -59,11 +59,47 @@ local function decorateWallFeet()
 	end
 end
 
+-- Gimnasios de Surge, Erika, Koga, Sabrina, Blaine y Giovanni (lista en data/lib/core/salas_datos.lua)
+-- Cambia el suelo, quita los adornos viejos y pone los nuevos. Solo al arrancar: el mapa no se toca.
+local function decorateGymRooms()
+	for _, room in ipairs(GYM_ROOMS or {}) do
+		local grounds, remove = {}, {}
+		for _, id in ipairs(room.grounds) do grounds[id] = true end
+		for _, id in ipairs(room.remove) do remove[id] = true end
+		for x = room.x - room.margin, room.x + room.w - 1 do
+			for y = room.y - room.margin, room.y + room.h - 1 do
+				local tile = Tile(Position(x, y, room.z))
+				if tile then
+					local ground = tile:getGround()
+					local inside = ground and grounds[ground:getId()]
+					if inside or not ground then
+						for _, item in ipairs(tile:getItems() or {}) do
+							if remove[item:getId()] then
+								item:remove()
+							end
+						end
+					end
+					if inside then
+						ground:transform(room.floor)
+					end
+				end
+			end
+		end
+		for _, pos in ipairs(room.fill) do
+			Game.createItem(room.floor, 1, Position(pos[1], pos[2], room.z))
+		end
+		for _, item in ipairs(room.items) do
+			Game.createItem(item[1], 1, Position(item[2], item[3], room.z))
+		end
+	end
+end
+
 function onStartup()
 	math.randomseed(os.mtime())
 	fillCarpetHoles()
 	decorateRoofs()
 	decorateWallFeet()
+	decorateGymRooms()
 
 	db.query("TRUNCATE TABLE `players_online`")
 	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")

@@ -765,7 +765,7 @@
 	<spawn centerx="1670" centery="1351" centerz="4" radius="5" />
 	<spawn centerx="1670" centery="1361" centerz="4" radius="5" />
 	<spawn centerx="790" centery="1370" centerz="4" radius="1">
-		<npc name="Blaine" x="0" y="1" z="4" spawntime="60" />
+		<npc name="Blaine" x="1" y="1" z="4" spawntime="60" direction="1" />
 	</spawn>
 	<spawn centerx="947" centery="1370" centerz="4" radius="1">
 		<monster name="Nidoking" x="0" y="0" z="4" spawntime="60" />
@@ -1525,7 +1525,7 @@
 		<monster name="Voltorb" x="-7" y="9" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="844" centery="1114" centerz="5" radius="1">
-		<npc name="Erika" x="-1" y="0" z="5" spawntime="60" />
+		<npc name="Erika" x="0" y="0" z="5" spawntime="60" direction="1" />
 	</spawn>
 	<spawn centerx="2161" centery="1127" centerz="5" radius="1">
 		<monster name="Bronzong" x="0" y="0" z="5" spawntime="60" />
@@ -1872,7 +1872,7 @@
 		<monster name="Venusaur" x="-1" y="4" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="1017" centery="1272" centerz="5" radius="1">
-		<npc name="Lt. Surge" x="0" y="0" z="5" spawntime="60" />
+		<npc name="Lt. Surge" x="0" y="0" z="5" spawntime="60" direction="1" />
 	</spawn>
 	<spawn centerx="888" centery="1282" centerz="5" radius="10">
 		<monster name="Bulbasaur" x="1" y="-5" z="5" spawntime="60" />
@@ -3671,7 +3671,7 @@
 		<monster name="Sudowoodo" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="747" centery="1075" centerz="6" radius="5">
-		<npc name="Giovanni" x="-4" y="-1" z="6" spawntime="60" />
+		<npc name="Giovanni" x="-3" y="-1" z="6" spawntime="60" direction="1" />
 	</spawn>
 	<spawn centerx="1196" centery="1075" centerz="6" radius="1">
 		<monster name="Steelix" x="0" y="0" z="6" spawntime="60" />
@@ -12233,7 +12233,7 @@
 		<monster name="Golem" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1093" centery="1052" centerz="7" radius="5">
-		<npc name="Sabrina" x="0" y="2" z="7" spawntime="60" />
+		<npc name="Sabrina" x="0" y="2" z="7" spawntime="60" direction="0" />
 	</spawn>
 	<spawn centerx="1143" centery="1052" centerz="7" radius="30">
 		<monster name="Mankey" x="-13" y="-21" z="7" spawntime="60" />
@@ -18607,7 +18607,7 @@
 		<monster name="Blastoise" x="-1" y="3" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1195" centery="1373" centerz="7" radius="5">
-		<npc name="Koga" x="0" y="1" z="7" spawntime="60" />
+		<npc name="Koga" x="0" y="1" z="7" spawntime="60" direction="2" />
 	</spawn>
 	<spawn centerx="2589" centery="1373" centerz="7" radius="1">
 		<monster name="Linoone" x="0" y="0" z="7" spawntime="60" />
