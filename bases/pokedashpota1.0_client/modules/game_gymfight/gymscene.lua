@@ -8,7 +8,7 @@ local LEADERS = {
   brock = {
     name = 'Brock',
     art = 'images/brock',
-    artWidth = 400, artHeight = 750,
+    artWidth = 319, artHeight = 750,
     color = '#5a4127d0',
     badgeItem = 23775,
     title = function() return tr('Pewter City Gym Leader') end,
@@ -20,7 +20,7 @@ local LEADERS = {
   misty = {
     name = 'Misty',
     art = 'images/misty',
-    artWidth = 414, artHeight = 601,
+    artWidth = 383, artHeight = 750,
     color = '#0f6d7ed0',
     badgeItem = 23774,
     title = function() return tr('Cerulean City Gym Leader') end,

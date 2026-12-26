@@ -17,6 +17,7 @@ i18nAdd("gym.rematch_won", "Buen combate, %s. Sigues siendo muy fuerte.", "Boa b
 i18nAdd("gym.go_spot", "Ve a tu puesto, el cuadro marcado al otro lado de la pista. El combate empieza cuando te pongas en él.\nCura antes a tu equipo: durante el combate no se pueden usar pociones.",
 	"Vá ao seu lugar, o quadrado marcado do outro lado da quadra. A batalha começa quando você ficar nele.\nCure seu time antes: durante a batalha não dá para usar poções.",
 	"Go to your spot, the marked square across the court. The battle starts when you stand on it.\nHeal your team first: potions can't be used during the battle.")
+i18nAdd("gym.dismount", "Bájate de tu Pokémon para empezar el combate.", "Desça do seu Pokémon para começar a batalha.", "Get off your Pokémon to start the battle.")
 i18nAdd("gym.fight_start", "¡Combate! Tienes %d minutos.", "Batalha! Você tem %d minutos.", "Battle! You have %d minutes.")
 i18nAdd("gym.timeout", "¡Se acabó el tiempo, %s! Vuelve a retarme cuando quieras.", "O tempo acabou, %s! Desafie-me de novo quando quiser.",
 	"Time's up, %s! Challenge me again whenever you like.")

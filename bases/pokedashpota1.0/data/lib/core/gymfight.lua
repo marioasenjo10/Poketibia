@@ -37,6 +37,10 @@ local function announce(player, text)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, text)
 end
 
+local function isMounted(player)
+	return player:isOnFly() or player:isOnRide() or player:isOnSurf()
+end
+
 -- nombres de los pokemon del retador que pueden luchar, para la escena
 local function playerTeam(player)
 	local names = {}
@@ -81,6 +85,19 @@ function GymFight:think(player)
 		self.spot:sendMagicEffect(CONST_ME_MAGIC_GREEN, player)
 		if os.time() > state.limit then
 			return "nospot"
+		end
+		return "wait"
+	end
+
+	-- hay que bajarse del Pokemon: montado no se puede sacar a otro. Sigue corriendo el tiempo del puesto
+	if isMounted(player) then
+		state.count = nil
+		if os.time() > state.limit then
+			return "nospot"
+		end
+		if os.time() >= (state.nextWarning or 0) then
+			state.nextWarning = os.time() + 5
+			announce(player, T(player, "gym.dismount"))
 		end
 		return "wait"
 	end

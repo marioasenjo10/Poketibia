@@ -29,7 +29,7 @@ Con `git clone` te llegan los scripts Lua, los XML (monstruos, items, talkaction
 
 | Archivo | Dónde queda | Tamaño aprox. |
 |---|---|---|
-| `Tibia.spr` (sprites) | `bases/pokedashpota1.0_client/data/things/1098/` | ~487 MB |
+| `Tibia.spr` (sprites) | `bases/pokedashpota1.0_client/data/things/1098/` | ~640 MB |
 
 Usa el ejecutable original de Poketibia. **No** uses el `tfs.exe` que se compila desde `forgottenserver-1.6`: es incompatible con esta base.
 
