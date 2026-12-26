@@ -62,6 +62,21 @@ end
 -- Gimnasios de Surge, Erika, Koga, Sabrina, Blaine y Giovanni (lista en data/lib/core/salas_datos.lua)
 -- Cambia el suelo, quita los adornos viejos y pone los nuevos. Solo al arrancar: el mapa no se toca.
 local function decorateGymRooms()
+	-- obra previa: la sala de Erika crece una fila hacia arriba
+	for _, entry in ipairs(GYM_CLEAR or {}) do
+		local tile = Tile(Position(entry[2], entry[3], entry[4]))
+		local item = tile and tile:getItemById(entry[1])
+		if item then
+			item:remove()
+		end
+	end
+	for _, entry in ipairs(GYM_BUILD or {}) do
+		local pos = Position(entry[2], entry[3], entry[4])
+		if not Tile(pos) then
+			Game.createTile(pos)
+		end
+		Game.createItem(entry[1], 1, pos)
+	end
 	for _, room in ipairs(GYM_ROOMS or {}) do
 		local grounds, remove = {}, {}
 		for _, id in ipairs(room.grounds) do grounds[id] = true end

@@ -1525,7 +1525,7 @@
 		<monster name="Voltorb" x="-7" y="9" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="844" centery="1114" centerz="5" radius="1">
-		<npc name="Erika" x="0" y="0" z="5" spawntime="60" direction="1" />
+		<npc name="Erika" x="0" y="-1" z="5" spawntime="60" direction="1" />
 	</spawn>
 	<spawn centerx="2161" centery="1127" centerz="5" radius="1">
 		<monster name="Bronzong" x="0" y="0" z="5" spawntime="60" />

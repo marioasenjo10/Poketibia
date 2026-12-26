@@ -17,6 +17,11 @@ local pokemons =
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
+-- se le habla desde todo el gimnasio
+npcHandler.talkRadius = 18
+-- el combate no empieza hasta que el retador pisa su puesto, al otro lado de la pista (lib/core/gymfight.lua)
+local fight = GymFight.new({spot = Position(1195, 1381, 7), area = {x0 = 1192, y0 = 1371, x1 = 1198, y1 = 1382, z = 7},
+	leader = "koga", team = {"Venomoth", "Crobat", "Muk", "Weezing"}})
 
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
 function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
@@ -47,14 +52,16 @@ local function creatureSayCallback(cid, type, msg)
 	if msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') or msgcontains(msg, 'nao') or msgcontains(msg, 'n\227o') or msgcontains(msg, 'tchau') then
 		selfSay(T(Player(cid), "gym.come_back"), cid)
 		npcHandler:releaseFocus(cid)
+	elseif npcHandler.topic[cid] == 1 then
+		return true
 	elseif msgcontains(msg, 'revancha') or msgcontains(msg, 'revanche') or msgcontains(msg, 'rematch') then
 		local player = Player(cid)
 		if player and player:getStorageValue(storage) > 0 then
 			selfSay(T(player, "gym.rematch_start"), cid)
 			rematch[cid] = true
 			npcHandler.topic[cid] = 1
-			gymDuelStart(npcHandler, player)
-			player:setDuelWithNpc()
+			npcHandler:setMaxIdleTime(600)
+			fight:request(player)
 		elseif player then
 			selfSay(T(player, "gym.must_win_first"), cid)
 		end
@@ -65,8 +72,8 @@ local function creatureSayCallback(cid, type, msg)
 			if player:getStorageValue(storage) <= 0 then
 				selfSay(T(player, "gym.koga.accept"), cid)
 				npcHandler.topic[cid] = 1
-				gymDuelStart(npcHandler, player)
-				player:setDuelWithNpc()
+				npcHandler:setMaxIdleTime(600)
+				fight:request(player)
 			else
 				selfSay(T(player, "gym.koga.beaten"), cid)
 			end
@@ -77,7 +84,7 @@ end
 
 local function creatureOnReleaseFocusCallback(cid)
 	rematch[cid] = nil
-	gymDuelStop(cid)
+	fight:stop(cid)
 	local npc = Npc()
 	if hasSummons(npc) then
 		local monster = npc:getSummons()[1]
@@ -97,11 +104,12 @@ end
 local function creatureOnDisapearCallback(cid)
 	local player = Player(cid)
 	if not player then
+		fight:stop(cid)
 		npcHandler:updateFocus()
 		return true
 	end
 	if npcHandler:isFocused(cid) then
-		if getDistanceTo(cid) >= 0 and getDistanceTo(cid) <= 8 then
+		if getDistanceTo(cid) >= 0 and getDistanceTo(cid) <= 18 then
 			return false
 		end
 		selfSay(T(player, "gym.next_time", player:getName()), cid)
@@ -118,11 +126,23 @@ local function creatureOnThinkCallback()
 	if npcHandler:hasFocus() then
 		local npc = Npc()
 		local npcPosition = npc:getPosition()
-		local spectators = Game.getSpectators(npcPosition, false, true)
+		local spectators = Game.getSpectators(npcPosition, false, true, 18, 18, 12, 12)
 		for i = 1, #spectators do
 			local player = spectators[i]
 			local cid = player:getId()
+			local phase
 			if npcHandler:isFocused(cid) and npcHandler.topic[cid] == 1 then
+				phase = fight:think(player)
+				if phase == "start" then
+					-- a partir de aqui es un duelo: no antes, para que pueda prepararse de camino al puesto
+					player:setDuelWithNpc()
+				elseif phase == "nospot" or phase == "timeout" or phase == "left" then
+					selfSay(T(player, "gym." .. phase, player:getName()), cid)
+					player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "gym." .. phase, player:getName()))
+					npcHandler:releaseFocus(cid)
+				end
+			end
+			if phase == "start" or phase == "fight" then
 				local duelStatus = player:getDuelWithNpcStatus()
 				local monster = npc:getSummons()[1]
 				if not monster then
@@ -148,6 +168,8 @@ local function creatureOnThinkCallback()
 						monster:changeSpeed(-monster:getSpeed() + monster:getTotalSpeed())
 						player:increaseDuelWithNpcStatus()
 					else
+						-- escena de victoria (con la medalla solo la primera vez)
+						fight:victory(player, not rematch[cid])
 						if rematch[cid] then
 							selfSay(T(player, "gym.rematch_won", player:getName()), cid)
 							rematch[cid] = nil
