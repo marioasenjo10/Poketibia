@@ -19,7 +19,7 @@ local SNOW = set({3608, 3609, 7020, 7021, 7022, 7023})
 
 local KINDS = {
   leaf  = { count = 11, size = 14, show = 20, frames = 8, fall = 26, drift = -16, sway = 16 },
-  snow  = { count = 34, size = 6,  frames = 2, fall = 46, drift = -9,  sway = 9 },
+  snow  = { count = 60, size = 16, show = 11, frames = 2, fall = 46, drift = -9,  sway = 9 },
   fly   = { count = 14, size = 18, frames = 1, fall = 0,  drift = 0,   sway = 26 },
 }
 
@@ -67,6 +67,8 @@ local function setKind(name)
     widget:addAnchor(AnchorLeft, 'parent', AnchorLeft)
     local bit = { widget = widget, frame = -1, seed = i }
     if name == 'snow' then
+      local side = info.show - (i % 3) * 3 -- copos de tres tamanos
+      widget:setSize({ width = side, height = side })
       widget:setImageClip({ x = (i % 2) * info.size, y = 0, width = info.size, height = info.size })
     end
     restart(bit, true)
