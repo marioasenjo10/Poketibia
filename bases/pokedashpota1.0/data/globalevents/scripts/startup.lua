@@ -182,6 +182,70 @@ local function decorateCrypt()
 	end
 end
 
+-- Linea de tren de Kanto y arreglos junto a los Centros Pokemon (lista en data/lib/core/tren_datos.lua, de tools/visual).
+-- Las vias quedan al aire, las estaciones conservan su techo. Solo se hace al arrancar, el mapa no se toca.
+local function decorateTrain()
+	local line = TRAIN_LINE
+	if not line then
+		return
+	end
+	local function each(runs, z, visit)
+		for y, x, count in runs:gmatch("(%d+) (%d+) (%d+)") do
+			for i = 0, count - 1 do
+				local tile = Tile(Position(x + i, tonumber(y), z))
+				if tile then
+					visit(tile)
+				end
+			end
+		end
+	end
+
+	each(line.open[2], line.open[1], function(tile)
+		for _, item in ipairs(tile:getItems() or {}) do
+			item:remove()
+		end
+		local ground = tile:getGround()
+		if ground then
+			ground:remove()
+		end
+	end)
+	each(line.deck[3], line.deck[2], function(tile)
+		local ground = tile:getGround()
+		if ground then
+			ground:transform(line.deck[1])
+		end
+	end)
+	for _, entry in ipairs(line.remove) do
+		local tile = Tile(Position(entry[2], entry[3], entry[4]))
+		local ground = tile and tile:getGround()
+		local item = ground and ground:getId() == entry[1] and ground or tile and tile:getItemById(entry[1])
+		if item then
+			item:remove()
+		end
+	end
+	for _, entry in ipairs(line.grounds) do
+		local pos = Position(entry[2], entry[3], entry[4])
+		local tile = Tile(pos)
+		local ground = tile and tile:getGround()
+		if ground then
+			ground:transform(entry[1])
+		else
+			Game.createItem(entry[1], 1, pos)
+		end
+	end
+	for _, entry in ipairs(line.swap) do
+		local tile = Tile(Position(entry[3], entry[4], entry[5]))
+		local item = tile and tile:getItemById(entry[1])
+		if item then
+			item:transform(entry[2])
+		end
+	end
+	for _, entry in ipairs(line.add) do
+		Game.createItem(entry[1], 1, Position(entry[2], entry[3], entry[4]))
+	end
+	TRAIN_LINE = nil
+end
+
 -- Tejados con volumen y sombras de los edificios (listas en data/lib/core/sombras_datos.lua; las escribe tools/visual).
 -- Solo se ponen al arrancar, el mapa no se toca.
 local function decorateShadows()
@@ -204,7 +268,7 @@ local function decorateShadows()
 	local function flat(tile)
 		local items, ids = {}, {}
 		for _, item in ipairs(tile:getItems() or {}) do
-			if under[item:getId()] and item:getActionId() == 0 then
+			if under[item:getId()] then
 				items[#items + 1], ids[#ids + 1] = item, item:getId()
 			end
 		end
@@ -239,6 +303,7 @@ function onStartup()
 	fillCarpetHoles()
 	decorateGymRooms()
 	decorateCrypt()
+	decorateTrain()
 	local shadowsAt = os.mtime()
 	decorateShadows()
 	print(">> Shadows and roofs placed in " .. (os.mtime() - shadowsAt) .. " ms")
