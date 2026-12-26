@@ -182,13 +182,68 @@ local function decorateCrypt()
 	end
 end
 
+-- Tejados con volumen y sombras de los edificios (listas en data/lib/core/sombras_datos.lua; las escribe tools/visual).
+-- Solo se ponen al arrancar, el mapa no se toca.
+local function decorateShadows()
+	local function place(groups, visit)
+		for _, group in ipairs(groups or {}) do
+			for y, x, count in group[3]:gmatch("(%d+) (%d+) (%d+)") do
+				for i = 0, count - 1 do
+					local pos = Position(x + i, tonumber(y), group[2])
+					local tile = Tile(pos)
+					if tile then
+						visit(tile, pos, group[1])
+					end
+				end
+			end
+		end
+	end
+
+	local under = {} -- lo que tiene que quedar por debajo de la sombra: bordes del suelo y tejados
+	for _, id in ipairs(SHADOW_BORDERS or {}) do under[id] = true end
+	local function flat(tile)
+		local items, ids = {}, {}
+		for _, item in ipairs(tile:getItems() or {}) do
+			if under[item:getId()] and item:getActionId() == 0 then
+				items[#items + 1], ids[#ids + 1] = item, item:getId()
+			end
+		end
+		return items, ids
+	end
+
+	place(ROOF_TILES, function(tile, pos, id)
+		under[id] = true
+		Game.createItem(id, 1, pos)
+	end)
+	for _, group in ipairs(SHADOW_TILES or {}) do under[group[1]] = true end
+	place(SHADOW_TILES, function(tile, pos, id)
+		Game.createItem(id, 1, pos)
+		-- el servidor la mete debajo de los bordes: se corren los numeros para que la sombra quede la ultima
+		local items, ids = flat(tile)
+		if #items > 1 and ids[#ids] ~= id then
+			local wanted = {}
+			for i = 1, #ids do
+				if ids[i] ~= id then wanted[#wanted + 1] = ids[i] end
+			end
+			wanted[#wanted + 1] = id
+			for i = 1, #items do
+				if ids[i] ~= wanted[i] then items[i]:transform(wanted[i]) end
+			end
+		end
+	end)
+	ROOF_TILES, SHADOW_TILES, SHADOW_BORDERS = nil, nil, nil
+end
+
 function onStartup()
 	math.randomseed(os.mtime())
 	fillCarpetHoles()
-	decorateRoofs()
-	decorateWallFeet()
 	decorateGymRooms()
 	decorateCrypt()
+	local shadowsAt = os.mtime()
+	decorateShadows()
+	print(">> Shadows and roofs placed in " .. (os.mtime() - shadowsAt) .. " ms")
+	decorateRoofs() -- despues de los tejados, para que las chimeneas queden encima
+	decorateWallFeet()
 
 	db.query("TRUNCATE TABLE `players_online`")
 	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")
