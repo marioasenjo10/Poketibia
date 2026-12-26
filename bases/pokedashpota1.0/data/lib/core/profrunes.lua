@@ -9,6 +9,8 @@
 -- * Hunter, ataque: quita al salvaje marcado el 15 % de su vida maxima, sin tipos ni defensas (pide Pokemon fuera).
 -- * Explorer, celeridad: tu y tu Pokemon vais un 30 % mas rapido durante 10 s.
 -- * Catcher, elixir shiny: los shinies cerca de ti pasan del 3 % al 4 % durante 10 min (cada 60 min).
+-- Contra los legendarios de grupo (lib/core/raidbosses.lua) cambian: el Knight ademas los provoca, la cura del Druid
+-- vuelve antes y el golpe del Hunter quita mucho menos.
 -- Ninguna vale en gimnasios, la Liga ni combates con entrenadores.
 -- El dano y la invulnerabilidad se aplican en creaturescripts/scripts/monsterhealthchange.lua.
 
@@ -208,7 +210,7 @@ effects.druid = function(player, target)
 	return true
 end
 
-effects.shield = function(player)
+effects.shield = function(player, target)
 	local summon = ownSummon(player)
 	if not summon then
 		return false
@@ -226,7 +228,13 @@ effects.shield = function(player)
 		end
 	end
 	glow(math.floor(KNIGHT_SHIELD_MS / 1000))
-	player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "prof.rune.shield", KNIGHT_SHIELD_MS / 1000))
+	local boss = nearRaidBoss(player, target)
+	if boss then
+		tauntRaidBoss(boss, summon)
+		player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "prof.rune.taunt", KNIGHT_SHIELD_MS / 1000, boss:getName(), RAID_TAUNT_MS / 1000))
+	else
+		player:sendTextMessage(MESSAGE_STATUS_SMALL, T(player, "prof.rune.shield", KNIGHT_SHIELD_MS / 1000))
+	end
 	return true
 end
 
@@ -239,7 +247,8 @@ effects.strike = function(player, target)
 	if not target then
 		return false
 	end
-	local damage = math.max(1, math.floor(target:getMaxHealth() * HUNTER_STRIKE_PART))
+	local part = isRaidBoss(target) and RAID_STRIKE_PART or HUNTER_STRIKE_PART
+	local damage = math.max(1, math.floor(target:getMaxHealth() * part))
 	local position = target:getPosition()
 	summon:getPosition():sendDistanceEffect(position, CONST_ANI_FIRE)
 	-- pega tu Pokemon (la experiencia y el botin cuentan como siempre), sin pasar por la formula de dano
@@ -295,7 +304,11 @@ function useProfessionAbility(player, slot)
 		return
 	end
 	if effects[ability](player, player:getTarget()) then
-		player:setStorageValue(COOLDOWN[ability][2], os.time())
+		local usedAt = os.time()
+		if ability == "druid" and nearRaidBoss(player, player:getTarget()) then
+			usedAt = usedAt - (COOLDOWN[ability][1] - RAID_DRUID_COOLDOWN) -- vuelve antes
+		end
+		player:setStorageValue(COOLDOWN[ability][2], usedAt)
 		player:sendProfessionBar()
 	end
 end

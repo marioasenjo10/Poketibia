@@ -7,9 +7,9 @@ local DEFAULT_KEYS = { 'N', 'M' }
 
 -- los textos con % van con %% porque tr() usa string.format
 local ABILITIES = {
-  druid = 'Heal and Paralysis: nearby allies recover 25%% health and your targeted wild Pokemon is slowed for 6 s.',
-  shield = 'Invulnerability: your Pokemon takes no damage for 3 s.',
-  strike = 'Strike: the wild Pokemon you are targeting loses 15%% of its health.',
+  druid = 'Heal and Paralysis: nearby allies recover 25%% health and your targeted wild Pokemon is slowed for 6 s. Ready sooner against group legendaries.',
+  shield = 'Invulnerability: your Pokemon takes no damage for 3 s. It also taunts group legendaries for 10 s.',
+  strike = 'Strike: the wild Pokemon you are targeting loses 15%% of its health. Only 2%% on group legendaries.',
   haste = 'Haste: you and your Pokemon move faster for 10 s.',
   elixir = 'Shiny elixir: more shiny Pokemon near you for 10 min.',
 }

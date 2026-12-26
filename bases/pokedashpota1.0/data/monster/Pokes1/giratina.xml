@@ -2,7 +2,7 @@
 <monster name="Giratina" nameDescription="a giratina" race="ghost" race2="dragon" experience="5342" speed="540" manacost="0">
 	<health now="318750" max="318750" />
 	<look type="3095" head="113" body="57" legs="95" feet="113" corpse="38533" />
-	<targetchange interval="5000" chance="30" />
+	<targetchange interval="5000" chance="10" />
 	<flags>
 		<flag summonable="1" />
 		<flag attackable="1" />
@@ -25,7 +25,7 @@
 		<flag surfable="0" />
 		<flag canteleport="0" />
 		<flag catchchance="0" />
-		<flag moveMagicAttackBase="2400" />
+		<flag moveMagicAttackBase="800" />
 		<flag moveMagicDefenseBase="10000" />
 	</flags>
 	<script>
@@ -46,7 +46,7 @@
 
 	</evolutions>
 	<attacks>
-		<attack name="melee" interval="2000" min="-12000" max="-12000" />
+		<attack name="melee" interval="2000" min="-4000" max="-4000" />
 		<attack name="night shade" interval="20000" chance="40"/>
 		<attack name="torment" interval="20000" chance="40"/>
 		<attack name="dream eater" interval="20000" chance="40" target="1"/>
