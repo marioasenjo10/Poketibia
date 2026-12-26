@@ -169,9 +169,8 @@ local function decorateCrypt()
 		local tile = Tile(Position(door[3], door[4], crypt.z))
 		local item = tile and tile:getItemById(door[1])
 		if item then
-			local actionId = item:getActionId()
 			item:transform(door[2])
-			item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, actionId)
+			item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 1000 + crypt.doorLevel)
 		end
 	end
 	for _, entry in ipairs(crypt.walls) do
