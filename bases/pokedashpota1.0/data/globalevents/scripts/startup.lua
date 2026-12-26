@@ -42,10 +42,28 @@ local function decorateRoofs()
 	end
 end
 
+-- Hierba, piedrecitas y sombra al pie de los muros de piedra y las mesetas (lista en data/lib/core/apoyos_datos.lua)
+-- Solo se ponen al arrancar, el mapa no se toca. Para quitarlos basta con vaciar esa lista.
+local function decorateWallFeet()
+	for _, group in ipairs(WALL_FOOT or {}) do
+		local itemId, z, runs = group[1], group[2], group[3]
+		for i = 1, #runs, 3 do
+			for x = runs[i + 1], runs[i + 1] + runs[i + 2] - 1 do
+				local pos = Position(x, runs[i], z)
+				local tile = Tile(pos)
+				if tile and tile:getGround() and not tile:getHouse() then
+					Game.createItem(itemId, 1, pos)
+				end
+			end
+		end
+	end
+end
+
 function onStartup()
 	math.randomseed(os.mtime())
 	fillCarpetHoles()
 	decorateRoofs()
+	decorateWallFeet()
 
 	db.query("TRUNCATE TABLE `players_online`")
 	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")
