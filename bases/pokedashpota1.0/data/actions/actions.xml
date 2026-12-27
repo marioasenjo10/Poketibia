@@ -101,10 +101,6 @@
 	<action itemid="1480" function="decreaseItemId" />
 	<action itemid="1945" function="increaseItemId" />
 	<action itemid="1946" function="decreaseItemId" />
-	<action itemid="2037" function="increaseItemId" />
-	<action itemid="2038" function="decreaseItemId" />
-	<action itemid="2039" function="increaseItemId" />
-	<action itemid="2040" function="decreaseItemId" />
 	<action itemid="2058" function="increaseItemId" />
 	<action itemid="2059" function="decreaseItemId" />
 	<action itemid="2060" function="increaseItemId" />
