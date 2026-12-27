@@ -7,9 +7,9 @@
 # el resultado de:  (Get-FileHash .\bases\pokedashpota1.0_client\data\things\1098\Tibia.spr).Hash
 
 $Repo   = "marioasenjo10/Poketibia"
-$Tag    = "datos-v4"
+$Tag    = "datos-v5"
 $Nombre = "Tibia.spr"
-$Sha256 = "237510F1E86CE9682E47A967FAE221D3F549C83A0FC45EB2790E17C3D9735B74"
+$Sha256 = "0F8C822F6D7FF2E6ECF6560C773C68F1E03C21A1BEAA54A647F1ADA6D8009D6B"
 
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"   # con la barra, PowerShell 5.1 descarga muchisimo mas lento
@@ -31,7 +31,7 @@ if (Test-Path $ruta) {
 
 New-Item -ItemType Directory -Force -Path $carpeta | Out-Null
 $url = "https://github.com/$Repo/releases/download/$Tag/$Nombre"
-Write-Host "Descargando $Nombre (unos 640 MB, puede tardar) ..."
+Write-Host "Descargando $Nombre (unos 675 MB, puede tardar) ..."
 try {
     Invoke-WebRequest -Uri $url -OutFile $temporal -UseBasicParsing
 } catch {
