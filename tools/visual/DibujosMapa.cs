@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 
 // Cambia los dibujos de suelos, agua, bordes, plantas, entrenadores y bicis (dibujos.bin) en Tibia.dat y Tibia.spr del cliente.
-// Los dibujos nuevos se anaden al final del .spr; los antiguos se quedan, asi que para volver atras basta el .dat.
+// Los dibujos nuevos van al final del .spr. Los del cliente original se guardan enteros en Tibia.spr.base; Tibia.spr solo lleva los que se usan.
 // Si ya estaban puestos, quita los de la vez anterior y pone los de ahora. Usa Things.cs de tools/pokeassets.
 public static class DibujosMapa
 {
@@ -196,7 +196,86 @@ public static class DibujosMapa
 		}
 	}
 
-	public static string Poner(string datPath, string sprPath, string binPath, string estadoPath, string copiaPath, bool sinEntrenadores)
+	// Tibia.spr.base: los dibujos que traia el cliente, enteros. Tibia.spr es la version ligera (sin lo que nada usa),
+	// asi que siempre se parte de la base. Se saca una vez del Tibia.spr completo y se rehace si se instalo con "completo".
+	public static void PrepararBase(string sprPath, string estadoPath, string basePath)
+	{
+		var spr = File.ReadAllBytes(sprPath);
+		int count = (int)BitConverter.ToUInt32(spr, 4), antes = -1, puestos = 0, bytes = 0; bool ligero = false;
+		if (File.Exists(estadoPath))
+		{
+			var e = File.ReadAllText(estadoPath).Trim().Split(' ');
+			antes = int.Parse(e[0]); puestos = int.Parse(e[1]); bytes = int.Parse(e[2]); ligero = e.Length > 3 && e[3] == "ligero";
+		}
+		if (ligero)
+		{
+			if (!File.Exists(basePath)) throw new Exception("Tibia.spr es la version ligera y falta Tibia.spr.base: sin ella no se pueden rehacer los dibujos");
+			if (count != antes + puestos && count != antes) throw new Exception("Otra herramienta ha anadido dibujos a la version ligera de Tibia.spr. Ejecuta antes poner-dibujos-completo.bat, y despues esa herramienta");
+			return;
+		}
+		int vacios = 0;
+		for (int i = 0; i < count; i++) if (BitConverter.ToUInt32(spr, 8 + i * 4) == 0) vacios++;
+		if (antes < 0 && vacios > count / 4) throw new Exception("Tibia.spr es la version ligera y falta Tibia.spr.base: sin ella no se pueden rehacer los dibujos");
+		int n = count, fin = spr.Length, inicio = 8 + count * 4;
+		if (antes >= 0 && antes + puestos == count) { n = antes; fin -= bytes; }
+		uint delta = (uint)((count - n) * 4);
+		using (var fs = new FileStream(basePath + ".new", FileMode.Create))
+		using (var bw = new BinaryWriter(fs))
+		{
+			bw.Write(BitConverter.ToUInt32(spr, 0)); bw.Write((uint)n);
+			for (int i = 0; i < n; i++) { uint o = BitConverter.ToUInt32(spr, 8 + i * 4); bw.Write(o == 0 ? 0u : o - delta); }
+			bw.Write(spr, inicio, fin - inicio);
+		}
+		var a = new Spr { Data = spr, Count = count }; var b = Spr.Load(basePath + ".new");
+		for (int i = 1; i <= n; i += 7)
+		{
+			var x = a.Decode((uint)i); var y = b.Decode((uint)i);
+			for (int j = 0; j < x.Length; j++) if (x[j] != y[j]) throw new Exception("Tibia.spr.base no se ha guardado bien");
+		}
+		File.Copy(basePath + ".new", basePath, true); File.Delete(basePath + ".new");
+	}
+
+	// Quita del .spr el contenido de los dibujos que no usa ningun objeto, traje, efecto ni proyectil, y guarda una sola vez los repetidos.
+	// Los numeros no cambian: los que sobran se quedan vacios.
+	static string Aligerar(Dat dat, Spr s, string salida)
+	{
+		var usa = new bool[s.Count + 1];
+		foreach (var tt in new[] { dat.Items, dat.Creatures, dat.Effects, dat.Missiles }) foreach (var t in tt.Values) foreach (int q in t.SpritePositions) usa[dat.SpriteAt(q)] = true;
+		usa[0] = false;
+		var donde = new uint[s.Count + 1]; var vistos = new Dictionary<string, uint>(); int quedan = 0;
+		using (var md5 = System.Security.Cryptography.MD5.Create())
+		using (var fs = new FileStream(salida, FileMode.Create))
+		{
+			long at = 8 + (long)s.Count * 4; fs.Position = at;
+			for (int i = 1; i <= s.Count; i++)
+			{
+				if (!usa[i]) continue;
+				int o = (int)BitConverter.ToUInt32(s.Data, 8 + (i - 1) * 4);
+				if (o == 0) continue;
+				int largo = 5 + (s.Data[o + 3] | (s.Data[o + 4] << 8)); quedan++;
+				string h = Convert.ToBase64String(md5.ComputeHash(s.Data, o, largo)); uint ya;
+				if (vistos.TryGetValue(h, out ya)) { donde[i] = ya; continue; }
+				donde[i] = (uint)at; vistos[h] = (uint)at; fs.Write(s.Data, o, largo); at += largo;
+			}
+			fs.Position = 0; fs.Write(s.Data, 0, 8);
+			for (int i = 1; i <= s.Count; i++) fs.Write(BitConverter.GetBytes(donde[i]), 0, 4);
+		}
+		// se comprueban todos los que se usan, byte a byte
+		var r = Spr.Load(salida);
+		if (r.Count != s.Count) throw new Exception("la version ligera no se ha guardado bien");
+		for (int i = 1; i <= s.Count; i++)
+		{
+			if (!usa[i]) continue;
+			int a = (int)BitConverter.ToUInt32(s.Data, 8 + (i - 1) * 4), b = (int)BitConverter.ToUInt32(r.Data, 8 + (i - 1) * 4);
+			if (a == 0 && b == 0) continue;
+			if (a == 0 || b == 0) throw new Exception("la version ligera ha perdido el dibujo " + i);
+			int largo = 5 + (s.Data[a + 3] | (s.Data[a + 4] << 8));
+			for (int j = 0; j < largo; j++) if (s.Data[a + j] != r.Data[b + j]) throw new Exception("la version ligera ha cambiado el dibujo " + i);
+		}
+		return " Tibia.spr ligero: " + (r.Data.Length / 1048576) + " MB (completo, " + (s.Data.Length / 1048576) + "), " + quedan + " dibujos en uso de " + s.Count + ".";
+	}
+
+	public static string Poner(string datPath, string sprPath, string binPath, string estadoPath, string copiaPath, bool sinEntrenadores, string basePath, bool completo)
 	{
 		var dat = Dat.Load(datPath);
 		var bin = File.ReadAllBytes(binPath);
@@ -206,7 +285,7 @@ public static class DibujosMapa
 		var pos = new int[n]; var len = new int[n]; long total = 0;
 		for (int i = 0; i < n; i++) { len[i] = BitConverter.ToInt32(bin, p); pos[i] = p + 4; p += 4 + len[i]; total += len[i]; }
 
-		var spr = File.ReadAllBytes(sprPath);
+		var spr = File.ReadAllBytes(basePath);
 		int count = (int)BitConverter.ToUInt32(spr, 4), oldCount = count;
 		int oldStart = 8 + count * 4, dataEnd = spr.Length;
 		if (File.Exists(estadoPath))
@@ -495,9 +574,16 @@ public static class DibujosMapa
 			for (int j = 0; j < x.Length; j++) if (x[j] != y[j]) throw new Exception("El dibujo " + i + " ha cambiado");
 		}
 		if (!File.Exists(copiaPath)) File.Copy(datPath, copiaPath);
-		File.WriteAllText(estadoPath, count + " " + nTodos + " " + total);
+		string peso = "";
+		if (!completo)
+		{
+			viejo = null;
+			peso = Aligerar(d2, s2, sprPath + ".ligero"); s2 = null;
+			File.Delete(sprPath + ".new"); File.Move(sprPath + ".ligero", sprPath + ".new");
+		}
+		File.WriteAllText(estadoPath, count + " " + nTodos + " " + total + (completo ? "" : " ligero"));
 		File.Copy(sprPath + ".new", sprPath, true); File.Delete(sprPath + ".new");
 		File.Copy(datPath + ".new", datPath, true); File.Delete(datPath + ".new");
-		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + me + " efectos, " + mm + " proyectiles, " + luces + " luces, " + conSombra + " criaturas y " + cadaveres + " cadaveres con sombra, " + nTodos + " dibujos (" + (total / 1048576) + " MB).";
+		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + me + " efectos, " + mm + " proyectiles, " + luces + " luces, " + conSombra + " criaturas y " + cadaveres + " cadaveres con sombra, " + nTodos + " dibujos (" + (total / 1048576) + " MB)." + peso;
 	}
 }

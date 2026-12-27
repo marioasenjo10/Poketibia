@@ -1,18 +1,22 @@
 # Pone los dibujos nuevos (suelos, agua, bordes, plantas, entrenadores, bicis y monturas) en el cliente. Con el cliente cerrado. Se puede repetir.
 # Con -SinEntrenadores deja el mapa nuevo pero los entrenadores y bicis de antes. Con -Quitar vuelve todo a lo de antes.
-param([switch]$Quitar, [switch]$SinEntrenadores)
+# Tibia.spr se guarda ligero, sin los dibujos que nada usa; los originales quedan en Tibia.spr.base (no borrarlo). Con -Completo se guarda entero:
+# hace falta antes de usar otra herramienta que anada o cambie dibujos (torneo, gimnasios, pokeassets).
+param([switch]$Quitar, [switch]$SinEntrenadores, [switch]$Completo)
 $ErrorActionPreference = 'Stop'
 $log = Join-Path $PSScriptRoot 'poner-dibujos.log'
 try {
 	$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 	$c = "$root\bases\pokedashpota1.0_client\data\things\1098"
 	$copia = "$c\Tibia.dat.antes-dibujos"
+	$base = "$c\Tibia.spr.base"
 	$monturas = "$root\bases\pokedashpota1.0\data\lib\core\ridelooks_datos.lua"; $sinMonturas = "RIDER_LOOKS = {}`r`nMOUNT_SEATS = {}`r`n"
 	if (Get-Process -Name 'pokedash_*' -ErrorAction SilentlyContinue) { throw 'Cierra antes el cliente del juego.' }
 	if ($Quitar) {
 		if (-not (Test-Path $copia)) { throw 'No hay copia: los dibujos nuevos no estan puestos.' }
 		$a = [IO.File]::ReadAllBytes("$c\Tibia.dat")[4..11] -join ','; $b = [IO.File]::ReadAllBytes($copia)[4..11] -join ','
 		if ($a -ne $b) { throw 'Despues se han anadido objetos al cliente: la copia ya no sirve para volver atras.' }
+		if ((Test-Path $base) -and ((Get-Content "$PSScriptRoot\estado.txt" -Raw) -match 'ligero')) { Copy-Item $base "$c\Tibia.spr" -Force } # la version ligera no lleva los dibujos de antes
 		Copy-Item $copia "$c\Tibia.dat" -Force
 		[IO.File]::WriteAllText($monturas, $sinMonturas)
 		'OK: vuelven los dibujos de antes. Reinicia el servidor.' | Tee-Object -FilePath $log
@@ -38,7 +42,8 @@ try {
 			$sal.Close()
 			[DibujosMapa]::Unir("$tmp\dibujos.bin", "$tmp\mejoras.bin")
 		}
-		$r = [DibujosMapa]::Poner("$c\Tibia.dat", "$c\Tibia.spr", "$tmp\dibujos.bin", "$PSScriptRoot\estado.txt", $copia, [bool]$SinEntrenadores)
+		[DibujosMapa]::PrepararBase("$c\Tibia.spr", "$PSScriptRoot\estado.txt", $base); [GC]::Collect()
+		$r = [DibujosMapa]::Poner("$c\Tibia.dat", "$c\Tibia.spr", "$tmp\dibujos.bin", "$PSScriptRoot\estado.txt", $copia, [bool]$SinEntrenadores, $base, [bool]$Completo)
 		# la tabla del servidor va a la par con los dibujos
 		if ($SinEntrenadores) { [IO.File]::WriteAllText($monturas, $sinMonturas) } else { Copy-Item "$tmp\ridelooks_datos.lua" $monturas -Force }
 		# Cambios en el programa del cliente, solo para los entrenadores y bicis nuevos (copia en .antes-animacion.bak):
