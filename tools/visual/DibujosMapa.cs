@@ -339,6 +339,30 @@ public static class DibujosMapa
 
 		// comprobaciones antes de tocar los originales
 		var d2 = Dat.Load(datPath + ".new");
+		// el cliente mete cada fase en una textura de 1024 trozos como mucho (con colores elegibles cuenta por 5); si no cabe, se cierra
+		foreach (var kv in d2.Creatures) if (nuevoC.ContainsKey(kv.Key))
+		{
+			var by = d2.Data; int p1 = kv.Value.Start;
+			while (by[p1] != 0xFF)
+			{
+				int a1 = by[p1], n1 = 1;
+				switch (a1)
+				{
+					case 0: case 8: case 9: case 26: case 29: case 30: case 33: case 35: n1 += 2; break;
+					case 22: case 25: n1 += 4; break;
+					case 34: n1 += 8 + (by[p1 + 7] | (by[p1 + 8] << 8)) + 4; break;
+				}
+				p1 += n1;
+			}
+			p1++; int gr = by[p1++];
+			for (int g1 = 0; g1 < gr; g1++)
+			{
+				p1++; int w1 = by[p1], h1 = by[p1 + 1]; p1 += 2; if (w1 > 1 || h1 > 1) p1++;
+				int l1 = by[p1], pat = by[p1 + 1] * by[p1 + 2] * by[p1 + 3], f1 = by[p1 + 4]; p1 += 5; if (f1 > 1) p1 += 6 + f1 * 8;
+				if (w1 * h1 * pat * (l1 > 1 ? 5 : 1) > 1024) throw new Exception("traje " + kv.Key + ": pasa de 1024 trozos por fase y el cliente se cerraria");
+				p1 += w1 * h1 * l1 * pat * f1 * 4;
+			}
+		}
 		if (d2.ItemCount != dat.ItemCount || d2.CreatureCount != dat.CreatureCount || d2.EffectCount != dat.EffectCount || d2.MissileCount != dat.MissileCount) throw new Exception("Tibia.dat no se ha guardado bien");
 		foreach (var tt in new[] { d2.Items, d2.Creatures }) foreach (var t in tt.Values) foreach (int q in t.SpritePositions) if (d2.SpriteAt(q) > count + nTodos) throw new Exception("Tibia.dat pide un dibujo que no existe");
 		var viejo = new Spr { Data = spr, Count = oldCount };
