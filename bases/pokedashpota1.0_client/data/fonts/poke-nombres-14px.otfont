@@ -1,0 +1,8 @@
+Font
+  name: poke-nombres-14px
+  texture: poke-nombres-14px
+  height: 20
+  glyph-size: 22 22
+  y-offset: -2
+  spacing: -1 -4
+  space-width: 5

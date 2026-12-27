@@ -3,12 +3,15 @@
 -- Las tablas las pone tools/visual/poner-dibujos.bat junto con los dibujos del cliente; si estan vacias, se monta como antes.
 RIDER_LOOKS = {}
 MOUNT_SEATS = {}
+RIDER_LOOKS_OLD = {}
 dofile('data/lib/core/ridelooks_datos.lua')
 
 local trainerOf = {}
-for trainer, looks in pairs(RIDER_LOOKS) do
-	for _, look in ipairs(looks) do
-		trainerOf[look] = trainer
+for _, looksByTrainer in ipairs({RIDER_LOOKS_OLD, RIDER_LOOKS}) do
+	for trainer, looks in pairs(looksByTrainer) do
+		for _, look in ipairs(looks) do
+			trainerOf[look] = trainer
+		end
 	end
 end
 

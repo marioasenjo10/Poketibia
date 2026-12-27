@@ -184,7 +184,7 @@ public static class DibujosMapa
 			if (dat.Data[cab - 1] != 0xFF || dat.Data[cab] != t.Width || dat.Data[cab + 1] != t.Height) throw new Exception("objeto " + id + ": cabecera inesperada");
 			for (int i = t.Start; i < cab; i++) b.Add(dat.Data[i]); // las propiedades no cambian
 			int w = bin[p], h = bin[p + 1];
-			if (w != t.Width || h != t.Height) throw new Exception("objeto " + id + ": tamano distinto");
+			if ((w != t.Width || h != t.Height) && bin[p + 2] != 67) throw new Exception("objeto " + id + ": tamano distinto");
 			b.Add(bin[p]); b.Add(bin[p + 1]);
 			if (w > 1 || h > 1) b.Add(bin[p + 2]);
 			for (int i = 3; i < 8; i++) b.Add(bin[p + i]);
@@ -217,11 +217,30 @@ public static class DibujosMapa
 					b.AddRange(BitConverter.GetBytes(v == 0 ? 0u : (uint)(count + v)));
 				}
 			}
-			if (!dat.Creatures.ContainsKey(id)) throw new Exception("no existe el traje " + id);
-			if (!sinEntrenadores) nuevoC[id] = b.ToArray();
+						if (!sinEntrenadores) nuevoC[id] = b.ToArray();
+		}
+		// efectos de los ataques: mismo formato que los objetos
+		var nuevoE = new Dictionary<int, byte[]>();
+		int me = p < bin.Length ? BitConverter.ToInt32(bin, p) : 0; if (p < bin.Length) p += 4;
+		for (int k = 0; k < me; k++)
+		{
+			int id = BitConverter.ToUInt16(bin, p); p += 2; var t = dat.Effects[id]; var b = new List<byte>();
+			int cab = t.SpritePositions[0] - 7 - (t.Width > 1 || t.Height > 1 ? 1 : 0) - (t.Phases > 1 ? 6 + t.Phases * 8 : 0);
+			if (dat.Data[cab - 1] != 0xFF || dat.Data[cab] != t.Width || dat.Data[cab + 1] != t.Height) throw new Exception("efecto " + id + ": cabecera inesperada");
+			for (int i = t.Start; i < cab; i++) b.Add(dat.Data[i]);
+			for (int i = 0; i < 8; i++) b.Add(bin[p + i]);
+			p += 8; int a = BitConverter.ToUInt16(bin, p); p += 2;
+			for (int i = 0; i < a; i++) b.Add(bin[p++]);
+			int q = BitConverter.ToInt32(bin, p); p += 4;
+			for (int i = 0; i < q; i++, p += 4) { uint v = BitConverter.ToUInt32(bin, p); b.AddRange(BitConverter.GetBytes(v == 0 ? 0u : (uint)(count + v))); }
+			nuevoE[id] = b.ToArray();
 		}
 		if (p != bin.Length) throw new Exception("dibujos.bin no es valido");
 		var propios = new HashSet<int>(nuevoC.Keys);
+		// trajes que tenia el cliente al principio; los jinetes nuevos van detras, seguidos
+		int trajesBase = File.Exists(copiaPath) ? Dat.Load(copiaPath).CreatureCount : dat.CreatureCount, trajes = trajesBase;
+		foreach (int id in propios) if (id > trajes) trajes = id;
+		for (int id = trajesBase + 1; id <= trajes; id++) if (!nuevoC.ContainsKey(id)) throw new Exception("falta el traje " + id);
 
 		// objetos que cambiamos la vez anterior y ahora no: vuelven a su dibujo de antes
 		if (File.Exists(estadoPath) && File.Exists(copiaPath))
@@ -244,6 +263,20 @@ public static class DibujosMapa
 				if (!suelto) continue;
 				var o = orig.Creatures[kv.Key]; var b = new byte[o.End - o.Start];
 				Array.Copy(orig.Data, o.Start, b, 0, b.Length); nuevoC[kv.Key] = b;
+			}
+		}
+
+		if (File.Exists(estadoPath) && File.Exists(copiaPath))
+		{
+			var orig = Dat.Load(copiaPath);
+			foreach (var kv in dat.Effects)
+			{
+				if (nuevoE.ContainsKey(kv.Key) || !orig.Effects.ContainsKey(kv.Key)) continue;
+				bool suelto = false;
+				foreach (int q in kv.Value.SpritePositions) if (dat.SpriteAt(q) > count) { suelto = true; break; }
+				if (!suelto) continue;
+				var o = orig.Effects[kv.Key]; var b = new byte[o.End - o.Start];
+				Array.Copy(orig.Data, o.Start, b, 0, b.Length); nuevoE[kv.Key] = b;
 			}
 		}
 
@@ -280,7 +313,7 @@ public static class DibujosMapa
 			var lee = new Spr { Data = spr, Count = oldCount };
 			foreach (var kv in dat.Creatures)
 			{
-				if (propios.Contains(kv.Key)) continue;
+				if (propios.Contains(kv.Key) || kv.Key > trajesBase) continue;
 				byte[] b;
 				if (!nuevoC.TryGetValue(kv.Key, out b))
 				{
@@ -301,7 +334,7 @@ public static class DibujosMapa
 
 		using (var fs = new FileStream(datPath + ".new", FileMode.Create))
 		{
-			fs.Write(dat.Data, 0, 12);
+			fs.Write(dat.Data, 0, 6); fs.Write(BitConverter.GetBytes((ushort)trajes), 0, 2); fs.Write(dat.Data, 8, 4);
 			for (int id = 100; id <= dat.ItemCount; id++)
 			{
 				byte[] b;
@@ -309,10 +342,17 @@ public static class DibujosMapa
 				else fs.Write(dat.Data, dat.Items[id].Start, dat.Items[id].End - dat.Items[id].Start);
 			}
 			int fin = dat.ItemsEnd;
-			for (int id = 1; id <= dat.CreatureCount; id++)
+			foreach (var t in dat.Creatures.Values) if (t.End > fin) fin = t.End;
+			for (int id = 1; id <= trajes; id++)
 			{
-				byte[] b; var t = dat.Creatures[id]; fin = t.End;
+				byte[] b;
 				if (nuevoC.TryGetValue(id, out b)) fs.Write(b, 0, b.Length);
+				else { var t = dat.Creatures[id]; fs.Write(dat.Data, t.Start, t.End - t.Start); }
+			}
+			for (int id = 1; id <= dat.EffectCount; id++)
+			{
+				byte[] b; var t = dat.Effects[id]; fin = t.End;
+				if (nuevoE.TryGetValue(id, out b)) fs.Write(b, 0, b.Length);
 				else fs.Write(dat.Data, t.Start, t.End - t.Start);
 			}
 			fs.Write(dat.Data, fin, dat.Data.Length - fin);
@@ -363,8 +403,8 @@ public static class DibujosMapa
 				p1 += w1 * h1 * l1 * pat * f1 * 4;
 			}
 		}
-		if (d2.ItemCount != dat.ItemCount || d2.CreatureCount != dat.CreatureCount || d2.EffectCount != dat.EffectCount || d2.MissileCount != dat.MissileCount) throw new Exception("Tibia.dat no se ha guardado bien");
-		foreach (var tt in new[] { d2.Items, d2.Creatures }) foreach (var t in tt.Values) foreach (int q in t.SpritePositions) if (d2.SpriteAt(q) > count + nTodos) throw new Exception("Tibia.dat pide un dibujo que no existe");
+		if (d2.ItemCount != dat.ItemCount || d2.CreatureCount != trajes || d2.EffectCount != dat.EffectCount || d2.MissileCount != dat.MissileCount) throw new Exception("Tibia.dat no se ha guardado bien");
+		foreach (var tt in new[] { d2.Items, d2.Creatures, d2.Effects }) foreach (var t in tt.Values) foreach (int q in t.SpritePositions) if (d2.SpriteAt(q) > count + nTodos) throw new Exception("Tibia.dat pide un dibujo que no existe");
 		var viejo = new Spr { Data = spr, Count = oldCount };
 		var s2 = Spr.Load(sprPath + ".new");
 		if (s2.Count != count + nTodos) throw new Exception("Tibia.spr no se ha guardado bien");
@@ -378,6 +418,6 @@ public static class DibujosMapa
 		File.WriteAllText(estadoPath, count + " " + nTodos + " " + total);
 		File.Copy(sprPath + ".new", sprPath, true); File.Delete(sprPath + ".new");
 		File.Copy(datPath + ".new", datPath, true); File.Delete(datPath + ".new");
-		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + luces + " luces, " + conSombra + " criaturas con sombra, " + nTodos + " dibujos (" + (total / 1048576) + " MB).";
+		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + me + " efectos, " + luces + " luces, " + conSombra + " criaturas con sombra, " + nTodos + " dibujos (" + (total / 1048576) + " MB).";
 	}
 }
