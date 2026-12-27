@@ -3,6 +3,9 @@
 	<!-- Guaridas (lib/core/guaridas.lua): portal de cada especie y portal de salida de las salas -->
 	<movevent event="StepIn" actionid="47100" script="guarida.lua" />
 	<movevent event="StepIn" actionid="47101" script="guarida.lua" />
+	<!-- Escaleras de mano: se suben tambien al pisarlas -->
+	<movevent event="StepIn" itemid="1386" script="escalera.lua" />
+	<movevent event="StepIn" itemid="3678" script="escalera.lua" />
 	<!-- 
 	<movevent event="DeEquip" itemid="2325" script="pokeball.lua" />
 	<movevent event="DeEquip" itemid="26661" script="pokeball.lua" />

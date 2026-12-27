@@ -47,6 +47,23 @@ public static class DibujosMapa
 		return b.ToArray();
 	}
 
+	static int FinAtributos(byte[] b)
+	{
+		int p = 0;
+		while (b[p] != 0xFF)
+		{
+			int a = b[p], n = 1;
+			switch (a)
+			{
+				case 0: case 8: case 9: case 26: case 29: case 30: case 33: case 35: n += 2; break;
+				case 22: case 25: n += 4; break;
+				case 34: n += 8 + (b[p + 7] | (b[p + 8] << 8)) + 4; break;
+			}
+			p += n;
+		}
+		return p;
+	}
+
 	// Sombra suave a los pies de cada criatura (Pokemon y personajes que no traen la suya). Se mete en su dibujo, por debajo.
 	// Quieta y andando usa la misma, para que no tiemble. Devuelve null si no hace falta.
 	static byte[] SombraCriatura(byte[] b, Spr spr, int baseCount, List<byte[]> extra, int firstId)
@@ -311,7 +328,7 @@ public static class DibujosMapa
 		}
 
 		// sombra de Pokemon y personajes
-		var extra = new List<byte[]>(); int conSombra = 0;
+		var extra = new List<byte[]>(); int conSombra = 0, cadaveres = 0;
 		if (!sinEntrenadores)
 		{
 			var lee = new Spr { Data = spr, Count = oldCount };
@@ -326,6 +343,26 @@ public static class DibujosMapa
 				}
 				int antes = extra.Count;
 				try { var r = SombraCriatura(b, lee, count, extra, count + n + 1); if (r != null) { nuevoC[kv.Key] = r; conSombra++; } }
+				catch (Exception) { extra.RemoveRange(antes, extra.Count - antes); }
+			}
+			// los cadaveres tambien (cadaveres.txt): mismo calculo, haciendolos pasar por un traje de una sola postura
+			string cadPath = Path.Combine(Path.GetDirectoryName(binPath), "cadaveres.txt");
+			if (File.Exists(cadPath)) foreach (var s in File.ReadAllText(cadPath).Trim().Split(' '))
+			{
+				int id = int.Parse(s); byte[] b;
+				if (!nuevo.TryGetValue(id, out b))
+				{
+					var t = dat.Items[id]; b = new byte[t.End - t.Start];
+					Array.Copy(dat.Data, t.Start, b, 0, b.Length);
+				}
+				int antes = extra.Count;
+				try
+				{
+					int ff = FinAtributos(b); var c = new byte[b.Length + 2];
+					Array.Copy(b, 0, c, 0, ff + 1); c[ff + 1] = 1; Array.Copy(b, ff + 1, c, ff + 3, b.Length - ff - 1);
+					var r = SombraCriatura(c, lee, count, extra, count + n + 1);
+					if (r != null) { var q = new byte[b.Length]; Array.Copy(r, 0, q, 0, ff + 1); Array.Copy(r, ff + 3, q, ff + 1, b.Length - ff - 1); nuevo[id] = q; cadaveres++; }
+				}
 				catch (Exception) { extra.RemoveRange(antes, extra.Count - antes); }
 			}
 			foreach (var e in extra) total += e.Length;
@@ -428,6 +465,6 @@ public static class DibujosMapa
 		File.WriteAllText(estadoPath, count + " " + nTodos + " " + total);
 		File.Copy(sprPath + ".new", sprPath, true); File.Delete(sprPath + ".new");
 		File.Copy(datPath + ".new", datPath, true); File.Delete(datPath + ".new");
-		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + me + " efectos, " + mm + " proyectiles, " + luces + " luces, " + conSombra + " criaturas con sombra, " + nTodos + " dibujos (" + (total / 1048576) + " MB).";
+		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + me + " efectos, " + mm + " proyectiles, " + luces + " luces, " + conSombra + " criaturas y " + cadaveres + " cadaveres con sombra, " + nTodos + " dibujos (" + (total / 1048576) + " MB).";
 	}
 }

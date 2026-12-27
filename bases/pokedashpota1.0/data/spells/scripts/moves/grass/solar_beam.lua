@@ -6,10 +6,10 @@ local areaDamage = createCombatArea(AREATRIPLE_BEAM6)
 local combat = COMBAT_GRASSDAMAGE
 
 local effects = {}
-table.insert(effects, 372) --dir1
-table.insert(effects, 372) --dir2
-table.insert(effects, 372) --dir3
-table.insert(effects, 372) --dir4
+table.insert(effects, 589) --dir1
+table.insert(effects, 590) --dir2
+table.insert(effects, 589) --dir3
+table.insert(effects, 590) --dir4
 
 local function spellCallback(uid, position, creaturePosition, damage, count, dir)
 	local creature = Creature(uid)
@@ -38,7 +38,7 @@ function onCastSpell(creature, variant)
 		position:getNextPosition(dir-1)
 	end
 	if dir == 1 or dir == 2 then
-		for i=1,2 do
+		for i=1,5 do
 			position:getNextPosition(dir)
 		end
 	end
