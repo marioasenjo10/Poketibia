@@ -29,14 +29,14 @@ Con `git clone` te llegan los scripts Lua, los XML (monstruos, items, talkaction
 
 | Archivo | Dónde queda | Tamaño aprox. |
 |---|---|---|
-| `Tibia.spr` (sprites) | `bases/pokedashpota1.0_client/data/things/1098/` | ~640 MB |
+| `Tibia.spr` (sprites) | `bases/pokedashpota1.0_client/data/things/1098/` | ~920 MB (se descargan unos 300, comprimido) |
 
 Usa el ejecutable original de Poketibia. **No** uses el `tfs.exe` que se compila desde `forgottenserver-1.6`: es incompatible con esta base.
 
 ### Para quien mantiene el proyecto: subir los archivos grandes
 
 1. En GitHub: Releases → *Draft a new release*, con la etiqueta que pongas en `$Tag` de `descargar.ps1` (por ejemplo `datos-v1`).
-2. Adjunta `Tibia.spr` (puede pesar hasta 2 GB).
+2. Adjunta `Tibia.spr` (puede pesar hasta 2 GB) y `Tibia.spr.zip`, el mismo archivo comprimido: es el que baja `descargar.ps1`. El zip lo crea y lo sube `backups/subir-zip.bat`.
 3. Si cambian los sprites, crea otra release (`datos-v2`...) y actualiza en `descargar.ps1` tanto `$Tag` como `$Sha256` (se obtiene con `(Get-FileHash .\bases\pokedashpota1.0_client\data\things\1098\Tibia.spr).Hash`).
 
 ## 2. Base de datos
