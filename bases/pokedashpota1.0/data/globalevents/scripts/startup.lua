@@ -263,39 +263,14 @@ local function decorateShadows()
 		end
 	end
 
-	local under = {} -- lo que tiene que quedar por debajo de la sombra: bordes del suelo y tejados
-	for _, id in ipairs(SHADOW_BORDERS or {}) do under[id] = true end
-	local function flat(tile)
-		local items, ids = {}, {}
-		for _, item in ipairs(tile:getItems() or {}) do
-			if under[item:getId()] then
-				items[#items + 1], ids[#ids + 1] = item, item:getId()
-			end
-		end
-		return items, ids
-	end
-
-	place(ROOF_TILES, function(tile, pos, id)
-		under[id] = true
+	place(ROOF_TILES, function(_, pos, id)
 		Game.createItem(id, 1, pos)
 	end)
-	for _, group in ipairs(SHADOW_TILES or {}) do under[group[1]] = true end
-	place(SHADOW_TILES, function(tile, pos, id)
+	-- los objetos de sombra tienen orden 2 en items.otb: quedan solos encima de los bordes y debajo de muros y muebles
+	place(SHADOW_TILES, function(_, pos, id)
 		Game.createItem(id, 1, pos)
-		-- el servidor la mete debajo de los bordes: se corren los numeros para que la sombra quede la ultima
-		local items, ids = flat(tile)
-		if #items > 1 and ids[#ids] ~= id then
-			local wanted = {}
-			for i = 1, #ids do
-				if ids[i] ~= id then wanted[#wanted + 1] = ids[i] end
-			end
-			wanted[#wanted + 1] = id
-			for i = 1, #items do
-				if ids[i] ~= wanted[i] then items[i]:transform(wanted[i]) end
-			end
-		end
 	end)
-	ROOF_TILES, SHADOW_TILES, SHADOW_BORDERS = nil, nil, nil
+	ROOF_TILES, SHADOW_TILES = nil, nil
 end
 
 function onStartup()

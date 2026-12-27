@@ -27,6 +27,125 @@ public static class DibujosMapa
 		return r.ToArray();
 	}
 
+	// objeto de sombra: sin mas propiedades que "abajo" (2) y "no se mueve" (13); a juego con items.otb del servidor
+	static byte[] SoloSombra(byte[] r)
+	{
+		int p = 0;
+		while (r[p] != 0xFF)
+		{
+			int a = r[p], n = 1;
+			switch (a)
+			{
+				case 0: case 8: case 9: case 26: case 29: case 30: case 33: case 35: n += 2; break;
+				case 22: case 25: n += 4; break;
+				case 34: n += 8 + (r[p + 7] | (r[p + 8] << 8)) + 4; break;
+			}
+			p += n;
+		}
+		var b = new List<byte> { 2, 13 };
+		for (; p < r.Length; p++) b.Add(r[p]);
+		return b.ToArray();
+	}
+
+	// Sombra suave a los pies de cada criatura (Pokemon y personajes que no traen la suya). Se mete en su dibujo, por debajo.
+	// Quieta y andando usa la misma, para que no tiemble. Devuelve null si no hace falta.
+	static byte[] SombraCriatura(byte[] b, Spr spr, int baseCount, List<byte[]> extra, int firstId)
+	{
+		int p = 0;
+		while (b[p] != 0xFF)
+		{
+			int a = b[p], n = 1;
+			switch (a)
+			{
+				case 0: case 8: case 9: case 26: case 29: case 30: case 33: case 35: n += 2; break;
+				case 22: case 25: n += 4; break;
+				case 34: n += 8 + (b[p + 7] | (b[p + 8] << 8)) + 4; break;
+			}
+			p += n;
+		}
+		p++;
+		int grupos = b[p++];
+		var r = (byte[])b.Clone();
+		double[][] el = null; int elW = 0, elH = 0; bool cambia = false;
+		for (int g = 0; g < grupos; g++)
+		{
+			p++;
+			int w = b[p], h = b[p + 1]; p += 2;
+			if (w > 1 || h > 1) { if (b[p] == 67) return null; p++; }
+			int l = b[p], x = b[p + 1], y = b[p + 2], z = b[p + 3], f = b[p + 4]; p += 5;
+			if (f > 1) p += 6 + f * 8;
+			int W = w * 32, H = h * 32, porFase = w * h * l * x * y * z, at = p;
+			p += porFase * f * 4;
+			if (el == null || elW != W || elH != H || el.Length != x)
+			{
+				el = new double[x][]; elW = W; elH = H;
+				for (int d = 0; d < x; d++)
+				{
+					// silueta de la primera fase; si esta vacia, de la siguiente
+					for (int fase = 0; fase < f && el[d] == null; fase++)
+					{
+						var al = new bool[W * H]; int total = 0;
+						for (int j = 0; j < h; j++) for (int i = 0; i < w; i++)
+						{
+							uint id = BitConverter.ToUInt32(b, at + 4 * (fase * porFase + d * l * h * w + j * w + i));
+							if (id == 0) continue;
+							var px = spr.Decode(id); int x0 = (w - 1 - i) * 32, y0 = (h - 1 - j) * 32;
+							for (int k = 0; k < 1024; k++)
+							{
+								int A = px[k * 4 + 3];
+								if (A > 0 && A < 255 && px[k * 4] == 21 && px[k * 4 + 1] == 27 && px[k * 4 + 2] == 45) return null; // ya la tiene
+								if (A > 150) { al[(y0 + k / 32) * W + x0 + k % 32] = true; total++; }
+							}
+						}
+						if (total < 50) continue;
+						int arriba = H, abajo = 0;
+						for (int k = 0; k < al.Length; k++) if (al[k]) { arriba = Math.Min(arriba, k / W); abajo = Math.Max(abajo, k / W); }
+						int corte = abajo - (int)((abajo - arriba + 1) * .45), iz = W, de = 0;
+						var col = new int[W]; int suma = 0, va = 0;
+						for (int yy = corte; yy <= abajo; yy++) for (int xx = 0; xx < W; xx++) if (al[yy * W + xx]) { col[xx]++; suma++; }
+						for (int xx = 0; xx < W; xx++) { va += col[xx]; if (iz == W && va > suma * .04) iz = xx; if (va <= suma * .96) de = xx + 1; }
+						de = Math.Min(W - 1, Math.Max(de, iz));
+						double an = de - iz + 1, rx = Math.Max(10, an * .62 + 2.5), ry = Math.Max(4.6, Math.Min(rx * .40, 13));
+						double cx = (iz + de + 1) / 2.0 + an * .07 + 1.5, cy = abajo + 1 - ry * .25;
+						if (cx + rx > W - .5) { double q = Math.Min(cx + rx - (W - .5), an * .12 + 2); cx -= q; if (cx + rx > W - .5) rx = W - .5 - cx; }
+						if (cx - rx < .5) rx = cx - .5;
+						if (cy + ry > H - .5) cy = H - .5 - ry;
+						el[d] = new[] { cx, cy, rx, ry };
+					}
+				}
+			}
+			for (int fase = 0; fase < f; fase++) for (int c = 0; c < z; c++) for (int d = 0; d < x; d++)
+			{
+				var e = el[d]; if (e == null || e[2] < 4) continue;
+				bool hay = false; int ini = fase * porFase + ((c * y) * x + d) * l * h * w;
+				for (int q = 0; q < w * h; q++) if (BitConverter.ToUInt32(b, at + 4 * (ini + q)) != 0) hay = true;
+				if (!hay) continue;
+				for (int j = 0; j < h; j++) for (int i = 0; i < w; i++)
+				{
+					int x0 = (w - 1 - i) * 32, y0 = (h - 1 - j) * 32;
+					if (e[0] + e[2] < x0 || e[0] - e[2] > x0 + 32 || e[1] + e[3] < y0 || e[1] - e[3] > y0 + 32) continue;
+					int en = at + 4 * (ini + j * w + i); uint id = BitConverter.ToUInt32(b, en);
+					var px = id == 0 ? new byte[4096] : spr.Decode(id); bool toca = false;
+					for (int k = 0; k < 1024; k++)
+					{
+						int A = px[k * 4 + 3]; if (A == 255) continue;
+						double ux = (x0 + k % 32 + .5 - e[0]) / e[2], uy = (y0 + k / 32 + .5 - e[1]) / e[3], m = Math.Sqrt(ux * ux + uy * uy);
+						double s = .52 * Math.Max(0, Math.Min(1, (1 - m) * Math.Min(e[2], e[3]) / 1.8)); if (s < .02) continue;
+						double a = A / 255.0, t = a + s * (1 - a); toca = true;
+						px[k * 4] = (byte)Math.Round((px[k * 4] * a + 21 * s * (1 - a)) / t);
+						px[k * 4 + 1] = (byte)Math.Round((px[k * 4 + 1] * a + 27 * s * (1 - a)) / t);
+						px[k * 4 + 2] = (byte)Math.Round((px[k * 4 + 2] * a + 45 * s * (1 - a)) / t);
+						px[k * 4 + 3] = (byte)Math.Round(t * 255);
+					}
+					if (!toca) continue;
+					extra.Add(Spr.Encode(px)); cambia = true;
+					Array.Copy(BitConverter.GetBytes((uint)(firstId + extra.Count - 1)), 0, r, en, 4);
+				}
+			}
+		}
+		return cambia ? r : null;
+	}
+
 	public static string Poner(string datPath, string sprPath, string binPath, string estadoPath, string copiaPath, bool sinEntrenadores)
 	{
 		var dat = Dat.Load(datPath);
@@ -102,6 +221,7 @@ public static class DibujosMapa
 			if (!sinEntrenadores) nuevoC[id] = b.ToArray();
 		}
 		if (p != bin.Length) throw new Exception("dibujos.bin no es valido");
+		var propios = new HashSet<int>(nuevoC.Keys);
 
 		// objetos que cambiamos la vez anterior y ahora no: vuelven a su dibujo de antes
 		if (File.Exists(estadoPath) && File.Exists(copiaPath))
@@ -144,6 +264,37 @@ public static class DibujosMapa
 			nuevo[id] = ConLuz(b, fuerza, color); luces++;
 		}
 
+		// sombra.txt (junto a dibujos.bin): objetos libres que hacen de sombra
+		string sombraPath = Path.Combine(Path.GetDirectoryName(binPath), "sombra.txt");
+		if (File.Exists(sombraPath)) foreach (var s in File.ReadAllText(sombraPath).Trim().Split(' '))
+		{
+			int id = int.Parse(s);
+			if (!nuevo.ContainsKey(id)) throw new Exception("sombra " + id + ": sin dibujo");
+			nuevo[id] = SoloSombra(nuevo[id]);
+		}
+
+		// sombra de Pokemon y personajes
+		var extra = new List<byte[]>(); int conSombra = 0;
+		if (!sinEntrenadores)
+		{
+			var lee = new Spr { Data = spr, Count = oldCount };
+			foreach (var kv in dat.Creatures)
+			{
+				if (propios.Contains(kv.Key)) continue;
+				byte[] b;
+				if (!nuevoC.TryGetValue(kv.Key, out b))
+				{
+					b = new byte[kv.Value.End - kv.Value.Start];
+					Array.Copy(dat.Data, kv.Value.Start, b, 0, b.Length);
+				}
+				int antes = extra.Count;
+				try { var r = SombraCriatura(b, lee, count, extra, count + n + 1); if (r != null) { nuevoC[kv.Key] = r; conSombra++; } }
+				catch (Exception) { extra.RemoveRange(antes, extra.Count - antes); }
+			}
+			foreach (var e in extra) total += e.Length;
+		}
+		int nTodos = n + extra.Count;
+
 		// si el cliente los tiene abiertos, para aqui
 		using (new FileStream(datPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
 		using (new FileStream(sprPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { }
@@ -166,13 +317,13 @@ public static class DibujosMapa
 			}
 			fs.Write(dat.Data, fin, dat.Data.Length - fin);
 		}
-		int nuevoStart = 8 + (count + n) * 4;
+		int nuevoStart = 8 + (count + nTodos) * 4;
 		long delta = (long)nuevoStart - oldStart;
 		using (var fs = new FileStream(sprPath + ".new", FileMode.Create))
 		using (var bw = new BinaryWriter(fs))
 		{
 			bw.Write(BitConverter.ToUInt32(spr, 0));
-			bw.Write((uint)(count + n));
+			bw.Write((uint)(count + nTodos));
 			for (int i = 0; i < count; i++)
 			{
 				uint o = BitConverter.ToUInt32(spr, 8 + i * 4);
@@ -180,27 +331,29 @@ public static class DibujosMapa
 			}
 			long at = nuevoStart + (long)(dataEnd - oldStart);
 			for (int i = 0; i < n; i++) { bw.Write((uint)at); at += len[i]; }
+			foreach (var e in extra) { bw.Write((uint)at); at += e.Length; }
 			bw.Write(spr, oldStart, dataEnd - oldStart);
 			for (int i = 0; i < n; i++) bw.Write(bin, pos[i], len[i]);
+			foreach (var e in extra) bw.Write(e, 0, e.Length);
 		}
 
 		// comprobaciones antes de tocar los originales
 		var d2 = Dat.Load(datPath + ".new");
 		if (d2.ItemCount != dat.ItemCount || d2.CreatureCount != dat.CreatureCount || d2.EffectCount != dat.EffectCount || d2.MissileCount != dat.MissileCount) throw new Exception("Tibia.dat no se ha guardado bien");
-		foreach (var tt in new[] { d2.Items, d2.Creatures }) foreach (var t in tt.Values) foreach (int q in t.SpritePositions) if (d2.SpriteAt(q) > count + n) throw new Exception("Tibia.dat pide un dibujo que no existe");
+		foreach (var tt in new[] { d2.Items, d2.Creatures }) foreach (var t in tt.Values) foreach (int q in t.SpritePositions) if (d2.SpriteAt(q) > count + nTodos) throw new Exception("Tibia.dat pide un dibujo que no existe");
 		var viejo = new Spr { Data = spr, Count = oldCount };
 		var s2 = Spr.Load(sprPath + ".new");
-		if (s2.Count != count + n) throw new Exception("Tibia.spr no se ha guardado bien");
-		for (int i = 1; i <= n; i++) s2.Decode((uint)(count + i));
+		if (s2.Count != count + nTodos) throw new Exception("Tibia.spr no se ha guardado bien");
+		for (int i = 1; i <= nTodos; i++) s2.Decode((uint)(count + i));
 		for (int i = 1; i <= count; i += 4999)
 		{
 			var x = viejo.Decode((uint)i); var y = s2.Decode((uint)i);
 			for (int j = 0; j < x.Length; j++) if (x[j] != y[j]) throw new Exception("El dibujo " + i + " ha cambiado");
 		}
 		if (!File.Exists(copiaPath)) File.Copy(datPath, copiaPath);
-		File.WriteAllText(estadoPath, count + " " + n + " " + total);
+		File.WriteAllText(estadoPath, count + " " + nTodos + " " + total);
 		File.Copy(sprPath + ".new", sprPath, true); File.Delete(sprPath + ".new");
 		File.Copy(datPath + ".new", datPath, true); File.Delete(datPath + ".new");
-		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + luces + " luces, " + n + " dibujos (" + (total / 1048576) + " MB).";
+		return m + " objetos y " + (sinEntrenadores ? 0 : mc) + " trajes con dibujo nuevo, " + luces + " luces, " + conSombra + " criaturas con sombra, " + nTodos + " dibujos (" + (total / 1048576) + " MB).";
 	}
 }

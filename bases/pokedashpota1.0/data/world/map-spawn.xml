@@ -3385,7 +3385,6 @@
 		<monster name="Graveler" x="0" y="28" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="1496" centery="949" centerz="6" radius="1">
-		<npc name="Eva" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="1150" centery="956" centerz="6" radius="10">
 		<monster name="Pidgeot" x="1" y="-5" z="6" spawntime="60" />
@@ -3612,7 +3611,6 @@
 		<monster name="Lunatone" x="2" y="4" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="1053" centery="1044" centerz="6" radius="1">
-		<npc name="Eva" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="1064" centery="1044" centerz="6" radius="1">
 		<npc name="Manager" x="0" y="0" z="6" spawntime="60" />
@@ -3643,7 +3641,6 @@
 	</spawn>
 	<spawn centerx="1076" centery="1067" centerz="6" radius="1">
 		<npc name="Pokemon Collector" x="1" y="0" z="6" spawntime="60" />
-		<npc name="Eva" x="-1" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="1000" centery="1072" centerz="6" radius="1">
 		<npc name="mark" x="0" y="-1" z="6" spawntime="60" />
@@ -4829,7 +4826,6 @@
 		<monster name="Pikachu" x="-1" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="368" centery="1312" centerz="6" radius="1">
-		<npc name="Eva" x="-1" y="-1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="832" centery="1312" centerz="6" radius="3">
 		<monster name="Pikachu" x="-1" y="-3" z="6" spawntime="60" />
@@ -7995,7 +7991,6 @@
 		<monster name="Mankey" x="4" y="2" z="7" spawntime="60" />
 		<monster name="Cubone" x="1" y="5" z="7" spawntime="60" />
 		<monster name="Cubone" x="5" y="5" z="7" spawntime="60" />
-		<npc name="Eva" x="-15" y="23" z="7" spawntime="60" />
 		<npc name="mark" x="-8" y="24" z="7" spawntime="60" />
 		<monster name="Oddish" x="23" y="29" z="7" spawntime="60" />
 		<monster name="Caterpie" x="14" y="30" z="7" spawntime="60" />
@@ -9365,7 +9360,6 @@
 		<monster name="Mankey" x="28" y="29" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1066" centery="907" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1142" centery="907" centerz="7" radius="3">
 		<monster name="Diglett" x="1" y="0" z="7" spawntime="60" />
@@ -11332,7 +11326,6 @@
 		<monster name="Nidoqueen" x="4" y="4" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2744" centery="1013" centerz="7" radius="1">
-		<npc name="Eva" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2906" centery="1013" centerz="7" radius="1">
 		<monster name="Spiritomb" x="0" y="0" z="7" spawntime="60" />
@@ -11620,7 +11613,6 @@
 		<monster name="Misdreavus" x="-21" y="12" z="7" spawntime="60" />
 		<monster name="Gastly" x="-21" y="14" z="7" spawntime="60" />
 		<npc name="mark" x="-12" y="24" z="7" spawntime="60" />
-		<npc name="Eva" x="-17" y="28" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1328" centery="1024" centerz="7" radius="5">
 		<monster name="Lotad" x="-3" y="-2" z="7" spawntime="60" />
@@ -12046,7 +12038,6 @@
 		<monster name="Monferno" x="11" y="14" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2754" centery="1041" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="3104" centery="1041" centerz="7" radius="1">
 		<monster name="Rhydon" x="0" y="0" z="7" spawntime="60" />
@@ -13068,7 +13059,6 @@
 		<monster name="Onix" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="709" centery="1084" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2407" centery="1084" centerz="7" radius="1" />
 	<spawn centerx="2495" centery="1084" centerz="7" radius="1">
@@ -13242,7 +13232,6 @@
 		<npc name="Architect" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1055" centery="1091" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2821" centery="1091" centerz="7" radius="1">
 		<monster name="Butterfree" x="0" y="0" z="7" spawntime="60" />
@@ -15864,7 +15853,6 @@
 		<monster name="Squirtle" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2810" centery="1198" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="965" centery="1199" centerz="7" radius="1">
 		<monster name="Psyduck" x="0" y="0" z="7" spawntime="60" />
@@ -16217,7 +16205,6 @@
 		<monster name="Ekans" x="2" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2449" centery="1218" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="3136" centery="1218" centerz="7" radius="20">
 		<monster name="Magnezone" x="3" y="5" z="7" spawntime="60" />
@@ -16422,7 +16409,6 @@
 	<spawn centerx="2616" centery="1230" centerz="7" radius="1" />
 	<spawn centerx="2739" centery="1230" centerz="7" radius="9" />
 	<spawn centerx="1080" centery="1232" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1256" centery="1232" centerz="7" radius="5">
 		<monster name="Ekans" x="-3" y="0" z="7" spawntime="60" />
@@ -17425,7 +17411,6 @@
 		<monster name="Doduo" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2976" centery="1297" centerz="7" radius="1">
-		<npc name="Eva" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="664" centery="1298" centerz="7" radius="30">
 		<monster name="Horsea" x="-13" y="-13" z="7" spawntime="60" />
@@ -17445,7 +17430,6 @@
 	</spawn>
 	<spawn centerx="2772" centery="1300" centerz="7" radius="1" />
 	<spawn centerx="2993" centery="1301" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="739" centery="1302" centerz="7" radius="3">
 		<monster name="Krabby" x="-2" y="1" z="7" spawntime="60" />
@@ -17717,7 +17701,6 @@
 		<monster name="Doduo" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="310" centery="1315" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1136" centery="1315" centerz="7" radius="1">
 		<monster name="Tauros" x="0" y="0" z="7" spawntime="60" />
@@ -18556,7 +18539,6 @@
 		<monster name="Hoppip" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1231" centery="1368" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2700" centery="1368" centerz="7" radius="1">
 		<monster name="Honchkrow" x="0" y="0" z="7" spawntime="60" />
@@ -18855,7 +18837,6 @@
 		<monster name="Leafeon" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="855" centery="1395" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2581" centery="1395" centerz="7" radius="1">
 		<monster name="Leafeon" x="0" y="0" z="7" spawntime="60" />
@@ -19186,7 +19167,6 @@
 		<monster name="Ponyta" x="5" y="-6" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="862" centery="1438" centerz="7" radius="1">
-		<npc name="Eva" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2684" centery="1438" centerz="7" radius="1">
 		<monster name="Hoppip" x="0" y="0" z="7" spawntime="60" />
@@ -19231,7 +19211,6 @@
 		<monster name="Hoppip" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2622" centery="1446" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="555" centery="1448" centerz="7" radius="6" />
 	<spawn centerx="1386" centery="1448" centerz="7" radius="10">
@@ -21071,7 +21050,6 @@
 		<monster name="Tauros" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="393" centery="1676" centerz="7" radius="1">
-		<npc name="Eva" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="307" centery="1677" centerz="7" radius="1">
 		<monster name="Tauros" x="0" y="0" z="7" spawntime="60" />
@@ -23387,7 +23365,6 @@
 		<monster name="Ralts" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="704" centery="2006" centerz="7" radius="1">
-		<npc name="Eva" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="771" centery="2006" centerz="7" radius="1">
 		<monster name="Silcoon" x="0" y="0" z="7" spawntime="60" />
@@ -40401,7 +40378,6 @@
 		<monster name="Lapras" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="1226" centery="1248" centerz="8" radius="1">
-		<npc name="Eva" x="-1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2303" centery="1249" centerz="8" radius="1">
 		<monster name="Ancient Mr. Mime" x="0" y="0" z="8" spawntime="60" />
