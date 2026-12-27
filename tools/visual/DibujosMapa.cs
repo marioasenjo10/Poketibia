@@ -163,6 +163,39 @@ public static class DibujosMapa
 		return cambia ? r : null;
 	}
 
+	// mejoras.bin (suelos a doble detalle, fachadas): se anade a dibujos.bin. Lo que repite un objeto sustituye al dibujo anterior.
+	// Va aparte para poder rehacer dibujos.bin sin perderlo.
+	public static void Unir(string binPath, string mejorasPath)
+	{
+		var a = File.ReadAllBytes(binPath); var b = File.ReadAllBytes(mejorasPath);
+		if (a[0] != 'V' || a[1] != 'I' || a[2] != 'S' || a[3] != '2') throw new Exception("dibujos.bin no es valido");
+		if (b[0] != 'M' || b[1] != 'E' || b[2] != 'J' || b[3] != '1') throw new Exception("mejoras.bin no es valido");
+		int na = BitConverter.ToInt32(a, 4), nb = BitConverter.ToInt32(b, 4), pa = 8, pb = 8;
+		for (int i = 0; i < na; i++) pa += 4 + BitConverter.ToInt32(a, pa);
+		for (int i = 0; i < nb; i++) pb += 4 + BitConverter.ToInt32(b, pb);
+		int ma = BitConverter.ToInt32(a, pa), mb = BitConverter.ToInt32(b, pb), fa = pa + 4, fb = pb + 4;
+		for (int k = 0; k < ma; k++) { fa += 10; fa += 2 + BitConverter.ToUInt16(a, fa); fa += 4 + 4 * BitConverter.ToInt32(a, fa); }
+		for (int k = 0; k < mb; k++)
+		{
+			fb += 10; fb += 2 + BitConverter.ToUInt16(b, fb);
+			int q = BitConverter.ToInt32(b, fb); fb += 4;
+			for (int i = 0; i < q; i++, fb += 4)
+			{
+				uint v = BitConverter.ToUInt32(b, fb);
+				if (v != 0) Array.Copy(BitConverter.GetBytes((uint)(v + na)), 0, b, fb, 4);
+			}
+		}
+		if (fb != b.Length) throw new Exception("mejoras.bin no es valido");
+		using (var fs = new FileStream(binPath, FileMode.Create))
+		{
+			fs.Write(a, 0, 4); fs.Write(BitConverter.GetBytes(na + nb), 0, 4);
+			fs.Write(a, 8, pa - 8); fs.Write(b, 8, pb - 8);
+			fs.Write(BitConverter.GetBytes(ma + mb), 0, 4);
+			fs.Write(a, pa + 4, fa - pa - 4); fs.Write(b, pb + 4, fb - pb - 4);
+			fs.Write(a, fa, a.Length - fa);
+		}
+	}
+
 	public static string Poner(string datPath, string sprPath, string binPath, string estadoPath, string copiaPath, bool sinEntrenadores)
 	{
 		var dat = Dat.Load(datPath);

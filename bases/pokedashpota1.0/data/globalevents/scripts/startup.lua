@@ -273,6 +273,35 @@ local function decorateShadows()
 	ROOF_TILES, SHADOW_TILES = nil, nil
 end
 
+-- Fachadas nuevas (lista en data/lib/core/fachadas_datos.lua). Solo al arrancar: el mapa no se toca.
+local function decorateFacades()
+	local function find(id, x, y, z)
+		local tile = Tile(Position(x, y, z))
+		return tile and tile:getItemById(id)
+	end
+	for _, facade in ipairs(FACADES or {}) do
+		for _, entry in ipairs(facade.remove) do
+			local item = find(entry[1], entry[2], entry[3], entry[4])
+			if item then
+				item:remove()
+			end
+		end
+		for _, entry in ipairs(facade.swap) do
+			local item = find(entry[1], entry[3], entry[4], entry[5])
+			if item then
+				item:transform(entry[2])
+			end
+		end
+		for _, entry in ipairs(facade.add) do
+			local pos = Position(entry[2], entry[3], entry[4])
+			if Tile(pos) then
+				Game.createItem(entry[1], 1, pos)
+			end
+		end
+	end
+	FACADES = nil
+end
+
 function onStartup()
 	math.randomseed(os.mtime())
 	fillCarpetHoles()
@@ -284,6 +313,7 @@ function onStartup()
 	print(">> Shadows and roofs placed in " .. (os.mtime() - shadowsAt) .. " ms")
 	decorateRoofs() -- despues de los tejados, para que las chimeneas queden encima
 	decorateWallFeet()
+	decorateFacades()
 	placeTrainStaff() -- revisores de las estaciones (lib/core/trenes.lua)
 	startDayLight() -- color del dia y de la noche (lib/core/luzdia.lua)
 

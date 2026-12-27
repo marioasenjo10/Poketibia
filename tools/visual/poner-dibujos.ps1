@@ -28,6 +28,16 @@ try {
 			foreach ($n in $partes) { $e = [IO.File]::OpenRead("$tmp\$n"); $e.CopyTo($sal); $e.Close() }
 			$sal.Close()
 		}
+		# suelos a doble detalle y fachadas (mejoras1.zip, mejoras2.zip...): se anaden encima de dibujos.bin
+		if (Test-Path "$PSScriptRoot\mejoras1.zip") {
+			$sal = [IO.File]::Create("$tmp\mejoras.bin"); $nm = 1
+			while (Test-Path "$PSScriptRoot\mejoras$nm.zip") {
+				Expand-Archive -Path "$PSScriptRoot\mejoras$nm.zip" -DestinationPath $tmp -Force
+				$e = [IO.File]::OpenRead("$tmp\mejoras.$nm"); $e.CopyTo($sal); $e.Close(); $nm++
+			}
+			$sal.Close()
+			[DibujosMapa]::Unir("$tmp\dibujos.bin", "$tmp\mejoras.bin")
+		}
 		$r = [DibujosMapa]::Poner("$c\Tibia.dat", "$c\Tibia.spr", "$tmp\dibujos.bin", "$PSScriptRoot\estado.txt", $copia, [bool]$SinEntrenadores)
 		# la tabla del servidor va a la par con los dibujos
 		if ($SinEntrenadores) { [IO.File]::WriteAllText($monturas, $sinMonturas) } else { Copy-Item "$tmp\ridelooks_datos.lua" $monturas -Force }

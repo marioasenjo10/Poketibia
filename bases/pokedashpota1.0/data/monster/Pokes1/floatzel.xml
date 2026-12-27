@@ -22,7 +22,7 @@
 		<flag hasmega="0" />
 		<flag flyable="0" />
 		<flag rideable="0" />
-		<flag surfable="1" />
+		<flag surfable="3125" />
 		<flag canteleport="0" />
 		<flag catchchance="12" />
 		<flag moveMagicAttackBase="85" />

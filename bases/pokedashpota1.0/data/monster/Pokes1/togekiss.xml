@@ -20,7 +20,7 @@
 		<flag portraitid="0" />
 		<flag hasshiny="1" />
 		<flag hasmega="0" />
-		<flag flyable="1" />
+		<flag flyable="3116" />
 		<flag rideable="0" />
 		<flag surfable="0" />
 		<flag canteleport="0" />
