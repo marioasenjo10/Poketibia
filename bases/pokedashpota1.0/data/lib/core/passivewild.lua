@@ -11,6 +11,14 @@ local WANDER_MIN_TICKS, WANDER_MAX_TICKS = 6, 18 -- un paso cada 1,2 - 3,6 s
 
 passiveWild = passiveWild or {}
 
+-- especies que no atacan nunca primero, en todo el mapa (nombre en minusculas; vale tambien para su shiny).
+-- furret: hay tres en el camino a Ciudad Celeste, dos de ellos juntos, y mataban a quien pasaba (Mario, 29/12)
+wildNeverAttacksFirst = {furret = true}
+
+function neverAttacksFirst(name)
+	return wildNeverAttacksFirst[(name:lower():gsub("^shiny ", ""))] == true
+end
+
 local function playersAround(position, rangeX, rangeY)
 	return Game.getSpectators(position, false, true, rangeX, rangeX, rangeY, rangeY)
 end
@@ -118,21 +126,22 @@ function makeWildPassive(monster, always)
 end
 
 -- en onSpawn el monstruo aun no esta en el mapa (ni tiene id): se busca justo despues
-local function markSpawned(name, position)
+local function markSpawned(name, position, always)
 	local newest
 	for _, creature in ipairs(Game.getSpectators(position, false, false, 1, 1, 1, 1)) do
 		if creature:isMonster() and not creature:getMaster() and creature:getName() == name
+				and not passiveWild[creature:getId()]
 				and (not newest or creature:getId() > newest:getId()) then
 			newest = creature
 		end
 	end
 	if newest then
-		makeWildPassive(newest)
+		makeWildPassive(newest, always)
 	end
 end
 
-function makeWildPassiveOnSpawn(name, position)
-	addEvent(markSpawned, 1, name, Position(position.x, position.y, position.z))
+function makeWildPassiveOnSpawn(name, position, always)
+	addEvent(markSpawned, 1, name, Position(position.x, position.y, position.z), always)
 end
 
 local function isPlayerSide(creature)
@@ -158,10 +167,26 @@ function passiveWildBlocksCombat(attacker, target)
 	return false
 end
 
+-- los que no atacan nunca primero se calman cuando ya no queda ningun jugador cerca
+local function calmDown(monsterId)
+	local monster = Monster(monsterId)
+	if not monster or passiveWild[monsterId] then
+		return
+	end
+	if #playersAround(monster:getPosition(), FORGET_X, FORGET_Y) > 0 then
+		addEvent(calmDown, 3000, monsterId)
+		return
+	end
+	makeWildPassive(monster, true)
+end
+
 function wakePassiveWild(creature, attacker)
 	local monsterId = creature:getId()
 	if not passiveWild[monsterId] or not isPlayerSide(attacker) then
 		return
+	end
+	if passiveWild[monsterId].always then
+		addEvent(calmDown, 3000, monsterId)
 	end
 	passiveWild[monsterId] = nil
 	-- un instante despues: se llega aqui en mitad del calculo del golpe y no conviene mover al monstruo ahi

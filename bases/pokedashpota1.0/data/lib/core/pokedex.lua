@@ -682,19 +682,45 @@ function Player.checkTownDiscovery(self)
 		return
 	end
 	local pos = self:getPosition()
+	local nearest, nearestDistance
 	for _, t in ipairs(townsWithTemple()) do
 		local range = t.range or TOWN_RANGES[t.name:lower():match("^%a+") or ""] or TOWN_DISCOVER_RANGE
-		if math.abs(t.pos.z - pos.z) <= (t.floor and 0 or 1) and math.abs(t.pos.x - pos.x) <= range
-				and math.abs(t.pos.y - pos.y) <= range
-				and self:getStorageValue(TOWN_DISCOVERED_STORAGE + t.id) ~= 1 then
-			self:setStorageValue(TOWN_DISCOVERED_STORAGE + t.id, 1)
-			self:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(self, "town.discovered", TTown(self, t.name)))
-			self:sendTownList()
-			if progressionOnTownDiscovered then
-				progressionOnTownDiscovered(self)
+		local distance = math.max(math.abs(t.pos.x - pos.x), math.abs(t.pos.y - pos.y))
+		if math.abs(t.pos.z - pos.z) <= (t.floor and 0 or 1) and distance <= range then
+			-- las de EXTRA_TOWNS (floor) no son ciudades del mapa: ahi no se puede reaparecer
+			if not t.floor and (not nearest or distance < nearestDistance) then
+				nearest, nearestDistance = t, distance
+			end
+			if self:getStorageValue(TOWN_DISCOVERED_STORAGE + t.id) ~= 1 then
+				self:setStorageValue(TOWN_DISCOVERED_STORAGE + t.id, 1)
+				self:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(self, "town.discovered", TTown(self, t.name)))
+				self:sendTownList()
+				if progressionOnTownDiscovered then
+					progressionOnTownDiscovered(self)
+				end
 			end
 		end
 	end
+	if nearest then
+		self:setRespawnTown(nearest.id)
+	end
+end
+
+-- al morir se reaparece en el Centro Pokemon de la ultima ciudad en la que has estado
+function Player.setRespawnTown(self, townId)
+	local home = self:getTown()
+	if home and home:getId() == townId then
+		return
+	end
+	local town = Town(townId)
+	if not town then
+		return
+	end
+	-- la anterior contaba como descubierta por ser la suya: que lo siga estando
+	if home then
+		self:setStorageValue(TOWN_DISCOVERED_STORAGE + home:getId(), 1)
+	end
+	self:setTown(town)
 end
 
 function Player.sendTownList(self)

@@ -110,8 +110,10 @@ wildPowerFactor = 1.0
 wildPowerLevels = {golbat = 25, scyther = 40, magmar = 40, onix = 40, steelix = 50, electabuzz = 40, dugtrio = 30, sandslash = 30, wigglytuff = 30, pidgeot = 50, ["farfetch'd"] = 80, hitmonlee = 80, hitmonchan = 80, hitmontop = 80, pinsir = 80, heracross = 80, kangaskhan = 80, tauros = 80,
 	-- T4 sin evolucionar: como salvajes, tan fuertes como el resto de su tier
 	wailmer = 40, lickitung = 40, misdreavus = 40,
+	-- furret: 20, lo mismo que pide para usarlo y que Gloom (Mario, 29/12; antes 40)
+	furret = 20,
 	-- con la fuerza habitual de su tier (T4 40, T3 50); onix, arriba, tambien
-	furret = 40, tangela = 40, cherrim = 40, ledian = 40, seaking = 40, bibarel = 50, lumineon = 50}
+	tangela = 40, cherrim = 40, ledian = 40, seaking = 40, bibarel = 50, lumineon = 50}
 wildBaseHealthFactor = 0.75 -- vida de las formas base salvajes (nivel 0)
 -- bebes que no cuentan como etapa (Pikachu sigue siendo base aunque exista Pichu)
 babyPokemon = {pichu = true, cleffa = true, igglybuff = true, togepi = true, tyrogue = true,
