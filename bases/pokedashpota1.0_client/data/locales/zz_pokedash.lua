@@ -822,6 +822,8 @@ modules.client_locales.installLocale({name = 'es', translation = {
   ['Sign-up opens 15 minutes before, at the counter of the Tournament Hall: take the portal in the fishing area.'] = 'La inscripción se abre 15 minutos antes, en el mostrador del Salón de Torneos: se llega por el portal de la zona de pesca.',
   ['You are watching this duel. Nobody can see the hands.'] = 'Estás viendo este duelo. Las manos no se enseñan a nadie.',
   ['Watching'] = 'Viendo el duelo',
+  ['Heads'] = 'Cara',
+  ['Tails'] = 'Cruz',
   ['Duel over'] = 'Fin del duelo',
   ['Tournament'] = 'Torneo',
 }})
@@ -1596,6 +1598,8 @@ modules.client_locales.installLocale({name = 'pt', translation = {
   ['Sign-up opens 15 minutes before, at the counter of the Tournament Hall: take the portal in the fishing area.'] = 'As inscrições abrem 15 minutos antes, no balcão do Salão de Torneios: o caminho é o portal da área de pesca.',
   ['You are watching this duel. Nobody can see the hands.'] = 'Você está assistindo a este duelo. As mãos não são mostradas a ninguém.',
   ['Watching'] = 'Assistindo',
+  ['Heads'] = 'Cara',
+  ['Tails'] = 'Coroa',
   ['Duel over'] = 'Fim do duelo',
   ['Tournament'] = 'Torneio',
 }})

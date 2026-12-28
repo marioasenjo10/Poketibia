@@ -197,6 +197,8 @@ function TcgDuel:coin(i)
 	-- Psyduck, Cavilar: al rival le salen siempre cruces
 	if self.sides[i].tailsTurn == self.turnNo then heads = false end
 	self:say(heads and "heads" or "tails", self.sides[i].name)
+	-- slot 1: al acabar el turno (quemadura, sueno), se ve despues de los golpes
+	self.shows[#self.shows + 1] = {kind = "coin", side = i, slot = self.late and 1 or 0, card = heads and 1 or 0}
 	return heads
 end
 
@@ -342,6 +344,7 @@ function TcgDuel:setCond(mon, cond)
 		mon.cond.slp, mon.cond.par, mon.cond.cnf = nil, nil, nil
 	end
 	mon.cond[cond] = true
+	self:show("cond", mon, cond)
 	self:say(cond, mon:name())
 end
 
@@ -401,10 +404,11 @@ function TcgDuel:slotOf(mon)
 	end
 end
 
--- jugada que el cliente anima ("attack" o "ability"). Se guarda la casilla de ahora: al enviarla puede haber cambiado
-function TcgDuel:show(kind, mon)
+-- jugada que el cliente anima: "attack", "ability", "ko", "evolve" (extra: carta de antes) o "cond" (extra: estado).
+-- Se guarda la casilla de ahora: al enviarla puede haber cambiado
+function TcgDuel:show(kind, mon, extra)
 	local i, slot = self:slotOf(mon)
-	if i then self.shows[#self.shows + 1] = {kind = kind, side = i, slot = slot, card = mon.n} end
+	if i then self.shows[#self.shows + 1] = {kind = kind, side = i, slot = slot, card = mon.n, extra = extra} end
 end
 
 -- golpe que ensena el cliente. kind: 0 dano suelto (veneno, quemadura...), 1 ataque, 2 ataque con debilidad
@@ -504,6 +508,7 @@ function TcgDuel:takePrizes(i, count)
 		if not n then break end
 		side.hand[#side.hand + 1] = n
 		taken = taken + 1
+		self.shows[#self.shows + 1] = {kind = "prize", side = i, slot = #side.prizes + 1, card = n}
 		-- Chansey, Regalo Fortuito: solo en tu turno (lo pregunta checkKo)
 		if baseCard[n] == 113 and self.turn == i and not self.checkup then side.gifts = (side.gifts or 0) + 1 end
 	end
@@ -553,6 +558,7 @@ function TcgDuel:checkKo(done, extraPrizes)
 					end
 					if not saved then
 						self:say("ko", mon:name())
+						self:show("ko", mon)
 						if killer then
 							if mon.energy > 0 and mon:type() == "Rayo" then -- Raichu, Toma de Tierra
 								for _, friend in ipairs(self:mons(i)) do
@@ -629,6 +635,7 @@ function TcgDuel:startTurn(i)
 	end
 	self.turnNo = self.turnNo + 1
 	self.turn = i
+	self.late = false
 	local side = self.sides[i]
 	side.turns = side.turns + 1
 	side.used = {}
@@ -643,6 +650,7 @@ end
 function TcgDuel:endTurn()
 	if self.over then return end
 	self.busy = true
+	self.late = true
 	local i = self.turn
 	local active = self.sides[i].active
 	if active then
@@ -807,8 +815,10 @@ function TcgDuel:play(i, index, n)
 			table.remove(side.hand, index)
 			local mon = option.mon
 			self:say("evolve", mon:name(), card.name)
+			local before = mon.n
 			mon.cards[#mon.cards + 1] = n
 			mon.n, mon.evolved, mon.cond, mon.fx, mon.weakType = n, self.turnNo, {}, {}, nil
+			self:show("evolve", mon, before)
 			local ability = tcgOnEvolve[baseCard[n]]
 			if ability then ability(self, i, mon) end
 		end)

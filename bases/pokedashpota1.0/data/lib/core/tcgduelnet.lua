@@ -115,7 +115,9 @@ local function buildView(duel, player, me, watch)
 		line("hit", hit.side == me and 1 or 2, hit.slot, hit.amount, hit.kind, hit.card, hit.by)
 	end
 	for _, show in ipairs(d.shows) do
-		line("show", show.kind, show.side == me and 1 or 2, show.slot, show.card)
+		-- el premio que coge el otro no se dice cual es (ni al publico)
+		local secret = show.kind == "prize" and (watch or show.side ~= me)
+		line("show", show.kind, show.side == me and 1 or 2, show.slot, secret and 0 or show.card, show.extra or "")
 	end
 	for index = math.max(1, #d.log - 13), #d.log do
 		local entry = d.log[index]

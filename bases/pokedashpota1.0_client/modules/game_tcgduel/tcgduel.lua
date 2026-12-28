@@ -6,7 +6,8 @@
 --   state|id|mi turno|me toca|segundos|numero de turno|estadio      side|1 yo 2 rival|nombre|baraja|descarte|ultima|premios|mano
 --   mon|lado|casilla|carta|PS|PS max|energia|estados|herramienta     hand|carta~se puede~motivo;...
 --   act|orden|tipo|carta|ataque|se puede|motivo|coste                ask|texto|se puede pasar     opt|n|carta|texto|lado
---   show|attack o ability|lado|casilla|carta   (jugada que se anima)
+--   show|attack, ability, ko, evolve o cond|lado|casilla|carta|carta de antes o estado   (jugada que se anima)
+--   show|coin|lado|1 al acabar el turno|1 cara 0 cruz      show|prize|lado|numero de premio|carta (0: no se sabe)
 --   hit|lado|casilla|dano|0 suelto 1 ataque 2 con debilidad|carta|carta que ataca
 --       log|0/1/2|texto      over|1 gano|motivo      invite|nombre|segundos|1 si es un intercambio      none
 --   ranked|mi elo|elo del rival|1 si puntua      elo|puntos|elo|rango antes|rango ahora   (clasificatorias)
@@ -30,6 +31,8 @@ local selected = nil      -- posicion de la carta de la mano elegida
 local deadline = 0
 local clockLabel, clockEvent
 local previewImage
+local queue, queueEvent = {}, nil -- jugadas recibidas que esperan a que acabe de verse la anterior
+local tossed = nil               -- jugada de la cola cuyas monedas ya se han tirado
 local popupAt, popupEvent = 0, nil -- cuando pueden salir la pregunta o el resultado
 local leftDuel = nil      -- duelo de otros que se ha dejado de mirar
 
@@ -152,7 +155,7 @@ local function parse(buffer)
     elseif kind == 'hit' then
       v.hits[#v.hits + 1] = { side = tonumber(p[2]), slot = tonumber(p[3]), amount = tonumber(p[4]), kind = tonumber(p[5]) or 0, n = tonumber(p[6]) or 0, by = tonumber(p[7]) or 0 }
     elseif kind == 'show' then
-      v.shows[#v.shows + 1] = { kind = p[2], side = tonumber(p[3]), slot = tonumber(p[4]), n = tonumber(p[5]) }
+      v.shows[#v.shows + 1] = { kind = p[2], side = tonumber(p[3]), slot = tonumber(p[4]), n = tonumber(p[5]) or 0, extra = p[6] or '' }
     elseif kind == 'log' then
       v.log[#v.log + 1] = { side = tonumber(p[2]), text = p[3] or '' }
     elseif kind == 'over' then
@@ -209,6 +212,15 @@ local function drawMon(side, slot, mon)
   local card = make('DuelCard', board, x, y, w, h)
   card:setImageSource(cardImage(mon.n))
   previewOnHover(card, mon.n)
+  -- envenenado, quemado, dormido...: la carta se tine y lleva el borde de ese color
+  local tint = CONDITIONS[mon.conds:match('%a+$') or '']
+  if tint then
+    local wash = make('DuelBox', board, x, y, w, h)
+    wash:setBackgroundColor(tint)
+    wash:setOpacity(0.24)
+    card:setBorderWidth(3)
+    card:setBorderColor(tint)
+  end
   -- PS
   make('DuelBox', board, x, y + h - 24, w, 24)
   label(board, x, y + h - 24, w, 17, mon.left .. ' / ' .. mon.hp)
@@ -602,9 +614,9 @@ local function lunge(side, slot)
   end, nil, function() movePieces(side, slot, 0, 0) end)
 end
 
-local function glow(side, slot, color, time)
+local function glow(side, slot, color, time, delay)
   local x, y, w, h = fxRect(side, slot)
-  animate(0, time, function(t, widget)
+  animate(delay or 0, time, function(t, widget)
     widget:setOpacity(math.sin(math.pi * t) ^ 0.6)
   end, function()
     -- images/glow.png tiene la carta en el centro (98x138 de 160x200)
@@ -651,7 +663,7 @@ local function impact(hit, delay)
   local reach = hit.kind == 0 and 2 or strong and 9 or 5
   -- si la carta ya no esta (fuera de combate o cambiada), se ensena la de antes mientras recibe el golpe
   local mon = view.mons[side][slot]
-  local ghost = hit.kind > 0 and hit.n > 0 and (not mon or mon.n ~= hit.n)
+  local ghost = hit.n > 0 and (not mon or mon.n ~= hit.n)
   if ghost then
     animate(0, delay + 520, function(t, widget)
       local after = t * (delay + 520) - delay
@@ -701,46 +713,191 @@ local function damageText(hit, delay, row)
   end)
 end
 
--- se llama antes de dibujar la jugada (para que las preguntas esperen); runAnims la arranca despues
+local function shadowText(x, y, w, text, color)
+  local box = make('DuelImage', fxLayer, x, y, w, 36)
+  for _, at in ipairs({ { -2, 0 }, { 2, 0 }, { 0, -2 }, { 0, 2 } }) do
+    label(box, 2 + at[1], 2 + at[2], w - 4, 32, text, { font = 'poppins-bold-26px', color = '#10151c' })
+  end
+  label(box, 2, 2, w - 4, 32, text, { font = 'poppins-bold-26px', color = color })
+  return box
+end
+
+-- monedas de una jugada: late 0 las de antes del golpe, 1 las de acabar el turno. Devuelve lo que tardan en caer
+local COIN = 76
+
+function tossCoins(new, late, delay)
+  local list = {}
+  for _, show in ipairs(new.shows) do
+    if show.kind == 'coin' and show.slot == late and #list < 8 then list[#list + 1] = show.n == 1 end
+  end
+  if #list == 0 then return 0 end
+  local step = COIN + 14
+  local left = MAT_X + 470 - (step * #list - 14) / 2
+  local top = MAT_Y + 295 - COIN / 2
+  for i, heads in ipairs(list) do
+    local cx = left + step * (i - 1) + COIN / 2
+    local start = delay + (i - 1) * 110
+    local face
+    animate(start, 1150, function(t, widget)
+      widget:raise()
+      -- gira y sube la primera mitad; luego se queda con el resultado
+      local fly = math.min(1, t / 0.5)
+      local turn = math.cos(fly * math.pi * 6)
+      local width = math.max(6, COIN * math.abs(turn))
+      local now = (turn >= 0) == heads
+      if now ~= face then
+        face = now
+        widget:setImageSource('/game_tcgduel/images/coin_' .. (now and 'heads' or 'tails'))
+      end
+      place(widget, cx - width / 2, top - 70 * math.sin(math.pi * fly), width, COIN)
+      widget:setOpacity(math.min(1, (1 - t) * 6))
+    end, function() return make('DuelImage', fxLayer, cx - COIN / 2, top, COIN, COIN) end)
+    if #list <= 3 then
+      animate(start + 575, 575, function(t, widget)
+        widget:raise()
+        widget:setOpacity(math.min(1, (1 - t) * 3))
+      end, function()
+        return shadowText(cx - 60, top + COIN - 4, 120, heads and tr('Heads') or tr('Tails'), heads and '#ffd84d' or '#d5deea')
+      end)
+    end
+  end
+  return 800 + (#list - 1) * 110
+end
+
+-- la carta de antes se vuelve blanca y aparece la nueva
+local function evolveFlash(show, delay)
+  local x, y, w, h = fxRect(show.side, show.slot)
+  local old = tonumber(show.extra) or 0
+  if old > 0 then
+    animate(0, delay + 330, function() end, function()
+      local card = make('DuelImage', fxLayer, x, y, w, h)
+      card:setImageSource(cardImage(old))
+      return card
+    end)
+  end
+  animate(delay, 900, function(t, widget)
+    widget:raise()
+    widget:setOpacity(t < 0.35 and t / 0.35 or ((1 - t) / 0.65) ^ 1.5)
+  end, function()
+    local white = make('DuelBox', fxLayer, x, y, w, h)
+    white:setBackgroundColor('#ffffff')
+    return white
+  end)
+  glow(show.side, show.slot, effectOf(show.n)[2], 950, delay)
+end
+
+local function condPulse(show, delay)
+  local color = CONDITIONS[show.extra] or '#ffffff'
+  local x, y, w, h = fxRect(show.side, show.slot)
+  glow(show.side, show.slot, color, 800, delay)
+  animate(delay, 600, function(t, widget)
+    widget:setOpacity(0.6 * math.sin(math.pi * t))
+  end, function()
+    local wash = make('DuelBox', fxLayer, x, y, w, h)
+    wash:setBackgroundColor(color)
+    return wash
+  end)
+end
+
+-- el premio va de su montoncito a la mano; el propio se da la vuelta por el camino
+local function prizeFly(show, delay)
+  local x, y = 26, 486 - 92 * (show.slot - 1)
+  local tx, ty = 438, 650
+  if show.side == 2 then x, y, tx, ty = 850, 18 + 92 * (show.slot - 1), 130, 60 end
+  local open = false
+  animate(0, delay + 650, function(t, widget)
+    local go = math.max(0, (t * (delay + 650) - delay) / 650)
+    widget:raise()
+    local ease = go * go * (3 - 2 * go)
+    local size = show.side == 1 and 1 + 0.5 * ease or 1 - 0.4 * ease
+    local flip = show.n > 0 and math.abs(math.cos(math.pi * math.min(1, go * 1.4))) or 1
+    if show.n > 0 and not open and go * 1.4 > 0.5 then
+      open = true
+      widget:setImageSource(cardImage(show.n))
+    end
+    local w, h = 64 * size, 86 * size
+    local cx, cy = MAT_X + x + 32 + (tx - x) * ease, MAT_Y + y + 43 + (ty - y) * ease - 60 * math.sin(math.pi * ease)
+    local wide = math.max(4, w * flip)
+    place(widget, cx - wide / 2, cy - h / 2, wide, h)
+    widget:setOpacity(math.min(1, (1 - go) * 5))
+  end, function()
+    local card = make('DuelImage', fxLayer, MAT_X + x, MAT_Y + y, 64, 86)
+    card:setImageSource('/game_tcgcards/images/back')
+    return card
+  end)
+end
+
+local function koText(show, delay)
+  local x, y, w, h = fxRect(show.side, show.slot)
+  animate(delay, 800, function(t, widget)
+    widget:raise()
+    widget:setOpacity(math.min(1, t * 8, (1 - t) * 4))
+  end, function() return shadowText(x - 20, y + h / 2 - 4, w + 40, 'K.O.', '#ff5a4d') end)
+end
+
+-- se llama antes de dibujar la jugada (para que las preguntas esperen); runAnims la arranca despues.
+-- Orden: ataque o habilidad, golpes, estados, veneno y demas, monedas de acabar el turno, KO y premios.
 function playEffects()
   if #view.shows == 0 and #view.hits == 0 then return end
-  local attacks, last = false, 0
+  local by = { attack = {}, ability = {}, evolve = {}, cond = {}, ko = {}, prize = {}, coin = {} }
   for _, show in ipairs(view.shows) do
+    if by[show.kind] then table.insert(by[show.kind], show) end
+  end
+  local last = 0
+  for _, show in ipairs(by.attack) do
+    local mon = view.mons[show.side][show.slot]
+    if mon and mon.n == show.n then lunge(show.side, show.slot) end
+    last = 420
+  end
+  for _, show in ipairs(by.ability) do
+    local card = cards()[show.n] or {}
+    local ability = card.abilities and card.abilities[1] or {}
     local color = effectOf(show.n)[2]
-    if show.kind == 'attack' then
-      attacks = true
-      local mon = view.mons[show.side][show.slot]
-      if mon and mon.n == show.n then lunge(show.side, show.slot) end
-      last = math.max(last, 420)
-    else
-      local card = cards()[show.n] or {}
-      local ability = card.abilities and card.abilities[1] or {}
-      glow(show.side, show.slot, color, 900)
-      nameTag(show.side, show.slot, ability.name or '', color)
-      last = math.max(last, 800)
-    end
+    glow(show.side, show.slot, color, 900)
+    nameTag(show.side, show.slot, ability.name or '', color)
+    last = 800
   end
-  -- primero los golpes del ataque; despues el veneno, las quemaduras y lo demas
-  local strikes, others, rows = 0, 0, {}
-  for _, hit in ipairs(view.hits) do
-    if hit.kind > 0 then strikes = strikes + 1 end
+  for _, show in ipairs(by.evolve) do
+    evolveFlash(show, 0)
+    last = math.max(last, 900)
   end
-  local index = 0
-  for _, hit in ipairs(view.hits) do
-    local delay
-    if hit.kind > 0 then
-      delay = (attacks and 150 or 0) + index * 90
-      index = index + 1
-    else
-      delay = (strikes > 0 and 600 + strikes * 90 or #view.shows > 0 and 350 or 0) + others * 150
-      others = others + 1
-    end
+  local rows = {}
+  local function strike(hit, delay)
     local key = hit.side * 10 + hit.slot
     impact(hit, delay)
     damageText(hit, delay + 60, rows[key] or 0)
     rows[key] = ((rows[key] or 0) + 1) % 3
     last = math.max(last, delay + 650)
   end
+  local strikes, others = {}, {}
+  for _, hit in ipairs(view.hits) do table.insert(hit.kind > 0 and strikes or others, hit) end
+  for i, hit in ipairs(strikes) do strike(hit, (#by.attack > 0 and 150 or 0) + (i - 1) * 90) end
+  -- estados: si el ataque no hizo dano, el efecto de su tipo sale con el estado
+  local attack = by.attack[1]
+  local condAt = #strikes > 0 and 330 + #strikes * 90 or #view.shows > #by.cond and 200 or 0
+  for i, show in ipairs(by.cond) do
+    local mon = view.mons[show.side][show.slot]
+    if mon and mon.n == show.n then
+      condPulse(show, condAt + (i - 1) * 120)
+      if attack and #strikes == 0 and show.side ~= attack.side then
+        local _, _, _, h = fxRect(show.side, show.slot)
+        burst(show.side, show.slot, effectOf(attack.n)[1], h * 1.35, 150)
+      end
+      last = math.max(last, condAt + 600)
+    end
+  end
+  local otherAt = (#strikes > 0 or #by.cond > 0) and last - 50 or #view.shows > 0 and 350 or 0
+  for i, hit in ipairs(others) do strike(hit, otherAt + (i - 1) * 150) end
+  last = math.max(last, last + tossCoins(view, 1, math.max(0, last - 200)) - 200)
+  local koAt = math.max(0, last - 250)
+  for i, show in ipairs(by.ko) do
+    koText(show, koAt)
+    last = math.max(last, koAt + 700)
+  end
+  for i, show in ipairs(by.prize) do
+    prizeFly(show, (#by.ko > 0 and koAt + 250 or last) + (i - 1) * 180)
+  end
+  if #by.prize > 0 then last = math.max(last, (#by.ko > 0 and koAt + 250 or last) + 650 + (#by.prize - 1) * 180) end
   popupAt = g_clock.millis() + last
 end
 
@@ -838,6 +995,9 @@ function forgetLeftDuel()
 end
 
 function hide()
+  -- escondida no se anima: se queda con lo ultimo recibido
+  if #queue > 0 then view, deadline = queue[#queue], queue[#queue].deadline end
+  clearQueue()
   stopEffects()
   window:hide()
   if view and view.watch then
@@ -889,6 +1049,61 @@ local function showInvite(name, seconds, trade)
   inviteEvent = scheduleEvent(closeInvite, seconds * 1000)
 end
 
+-- pone en el tapete una jugada recibida
+function applyView(new)
+  local before = view
+  local fresh = not before or before.over ~= nil or before.id ~= new.id
+  view = new
+  deadline = new.deadline
+  -- si la carta elegida ya no esta en su sitio, se suelta
+  if selected and (fresh or not before.hand[selected] or not view.hand[selected] or before.hand[selected].n ~= view.hand[selected].n or view.ask or not view.myTurn) then
+    selected = nil
+  end
+  closeInvite()
+  if fresh then stopEffects() end
+  if window:isVisible() then playEffects() end
+  if fresh or view.over then
+    show()
+  elseif window:isVisible() then
+    render()
+  end
+  runAnims()
+  if clockEvent then removeEvent(clockEvent) end
+  updateClock()
+end
+
+function clearQueue()
+  if queueEvent then removeEvent(queueEvent) queueEvent = nil end
+  queue, tossed = {}, nil
+end
+
+-- ensena la siguiente jugada de la cola cuando ha acabado la anterior (popupAt)
+function nextView()
+  if queueEvent then removeEvent(queueEvent) queueEvent = nil end
+  -- si no se ve la ventana o se acumulan muchas, se salta a la ultima (cada una trae el tapete entero)
+  if not window:isVisible() or #queue > 6 then queue = { queue[#queue] } end
+  while #queue > 0 do
+    local new = queue[1]
+    local same = view and not view.over and view.id == new.id and window:isVisible()
+    local wait = same and popupAt - g_clock.millis() or 0
+    if wait <= 0 and same and tossed ~= new then
+      -- con monedas antes de la jugada, el tapete espera a que caigan para no adelantar el resultado
+      tossed = new
+      wait = tossCoins(new, 0, 0)
+      if wait > 0 then
+        popupAt = g_clock.millis() + wait
+        runAnims()
+      end
+    end
+    if wait > 0 then
+      queueEvent = scheduleEvent(nextView, wait)
+      return
+    end
+    table.remove(queue, 1)
+    applyView(new)
+  end
+end
+
 function onDuelOpcode(protocol, opcode, buffer)
   local kind = buffer:match('^(%a+)')
   if onBetMessage(kind, buffer) or onQueueMessage(kind, buffer) or onTourMessage(kind, buffer) then return end
@@ -897,28 +1112,13 @@ function onDuelOpcode(protocol, opcode, buffer)
     showInvite(p[2], tonumber(p[3]) or 30, p[4] == '1')
   elseif kind == 'state' then
     if leftDuel and buffer:find('\nwatch|', 1, true) and buffer:match('^state|(%d+)') == tostring(leftDuel) then return end
-    local fresh = not view or view.over ~= nil
-    local before = view
-    view = parse(buffer)
-    fresh = fresh or before.id ~= view.id
-    deadline = g_clock.millis() + view.seconds * 1000
-    -- si la carta elegida ya no esta en su sitio, se suelta
-    if selected and (fresh or not before.hand[selected] or not view.hand[selected] or before.hand[selected].n ~= view.hand[selected].n or view.ask or not view.myTurn) then
-      selected = nil
-    end
-    closeInvite()
-    if fresh then stopEffects() end
-    if window:isVisible() then playEffects() end
-    if fresh or view.over then
-      show()
-    elseif window:isVisible() then
-      render()
-    end
-    runAnims()
-    if clockEvent then removeEvent(clockEvent) end
-    updateClock()
+    local new = parse(buffer)
+    new.deadline = g_clock.millis() + new.seconds * 1000
+    queue[#queue + 1] = new
+    nextView()
   elseif kind == 'none' then
     view = nil
+    clearQueue()
     hide()
   end
 end
@@ -948,6 +1148,7 @@ function onGameEnd()
   closeQueue()
   closeTour()
   view = nil
+  clearQueue()
   selected = nil
   hide()
 end
@@ -982,6 +1183,7 @@ function terminate()
   modules.game_interface.removeMenuHook('tcgduel', tr('Trade cards'))
   if clockEvent then removeEvent(clockEvent) clockEvent = nil end
   closeInvite()
+  clearQueue()
   stopEffects()
   if returnButton then returnButton:destroy() returnButton = nil end
   window:destroy()
