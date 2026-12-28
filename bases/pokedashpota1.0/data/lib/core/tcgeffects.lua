@@ -139,6 +139,10 @@ local EFFECTS = {
 				step(left - 1)
 			end)
 		end
+		if c.d:inPlay(c.op, 27) then -- Sandshrew, Pantalla de Arena
+			c.d:say("sandscreen")
+			return done()
+		end
 		step(2) end} end},
 
 	-- energia (las cartas de energia de las reglas reales son energia directa)
@@ -463,6 +467,9 @@ end
 
 -- ===================== Habilidades que se usan (numero de la carta normal) =====================
 -- can(d, i, mon): si ahora sirve de algo; active: solo en el puesto activo; bot: la usa el rival de practica
+-- Ambar Viejo, Proteccion Ambar: las habilidades del rival no le hacen nada
+local function notAmber(mon) return mon:base() ~= 154 end
+
 tcgAbilities = {
 	[3] = {active = true, bot = true, -- Venusaur ex: curar 60
 		can = function(d, i) for _, mon in ipairs(d:mons(i)) do if mon.damage > 0 then return true end end return false end,
@@ -470,6 +477,13 @@ tcgAbilities = {
 			d:ask(i, "heal", d:monOptions(i, function(mon) return mon.damage > 0 end, function(mon) return mon.damage end), false, function(option)
 				d:say("heal", option.mon:name(), option.mon:heal(60))
 			end)
+		end},
+	[41] = {active = true, -- Zubat: ver la mano rival
+		can = function(d, i) return #d.sides[3 - i].hand > 0 end,
+		use = function(d, i)
+			local options = {}
+			for _, n in ipairs(d.sides[3 - i].hand) do options[#options + 1] = {card = n} end
+			d:ask(i, "seehand", options, true, function() end)
 		end},
 	[53] = {bot = true, -- Persian: buscar Carisma de Giovanni
 		can = function(d, i) return #d.sides[i].deck > 0 end,
@@ -482,9 +496,9 @@ tcgAbilities = {
 			d:say("draw", d.sides[i].name, 1)
 		end},
 	[121] = { -- Starmie: 20 a un rival y se descarta
-		can = function(d, i) return #d:mons(i) > 1 end,
+		can = function(d, i) return #d:mons(i) > 1 and #d:monOptions(3 - i, notAmber) > 0 end,
 		use = function(d, i, mon)
-			d:ask(i, "target", d:monOptions(3 - i, nil, weakest), false, function(option)
+			d:ask(i, "target", d:monOptions(3 - i, notAmber, weakest), false, function(option)
 				d:hurt(option.mon, 20)
 				d:say("hit", option.mon:name(), 20)
 				d:removeMon(i, mon)
@@ -502,7 +516,11 @@ tcgAbilities = {
 			end, function() end)
 		end},
 	[143] = {bot = true, -- Snorlax: recuperar Restos
-		can = function(d, i) for _, n in ipairs(d.sides[i].discard) do if tcgBase(n) == 163 then return true end end return false end,
+		can = function(d, i)
+			if d:inPlay(3 - i, 27) then return false end -- Sandshrew, Pantalla de Arena
+			for _, n in ipairs(d.sides[i].discard) do if tcgBase(n) == 163 then return true end end
+			return false
+		end,
 		use = function(d, i)
 			local side, left = d.sides[i], 2
 			for index = #side.discard, 1, -1 do
@@ -521,6 +539,21 @@ tcgAbilities = {
 tcgOnEvolve = {
 	[44] = function(d, _, mon) d:addEnergy(mon, 1) end,  -- Gloom
 	[45] = function(d, _, mon) d:addEnergy(mon, 2) end,  -- Vileplume
+	[93] = function(d, i)                                 -- Haunter: devuelve al rival un Partidario de sus descartes
+		local rival, options = d:other(i), {}
+		if d.bots[i] then
+			-- al servidor solo le interesa si tiene a Gengar en la mano
+			local gengar = false
+			for _, n in ipairs(d.sides[i].hand) do gengar = gengar or tcgBase(n) == 94 end
+			if not gengar then return end
+		end
+		for index, n in ipairs(rival.discard) do
+			if tcgCards[n].trainerType == "Partidario" then options[#options + 1] = {card = n, index = index} end
+		end
+		d:ask(i, "giveback", options, true, function(option)
+			if option then d:toHand(rival.i, table.remove(rival.discard, option.index)) end
+		end)
+	end,
 	[97] = function(d, i)                                 -- Hypno: duerme al rival
 		local rival = d:other(i).active
 		if rival then d:setCond(rival, "slp") end

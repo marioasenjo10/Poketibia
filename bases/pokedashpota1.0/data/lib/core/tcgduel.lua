@@ -63,7 +63,10 @@ end
 function Mon:card() return tcgCards[self.n] end
 function Mon:base() return baseCard[self.n] end
 function Mon:name() return tcgCards[self.n].name end
-function Mon:hp() return tcgCards[self.n].hp end
+function Mon:hp()
+	-- Wigglytuff ex, Cuerpo Expansivo: 100 PS mas con energia especial (aqui, la que da un efecto y no el turno)
+	return tcgCards[self.n].hp + ((self.special and self.energy > 0 and self:base() == 40) and 100 or 0)
+end
 function Mon:left() return math.max(0, self:hp() - self.damage) end
 function Mon:stage() return tcgIsFossil(self.n) and 0 or stageOf(self.n) end
 function Mon:type() return tcgCards[self.n].types and tcgCards[self.n].types[1] or "Incolora" end
@@ -376,6 +379,7 @@ end
 
 function TcgDuel:addEnergy(mon, count)
 	mon.energy = mon.energy + count
+	mon.special = true
 	self:say("energy", mon:name(), count)
 end
 
@@ -479,8 +483,36 @@ function TcgDuel:takePrizes(i, count)
 		if not n then break end
 		side.hand[#side.hand + 1] = n
 		taken = taken + 1
+		-- Chansey, Regalo Fortuito: solo en tu turno (lo pregunta checkKo)
+		if baseCard[n] == 113 and self.turn == i and not self.checkup then side.gifts = (side.gifts or 0) + 1 end
 	end
 	if taken > 0 then self:say("prize", side.name, taken) end
+end
+
+-- Chansey, Regalo Fortuito: la que sale en los premios puede ir a la banca; si sale cara, otro premio. Luego done()
+function TcgDuel:prizeGifts(done)
+	local i = self.turn
+	local side = self.sides[i]
+	if not side or (side.gifts or 0) == 0 or #side.prizes == 0 then
+		if side then side.gifts = 0 end
+		return done()
+	end
+	side.gifts = side.gifts - 1
+	local index
+	for k, n in ipairs(side.hand) do
+		if baseCard[n] == 113 then index = k end
+	end
+	if not index or #side.bench >= TCG_BENCH then return self:prizeGifts(done) end
+	local n = side.hand[index]
+	self:ask(i, "gift", {{card = n}}, true, function(option)
+		if option then
+			table.remove(side.hand, index)
+			self:say("ability", tcgCards[n].name, tcgCards[n].abilities and tcgCards[n].abilities[1].name or "")
+			self:benchCard(i, n)
+			if self:coin(i) then self:takePrizes(i, 1) end
+		end
+		self:prizeGifts(done)
+	end)
 end
 
 -- retira los Pokemon sin PS, da premios, mira si hay ganador y pide nuevo activo; luego done()
@@ -527,7 +559,12 @@ function TcgDuel:checkKo(done, extraPrizes)
 			end
 		end
 	until not again
+	self:prizeGifts(function() self:afterKo(done) end)
+end
 
+-- mira si hay ganador y pide nuevo activo a quien se haya quedado sin el; luego done()
+function TcgDuel:afterKo(done)
+	if self.over then return end
 	local won = {}
 	for i = 1, 2 do
 		won[i] = (#self.sides[i].prizes == 0 and 1 or 0) + (#self:mons(3 - i) == 0 and 1 or 0)
@@ -577,6 +614,7 @@ function TcgDuel:startTurn(i)
 	self:say("turn", side.name)
 	self:draw(i, 1) -- sin cartas en la baraja no se roba, y nada mas
 	if self.turnNo > 1 then
+		if side.active.energy == 0 then side.active.special = nil end
 		side.active.energy = side.active.energy + 1
 	end
 end
@@ -619,7 +657,9 @@ function TcgDuel:endTurn()
 			end
 		end
 	end
+	self.checkup = true
 	self:checkKo(function()
+		self.checkup = false
 		self.busy = false
 		self:startTurn(3 - i)
 	end)
