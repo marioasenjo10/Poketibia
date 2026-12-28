@@ -6,7 +6,9 @@
 --   state|id|mi turno|me toca|segundos|numero de turno|estadio      side|1 yo 2 rival|nombre|baraja|descarte|ultima|premios|mano
 --   mon|lado|casilla|carta|PS|PS max|energia|estados|herramienta     hand|carta~se puede~motivo;...
 --   act|orden|tipo|carta|ataque|se puede|motivo|coste                ask|texto|se puede pasar     opt|n|carta|texto|lado
---   hit|lado|casilla|dano      log|0/1/2|texto      over|1 gano|motivo      invite|nombre|segundos|1 si es un intercambio      none
+--   show|attack o ability|lado|casilla|carta   (jugada que se anima)
+--   hit|lado|casilla|dano|0 suelto 1 ataque 2 con debilidad|carta|carta que ataca
+--       log|0/1/2|texto      over|1 gano|motivo      invite|nombre|segundos|1 si es un intercambio      none
 --   ranked|mi elo|elo del rival|1 si puntua      elo|puntos|elo|rango antes|rango ahora   (clasificatorias)
 --   title|ronda del torneo      watch|ganador   (lo ve alguien del publico: sin manos ni jugadas; ver tcgtour.lua)
 --   stake|win/back/lose|poke/card/money|nombre o carta|cantidad|icono   (con over: que se gana o se pierde)
@@ -20,7 +22,7 @@ local ENERGY_COLORS = { Planta = '#6cc36a', Fuego = '#f08a4b', Agua = '#6fb4f0',
 local CONDITIONS = { psn = '#b06ad0', brn = '#f08a4b', slp = '#7f95ad', par = '#f2c14e', cnf = '#e07aa8' }
 
 window = nil
-local board, panel, popup
+local board, panel, popup, fxLayer
 local returnButton, inviteWindow, inviteEvent
 local scale = 1
 local view = nil          -- ultimo estado recibido
@@ -28,6 +30,7 @@ local selected = nil      -- posicion de la carta de la mano elegida
 local deadline = 0
 local clockLabel, clockEvent
 local previewImage
+local popupAt, popupEvent = 0, nil -- cuando pueden salir la pregunta o el resultado
 local leftDuel = nil      -- duelo de otros que se ha dejado de mirar
 
 -- ===================== Ayudas =====================
@@ -124,7 +127,7 @@ local function split(line)
 end
 
 local function parse(buffer)
-  local v = { sides = { {}, {} }, mons = { {}, {} }, hand = {}, acts = {}, options = {}, hits = {}, log = {}, stakes = {} }
+  local v = { sides = { {}, {} }, mons = { {}, {} }, hand = {}, acts = {}, options = {}, hits = {}, shows = {}, log = {}, stakes = {} }
   for line in (buffer .. '\n'):gmatch('(.-)\n') do
     local p = split(line)
     local kind = p[1]
@@ -147,7 +150,9 @@ local function parse(buffer)
     elseif kind == 'opt' then
       v.options[#v.options + 1] = { index = tonumber(p[2]), n = tonumber(p[3]), text = p[4] or '', side = tonumber(p[5]) or 0 }
     elseif kind == 'hit' then
-      v.hits[#v.hits + 1] = { side = tonumber(p[2]), slot = tonumber(p[3]), amount = tonumber(p[4]) }
+      v.hits[#v.hits + 1] = { side = tonumber(p[2]), slot = tonumber(p[3]), amount = tonumber(p[4]), kind = tonumber(p[5]) or 0, n = tonumber(p[6]) or 0, by = tonumber(p[7]) or 0 }
+    elseif kind == 'show' then
+      v.shows[#v.shows + 1] = { kind = p[2], side = tonumber(p[3]), slot = tonumber(p[4]), n = tonumber(p[5]) }
     elseif kind == 'log' then
       v.log[#v.log + 1] = { side = tonumber(p[2]), text = p[3] or '' }
     elseif kind == 'over' then
@@ -175,6 +180,8 @@ local function dot(x, y, size, color)
   inside:setImageSource('/game_tcgduel/images/dot')
   inside:setImageColor(color)
 end
+
+local monPieces = { {}, {} }
 
 -- casilla de un Pokemon: 1 el activo, 2 a 6 la banca
 local function slotRect(side, slot)
@@ -264,7 +271,15 @@ local function drawSide(side)
   label(board, MAT_X + nameX, MAT_Y + nameY, 130, 24, info.name, { font = #info.name > 11 and 'poppins-semibold-13px' or 'poppins-bold-16px', color = side == 1 and '#f2d08a' or '#a9d8f5', align = align })
   label(board, MAT_X + nameX, MAT_Y + (side == 1 and 480 or 88), 130, 18, tr('Hand: %d', info.hand), { color = '#b4c3d1', align = align })
   for slot, mon in pairs(view.mons[side]) do
+    local first = board:getChildCount() + 1
     drawMon(side, slot, mon)
+    -- piezas de la carta y su sitio, para moverlas todas a la vez en las animaciones
+    local pieces = {}
+    for i = first, board:getChildCount() do
+      local piece = board:getChildByIndex(i)
+      pieces[#pieces + 1] = { widget = piece, left = piece:getMarginLeft(), top = piece:getMarginTop() }
+    end
+    monPieces[side][slot] = pieces
   end
 end
 
@@ -443,6 +458,14 @@ local function drawPopup()
     popup:destroy()
     popup = nil
   end
+  if not window or not view then return end
+  -- las preguntas y el resultado esperan a que se vea la jugada
+  if popupEvent then removeEvent(popupEvent) popupEvent = nil end
+  local wait = popupAt - g_clock.millis()
+  if wait > 0 and (view.over or view.ask) then
+    popupEvent = scheduleEvent(function() popupEvent = nil drawPopup() end, wait)
+    return
+  end
   if view.over and view.watch then
     popup = make('DuelPopup', window, 270, 260, 400, 180)
     label(popup, 0, 26, 400, 36, tr('Duel over'), { font = 'poppins-bold-26px', color = '#f2c14e' })
@@ -499,15 +522,226 @@ local function drawPopup()
   end
 end
 
-local function drawHits()
-  for i, hit in ipairs(view.hits) do
-    local x, y, w = slotRect(hit.side, hit.slot)
-    -- en la ventana y no en el tapete: asi no se borran al llegar la jugada siguiente
-    local text = label(window, MAT_X + x - 10, MAT_Y + y + 26 + ((i - 1) % 3) * 6, w + 20, 34, '-' .. hit.amount, { font = 'poppins-bold-26px', color = '#ffd84d' })
-    scheduleEvent(function()
-      if not text:isDestroyed() then text:destroy() end
-    end, 1400)
+-- ===================== Animaciones =====================
+-- Todo va en fxLayer (encima del tapete, debajo de las preguntas), asi no se borra al llegar la jugada siguiente.
+-- images/fx_*.png: 10 dibujos de 176x176 en fila, sacados de los efectos del juego.
+local FX_FRAMES, FX_SIZE = 10, 176
+local FX = {
+  Planta = { 'planta', '#7be07a' }, Fuego = { 'fuego', '#ff9a4d' }, Agua = { 'agua', '#6fc0ff' }, Rayo = { 'rayo', '#ffe066' },
+  Lucha = { 'lucha', '#f0a868' }, Oscura = { 'oscura', '#a78bfa' }, Incolora = { 'incolora', '#f4f6fa' },
+}
+local FX_COLUMN = { fuego = true, agua = true, dragon = true } -- columnas: se apoyan en el pie de la carta
+local FX_PSYCHIC, FX_DRAGON = { 'psiquico', '#e39bff' }, { 'dragon', '#9f8bff' }
+
+local anims, animEvent = {}, nil
+
+local function effectOf(n)
+  local kind = typeOf(n)
+  -- estos dos llevan tilde: se miran por el principio
+  return FX[kind] or kind:find('^Drag') and FX_DRAGON or FX_PSYCHIC
+end
+
+local function fxRect(side, slot)
+  local x, y, w, h = slotRect(side, slot)
+  return x + MAT_X, y + MAT_Y, w, h
+end
+
+local function movePieces(side, slot, dx, dy)
+  for _, piece in ipairs(monPieces[side][slot] or {}) do
+    if not piece.widget:isDestroyed() then
+      piece.widget:setMarginLeft(piece.left + px(dx))
+      piece.widget:setMarginTop(piece.top + px(dy))
+    end
   end
+end
+
+local function runAnims()
+  if animEvent then removeEvent(animEvent) end
+  animEvent = nil
+  local now = g_clock.millis()
+  local alive = {}
+  for _, anim in ipairs(anims) do
+    local t = (now - anim.start) / anim.time
+    if t >= 1 then
+      if anim.begun and anim.finish then anim.finish(anim) end
+      if anim.widget and not anim.widget:isDestroyed() then anim.widget:destroy() end
+    else
+      if t >= 0 then
+        if not anim.begun then
+          anim.begun = true
+          if anim.begin then anim.widget = anim.begin() end
+        end
+        anim.step(t, anim.widget)
+      end
+      alive[#alive + 1] = anim
+    end
+  end
+  anims = alive
+  if #anims > 0 then animEvent = scheduleEvent(runAnims, 25) end
+end
+
+-- delay y time en milisegundos; begin crea el dibujo (se destruye al acabar) y step(0..1, dibujo) lo mueve
+local function animate(delay, time, step, begin, finish)
+  anims[#anims + 1] = { start = g_clock.millis() + delay, time = time, step = step, begin = begin, finish = finish }
+end
+
+function stopEffects()
+  if animEvent then removeEvent(animEvent) animEvent = nil end
+  if popupEvent then removeEvent(popupEvent) popupEvent = nil end
+  anims = {}
+  popupAt = 0
+  if fxLayer then fxLayer:destroyChildren() end
+end
+
+-- la carta se lanza hacia el rival y vuelve
+local function lunge(side, slot)
+  local way = side == 1 and -1 or 1
+  animate(0, 420, function(t)
+    local far = t < 0.4 and (t / 0.4) ^ 2 or 1 - (t - 0.4) / 0.6
+    movePieces(side, slot, 0, way * 44 * far)
+  end, nil, function() movePieces(side, slot, 0, 0) end)
+end
+
+local function glow(side, slot, color, time)
+  local x, y, w, h = fxRect(side, slot)
+  animate(0, time, function(t, widget)
+    widget:setOpacity(math.sin(math.pi * t) ^ 0.6)
+  end, function()
+    -- images/glow.png tiene la carta en el centro (98x138 de 160x200)
+    local gw, gh = w * 160 / 98, h * 200 / 138
+    local widget = make('DuelImage', fxLayer, x + (w - gw) / 2, y + (h - gh) / 2, gw, gh)
+    widget:setImageSource('/game_tcgduel/images/glow')
+    widget:setImageColor(color)
+    return widget
+  end)
+end
+
+local function nameTag(side, slot, text, color)
+  local x, y, w, h = fxRect(side, slot)
+  local width = math.max(130, 30 + 8 * #text)
+  local ty = (side == 2 and slot > 1) and y + h + 6 or y - 32
+  animate(0, 1500, function(t, widget)
+    widget:setOpacity(math.min(1, t * 10, (1 - t) * 5))
+  end, function()
+    local box = make('DuelPopup', fxLayer, x + (w - width) / 2, ty, width, 26)
+    box:setPhantom(true)
+    box:setBorderColor(color)
+    label(box, 0, 3, width, 20, text, { font = 'poppins-semibold-13px', color = color })
+    return box
+  end)
+end
+
+local function burst(side, slot, name, size, delay)
+  local x, y, w, h = fxRect(side, slot)
+  local top = FX_COLUMN[name] and y + h - size + 8 or y + (h - size) / 2
+  animate(delay, 520, function(t, widget)
+    widget:setImageClip({ x = math.floor(t * FX_FRAMES) * FX_SIZE, y = 0, width = FX_SIZE, height = FX_SIZE })
+    widget:setOpacity(math.min(1, (1 - t) * 4))
+  end, function()
+    local widget = make('DuelImage', fxLayer, x + (w - size) / 2, top, size, size)
+    widget:setImageSource('/game_tcgduel/images/fx_' .. name)
+    return widget
+  end)
+end
+
+local function impact(hit, delay)
+  local side, slot = hit.side, hit.slot
+  local x, y, w, h = fxRect(side, slot)
+  local strong = hit.kind == 2
+  local reach = hit.kind == 0 and 2 or strong and 9 or 5
+  -- si la carta ya no esta (fuera de combate o cambiada), se ensena la de antes mientras recibe el golpe
+  local mon = view.mons[side][slot]
+  local ghost = hit.kind > 0 and hit.n > 0 and (not mon or mon.n ~= hit.n)
+  if ghost then
+    animate(0, delay + 520, function(t, widget)
+      local after = t * (delay + 520) - delay
+      local dx = after > 0 and math.sin(after / 14) * reach * (1 - after / 520) or 0
+      widget:setMarginLeft(px(x + dx))
+      widget:setOpacity(after > 260 and 1 - (after - 260) / 260 or 1)
+    end, function()
+      local card = make('DuelImage', fxLayer, x, y, w, h)
+      card:setImageSource(cardImage(hit.n))
+      return card
+    end)
+  else
+    animate(delay, 420, function(t)
+      movePieces(side, slot, math.sin(t * 30) * reach * (1 - t), 0)
+    end, nil, function() movePieces(side, slot, 0, 0) end)
+  end
+  animate(delay, 380, function(t, widget)
+    widget:setOpacity((strong and 0.7 or 0.5) * (1 - t))
+  end, function()
+    local red = make('DuelBox', fxLayer, x, y, w, h)
+    red:setBackgroundColor('#ff2a2a')
+    return red
+  end)
+  if hit.kind > 0 then
+    local name = effectOf(hit.by)[1]
+    burst(side, slot, name, h * (strong and 1.75 or 1.35), delay)
+    if strong then burst(side, slot, name, h * 1.2, delay + 140) end
+  end
+end
+
+local function damageText(hit, delay, row)
+  local strong = hit.kind == 2
+  local x, y, w = fxRect(hit.side, hit.slot)
+  animate(delay, 1300, function(t, widget)
+    widget:raise() -- por encima de las llamas y demas
+    widget:setMarginTop(px(y + 34 + row * 24 - 22 * math.min(1, t * 3)))
+    widget:setOpacity(math.min(1, (1 - t) * 4))
+  end, function()
+    -- numero con sombra, para que se lea encima de cualquier efecto
+    local box = make('DuelImage', fxLayer, x - 20, y + 34 + row * 24, w + 40, 36)
+    local text = '-' .. hit.amount
+    for _, at in ipairs({ { -2, 0 }, { 2, 0 }, { 0, -2 }, { 0, 2 } }) do
+      label(box, 2 + at[1], 2 + at[2], w + 36, 32, text, { font = 'poppins-bold-26px', color = '#10151c' })
+    end
+    label(box, 2, 2, w + 36, 32, text, { font = 'poppins-bold-26px', color = strong and '#ffffff' or '#ffd84d' })
+    return box
+  end)
+end
+
+-- se llama antes de dibujar la jugada (para que las preguntas esperen); runAnims la arranca despues
+function playEffects()
+  if #view.shows == 0 and #view.hits == 0 then return end
+  local attacks, last = false, 0
+  for _, show in ipairs(view.shows) do
+    local color = effectOf(show.n)[2]
+    if show.kind == 'attack' then
+      attacks = true
+      local mon = view.mons[show.side][show.slot]
+      if mon and mon.n == show.n then lunge(show.side, show.slot) end
+      last = math.max(last, 420)
+    else
+      local card = cards()[show.n] or {}
+      local ability = card.abilities and card.abilities[1] or {}
+      glow(show.side, show.slot, color, 900)
+      nameTag(show.side, show.slot, ability.name or '', color)
+      last = math.max(last, 800)
+    end
+  end
+  -- primero los golpes del ataque; despues el veneno, las quemaduras y lo demas
+  local strikes, others, rows = 0, 0, {}
+  for _, hit in ipairs(view.hits) do
+    if hit.kind > 0 then strikes = strikes + 1 end
+  end
+  local index = 0
+  for _, hit in ipairs(view.hits) do
+    local delay
+    if hit.kind > 0 then
+      delay = (attacks and 150 or 0) + index * 90
+      index = index + 1
+    else
+      delay = (strikes > 0 and 600 + strikes * 90 or #view.shows > 0 and 350 or 0) + others * 150
+      others = others + 1
+    end
+    local key = hit.side * 10 + hit.slot
+    impact(hit, delay)
+    damageText(hit, delay + 60, rows[key] or 0)
+    rows[key] = ((rows[key] or 0) + 1) % 3
+    last = math.max(last, delay + 650)
+  end
+  popupAt = g_clock.millis() + last
 end
 
 -- ===================== Dibujar todo =====================
@@ -551,6 +785,7 @@ end
 function render()
   if not window or not view then return end
   board:destroyChildren()
+  monPieces[1], monPieces[2] = {}, {}
   local mat = make('DuelImage', board, MAT_X, MAT_Y, 940, 590)
   mat:setImageSource('/game_tcgduel/images/mat')
   local handBox = make('DuelBox', board, 0, 640, 940, 178)
@@ -603,6 +838,7 @@ function forgetLeftDuel()
 end
 
 function hide()
+  stopEffects()
   window:hide()
   if view and view.watch then
     if not view.over and g_game.isOnline() then
@@ -671,12 +907,14 @@ function onDuelOpcode(protocol, opcode, buffer)
       selected = nil
     end
     closeInvite()
+    if fresh then stopEffects() end
+    if window:isVisible() then playEffects() end
     if fresh or view.over then
       show()
     elseif window:isVisible() then
       render()
     end
-    if window:isVisible() then drawHits() end
+    runAnims()
     if clockEvent then removeEvent(clockEvent) end
     updateClock()
   elseif kind == 'none' then
@@ -722,7 +960,9 @@ function init()
   panel = make('DuelBox', window, 0, 0, W, H)
   panel:setBackgroundColor('#00000000')
   -- ocupan toda la ventana, tambien cuando se encoge
-  for _, layer in ipairs({ board, panel }) do
+  fxLayer = make('DuelBox', window, 0, 0, W, H)
+  fxLayer:setBackgroundColor('#00000000')
+  for _, layer in ipairs({ board, panel, fxLayer }) do
     layer:breakAnchors()
     layer:fill('parent')
   end
@@ -742,6 +982,7 @@ function terminate()
   modules.game_interface.removeMenuHook('tcgduel', tr('Trade cards'))
   if clockEvent then removeEvent(clockEvent) clockEvent = nil end
   closeInvite()
+  stopEffects()
   if returnButton then returnButton:destroy() returnButton = nil end
   window:destroy()
   window = nil

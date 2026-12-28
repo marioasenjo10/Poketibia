@@ -81,7 +81,7 @@ end
 -- ===================== Crear =====================
 -- deck1, deck2: listas de cartas; name1, name2: nombres; bots: {[2] = true} si lo juega el servidor
 function TcgDuel.new(deck1, deck2, name1, name2, bots)
-	local self = setmetatable({sides = {}, turnNo = 0, turn = 0, log = {}, hits = {}, asks = {}, bots = bots or {}, askCount = 0}, TcgDuel)
+	local self = setmetatable({sides = {}, turnNo = 0, turn = 0, log = {}, hits = {}, shows = {}, asks = {}, bots = bots or {}, askCount = 0}, TcgDuel)
 	for i, deck in ipairs({deck1, deck2}) do
 		local side = {i = i, name = i == 1 and name1 or name2, deck = {}, hand = {}, discard = {}, prizes = {}, bench = {}, turns = 0, used = {}}
 		for _, n in ipairs(deck) do
@@ -392,10 +392,31 @@ end
 
 -- ===================== Dano =====================
 -- contadores directos (veneno, efectos): sin debilidad ni protecciones
+-- casilla de un Pokemon en el tapete: 1 el activo, 2 a 6 la banca
+function TcgDuel:slotOf(mon)
+	local i = self:sideOf(mon)
+	if not i then return nil end
+	for slot, other in ipairs(self:mons(i)) do
+		if other == mon then return i, self.sides[i].active and slot or slot + 1 end
+	end
+end
+
+-- jugada que el cliente anima ("attack" o "ability"). Se guarda la casilla de ahora: al enviarla puede haber cambiado
+function TcgDuel:show(kind, mon)
+	local i, slot = self:slotOf(mon)
+	if i then self.shows[#self.shows + 1] = {kind = kind, side = i, slot = slot, card = mon.n} end
+end
+
+-- golpe que ensena el cliente. kind: 0 dano suelto (veneno, quemadura...), 1 ataque, 2 ataque con debilidad
+function TcgDuel:addHit(mon, amount, kind, by)
+	local i, slot = self:slotOf(mon)
+	if i then self.hits[#self.hits + 1] = {side = i, slot = slot, card = mon.n, amount = amount, kind = kind, by = by and by.n or 0} end
+end
+
 function TcgDuel:hurt(mon, amount)
 	if amount <= 0 then return end
 	mon.damage = mon.damage + amount
-	self.hits[#self.hits + 1] = {mon = mon, amount = amount}
+	self:addHit(mon, amount, 0)
 end
 
 -- dano de un ataque. opts.bench: objetivo en banca (sin debilidad); opts.pure: ignora debilidad, resistencia y efectos;
@@ -452,7 +473,7 @@ function TcgDuel:strike(c, target, base, opts)
 	end
 	target.damage = target.damage + amount
 	target.byAttack = c.atk
-	self.hits[#self.hits + 1] = {mon = target, amount = amount, note = note}
+	self:addHit(target, amount, note == "weak" and 2 or 1, c.atk)
 	self:say(note == "weak" and "hitweak" or "hit", target:name(), amount)
 	if self.sides[i].active == target then
 		if target:base() == 107 then       -- Hitmonchan, Contragolpe
@@ -847,6 +868,7 @@ function TcgDuel:ability(i, slot)
 	if not ability or not self:canAbility(i, mon) then return false, "notarget" end
 	mon.usedAbility = self.turnNo
 	self:say("ability", mon:name(), mon:card().abilities[1].name)
+	self:show("ability", mon)
 	ability.use(self, i, mon)
 	return true
 end
@@ -901,6 +923,7 @@ function TcgDuel:attack(i, slot, attackIndex)
 		finish()
 		return true
 	end
+	self:show("attack", mon)
 	self:runAttack(c, attack, finish)
 	return true
 end

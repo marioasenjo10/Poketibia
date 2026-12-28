@@ -112,12 +112,10 @@ local function buildView(duel, player, me, watch)
 		end
 	end
 	for _, hit in ipairs(d.hits) do
-		local i = d:sideOf(hit.mon)
-		if i then
-			for slot, mon in ipairs(d:mons(i)) do
-				if mon == hit.mon then line("hit", i == me and 1 or 2, d.sides[i].active and slot or slot + 1, hit.amount) end
-			end
-		end
+		line("hit", hit.side == me and 1 or 2, hit.slot, hit.amount, hit.kind, hit.card, hit.by)
+	end
+	for _, show in ipairs(d.shows) do
+		line("show", show.kind, show.side == me and 1 or 2, show.slot, show.card)
 	end
 	for index = math.max(1, #d.log - 13), #d.log do
 		local entry = d.log[index]
@@ -202,7 +200,7 @@ local function broadcast(duel)
 		duel.settled = true
 		tcgTourSettle(duel)
 	end
-	duel.d.hits = {}
+	duel.d.hits, duel.d.shows = {}, {}
 	if duel.d.over and not duel.closed then
 		closeDuel(duel)
 		local pupil = duel.practice and duel.d.turnNo >= 3 and duel.players[1] and Player(duel.players[1])
