@@ -249,6 +249,14 @@ end
 -- Tejados con volumen y sombras de los edificios (listas en data/lib/core/sombras_datos.lua; las escribe tools/visual).
 -- Solo se ponen al arrancar, el mapa no se toca.
 local function decorateShadows()
+	local function isIndoors(pos)
+		for _, area in ipairs(MAP_FIXES and MAP_FIXES.noShadow or {}) do
+			if pos.z == area[5] and pos.x >= area[1] and pos.x <= area[3] and pos.y >= area[2] and pos.y <= area[4] then
+				return true
+			end
+		end
+		return false
+	end
 	local function place(groups, visit)
 		for _, group in ipairs(groups or {}) do
 			for y, x, count in group[3]:gmatch("(%d+) (%d+) (%d+)") do
@@ -268,7 +276,9 @@ local function decorateShadows()
 	end)
 	-- los objetos de sombra tienen orden 2 en items.otb: quedan solos encima de los bordes y debajo de muros y muebles
 	place(SHADOW_TILES, function(_, pos, id)
-		Game.createItem(id, 1, pos)
+		if not isIndoors(pos) then
+			Game.createItem(id, 1, pos)
+		end
 	end)
 	ROOF_TILES, SHADOW_TILES = nil, nil
 end
@@ -302,9 +312,55 @@ local function decorateFacades()
 	FACADES = nil
 end
 
+-- Retoques sueltos del mapa (lista en data/lib/core/retoques_datos.lua). Solo al arrancar: el mapa no se toca.
+local function applyMapFixes()
+	local fixes = MAP_FIXES
+	if not fixes then
+		return
+	end
+	local function find(id, x, y, z)
+		local tile = Tile(Position(x, y, z))
+		if not tile then
+			return nil
+		end
+		local ground = tile:getGround()
+		return ground and ground:getId() == id and ground or tile:getItemById(id)
+	end
+	for _, entry in ipairs(fixes.remove) do
+		local item = find(entry[1], entry[2], entry[3], entry[4])
+		if item then
+			item:remove()
+		else
+			print("[Warning - applyMapFixes] No esta el objeto " .. table.concat(entry, ", "))
+		end
+	end
+	for _, entry in ipairs(fixes.add) do
+		local pos = Position(entry[2], entry[3], entry[4])
+		if not Tile(pos) then
+			Game.createTile(pos)
+		end
+		Game.createItem(entry[1], 1, pos)
+	end
+	for _, group in ipairs(fixes.swap) do
+		for x, y in group[4]:gmatch("(%d+) (%d+)") do
+			local item = find(group[1], tonumber(x), tonumber(y), group[3])
+			if item then
+				item:transform(group[2])
+			end
+		end
+	end
+	for _, door in ipairs(fixes.doors) do
+		local item = find(door[1], door[3], door[4], door[5])
+		if item then
+			item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 1000 + door[2])
+		end
+	end
+end
+
 function onStartup()
 	math.randomseed(os.mtime())
 	fillCarpetHoles()
+	applyMapFixes()
 	decorateGymRooms()
 	decorateCrypt()
 	decorateTrain()

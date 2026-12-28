@@ -1,7 +1,7 @@
 -- Conversacion con los NPC: retrato, texto y un boton por cada palabra entre llaves ({si}, {no}, {trade}...).
 -- Pulsar un boton manda esa palabra, igual que escribirla en el chat (que sigue funcionando).
 
-local CLOSE_DISTANCE = 9     -- casillas a las que se cierra al alejarse
+local CLOSE_DISTANCE = 13    -- casillas a las que se cierra al alejarse (los lideres contestan desde el puesto, a 10-12)
 local REPLY_WAIT = 4000      -- sin mas respuesta del NPC, se cierra
 local LONG_TEXT = 70         -- letras a partir de las que se abre aunque no pregunte
 local PLAIN_TIME = 9000      -- un mensaje sin preguntas se queda este tiempo
@@ -112,7 +112,7 @@ function onTalk(name, level, mode, text, channelId, pos)
   child('message'):setText((shown:gsub('[{}]', '')))
   local npc = findNpc(name, pos)
   child('portrait'):setVisible(npc ~= nil)
-  if npc then child('portrait'):setOutfit(npc:getOutfit()) end
+  if npc then setPortrait(child('portrait'), npc:getOutfit()) end
 
   local replies = child('replies')
   replies:destroyChildren()

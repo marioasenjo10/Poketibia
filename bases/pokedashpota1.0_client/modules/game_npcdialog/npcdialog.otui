@@ -36,6 +36,7 @@ UIWidget
     background-color: #1b1e24
     border-width: 1
     border-color: #2c3039
+    clipping: true
     phantom: true
 
     UICreature

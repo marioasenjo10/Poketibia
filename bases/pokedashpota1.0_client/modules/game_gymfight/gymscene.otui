@@ -29,6 +29,9 @@ GymSceneMember < UIWidget
     anchors.top: art.bottom
     anchors.left: parent.left
     anchors.right: parent.right
+    margin-left: -8
+    margin-right: -8
+    font: poppins-12px
 
 GymSceneRow < UIWidget
   height: 112
@@ -176,7 +179,7 @@ UIWidget
       id: winTitle
       anchors.verticalCenter: parent.verticalCenter
       anchors.left: parent.left
-      margin-top: -160
+      margin-top: -170
       width: 900
       color: #ffd54a
 
@@ -184,34 +187,34 @@ UIWidget
       id: winWords
       anchors.top: winTitle.bottom
       anchors.horizontalCenter: winTitle.horizontalCenter
-      margin-top: 12
+      margin-top: 6
       width: 520
-      height: 56
+      height: 40
       text-wrap: true
 
     UIWidget
       id: badgeGlow
-      size: 150 150
+      size: 140 140
       anchors.top: winWords.bottom
       anchors.horizontalCenter: winTitle.horizontalCenter
-      margin-top: 14
+      margin-top: 6
       background-color: #c9a22730
       border-width: 3
       border-color: #c9a227
       phantom: true
 
-    UIItem
+    UIWidget
       id: badge
-      size: 128 128
+      size: 112 112
       anchors.centerIn: badgeGlow
-      virtual: true
+      image-smooth: true
       phantom: true
 
     GymSceneText
       id: badgeName
       anchors.top: badgeGlow.bottom
       anchors.horizontalCenter: winTitle.horizontalCenter
-      margin-top: 12
+      margin-top: 6
       width: 520
       height: 30
       font: poppins-bold-26px
@@ -222,7 +225,7 @@ UIWidget
       size: 190 44
       anchors.top: badgeName.bottom
       anchors.horizontalCenter: winTitle.horizontalCenter
-      margin-top: 10
+      margin-top: 4
       phantom: true
 
       UIWidget
@@ -250,7 +253,7 @@ UIWidget
       size: 180 36
       anchors.top: packRow.bottom
       anchors.horizontalCenter: winTitle.horizontalCenter
-      margin-top: 14
+      margin-top: 8
       image-source: /game_pokedex/images/card
       image-border: 5
       image-color: #2f6fd6

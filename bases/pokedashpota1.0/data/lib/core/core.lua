@@ -56,5 +56,6 @@ dofile('data/lib/core/sombras_datos.lua')
 dofile('data/lib/core/tren_datos.lua')
 dofile('data/lib/core/fachadas_datos.lua')
 dofile('data/lib/core/restos_datos.lua') -- despues de fachadas_datos: usa su misma lista
+dofile('data/lib/core/retoques_datos.lua')
 dofile('data/lib/core/trenes.lua')
 dofile('data/lib/core/luzdia.lua')

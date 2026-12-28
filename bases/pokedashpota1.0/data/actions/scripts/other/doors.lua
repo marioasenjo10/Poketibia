@@ -12,6 +12,8 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		if item.actionid > 0 and player:getLevel() >= item.actionid - 1000 then
 			item:transform(itemId + 1)
 			player:teleportTo(toPosition, true)
+		elseif item.actionid > 1000 then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "misc.door_level", item.actionid - 1000))
 		else
 			player:sendTextMessage(MESSAGE_INFO_DESCR, T(player, "misc.door_worthy"))
 		end

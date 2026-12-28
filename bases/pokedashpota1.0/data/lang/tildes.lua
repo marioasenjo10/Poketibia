@@ -76,7 +76,7 @@ i18nTaskEs("giovanni", "La Medalla Tierra",
 	"Desafía a Giovanni en el Gimnasio de Ciudad Verde. Sus Pokémon son Shiny Dugtrio, Shiny Persian, Nidoqueen, Golem, Nidoking y Shiny Rhydon. Recomendado: nivel 88-90 y un Pokémon de tipo Agua, Planta o Hielo.",
 	"Medalla Tierra, 1 piedra tierra, las 8 medallas de Kanto, sin tope de nivel y +5% de daño y defensa a tus Pokémon de tipo Tierra")
 i18nTaskEs("victory_road", "La Calle Victoria",
-	"¡Tienes las 8 medallas! Para entrar en la Liga Pokémon necesitas nivel 100. Al oeste de Ciudad Verde, Simón el guardia te dejará pasar a la Calle Victoria: derrota 25 de sus Pokémon (Graveler, Machoke, Golbat, Onix, Rhyhorn, Arbok).")
+	"¡Tienes las 8 medallas! Al oeste de Ciudad Verde, Simón el guardia te dejará pasar a la Calle Victoria (nivel 90). Lleva una cuerda, un Pokémon que sepa surfear y otro de tipo Roca o Lucha que rompa rocas. Derrota 25 de sus Pokémon (Graveler, Machoke, Golbat, Onix, Rhyhorn, Arbok) y llega a nivel 100: lo piden en la Liga.")
 i18nTaskEs("league", "La Liga Pokémon",
 	"Habla con el portero de la Meseta Añil y desafía al Alto Mando: Lorelei (Hielo), Bruno (Lucha), Agatha (Fantasma), Lance (Dragón) y, por último, el campeón. Solo tendrás 25 pociones y 5 revivir para todos los combates.",
 	"Trofeo de la Liga Índigo, 500.000 de gold y tu nombre en el Salón de la Fama")

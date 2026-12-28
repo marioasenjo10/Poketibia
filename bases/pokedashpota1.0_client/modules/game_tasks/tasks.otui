@@ -263,19 +263,26 @@ TaskDoneWindow < UIWidget
     text-auto-resize: true
     phantom: true
 
-  UICreature
-    id: giver
+  UIWidget
+    id: giverBox
     size: 72 72
     anchors.top: nextHeader.bottom
     anchors.left: parent.left
     margin-top: 6
     margin-left: 16
+    clipping: true
     phantom: true
+
+    UICreature
+      id: giver
+      size: 72 72
+      anchors.centerIn: parent
+      phantom: true
 
   TaskKindChip
     id: nextKind
     anchors.top: nextHeader.bottom
-    anchors.left: giver.right
+    anchors.left: giverBox.right
     margin-top: 8
     margin-left: 8
 

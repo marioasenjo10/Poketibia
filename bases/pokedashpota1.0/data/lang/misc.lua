@@ -4,6 +4,7 @@
 i18nAdd("misc.door_sealed", "La puerta parece sellada contra visitas no deseadas.", "A porta parece selada contra intrusos.",
 	"The door seems to be sealed against unwanted intruders.")
 i18nAdd("misc.door_worthy", "Solo pueden pasar quienes lo merezcan.", "Só os dignos podem passar.", "Only the worthy may pass.")
+i18nAdd("misc.door_level", "Necesitas nivel %d para pasar.", "Você precisa do nível %d para passar.", "You need level %d to pass.")
 i18nAdd("misc.door_key", "La llave no encaja.", "A chave não serve.", "The key does not match.")
 i18nAdd("misc.door_locked", "Está cerrada con llave.", "Está trancada.", "It is locked.")
 i18nAdd("misc.full", "Estás lleno.", "Você está cheio.", "You are full.")

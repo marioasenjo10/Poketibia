@@ -441,7 +441,7 @@ function showNextDone()
   w:getChildById('doneReward'):setText(d.reward ~= '' and tr('Reward: %s', d.reward) or '')
   local hasNext = d.nextTitle ~= ''
   w:getChildById('nextOptional'):hide()
-  for _, id in ipairs({'separator', 'nextHeader', 'giver', 'nextKind', 'nextGiver', 'nextTitle', 'nextText'}) do
+  for _, id in ipairs({'separator', 'nextHeader', 'giverBox', 'nextKind', 'nextGiver', 'nextTitle', 'nextText'}) do
     w:getChildById(id):setVisible(hasNext)
   end
   w:getChildById('mapButton'):setVisible(hasNext and d.hasMap)
@@ -456,13 +456,13 @@ function showNextDone()
     optionalLabel:setText(d.optional ~= '' and tr('Optional - %s', d.optional) or '')
     optionalLabel:setVisible(d.optional ~= '')
     optionalLabel:setHeight(30)
-    local giver = w:getChildById('giver')
+    local giver = w:recursiveGetChildById('giver')
     if d.look ~= '' then
       local look = split(d.look, ',')
-      giver:setOutfit({ type = tonumber(look[1]) or 0, head = tonumber(look[2]) or 0, body = tonumber(look[3]) or 0,
+      setPortrait(giver, { type = tonumber(look[1]) or 0, head = tonumber(look[2]) or 0, body = tonumber(look[3]) or 0,
         legs = tonumber(look[4]) or 0, feet = tonumber(look[5]) or 0 })
     else
-      giver:hide()
+      w:getChildById('giverBox'):hide()
     end
   end
   w:getChildById('continueButton'):setText(#doneQueue > 0 and tr('Next') or tr('Continue'))

@@ -27,6 +27,9 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
 function onThink()                          npcHandler:onThink()                        end
 
+-- sus Pokemon salen en el centro de la pista: ella esta a 10 casillas del puesto y desde alli ni se ven ni atacan
+local releasePosition = Position(1093, 1049, 7)
+
 local function creatureGreetCallback(cid, message)
 	if message == nil then
 		return true
@@ -147,13 +150,12 @@ local function creatureOnThinkCallback()
 				if not monster then
 					if pokemons[duelStatus] then
 						selfSay(T(player, "gym.choose", pokemons[duelStatus].name))
-						npcPosition:getNextPosition(npc:getDirection())
-						monster = Game.createMonster(pokemons[duelStatus].name, npcPosition, false, true, pokemons[duelStatus].level, 0)
+						monster = Game.createMonster(pokemons[duelStatus].name, releasePosition, false, true, pokemons[duelStatus].level, 0)
 						if not monster then
 							print("WARNING! " .. npc:getName() .. " could not create " .. pokemons[duelStatus].name)
 							return true
 						end
-						npcPosition:sendMagicEffect(balls.pokeball.effectRelease)
+						releasePosition:sendMagicEffect(balls.pokeball.effectRelease)
 						monster:setMaster(npc)
 						local health = math.floor(monster:getTotalHealth() * (pokemons[duelStatus].hp or 10))
 						monster:setMaxHealth(health)

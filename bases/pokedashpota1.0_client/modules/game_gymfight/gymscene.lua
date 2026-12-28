@@ -3,14 +3,13 @@
 --   win|<lider>|<1 si gana la medalla, 0 en la revancha>                      al ganar
 -- Enter, Escape o un clic la cierran (la cuenta atras del combate la lleva el servidor y no cambia).
 
--- Cada lider nuevo se anade aqui, con su dibujo en images/ y el id de cliente de su medalla
+-- Cada lider nuevo se anade aqui, con su dibujo en images/<lider>.png y su medalla en images/badge_<lider>.png
 local LEADERS = {
   brock = {
     name = 'Brock',
     art = 'images/brock',
     artWidth = 319, artHeight = 750,
     color = '#5a4127d0',
-    badgeItem = 23775,
     title = function() return tr('Pewter City Gym Leader') end,
     quote = function() return tr('My defense is as hard as a rock. Show me what you can do!') end,
     words = function() return tr('I underestimated you. Take this badge as proof of your victory.') end,
@@ -22,7 +21,6 @@ local LEADERS = {
     art = 'images/misty',
     artWidth = 383, artHeight = 750,
     color = '#0f6d7ed0',
-    badgeItem = 23774,
     title = function() return tr('Cerulean City Gym Leader') end,
     quote = function() return tr('My water team goes all out. Can you keep up?') end,
     words = function() return tr('Wow, you are really good. The Cascade Badge is yours!') end,
@@ -34,7 +32,6 @@ local LEADERS = {
     art = 'images/surge',
     artWidth = 362, artHeight = 750,
     color = '#7a6a1ed0',
-    badgeItem = 23770,
     title = function() return tr('Vermilion City Gym Leader') end,
     quote = function() return tr('Electricity never sleeps, and neither does my team. Ready for a shock?') end,
     words = function() return tr('That was electric! The Thunder Badge is yours.') end,
@@ -46,7 +43,6 @@ local LEADERS = {
     art = 'images/erika',
     artWidth = 276, artHeight = 750,
     color = '#2f6b3ad0',
-    badgeItem = 23769,
     title = function() return tr('Celadon City Gym Leader') end,
     quote = function() return tr('Flowers look delicate, but their roots run deep. Shall we begin?') end,
     words = function() return tr('A lovely battle. Please accept the Rainbow Badge.') end,
@@ -58,7 +54,6 @@ local LEADERS = {
     art = 'images/koga',
     artWidth = 386, artHeight = 750,
     color = '#54306ed0',
-    badgeItem = 23772,
     title = function() return tr('Fuchsia City Gym Leader') end,
     quote = function() return tr('You will not see my poison coming. Keep your guard up!') end,
     words = function() return tr('You saw through every trick. Take the Soul Badge.') end,
@@ -70,7 +65,6 @@ local LEADERS = {
     art = 'images/sabrina',
     artWidth = 361, artHeight = 750,
     color = '#7a2f73d0',
-    badgeItem = 23773,
     title = function() return tr('Saffron City Gym Leader') end,
     quote = function() return tr('I already saw how this battle ends. Prove me wrong.') end,
     words = function() return tr('You changed the future I saw. The Marsh Badge is yours.') end,
@@ -82,7 +76,6 @@ local LEADERS = {
     art = 'images/blaine',
     artWidth = 377, artHeight = 750,
     color = '#8a3216d0',
-    badgeItem = 23768,
     title = function() return tr('Cinnabar Island Gym Leader') end,
     quote = function() return tr('Here is a riddle: what burns hotter than a volcano? My team!') end,
     words = function() return tr('You put out my flames! You earned the Volcano Badge.') end,
@@ -94,7 +87,6 @@ local LEADERS = {
     art = 'images/giovanni',
     artWidth = 343, artHeight = 750,
     color = '#4d3b28d0',
-    badgeItem = 23771,
     title = function() return tr('Viridian City Gym Leader') end,
     quote = function() return tr('You have come far. Here, the ground itself is on my side.') end,
     words = function() return tr('An impressive battle. The Earth Badge is yours.') end,
@@ -195,7 +187,7 @@ local function showVersus(leader, seconds, leaderTeam, playerTeam)
   local player = g_game.getLocalPlayer()
   child('challenger'):setText('')
   child('playerName'):setText(player and player:getName() or '')
-  if player then child('playerOutfit'):setOutfit(player:getOutfit()) end
+  if player then setPortrait(child('playerOutfit'), player:getOutfit()) end
   child('leaderName'):setText(leader.name:upper())
   child('leaderTitle'):setText(leader.title())
   child('leaderQuote'):setText(leader.quote())
@@ -220,7 +212,7 @@ local function showVictory(leader, withBadge)
   child('badge'):setVisible(withBadge)
   child('badgeName'):setVisible(withBadge)
   child('packRow'):setVisible(withBadge) -- cada medalla da un sobre (tcgpacks.lua)
-  child('badge'):setItemId(leader.badgeItem)
+  child('badge'):setImageSource((leader.art:gsub('images/', 'images/badge_')))
   child('badgeName'):setText(leader.badge())
   child('continueButton'):setText(tr('Continue'))
   child('continueButton').onClick = hideScene
