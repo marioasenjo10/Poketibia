@@ -6,26 +6,26 @@ Guía paso a paso para quien quiera ayudar con el proyecto. Servidor: PokeDash P
 
 1. Instala **Git**, **XAMPP** y el **Visual C++ Redistributable 2022 x64**.
 2. `git clone` del repositorio.
-3. En la raíz del proyecto ejecuta `powershell -ExecutionPolicy Bypass -File .\descargar.ps1` (baja los sprites desde la Release que indica el propio script).
+3. En la raíz del proyecto haz doble clic en `instalar.bat`, solo esta vez: baja los sprites y deja puesto que cada `git pull` los actualice solo.
 4. Abre XAMPP y arranca solo **MySQL**. En phpMyAdmin crea la base `pokedashpota` e importa `bases/pokedashpota1.0/schema.sql`.
 5. En `bases/pokedashpota1.0/config.lua` pon tu usuario y contraseña de MySQL (en XAMPP suele ser `root` y contraseña vacía).
 6. Arranca `bases/pokedashpota1.0/pokedashpota_win64.exe`.
-7. Abre el cliente y entra en `127.0.0.1` con la cuenta `gm` y el personaje **GOD Pota** (ver sección 5).
+7. Abre el cliente con `jugar.bat` y entra en `127.0.0.1` con la cuenta `gm` y el personaje **GOD Pota** (ver sección 5).
 
 ## Si ya lo tenías: actualizar
 
 1. Cierra el servidor y el juego.
 2. En la raíz del proyecto: `git pull`
-3. `powershell -ExecutionPolicy Bypass -File .\descargar.ps1` (si cambiaron los sprites, baja los nuevos y guarda
-   los antiguos como `Tibia.spr.anterior`).
-4. Arranca MySQL, el servidor y el juego. No hace falta volver a importar `schema.sql`: las tablas nuevas las
+   Si han cambiado los sprites, los baja en ese momento (unos 300 MB) y guarda los antiguos como `Tibia.spr.anterior`.
+   Si tu copia es anterior a `instalar.bat`, ejecútalo una vez después del pull.
+3. Arranca MySQL, el servidor y el juego. No hace falta volver a importar `schema.sql`: las tablas nuevas las
    crea el servidor y tus personajes se conservan.
 
 ## 1. Qué viene en git y qué no
 
 Con `git clone` te llegan los scripts Lua, los XML (monstruos, items, talkactions...), `schema.sql`, `config.lua`, el cliente (módulos y programa, `pokedash_OpenGL.exe` y `pokedash_DX9.exe`, con sus `.dll`), `Tibia.dat`, el mapa (`global_dash.otbm`, ~83 MB) y el ejecutable del servidor `pokedashpota_win64.exe` con sus `.dll`.
 
-**No** vienen en git por su tamaño. Los baja `descargar.ps1` desde una Release de GitHub:
+**No** vienen en git por su tamaño. Los baja `descargar.ps1` (lo llaman `instalar.bat`, cada `git pull` y `jugar.bat`) desde una Release de GitHub:
 
 | Archivo | Dónde queda | Tamaño aprox. |
 |---|---|---|
@@ -35,9 +35,9 @@ Usa el ejecutable original de Poketibia. **No** uses el `tfs.exe` que se compila
 
 ### Para quien mantiene el proyecto: subir los archivos grandes
 
-1. En GitHub: Releases → *Draft a new release*, con la etiqueta que pongas en `$Tag` de `descargar.ps1` (por ejemplo `datos-v1`).
-2. Adjunta `Tibia.spr` (puede pesar hasta 2 GB) y `Tibia.spr.zip`, el mismo archivo comprimido: es el que baja `descargar.ps1`. El zip lo crea y lo sube `backups/subir-zip.bat`.
-3. Si cambian los sprites, crea otra release (`datos-v2`...) y actualiza en `descargar.ps1` tanto `$Tag` como `$Sha256` (se obtiene con `(Get-FileHash .\bases\pokedashpota1.0_client\data\things\1098\Tibia.spr).Hash`).
+- `backups/subir.bat` lo hace todo: si `Tibia.spr` ha cambiado, pone el número y la huella nuevos en `descargar.ps1`, publica la release con `Tibia.spr` y `Tibia.spr.zip`, y sube los commits. El resultado queda en `backups/subir.txt`.
+- En el PC donde se editan los sprites (existe `Tibia.spr.base`) la descarga automática no toca nada. Para poner ahí los publicados: `descargar.ps1 -Forzar`.
+- La carpeta `backups` no va en git: solo está en el PC principal.
 
 ## 2. Base de datos
 
@@ -54,7 +54,7 @@ Tras cambiar archivos Lua o XML hay que **reiniciar el servidor** para que se ap
 
 ## 4. Cliente
 
-Abre `bases/pokedashpota1.0_client/pokedash_OpenGL.exe` (si da problemas gráficos, `pokedash_DX9.exe`) y conéctate a `127.0.0.1`. Necesita `Tibia.spr` y `Tibia.dat` en `data/things/1098/`.
+Abre `jugar.bat`: comprueba los sprites y arranca `bases/pokedashpota1.0_client/pokedash_OpenGL.exe` (si da problemas gráficos, `pokedash_DX9.exe`) y conéctate a `127.0.0.1`. Necesita `Tibia.spr` y `Tibia.dat` en `data/things/1098/`.
 
 ## 5. Cuenta y personaje GOD
 

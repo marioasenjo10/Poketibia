@@ -1,0 +1,4 @@
+#!/bin/sh
+# git pull --rebase no llama a post-merge, sino a este.
+[ "$1" = "rebase" ] && exec sh "$(dirname "$0")/post-merge"
+exit 0

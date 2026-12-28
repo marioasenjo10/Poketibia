@@ -1,2 +1,4 @@
 # el mapa es binario: git no debe tocar sus bytes (finales de linea)
 *.otbm binary
+# git ejecuta estos archivos con sh: tienen que llevar finales de linea LF
+.githooks/* text eol=lf

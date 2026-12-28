@@ -1,0 +1,5 @@
+#!/bin/sh
+# Despues de cada git pull: baja los sprites si han cambiado (lo activa instalar.bat).
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./descargar.ps1 -Auto </dev/null ||
+	echo "Los sprites no se han actualizado. Abre el juego con jugar.bat y lo intentara otra vez."
+exit 0
