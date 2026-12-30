@@ -6,7 +6,7 @@
 --   /progreso tareas      -> lista de ids de tareas
 --   /progreso nivel 30    -> sube al nivel indicado (respeta el tope de la historia; no baja)
 --   /progreso orbe shiny charmeleon -> orbe de evolucion shiny con ese destino
---   /progreso guarida     -> a la sala de espera de las guaridas (pruebas)
+--   /progreso guarida gengar -> a la entrada de esa guarida (nombre o numero de guaridaList; pruebas)
 --   /progreso liga        -> quita la espera de 20 horas para volver a intentar la Liga
 --   /progreso escena vs [misty] -> ver las escenas del gimnasio sin combatir (vs, win o revancha; brock si no se dice)
 -- Tambien lo pueden usar las cuentas de prueba de TEST_ACCOUNTS, aunque no sean GM.
@@ -35,16 +35,23 @@ function onSay(player, words, param)
 		else
 			player:sendTextMessage(MESSAGE_INFO_DESCR, "No existe la tarea '" .. jumpId .. "'. Di /progreso tareas para ver la lista.")
 		end
-	elseif param == "guarida" then
-		-- sala de espera de las pruebas, junto al portal de Gengar (lib/core/guaridas.lua)
+	elseif param:match("^guarida") then
+		-- entrada de una guarida (lib/core/guaridas.lua)
 		if player:isPzLocked() then
 			player:sendTextMessage(MESSAGE_INFO_DESCR, "En combate no. Espera a que se quite.")
 		else
 			if hasSummons(player) then
 				doRemoveSummon(player:getId())
 			end
-			player:teleportTo(Position(440, 177, 10))
-			player:sendTextMessage(MESSAGE_INFO_DESCR, "Sala de espera de la guarida: el portal de Gengar esta al norte. Para volver: /town pallet.")
+			local which = param:match("^guarida%s+(%S+)") or "1"
+			local guarida = guaridaList[tonumber(which) or 1] or guaridaList[1]
+			for _, entry in ipairs(guaridaList) do
+				if entry.name:lower() == which then
+					guarida = entry
+				end
+			end
+			player:teleportTo(GUARIDA_SITES[guarida.name].front)
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Entrada de la guarida de " .. guarida.name .. ".")
 		end
 	elseif param:match("^nivel%s+(%d+)$") then
 		local level = math.min(tonumber(param:match("^nivel%s+(%d+)$")), 200)

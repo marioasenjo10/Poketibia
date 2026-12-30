@@ -3,6 +3,37 @@
 	<!-- Guaridas (lib/core/guaridas.lua): portal de cada especie y portal de salida de las salas -->
 	<movevent event="StepIn" actionid="47100" script="guarida.lua" />
 	<movevent event="StepIn" actionid="47101" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47111" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47112" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47113" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47114" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47115" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47116" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47117" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47118" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47119" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47120" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47121" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47122" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47123" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47124" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47125" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47126" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47127" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47128" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47129" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47130" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47131" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47132" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47133" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47134" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47135" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47136" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47137" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47138" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47139" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47140" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47141" script="guarida.lua" />
 	<!-- Escaleras de mano: se suben tambien al pisarlas -->
 	<movevent event="StepIn" itemid="1386" script="escalera.lua" />
 	<movevent event="StepIn" itemid="3678" script="escalera.lua" />

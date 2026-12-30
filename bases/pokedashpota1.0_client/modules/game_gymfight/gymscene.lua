@@ -8,7 +8,7 @@ local LEADERS = {
   brock = {
     name = 'Brock',
     art = 'images/brock',
-    artWidth = 319, artHeight = 750,
+    artWidth = 180, artHeight = 412,
     color = '#5a4127d0',
     title = function() return tr('Pewter City Gym Leader') end,
     quote = function() return tr('My defense is as hard as a rock. Show me what you can do!') end,
@@ -19,7 +19,7 @@ local LEADERS = {
   misty = {
     name = 'Misty',
     art = 'images/misty',
-    artWidth = 383, artHeight = 750,
+    artWidth = 215, artHeight = 412,
     color = '#0f6d7ed0',
     title = function() return tr('Cerulean City Gym Leader') end,
     quote = function() return tr('My water team goes all out. Can you keep up?') end,
@@ -30,7 +30,7 @@ local LEADERS = {
   surge = {
     name = 'Lt. Surge',
     art = 'images/surge',
-    artWidth = 362, artHeight = 750,
+    artWidth = 203, artHeight = 412,
     color = '#7a6a1ed0',
     title = function() return tr('Vermilion City Gym Leader') end,
     quote = function() return tr('Electricity never sleeps, and neither does my team. Ready for a shock?') end,
@@ -41,7 +41,7 @@ local LEADERS = {
   erika = {
     name = 'Erika',
     art = 'images/erika',
-    artWidth = 276, artHeight = 750,
+    artWidth = 157, artHeight = 412,
     color = '#2f6b3ad0',
     title = function() return tr('Celadon City Gym Leader') end,
     quote = function() return tr('Flowers look delicate, but their roots run deep. Shall we begin?') end,
@@ -52,7 +52,7 @@ local LEADERS = {
   koga = {
     name = 'Koga',
     art = 'images/koga',
-    artWidth = 386, artHeight = 750,
+    artWidth = 216, artHeight = 412,
     color = '#54306ed0',
     title = function() return tr('Fuchsia City Gym Leader') end,
     quote = function() return tr('You will not see my poison coming. Keep your guard up!') end,
@@ -63,7 +63,7 @@ local LEADERS = {
   sabrina = {
     name = 'Sabrina',
     art = 'images/sabrina',
-    artWidth = 361, artHeight = 750,
+    artWidth = 203, artHeight = 412,
     color = '#7a2f73d0',
     title = function() return tr('Saffron City Gym Leader') end,
     quote = function() return tr('I already saw how this battle ends. Prove me wrong.') end,
@@ -74,7 +74,7 @@ local LEADERS = {
   blaine = {
     name = 'Blaine',
     art = 'images/blaine',
-    artWidth = 377, artHeight = 750,
+    artWidth = 211, artHeight = 412,
     color = '#8a3216d0',
     title = function() return tr('Cinnabar Island Gym Leader') end,
     quote = function() return tr('Here is a riddle: what burns hotter than a volcano? My team!') end,
@@ -85,7 +85,7 @@ local LEADERS = {
   giovanni = {
     name = 'Giovanni',
     art = 'images/giovanni',
-    artWidth = 343, artHeight = 750,
+    artWidth = 193, artHeight = 412,
     color = '#4d3b28d0',
     title = function() return tr('Viridian City Gym Leader') end,
     quote = function() return tr('You have come far. Here, the ground itself is on my side.') end,
@@ -93,6 +93,20 @@ local LEADERS = {
     rematchWords = function() return tr('Good battle. You are still very strong.') end,
     badge = function() return tr('Earth Badge') end,
   },
+}
+
+-- retrato grande del retador: solo los trajes propios (images/player_<nombre>.png y sus cuatro capas de color).
+-- Los demas se ven con el muneco del mapa, como siempre
+local PLAYER_ART_HEIGHT = 404
+local PLAYER_ART = {
+  [1970] = {name = 'azul', width = 176},
+  [1971] = {name = 'chica', width = 184},
+  [1982] = {name = 'explorador', width = 177},
+  [1984] = {name = 'exploradora', width = 193},
+  [2011] = {name = 'urbano', width = 169},
+  [2012] = {name = 'urbanoa', width = 191},
+  [1977] = {name = 'rescate', width = 172},
+  [1978] = {name = 'rescatea', width = 189},
 }
 
 local WIN_SECONDS = 15
@@ -182,12 +196,48 @@ local function open(leader, page)
   slideIn(art, -art:getWidth(), margin, 550)
 end
 
+-- pinta al retador; devuelve el widget que tiene que aparecer
+local function showChallenger(player)
+  local art, small, name = child('playerArt'), child('playerOutfit'), child('playerName')
+  local half = math.floor(scene:getWidth() / 2)
+  local outfit = player and player:getOutfit()
+  local data = outfit and PLAYER_ART[outfit.type]
+  art:setVisible(data ~= nil)
+  small:setVisible(data == nil and outfit ~= nil)
+  name:setMarginLeft(0)
+  if not data then
+    if outfit then setPortrait(small, outfit) end
+    return small
+  end
+  -- en grande va a la izquierda, a la altura del lider, con el nombre y el equipo a su lado;
+  -- si la ventana es estrecha (el equipo mide 606), pequeno y en el centro
+  local big = half >= 613 + data.width + 20
+  local height = big and PLAYER_ART_HEIGHT or 200
+  local width = math.floor(data.width * height / PLAYER_ART_HEIGHT)
+  art:setSize({ width = width, height = height })
+  if big then
+    name:setMarginLeft(half - 620)
+    art:setMarginLeft(math.max(20, half - 613 - 40 - width))
+    art:setMarginTop(8) -- los pies sobre la linea de abajo
+  else
+    art:setMarginLeft(math.floor((half - width) / 2))
+    art:setMarginTop(-20)
+  end
+  art:setImageSource('images/player_' .. data.name)
+  for i, part in ipairs({ 'head', 'body', 'legs', 'feet' }) do
+    local layer = art:getChildById('layer' .. i)
+    layer:setImageSource('images/player_' .. data.name .. '_' .. i)
+    layer:setImageColor(getOutfitColor(outfit[part] or 0))
+  end
+  return art
+end
+
 local function showVersus(leader, seconds, leaderTeam, playerTeam)
   open(leader, 'vs')
   local player = g_game.getLocalPlayer()
   child('challenger'):setText('')
   child('playerName'):setText(player and player:getName() or '')
-  if player then setPortrait(child('playerOutfit'), player:getOutfit()) end
+  local challenger = showChallenger(player)
   child('leaderName'):setText(leader.name:upper())
   child('leaderTitle'):setText(leader.title())
   child('leaderQuote'):setText(leader.quote())
@@ -195,7 +245,7 @@ local function showVersus(leader, seconds, leaderTeam, playerTeam)
   fillTeam(child('playerTeam'), playerTeam, 1500)
   fillTeam(child('leaderTeam'), leaderTeam, 1800)
   appear(child('playerName'), 300)
-  appear(child('playerOutfit'), 450)
+  appear(challenger, 450)
   appear(child('leaderName'), 650)
   appear(child('leaderTitle'), 850)
   appear(child('vs'), 1100, 250)

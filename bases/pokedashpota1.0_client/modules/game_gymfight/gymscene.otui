@@ -122,6 +122,40 @@ UIWidget
       margin-top: -20
       phantom: true
 
+    // retrato grande (trajes propios): dibujo en gris y cuatro capas que se tinen con los colores del jugador
+    UIWidget
+      id: playerArt
+      size: 151 404
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      image-smooth: true
+      phantom: true
+      visible: false
+
+      UIWidget
+        id: layer1
+        anchors.fill: parent
+        image-smooth: true
+        phantom: true
+
+      UIWidget
+        id: layer2
+        anchors.fill: parent
+        image-smooth: true
+        phantom: true
+
+      UIWidget
+        id: layer3
+        anchors.fill: parent
+        image-smooth: true
+        phantom: true
+
+      UIWidget
+        id: layer4
+        anchors.fill: parent
+        image-smooth: true
+        phantom: true
+
     GymSceneRow
       id: playerTeam
       anchors.verticalCenter: parent.verticalCenter

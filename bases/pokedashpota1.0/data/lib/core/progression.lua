@@ -222,7 +222,7 @@ progressionTasks = {
 		text = "Desafia al Teniente Surge en el Gimnasio de Ciudad Carmin, en el piso de arriba (sube las escaleras). Sus Pokemon son Magneton, Electrode, Shiny Electrode y Raichu. Recomendado: nivel 40 y varios Pokemon de tipo Tierra: aunque la electricidad no les hace nada, sus golpes normales duelen.",
 		reward = {exp = 0, money = 8000},
 		rewardText = "Medalla Trueno, 1 piedra trueno, sin tope de nivel 40 y +5% de dano y defensa a tus Pokemon de tipo Electrico",
-		map = {{1017, 1272, 5, "Teniente Surge, Gimnasio de Ciudad Carmin"}},
+		map = {{1020, 1272, 5, "Teniente Surge, Gimnasio de Ciudad Carmin"}},
 	},
 	-- ===== Ciudad Azulona (Erika) =====
 	{
@@ -276,7 +276,7 @@ progressionTasks = {
 		text = "Desafia a Sabrina en el Gimnasio de Ciudad Azafran. Sus Pokemon son Kadabra, Mr. Mime, Espeon y Alakazam. Recomendado: nivel 58-60 y un Pokemon de tipo Fantasma o Bicho.",
 		reward = {exp = 0, money = 15000},
 		rewardText = "Medalla Pantano, 1 piedra enigma, sin tope de nivel 60 y +5% de dano y defensa a tus Pokemon de tipo Psiquico",
-		map = {{1093, 1054, 7, "Sabrina, Gimnasio de Ciudad Azafran"}},
+		map = {{1097, 1048, 7, "Sabrina, Gimnasio de Ciudad Azafran"}},
 	},
 	-- ===== Ciudad Fucsia (Koga) =====
 	{
@@ -309,7 +309,7 @@ progressionTasks = {
 		text = "Desafia a Koga en el Gimnasio de Ciudad Fucsia. Sus Pokemon son Venomoth, Crobat, Muk y Weezing. Recomendado: nivel 68-70 y un Pokemon de tipo Psiquico o Tierra (ojo: Crobat vuela y la Tierra no le afecta).",
 		reward = {exp = 0, money = 18000},
 		rewardText = "Medalla Alma, 1 piedra veneno, sin tope de nivel 70 y +5% de dano y defensa a tus Pokemon de tipo Veneno",
-		map = {{1195, 1374, 7, "Koga, Gimnasio de Ciudad Fucsia"}},
+		map = {{1195, 1376, 7, "Koga, Gimnasio de Ciudad Fucsia"}},
 	},
 	-- ===== Isla Canela (Blaine) =====
 	{
@@ -406,6 +406,14 @@ progressionTasks = {
 		title = "Tu primer duelo de cartas",
 		text = "Cada especie de Kanto que captures por primera vez te da su carta. Para aprender a jugar no te hace falta ninguna: abre el archivador (icono de cartas de arriba), entra en Barajas y pulsa Practicar. Te prestamos la baraja.",
 		reward = {exp = 500, packs = 1},
+	},
+	-- ===== Guaridas: se abre al ganar la Liga, junto con "Vuelve con el Profesor Oak" =====
+	{
+		id = "den_first", optional = true, opensWith = "oak_league", kind = "defeat", count = 30, giver = "Profesor Oak",
+		area = {fromX = 5000, toX = 9480, fromY = 5000, toY = 5924, fromZ = 10, toZ = 10}, -- GUARIDA_AREA (guaridas.lua)
+		title = "Las guaridas",
+		text = "Como Campeon ya puedes entrar en las guaridas de los Pokemon mas fuertes. Abre el mapa (Ctrl+Tab): la cara de cada Pokemon marca donde esta la suya. Entra en cualquiera y derrota 30 Pokemon dentro.",
+		reward = {money = 50000, items = {{id = 26688, count = 50}}},
 	},
 }
 
@@ -1327,6 +1335,15 @@ function progressionContinueStory(player)
 	local state = taskState(player, first)
 	if state ~= 1 and state ~= 2 then
 		progressionActivateNext(player, league)
+	end
+	-- quien ya habia pasado por ahi antes de existir las guaridas recibe tambien esa mision
+	local dens = taskIndexById("den_first")
+	state = taskState(player, dens)
+	if state ~= 1 and state ~= 2 then
+		player:setStorageValue(PROGRESSION_TASK_STATE + dens, 1)
+		player:setStorageValue(PROGRESSION_TASK_PROGRESS + dens, 0)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.optional_task", TTask(player, progressionTasks[dens], "title")))
+		player:sendTasks()
 	end
 end
 

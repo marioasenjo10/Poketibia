@@ -22,7 +22,7 @@ NpcSystem.parseParameters(npcHandler)
 -- se le habla desde todo el gimnasio
 npcHandler.talkRadius = 18
 -- el combate no empieza hasta que el retador pisa su puesto, al otro lado de la pista (lib/core/gymfight.lua)
-local fight = GymFight.new({spot = Position(1029, 1272, 5), area = {x0 = 1016, y0 = 1267, x1 = 1031, y1 = 1278, z = 5},
+local fight = GymFight.new({spot = Position(1026, 1272, 5), area = {x0 = 1016, y0 = 1267, x1 = 1031, y1 = 1278, z = 5},
 	leader = "surge", team = {"Magneton", "Electrode", "Shiny Electrode", "Raichu"}})
 
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
@@ -77,7 +77,12 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:setMaxIdleTime(600)
 				fight:request(player)
 			else
-				selfSay(T(player, "gym.surge.beaten"), cid)
+				-- ya tiene la medalla: "si" es directamente la revancha amistosa
+				selfSay(T(player, "gym.rematch_start"), cid)
+				rematch[cid] = true
+				npcHandler.topic[cid] = 1
+				npcHandler:setMaxIdleTime(600)
+				fight:request(player)
 			end
 		end
 	end

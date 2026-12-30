@@ -16,6 +16,7 @@ pokedexFlags = {}
 taskMarkers = {}     -- marcas de las tareas activas, siempre en el mapa (game_tasks llama a setTaskMarkers)
 OPCODE_MAP_POIS = 74 -- Centros Pokemon y tiendas (servidor: lib/core/mappois.lua)
 mapPois = {}
+denMarkers = {}      -- entradas de las guaridas, con la cara de su Pokemon (llegan con mapPois)
 OPCODE_NEXT_GYM = 75 -- siguiente gimnasio del jugador (servidor: lib/core/progression.lua)
 gymMarker = nil
 floorLabel = nil     -- cartel con el piso que se esta viendo en el mapa grande
@@ -375,6 +376,7 @@ local POI_INFO = {
 }
 
 function clearMapPois()
+  clearDenMarkers()
   for _, poi in ipairs(mapPois) do
     poi:destroy()
   end
@@ -383,6 +385,7 @@ end
 
 function onMapPoisOpcode(protocol, opcode, buffer)
   clearMapPois()
+  setDenMarkers(buffer)
   for entry in buffer:gmatch('[^;]+') do
     local kind, x, y, z = entry:match('^(%a):(%d+):(%d+):(%d+)$')
     local info = kind and POI_INFO[kind]
@@ -476,10 +479,20 @@ function updateOverlayFloors()
     -- el minimapa solo coloca bien lo que esta en el piso que se mira
     minimapWidget:centerInPosition(gymMarker, { x = gymMarker.pos.x, y = gymMarker.pos.y, z = z })
   end
-  for _, list in ipairs({ pokedexFlags, taskMarkers }) do
+  for _, list in ipairs({ denMarkers, pokedexFlags, taskMarkers }) do
     for _, marker in ipairs(list) do
       if not marker:isDestroyed() and marker.pos then
+        if list == denMarkers then
+          -- mas chicas en el minimapa pequeno y con el mapa alejado, para que no se tapen entre ellas
+          local scale = minimapWidget:getScale()
+          local size = not fullmapView and 24 or scale >= 2 and 38 or scale >= 1 and 28 or 20
+          marker:setSize({ width = size, height = size })
+        end
         updateMarkerFloor(marker, z)
+        -- la mision de las guaridas senala las mismas entradas: basta con la cara del Pokemon
+        if list ~= denMarkers and isDenPosition(marker.pos) then
+          marker:setVisible(false)
+        end
       end
     end
   end
@@ -795,6 +808,45 @@ function updateMarkerFloor(marker, z)
 end
 
 updateFloorLabelHook = updateFloorLabel
+
+-- ===== Guaridas: la cara del Pokemon en la entrada de cada una =====
+-- Llegan con los puntos del mapa (opcode 74) como "d:x:y:z:nombre:nivel:precio". Se ven con cualquier zoom.
+
+function clearDenMarkers()
+  for _, marker in ipairs(denMarkers) do
+    if not marker:isDestroyed() then
+      marker:destroy()
+    end
+  end
+  denMarkers = {}
+end
+
+function isDenPosition(pos)
+  for _, marker in ipairs(denMarkers) do
+    if marker.pos.x == pos.x and marker.pos.y == pos.y and marker.pos.z == pos.z then
+      return true
+    end
+  end
+  return false
+end
+
+function setDenMarkers(buffer)
+  clearDenMarkers()
+  if not minimapWidget then return end
+  for entry in buffer:gmatch('[^;]+') do
+    local x, y, z, name, level, price = entry:match('^d:(%d+):(%d+):(%d+):([^:]+):(%d+):([^:]+)$')
+    if x then
+      local text = tr('%s den', name) .. '\n' .. tr('Level %s', level) .. ' - ' .. price .. '\n' .. tr('Pokemon League Champions only')
+      local marker = createPokeMarker({ x = tonumber(x), y = tonumber(y), z = tonumber(z), text = text }, name, nil, true)
+      local image = '/game_minimap/dens/' .. name:lower()
+      if g_resources.fileExists(image .. '.png') then
+        marker:setImageSource(image) -- ya trae el circulo y el Pokemon
+        marker:getFirstChild():hide()
+      end
+      table.insert(denMarkers, marker)
+    end
+  end
+end
 
 function clearTaskMarkers()
   for _, marker in ipairs(taskMarkers) do

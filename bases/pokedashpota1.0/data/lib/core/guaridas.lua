@@ -1,75 +1,100 @@
 -- Guaridas: zonas de caza individuales para los Pokemon fuertes.
 --
 -- * Un portal por especie. Al entrar se reserva una sala libre de su tematica: una persona por sala.
--- * La sala es reutilizable: los Pokemon se crean al entrar y se quitan al quedar libre.
+-- * Una sala libre sirve para cualquier especie de su ambiente. Se construye la primera vez que hace falta y
+--   despues se reutiliza: los Pokemon se crean al entrar y se quitan al quedar libre.
 -- * Se sale por el portal de la sala. Tambien al acabar el tiempo, morir o desconectarse.
 -- * Portal: movements/scripts/guarida.lua (actionid). Reloj: globalevents/scripts/guaridas.lua.
 --
--- Para anadir salas: dibujarlas en el mapa, separadas para que desde una no se vea otra, y apuntarlas en
--- guaridaRooms. Para anadir una especie: un portal con su actionid y una entrada en guaridaList.
+-- La entrada de cada especie esta en una ciudad (GUARIDA_SITES), con un guarda; la usan quienes ganaron la Liga.
+-- El Profesor Oak dice donde buscarlas (hola, guaridas) y en el mapa del cliente sale la cara de cada Pokemon.
+-- Ni las entradas ni las salas estan en el archivo del mapa: las construye este archivo con
+-- lib/core/guaridas_datos.lua (guaridaTemplates, GUARIDA_SITES y GUARIDA_BUILD), que se genera.
+-- Para anadir una especie: su sitio en ese archivo, su actionid en movements.xml, su npc y una entrada en guaridaList.
 
 guaridaSettings = {
 	duration = 60 * 60,      -- tiempo maximo por entrada
-	cooldown = 0,            -- espera para volver a entrar. PRUEBAS: lo acordado son 60
+	cooldown = 60,           -- espera para volver a entrar
 	warnings = {10 * 60, 60},
 	exitActionId = 47101,    -- portal de salida de las salas
 }
 
--- salas por tematica. box: rectangulo del suelo {x1, y1, x2, y2}
-guaridaRooms = {
-	oscura = {
-		{z = 10, box = {484, 158, 556, 208}, arrive = {520, 206}, spawns = {
-			{489, 167}, {555, 178}, {511, 207}, {524, 160}, {539, 201}, {492, 191},
-			{508, 171}, {542, 164}, {539, 184}, {523, 197}, {507, 193}, {485, 180},
-			{531, 171}, {498, 179}, {511, 159}, {500, 202}, {500, 163}, {547, 192},
-			{529, 206}, {545, 174}, {519, 169}, {532, 192}, {533, 162}, {551, 167},
-			{548, 183}, {500, 188}, {496, 171}, {514, 197}, {492, 183}, {498, 195},
-			{507, 201}, {530, 199}, {538, 170}, {539, 193}, {485, 173}, {539, 177},
-			{507, 164}, {526, 167}, {502, 169}, {513, 167}, {518, 159}, {551, 173},
-			{504, 206}, {543, 197}, {491, 173}, {494, 165}, {503, 197}, {534, 203},
-			{535, 197}, {501, 174}, {543, 169}, {544, 179}, {549, 178}, {488, 186},
-			{495, 187}, {534, 167}, {536, 188}, {550, 188}, {498, 167}, {502, 192}}},
-		{z = 10, box = {582, 156, 655, 206}, arrive = {619, 204}, spawns = {
-			{632, 157}, {584, 191}, {630, 204}, {601, 164}, {651, 181}, {608, 194},
-			{647, 199}, {618, 167}, {597, 180}, {636, 173}, {595, 198}, {636, 192},
-			{621, 195}, {612, 157}, {586, 180}, {641, 163}, {654, 191}, {641, 183},
-			{622, 157}, {628, 167}, {608, 171}, {594, 171}, {600, 189}, {646, 171},
-			{638, 201}, {610, 202}, {645, 191}, {629, 196}, {592, 191}, {601, 173},
-			{610, 164}, {634, 164}, {642, 176}, {588, 186}, {601, 196}, {617, 161},
-			{627, 161}, {589, 196}, {591, 176}, {641, 196}, {648, 186}, {605, 160},
-			{640, 169}, {592, 182}, {613, 169}, {623, 168}, {634, 197}, {640, 188},
-			{583, 186}, {597, 193}, {598, 168}, {604, 168}, {632, 170}, {637, 160},
-			{646, 181}, {649, 194}, {653, 186}, {596, 175}, {599, 184}, {599, 200}}},
-	},
-}
-
--- una entrada por especie; entryActionId es el del portal que lleva a ella.
--- PRUEBAS: precio 0; el propuesto para Gengar es 5000
+-- Todas las guaridas, salvo lo que diga la suya en la lista.
+-- level: nivel minimo para entrar (o el de usar ese Pokemon, si es mas). rooms: jugadores a la vez en cada una.
 -- alive: cuantos hay a la vez; respawn: segundos desde que muere uno hasta que vuelve (cada uno cuenta aparte).
 -- 60 porque la idea es matar de 8 en 8 y 12 se quedaba muy corto (Mario, 1/12)
-guaridaList = {
-	{name = "Gengar", theme = "oscura", entryActionId = 47100, price = 0, rooms = 2, alive = 60, respawn = 30},
-}
+-- price: sin el, segun el nivel (guaridaPrices). stone: piedra del encargo diario.
+guaridaDefaults = {level = 70, rooms = 10, alive = 60, respawn = 30}
+guaridaPrices = {{level = 80, price = 7500}, {level = 0, price = 5000}}
 
--- toda la zona del mapa donde estan las guaridas y la sala de espera de las pruebas
-local AREA = {x1 = 405, y1 = 135, x2 = 675, y2 = 230}
+-- Terceras evoluciones fuertes y algunas segundas. En Kanto, las dos primeras generaciones y sus evoluciones;
+-- las de Hoenn y Sinnoh se guardan para cuando esten sus mapas (Mario, 29/12). Ambiente, sitio y portal: GUARIDA_SITES
+guaridaList = {
+	{name = "Gengar", stone = "darkness stone"},
+	{name = "Houndoom", stone = "darkness stone"},
+	{name = "Charizard", stone = "fire stone"},
+	{name = "Arcanine", stone = "fire stone"},
+	{name = "Typhlosion", stone = "fire stone"},
+	{name = "Magmortar", stone = "fire stone"},
+	{name = "Blastoise", stone = "water stone"},
+	{name = "Gyarados", stone = "water stone"},
+	{name = "Feraligatr", stone = "water stone"},
+	{name = "Kingdra", stone = "water stone"},
+	{name = "Poliwrath", stone = "water stone"},
+	{name = "Golem", stone = "rock stone"},
+	{name = "Tyranitar", stone = "rock stone", price = 10000},
+	{name = "Steelix", stone = "rock stone"},
+	{name = "Rhyperior", stone = "rock stone"},
+	{name = "Machamp", stone = "punch stone"},
+	{name = "Nidoking", stone = "venom stone"},
+	{name = "Nidoqueen", stone = "venom stone"},
+	{name = "Venusaur", stone = "leaf stone"},
+	{name = "Meganium", stone = "leaf stone"},
+	{name = "Scizor", stone = "leaf stone"},
+	{name = "Magnezone", stone = "thunder stone"},
+	{name = "Electivire", stone = "thunder stone"},
+	{name = "Snorlax", stone = "heart stone"},
+	{name = "Porygon-Z", stone = "heart stone"},
+	{name = "Pidgeot", stone = "heart stone"},
+	{name = "Alakazam", stone = "enigma stone"},
+	{name = "Lapras", stone = "ice stone"},
+	{name = "Mamoswine", stone = "ice stone"},
+	{name = "Weavile", stone = "ice stone"},
+	{name = "Dragonite", stone = "dragon stone", price = 10000},
+}
+for _, guarida in ipairs(guaridaList) do
+	local site = GUARIDA_SITES[guarida.name]
+	guarida.theme, guarida.city, guarida.entryActionId = site.theme, site.city, site.actionId
+	for key, value in pairs(guaridaDefaults) do
+		if guarida[key] == nil then
+			guarida[key] = value
+		end
+	end
+end
+
+-- encargo diario: cada dia toca una guarida (en el orden de la lista) y vale para todos
+guaridaOrder = {count = 100, money = 30000, stones = 2}
+
+-- Zona de las salas (las entradas quedan fuera): una cuadricula de huecos lejos de todo el mapa.
+-- Si se cambia, tambien el area de la mision den_first (progression.lua).
+local GRID = {x = 5000, y = 5000, z = 10, dx = 112, dy = 84, columns = 40, rows = 11}
+GUARIDA_AREA = {x1 = GRID.x, y1 = GRID.y, x2 = GRID.x + GRID.columns * GRID.dx, y2 = GRID.y + GRID.rows * GRID.dy, z = GRID.z}
 
 -- datos que no son del personaje: donde volver y hasta cuando espera
 local STORAGE_WAIT, STORAGE_X, STORAGE_Y, STORAGE_Z = 5200001, 5200002, 5200003, 5200004
+-- encargo diario: dia al que corresponde la cuenta, derrotas (-1 = ya cobrado)
+local STORAGE_ORDER_DAY, STORAGE_ORDER_COUNT = 5200005, 5200006
 
-guaridaBusy = guaridaBusy or {}   -- [sala] = {guid, name, guarida, expires, nextSpawn, warned}
+guaridaSlots = guaridaSlots or {} -- salas ya construidas: {theme, box, arrive, spawns, z}
+guaridaBusy = guaridaBusy or {}   -- [numero de sala] = {guid, name, guarida, expires, nextSpawn, warned}
 
 function guaridaInArea(position)
-	return position.x >= AREA.x1 and position.x <= AREA.x2 and position.y >= AREA.y1 and position.y <= AREA.y2
-end
-
-local function roomKey(theme, index)
-	return theme .. ":" .. index
+	return position.z == GUARIDA_AREA.z and position.x >= GUARIDA_AREA.x1 and position.x <= GUARIDA_AREA.x2
+		and position.y >= GUARIDA_AREA.y1 and position.y <= GUARIDA_AREA.y2
 end
 
 local function roomByKey(key)
-	local theme, index = key:match("^(.-):(%d+)$")
-	return guaridaRooms[theme][tonumber(index)]
+	return guaridaSlots[key]
 end
 
 local function inRoom(room, position)
@@ -237,6 +262,203 @@ local function formatMoney(n)
 	return "$" .. s:gsub("^%.", "")
 end
 
+-- ===================== Encargo diario =====================
+-- dia (cuenta seguida), derrotas del jugador hoy (-1 = ya cobrado) y guarida que toca
+local function orderState(player)
+	local now = os.date("*t")
+	local day = math.floor(os.time({year = now.year, month = now.month, day = now.day, hour = 12}) / 86400)
+	local count = 0
+	if player:getStorageValue(STORAGE_ORDER_DAY) == day then
+		count = player:getStorageValue(STORAGE_ORDER_COUNT)
+	end
+	return day, count, guaridaList[day % #guaridaList + 1]
+end
+
+function guaridaOrderText(player)
+	local _, count, guarida = orderState(player)
+	if count < 0 then
+		return T(player, "den.order_already", guarida.name)
+	end
+	return T(player, "den.order_status", guaridaOrder.count, guarida.name, T(player, "den.city." .. guarida.city), count, guaridaOrder.count,
+		formatMoney(guaridaOrder.money), guaridaOrder.stones, T(player, "den.stone." .. guarida.stone))
+end
+
+-- un salvaje derrotado (creaturescripts/scripts/corpselevel.lua): solo cuenta en la guarida propia del dia
+function guaridaOnDefeat(player, name, position)
+	if not guaridaInArea(position) then
+		return
+	end
+	local key = keyOf(player)
+	local day, count, guarida = orderState(player)
+	if not key or guaridaBusy[key].guarida.name ~= guarida.name or count < 0 or name:gsub("^Shiny ", "") ~= guarida.name then
+		return
+	end
+	count = count + 1
+	player:setStorageValue(STORAGE_ORDER_DAY, day)
+	if count < guaridaOrder.count then
+		player:setStorageValue(STORAGE_ORDER_COUNT, count)
+		if count % 10 == 0 then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "den.order_progress", guarida.name, count, guaridaOrder.count))
+		end
+		return
+	end
+	player:setStorageValue(STORAGE_ORDER_COUNT, -1)
+	player:addMoney(guaridaOrder.money)
+	player:addItem(ItemType(guarida.stone):getId(), guaridaOrder.stones)
+	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "den.order_done", guarida.name, formatMoney(guaridaOrder.money),
+		guaridaOrder.stones, T(player, "den.stone." .. guarida.stone)))
+end
+
+-- ===================== Entradas =====================
+function guaridaLevel(guarida)
+	return math.max(guarida.level, getPokemonRequiredLevel(guarida.name))
+end
+
+function guaridaPrice(guarida)
+	if guarida.price then
+		return guarida.price
+	end
+	local level = guaridaLevel(guarida)
+	for _, step in ipairs(guaridaPrices) do
+		if level >= step.level then
+			return step.price
+		end
+	end
+	return 0
+end
+
+-- lo abre la Liga (vale para quien ya la tuviera ganada)
+function guaridaUnlocked(player)
+	return player:getGroup():getAccess() or player:getStorageValue(quests.indigoLeague.prizes[1].uid) > 0
+end
+
+-- entradas para el mapa del cliente (mappois.lua): la cara del Pokemon donde esta cada una
+function guaridaMapPois()
+	local parts = {}
+	for _, guarida in ipairs(guaridaList) do
+		local front = GUARIDA_SITES[guarida.name].front
+		parts[#parts + 1] = table.concat({"d", front.x, front.y, front.z, guarida.name, guaridaLevel(guarida), formatMoney(guaridaPrice(guarida))}, ":")
+	end
+	return table.concat(parts, ";")
+end
+
+-- la guarida cuya entrada queda mas cerca de esa casilla
+function guaridaNear(position)
+	local best, bestDistance
+	for _, guarida in ipairs(guaridaList) do
+		local guard = GUARIDA_SITES[guarida.name].guard
+		local distance = math.abs(guard.x - position.x) + math.abs(guard.y - position.y)
+		if guard.z == position.z and distance <= 15 and (not best or distance < bestDistance) then
+			best, bestDistance = guarida, distance
+		end
+	end
+	return best
+end
+
+-- lo que dice el guarda de una entrada al saludarle
+function guaridaGuardText(player)
+	local guarida = guaridaNear(player:getPosition()) or guaridaList[1]
+	return T(player, "den.guard_greet", player:getName(), guarida.name, minutes(guaridaSettings.duration, player),
+		formatMoney(guaridaPrice(guarida)), guaridaLevel(guarida))
+end
+
+-- lo que responde el Profesor Oak: donde esta cada una y, aparte, el encargo del dia
+function guaridaWhereText(player)
+	if not guaridaUnlocked(player) then
+		return T(player, "den.locked")
+	end
+	return T(player, "den.oak_where", #guaridaList), guaridaOrderText(player)
+end
+
+-- pone en el mapa una pieza de guaridas_datos.lua con la esquina en x, y, z. Devuelve cuantas casillas
+local function placeRows(part, x, y, z, clean)
+	local tiles = 0
+	for dy, row in ipairs(part.rows) do
+		for dx = 1, #row do
+			local items = part.key[row:sub(dx, dx)]
+			if items then
+				local position = Position(x + dx - 1, y + dy - 1, z)
+				local tile = Tile(position)
+				if not tile then
+					Game.createTile(position)
+				elseif clean then
+					-- entrada en una ciudad: fuera la hierba, las flores y la sombra de debajo
+					for _, item in ipairs(tile:getItems() or {}) do
+						item:remove()
+					end
+					if tile:getGround() then
+						tile:getGround():remove()
+					end
+				end
+				for _, id in ipairs(items) do
+					-- numero negativo: portal con ese actionid
+					local item = Game.createItem(id > 0 and id or 1387, 1, position)
+					if id < 0 and item then
+						item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, -id)
+					end
+				end
+				tiles = tiles + 1
+			end
+		end
+	end
+	return tiles
+end
+
+-- una sala libre de ese ambiente; si no queda ninguna, se construye otra en el siguiente hueco
+local function freeSlot(theme)
+	for key, slot in ipairs(guaridaSlots) do
+		if slot.theme == theme and not guaridaBusy[key] then
+			return key, slot
+		end
+	end
+	local key = #guaridaSlots + 1
+	if key > GRID.columns * GRID.rows then
+		return nil
+	end
+	local count = 0
+	for _, slot in ipairs(guaridaSlots) do
+		if slot.theme == theme then
+			count = count + 1
+		end
+	end
+	local template = guaridaTemplates[theme][count % #guaridaTemplates[theme] + 1]
+	local x = GRID.x + (key - 1) % GRID.columns * GRID.dx
+	local y = GRID.y + math.floor((key - 1) / GRID.columns) * GRID.dy
+	placeRows(template, x, y, GRID.z)
+	local spawns = {}
+	for i, spot in ipairs(template.spawns) do
+		spawns[i] = {x + spot[1], y + spot[2]}
+	end
+	local box = template.box
+	guaridaSlots[key] = {theme = theme, z = GRID.z, box = {x + box[1], y + box[2], x + box[3], y + box[4]},
+		arrive = {x + template.arrive[1], y + template.arrive[2]}, spawns = spawns}
+	return key, guaridaSlots[key]
+end
+
+-- pone las entradas al arrancar (globalevents/scripts/startup.lua)
+function guaridaBuild()
+	for _, part in ipairs(GUARIDA_BUILD) do
+		placeRows(part, part.x, part.y, part.z, true)
+	end
+	local placed = 0
+	for _, guarida in ipairs(guaridaList) do
+		local site = GUARIDA_SITES[guarida.name]
+		for _, entry in ipairs({{"Guarda de Guaridas", site.guard}, {"Guarida " .. guarida.name, site.pokemon}}) do
+			local npc = Game.createNpc(entry[1], entry[2])
+			if not npc then
+				print("[Guaridas] No se ha podido colocar a " .. entry[1])
+			else
+				placed = placed + 1
+				if npc.setMasterPos then
+					npc:setMasterPos(entry[2])
+				end
+			end
+		end
+	end
+	print(string.format(">> Guaridas: %d entradas, %d personajes", #GUARIDA_BUILD, placed))
+end
+
 -- portal de entrada. back: casilla a la que se vuelve al salir. Devuelve true si ha entrado
 function guaridaEnter(player, guarida, back)
 	local function refuse(text)
@@ -245,10 +467,13 @@ function guaridaEnter(player, guarida, back)
 	end
 	-- el GOD entra sin nivel ni precio, para poder probarlas; las salas y la espera si le cuentan
 	local staff = player:getGroup():getAccess()
+	if not guaridaUnlocked(player) then
+		return refuse(T(player, "den.locked"))
+	end
 	if player:getStorageValue(storageFly) == 1 or player:getStorageValue(storageRide) == 1 or player:getStorageValue(storageSurf) > 0 then
 		return refuse(T(player, "den.no_ride"))
 	end
-	local level = getPokemonRequiredLevel(guarida.name)
+	local level = guaridaLevel(guarida)
 	if not staff and player:getLevel() < level then
 		return refuse(T(player, "den.need_level", level))
 	end
@@ -257,39 +482,45 @@ function guaridaEnter(player, guarida, back)
 		return refuse(T(player, "den.wait", minutes(wait, player)))
 	end
 
-	local used, free = 0, nil
-	for index, room in ipairs(guaridaRooms[guarida.theme]) do
-		local key = roomKey(guarida.theme, index)
-		local busy = guaridaBusy[key]
-		if busy then
-			if busy.guarida == guarida then
-				used = used + 1
-			end
-		elseif not free then
-			free = {key = key, room = room}
+	local used = 0
+	for _, busy in pairs(guaridaBusy) do
+		if busy.guarida.name == guarida.name then
+			used = used + 1
 		end
 	end
-	if not free or used >= guarida.rooms then
+	if used >= guarida.rooms then
 		return refuse(T(player, "den.busy"))
 	end
-	local price = hasProfession(player, "Explorer") and 0 or guarida.price
+	local price = hasProfession(player, "Explorer") and 0 or guaridaPrice(guarida)
 	if not staff and not player:removeMoney(price) then
 		return refuse(T(player, "den.price", formatMoney(price)))
+	end
+
+	local key, room = freeSlot(guarida.theme)
+	if not key then
+		if not staff and price > 0 then
+			player:addMoney(price)
+		end
+		return refuse(T(player, "den.busy"))
 	end
 
 	player:setStorageValue(STORAGE_X, back.x)
 	player:setStorageValue(STORAGE_Y, back.y)
 	player:setStorageValue(STORAGE_Z, back.z)
-	guaridaBusy[free.key] = {guid = player:getGuid(), name = player:getName(), guarida = guarida,
+	guaridaBusy[key] = {guid = player:getGuid(), name = player:getName(), guarida = guarida,
 		expires = os.time() + guaridaSettings.duration, pending = {}, warned = {}}
 
 	recallPokemon(player)
-	clearRoom(free.room)
-	local arrive = Position(free.room.arrive[1], free.room.arrive[2], free.room.z)
+	clearRoom(room)
+	local arrive = Position(room.arrive[1], room.arrive[2], room.z)
 	player:teleportTo(arrive)
 	arrive:sendMagicEffect(CONST_ME_TELEPORT)
-	fillRoom(free.room, guarida)
+	fillRoom(room, guarida)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "den.entered", guarida.name, (staff or price == 0) and "" or " (" .. formatMoney(price) .. ")", minutes(guaridaSettings.duration, player)))
+	local _, count, today = orderState(player)
+	if today == guarida and count >= 0 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, guaridaOrderText(player))
+	end
 	return true
 end
 
@@ -332,15 +563,13 @@ function guaridaTick()
 		end
 	end
 	-- nadie puede estar en una sala que no es suya
-	for theme, rooms in pairs(guaridaRooms) do
-		for index, room in ipairs(rooms) do
-			local busy = guaridaBusy[roomKey(theme, index)]
-			for _, creature in ipairs(roomCreatures(room, true)) do
-				local player = creature:getPlayer()
-				if player and not player:getGroup():getAccess() and inRoom(room, player:getPosition())
-					and not (busy and busy.guid == player:getGuid()) then
-					sendOut(player)
-				end
+	for key, room in ipairs(guaridaSlots) do
+		local busy = guaridaBusy[key]
+		for _, creature in ipairs(roomCreatures(room, true)) do
+			local player = creature:getPlayer()
+			if player and not player:getGroup():getAccess() and inRoom(room, player:getPosition())
+				and not (busy and busy.guid == player:getGuid()) then
+				sendOut(player)
 			end
 		end
 	end

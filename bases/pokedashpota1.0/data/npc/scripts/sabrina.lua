@@ -19,7 +19,7 @@ NpcSystem.parseParameters(npcHandler)
 -- se le habla desde todo el gimnasio
 npcHandler.talkRadius = 18
 -- el combate no empieza hasta que el retador pisa su puesto, al otro lado de la pista (lib/core/gymfight.lua)
-local fight = GymFight.new({spot = Position(1093, 1044, 7), area = {x0 = 1088, y0 = 1040, x1 = 1098, y1 = 1056, z = 7},
+local fight = GymFight.new({spot = Position(1089, 1048, 7), area = {x0 = 1088, y0 = 1040, x1 = 1098, y1 = 1056, z = 7},
 	leader = "sabrina", team = {"Kadabra", "Mr. Mime", "Espeon", "Alakazam"}})
 
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
@@ -27,8 +27,8 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
 function onThink()                          npcHandler:onThink()                        end
 
--- sus Pokemon salen en el centro de la pista: ella esta a 10 casillas del puesto y desde alli ni se ven ni atacan
-local releasePosition = Position(1093, 1049, 7)
+-- sus Pokemon salen en el centro de la pista: a mitad de camino entre ella y el puesto (4 casillas, para que se vean los dos)
+local releasePosition = Position(1093, 1048, 7)
 
 local function creatureGreetCallback(cid, message)
 	if message == nil then
@@ -77,7 +77,12 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:setMaxIdleTime(600)
 				fight:request(player)
 			else
-				selfSay(T(player, "gym.sabrina.beaten"), cid)
+				-- ya tiene la medalla: "si" es directamente la revancha amistosa
+				selfSay(T(player, "gym.rematch_start"), cid)
+				rematch[cid] = true
+				npcHandler.topic[cid] = 1
+				npcHandler:setMaxIdleTime(600)
+				fight:request(player)
 			end
 		end
 	end
@@ -185,7 +190,7 @@ local function creatureOnThinkCallback()
 					end
 				end
 				if hasSummons(player) and hasSummons(npc) then
-					monster:selectTarget(player:getSummons()[1])
+					makeTrainerPokemonFight(monster, player:getSummons()[1])
 				end
 				local pokeballs = player:getPokeballs()
 				local pokemonsAlive = 0

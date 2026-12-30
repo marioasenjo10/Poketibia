@@ -14,10 +14,11 @@ i18nAdd("gym.must_win_first", "Primero tienes que ganarme de verdad. ¿Quieres d
 	"First you have to beat me for real. Do you want to challenge me? {yes}")
 i18nAdd("gym.choose", "¡%s, te elijo a ti!", "%s, eu escolho você!", "%s, I choose you!")
 i18nAdd("gym.rematch_won", "Buen combate, %s. Sigues siendo muy fuerte.", "Boa batalha, %s. Você continua muito forte.", "Good battle, %s. You're still very strong.")
-i18nAdd("gym.go_spot", "Ve a tu puesto, el cuadro marcado al otro lado de la pista. El combate empieza cuando te pongas en él.\nCura antes a tu equipo: durante el combate no se pueden usar pociones.",
-	"Vá ao seu lugar, o quadrado marcado do outro lado da quadra. A batalha começa quando você ficar nele.\nCure seu time antes: durante a batalha não dá para usar poções.",
-	"Go to your spot, the marked square across the court. The battle starts when you stand on it.\nHeal your team first: potions can't be used during the battle.")
+i18nAdd("gym.go_spot", "Ve a tu puesto, la casilla que brilla en verde al otro lado de la pista. El combate empieza cuando te pongas en él.\nCura antes a tu equipo: durante el combate no se pueden usar pociones.",
+	"Vá ao seu lugar, o quadrado que brilha em verde do outro lado da quadra. A batalha começa quando você ficar nele.\nCure seu time antes: durante a batalha não dá para usar poções.",
+	"Go to your spot, the square glowing green across the court. The battle starts when you stand on it.\nHeal your team first: potions can't be used during the battle.")
 i18nAdd("gym.dismount", "Bájate de tu Pokémon para empezar el combate.", "Desça do seu Pokémon para começar a batalha.", "Get off your Pokémon to start the battle.")
+i18nAdd("gym.no_bike", "Los combates con los Líderes se hacen a pie.", "As batalhas com os Líderes são a pé.", "Battles against Leaders are fought on foot.")
 i18nAdd("gym.fight_start", "¡Combate! Tienes %d minutos.", "Batalha! Você tem %d minutos.", "Battle! You have %d minutes.")
 i18nAdd("gym.timeout", "¡Se acabó el tiempo, %s! Vuelve a retarme cuando quieras.", "O tempo acabou, %s! Desafie-me de novo quando quiser.",
 	"Time's up, %s! Challenge me again whenever you like.")

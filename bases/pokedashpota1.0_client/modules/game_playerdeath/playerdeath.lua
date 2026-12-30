@@ -48,15 +48,20 @@ function openWindow(deathType, penalty)
   local okButton = deathWindow:getChildById('buttonOk')
   local cancelButton = deathWindow:getChildById('buttonCancel')
 
+  -- el servidor no contesta al "cerrar sesion" de quien ha muerto: con safeLogout el cliente esperaba
+  -- diez segundos y salia "se ha perdido la conexion". Se corta aqui y se vuelve a entrar (reset cierra la ventana)
   local okFunc = function()
-    CharacterList.doLogin()
-    okButton:getParent():destroy()
-    deathWindow = nil
+    g_game.forceLogout()
+    reset()
+    scheduleEvent(function()
+      if not g_game.isOnline() then
+        CharacterList.doLogin()
+      end
+    end, 300)
   end
   local cancelFunc = function()
-    g_game.safeLogout()
-    cancelButton:getParent():destroy()
-    deathWindow = nil
+    g_game.forceLogout()
+    reset()
   end
 
   deathWindow.onEnter = okFunc

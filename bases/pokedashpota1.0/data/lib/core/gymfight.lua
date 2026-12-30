@@ -15,6 +15,9 @@ GYM_SPOT_SECONDS = 60       -- tiempo para ponerse en el puesto
 GYM_COUNTDOWN = 3
 GYM_INTRO_SECONDS = 6       -- escena "VS" al pisar el puesto, antes de la cuenta atras
 
+-- retadores de camino al puesto o en combate, por guid -> hasta cuando: mientras tanto no hay bici (actions/scripts/poke/bike.lua)
+gymFighting = gymFighting or {}
+
 GymFight = {}
 GymFight.__index = GymFight
 
@@ -58,6 +61,8 @@ function GymFight:victory(player, medal)
 end
 
 function GymFight:request(player)
+	gymFighting[player:getGuid()] = os.time() + GYM_SPOT_SECONDS + GYM_FIGHT_SECONDS + 30
+	player:leaveBike()
 	self.states[player:getId()] = {phase = "wait", limit = os.time() + GYM_SPOT_SECONDS}
 	announce(player, T(player, "gym.go_spot"))
 	self.spot:sendMagicEffect(CONST_ME_MAGIC_GREEN, player)
@@ -89,6 +94,7 @@ function GymFight:think(player)
 		return "wait"
 	end
 
+	player:leaveBike()
 	-- hay que bajarse del Pokemon: montado no se puede sacar a otro. Sigue corriendo el tiempo del puesto
 	if isMounted(player) then
 		state.count = nil
@@ -131,6 +137,9 @@ function GymFight:stop(cid)
 	local state = self.states[cid]
 	self.states[cid] = nil
 	local player = Player(cid)
+	if player then
+		gymFighting[player:getGuid()] = nil
+	end
 	if player and state and state.phase == "fight" then
 		player:sendExtendedOpcode(OPCODE_GYM_FIGHT, "stop")
 	end

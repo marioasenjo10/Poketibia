@@ -7,6 +7,7 @@ function onDeath(creature, corpse, killer, mostDamage, unjustified, mostDamage_u
 		local trainer = killer:isPlayer() and killer or killer:getMaster()
 		if trainer and trainer:isPlayer() then
 			progressionOnDefeat(Player(trainer:getId()), creature:getName(), creature:getPosition())
+			guaridaOnDefeat(Player(trainer:getId()), creature:getName(), creature:getPosition()) -- encargo diario
 		end
 	end
 	if corpse and creature and MonsterType(creature:getName()):getCorpseId() ~= 0 and not isSummon(creature) then

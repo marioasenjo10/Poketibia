@@ -42,6 +42,16 @@ try {
 			$sal.Close()
 			[DibujosMapa]::Unir("$tmp\dibujos.bin", "$tmp\mejoras.bin")
 		}
+		# Poke Balls a doble detalle (bolas.zip): vuelo, captura, salida e icono
+		if (Test-Path "$PSScriptRoot\bolas.zip") {
+			Expand-Archive -Path "$PSScriptRoot\bolas.zip" -DestinationPath $tmp -Force
+			[DibujosMapa]::Unir("$tmp\dibujos.bin", "$tmp\bolas.bin")
+		}
+		# suelos de sala redibujados despues (salas.zip): gimnasio de Sabrina en horizontal
+		if (Test-Path "$PSScriptRoot\salas.zip") {
+			Expand-Archive -Path "$PSScriptRoot\salas.zip" -DestinationPath $tmp -Force
+			[DibujosMapa]::Unir("$tmp\dibujos.bin", "$tmp\salas.bin")
+		}
 		[DibujosMapa]::PrepararBase("$c\Tibia.spr", "$PSScriptRoot\estado.txt", $base); [GC]::Collect()
 		$r = [DibujosMapa]::Poner("$c\Tibia.dat", "$c\Tibia.spr", "$tmp\dibujos.bin", "$PSScriptRoot\estado.txt", $copia, [bool]$SinEntrenadores, $base, [bool]$Completo)
 		# la tabla del servidor va a la par con los dibujos

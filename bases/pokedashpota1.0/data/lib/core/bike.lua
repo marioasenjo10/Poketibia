@@ -2,6 +2,16 @@
 -- (piernas). No se puede mover, vender, comerciar ni perder al morir. Usarla: actions/scripts/poke/bike.lua.
 BIKE_ID = 27634
 
+-- bajarse de la bici (los combates con lideres se hacen a pie)
+function Player.leaveBike(self)
+	if not self:isOnBike() then
+		return
+	end
+	self:removeCondition(CONDITION_OUTFIT)
+	self:changeSpeed(self:getBaseSpeed() - self:getSpeed())
+	self:setStorageValue(storageBike, -1)
+end
+
 -- se llama al entrar (creaturescripts/scripts/firstitems.lua)
 function Player.ensureBike(self)
 	local current = self:getSlotItem(CONST_SLOT_LEGS)

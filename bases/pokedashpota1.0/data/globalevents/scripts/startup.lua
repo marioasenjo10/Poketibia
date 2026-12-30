@@ -371,6 +371,7 @@ function onStartup()
 	decorateWallFeet()
 	decorateFacades()
 	placeTrainStaff() -- revisores de las estaciones (lib/core/trenes.lua)
+	guaridaBuild() -- entradas de las guaridas (lib/core/guaridas.lua)
 	startDayLight() -- color del dia y de la noche (lib/core/luzdia.lua)
 
 	db.query("TRUNCATE TABLE `players_online`")

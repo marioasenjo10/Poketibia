@@ -163,6 +163,23 @@ public static class DibujosMapa
 		return cambia ? r : null;
 	}
 
+	// pasa por una lista de efectos o proyectiles sumando "suma" a los numeros de dibujo; devuelve donde acaba
+	static int Saltar(byte[] d, int p, int suma)
+	{
+		int n = BitConverter.ToInt32(d, p); p += 4;
+		for (int k = 0; k < n; k++)
+		{
+			p += 10; p += 2 + BitConverter.ToUInt16(d, p);
+			int q = BitConverter.ToInt32(d, p); p += 4;
+			for (int i = 0; i < q; i++, p += 4)
+			{
+				uint v = BitConverter.ToUInt32(d, p);
+				if (suma > 0 && v != 0) Array.Copy(BitConverter.GetBytes((uint)(v + suma)), 0, d, p, 4);
+			}
+		}
+		return p;
+	}
+
 	// mejoras.bin (suelos a doble detalle, fachadas): se anade a dibujos.bin. Lo que repite un objeto sustituye al dibujo anterior.
 	// Va aparte para poder rehacer dibujos.bin sin perderlo.
 	public static void Unir(string binPath, string mejorasPath)
@@ -185,14 +202,32 @@ public static class DibujosMapa
 				if (v != 0) Array.Copy(BitConverter.GetBytes((uint)(v + na)), 0, b, fb, 4);
 			}
 		}
+		// detras de los objetos puede traer efectos y proyectiles (bolas.bin): van detras de los de dibujos.bin
+		int ea = -1, pr = -1, na1 = 0, na2 = 0, eb = -1, prb = -1, nb1 = 0, nb2 = 0;
+		if (fb != b.Length)
+		{
+			int fc = fa, mc = BitConverter.ToInt32(a, fc); fc += 4;
+			for (int k = 0; k < mc; k++)
+			{
+				int partes = BitConverter.ToUInt16(a, fc + 2); fc += 4;
+				for (int i = 0; i < partes; i++) { int tipo = a[fc], largo = BitConverter.ToInt32(a, fc + 1); fc += 5 + (tipo == 0 ? largo : 4 * largo); }
+			}
+			ea = fc; na1 = BitConverter.ToInt32(a, fc); fc = Saltar(a, fc, 0); pr = fc; na2 = BitConverter.ToInt32(a, fc); fc = Saltar(a, fc, 0);
+			eb = fb; nb1 = BitConverter.ToInt32(b, fb); fb = Saltar(b, fb, na); prb = fb; nb2 = BitConverter.ToInt32(b, fb); fb = Saltar(b, fb, na);
+			if (fc != a.Length) throw new Exception("dibujos.bin no es valido");
+		}
 		if (fb != b.Length) throw new Exception("mejoras.bin no es valido");
+		int finB = eb < 0 ? b.Length : eb;
 		using (var fs = new FileStream(binPath, FileMode.Create))
 		{
 			fs.Write(a, 0, 4); fs.Write(BitConverter.GetBytes(na + nb), 0, 4);
 			fs.Write(a, 8, pa - 8); fs.Write(b, 8, pb - 8);
 			fs.Write(BitConverter.GetBytes(ma + mb), 0, 4);
-			fs.Write(a, pa + 4, fa - pa - 4); fs.Write(b, pb + 4, fb - pb - 4);
-			fs.Write(a, fa, a.Length - fa);
+			fs.Write(a, pa + 4, fa - pa - 4); fs.Write(b, pb + 4, finB - pb - 4);
+			if (eb < 0) { fs.Write(a, fa, a.Length - fa); return; }
+			fs.Write(a, fa, ea - fa);
+			fs.Write(BitConverter.GetBytes(na1 + nb1), 0, 4); fs.Write(a, ea + 4, pr - ea - 4); fs.Write(b, eb + 4, prb - eb - 4);
+			fs.Write(BitConverter.GetBytes(na2 + nb2), 0, 4); fs.Write(a, pr + 4, a.Length - pr - 4); fs.Write(b, prb + 4, b.Length - prb - 4);
 		}
 	}
 

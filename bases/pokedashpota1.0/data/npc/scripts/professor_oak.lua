@@ -29,6 +29,15 @@ local function creatureSayCallback(cid, type, msg)
 			selfSay(T(player, "johto.not_yet"), cid)
 		end
 		npcHandler:releaseFocus(cid)
+	elseif msgcontains(msg, 'guarida') or msgcontains(msg, 'tocas') or msgcontains(msg, 'dens') then
+		-- donde esta cada guarida (lib/core/guaridas.lua)
+		local player = Player(cid)
+		local where, order = guaridaWhereText(player)
+		selfSay(where, cid)
+		if order then
+			selfSay(order, cid)
+		end
+		npcHandler:releaseFocus(cid)
 	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'no') or msgcontains(msg, 'nao') or msgcontains(msg, 'adios') or msgcontains(msg, 'tchau') then
 		selfSay(T(Player(cid), "oak.bye"), cid)
 		npcHandler:releaseFocus(cid)

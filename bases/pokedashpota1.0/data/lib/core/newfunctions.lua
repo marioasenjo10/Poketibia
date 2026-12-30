@@ -2825,6 +2825,8 @@ function doReleaseSummon(cid, pos, effect, message, missile)
 		end
 
 		resumeMoveCooldowns(ball)
+		-- la Pokebar tiene que saber que ball esta fuera: con dos de la misma especie marcaba la primera
+		player:refreshPokemonBar({}, {})
 		sendSummonInfo(player, monster, ball)
 		startSummonQuickFollow(player, monster)
 
@@ -3408,6 +3410,7 @@ function Player:isDuelingWithNpc()
 end
 
 function Player:setDuelWithNpc()
+	self:leaveBike()
 	self:setStorageValue(storageDuelNpc, 1)
 	self:setStorageValue(storageDuelNpcStatus, 1)
 	return true

@@ -192,3 +192,28 @@ function wakePassiveWild(creature, attacker)
 	-- un instante despues: se llega aqui en mitad del calculo del golpe y no conviene mover al monstruo ahi
 	addEvent(reactivate, 1, monsterId, attacker:getId())
 end
+
+-- Pokemon de un Lider o del Alto Mando: pelea aunque su especie sea pacifica. Mr. Mime, Tangela, Slowbro...
+-- llevan passive="1" y el motor no les deja elegir rival hasta que les pegan, asi que se quedaban quietos
+-- junto a su entrenador. Se les da un toque de 1 de dano en nombre del Pokemon del jugador para despertarlos
+local lastWake = {}
+function makeTrainerPokemonFight(monster, summon)
+	if not monster or not summon then
+		return
+	end
+	local monsterId, now = monster:getId(), os.time()
+	local target = monster:getTarget()
+	local woken = lastWake[monsterId]
+	if woken and target and target:getId() == summon:getId() then
+		return
+	end
+	if not woken or now - woken >= 2 then
+		lastWake = {[monsterId] = now}
+		doTargetCombatHealth(summon:getId(), monsterId, COMBAT_PHYSICALDAMAGE, -1, -1, CONST_ME_NONE)
+		if not Monster(monsterId) then
+			return
+		end
+	end
+	monster:addTarget(summon)
+	monster:selectTarget(summon)
+end

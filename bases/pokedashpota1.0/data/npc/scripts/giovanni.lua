@@ -77,7 +77,12 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:setMaxIdleTime(600)
 				fight:request(player)
 			else
-				selfSay(T(player, "gym.giovanni.beaten"), cid)
+				-- ya tiene la medalla: "si" es directamente la revancha amistosa
+				selfSay(T(player, "gym.rematch_start"), cid)
+				rematch[cid] = true
+				npcHandler.topic[cid] = 1
+				npcHandler:setMaxIdleTime(600)
+				fight:request(player)
 			end
 		end
 	end

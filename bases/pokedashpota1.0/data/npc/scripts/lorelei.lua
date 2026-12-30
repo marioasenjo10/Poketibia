@@ -184,7 +184,7 @@ local function creatureOnThinkCallback()
 					end
 				end
 				if hasSummons(player) and hasSummons(npc) then
-					monster:selectTarget(player:getSummons()[1])
+					makeTrainerPokemonFight(monster, player:getSummons()[1])
 				end
 				local pokeballs = player:getPokeballs()
 				local pokemonsAlive = 0

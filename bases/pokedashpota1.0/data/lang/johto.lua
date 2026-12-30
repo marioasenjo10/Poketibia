@@ -1,9 +1,9 @@
 -- Capitulo 2: Johto (lib/core/progression.lua, professor_oak.lua, professor_elm.lua)
 i18nAdd("johto.locked", "Todavía no puedes ir a Johto: antes tiene que mandarte el Profesor Oak.",
 	"Você ainda não pode ir a Johto: antes o Professor Oak precisa mandar você.", "You can't go to Johto yet: Professor Oak has to send you first.")
-i18nAdd("johto.oak_greet", "Hola, %s, Campeón. Si quieres ir a ver a Elm a {johto}, dímelo. También puedo ayudarte a {catalogar} Pokémon o con un {problema}.",
-	"Olá, %s, Campeão. Se quiser ir ver o Elm em {johto}, é só dizer. Também posso ajudar a {catalogar} Pokémon ou com um {problema}.",
-	"Hello, %s, Champion. If you want to go and see Elm in {johto}, just say so. I can also help you {catch} Pokémon or with a {problem}.")
+i18nAdd("johto.oak_greet", "Hola, %s, Campeón. Si quieres ir a ver a Elm a {johto}, dímelo. Si buscas a los Pokémon más fuertes, pregúntame por las {guaridas}. También puedo ayudarte a {catalogar} Pokémon o con un {problema}.",
+	"Olá, %s, Campeão. Se quiser ir ver o Elm em {johto}, é só dizer. Se procura os Pokémon mais fortes, pergunte pelas {tocas}. Também posso ajudar a {catalogar} Pokémon ou com um {problema}.",
+	"Hello, %s, Champion. If you want to go and see Elm in {johto}, just say so. If you want the strongest Pokémon, ask me about the {dens}. I can also help you {catch} Pokémon or with a {problem}.")
 i18nAdd("johto.oak_story", "¡%s, Campeón de la Liga! Sabía que lo conseguirías.\n\nPero Kanto no es el final. Mi amigo el Profesor Elm investiga en Pueblo Primavera, en Johto, y le vendría muy bien un entrenador como tú. A partir de ahora las misiones de Johto te las dará él.\n\nCuando estés listo, salúdame y di johto: yo te mando allí.",
 	"%s, Campeão da Liga! Eu sabia que você ia conseguir.\n\nMas Kanto não é o fim. Meu amigo, o Professor Elm, pesquisa em New Bark Town, em Johto, e um treinador como você cairia muito bem. De agora em diante, ele é quem vai dar as missões de Johto.\n\nQuando estiver pronto, fale comigo e diga johto: eu mando você para lá.",
 	"%s, League Champion! I knew you would make it.\n\nBut Kanto is not the end. My friend Professor Elm does research in New Bark Town, in Johto, and he could really use a trainer like you. From now on, he will give you the Johto missions.\n\nWhen you are ready, greet me and say johto: I will send you there.")

@@ -54,6 +54,8 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		player:removeCondition(CONDITION_OUTFIT)
 		player:changeSpeed(player:getBaseSpeed()-player:getSpeed())
 		player:setStorageValue(storageBike, -1)
+	elseif (gymFighting[player:getGuid()] or 0) > os.time() or player:isDuelingWithNpc() then
+		player:sendCancelMessage(T(player, "gym.no_bike"))
 	else
 		local delta = player:getSpeed() * bonusSpeed
 		if player:getSex() == PLAYERSEX_MALE then outfit = outfitMale else outfit = outfitFemale end
