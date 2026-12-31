@@ -231,6 +231,50 @@ public static class DibujosMapa
 		}
 	}
 
+	// trajes.bin (personajes hechos despues, p. ej. el Alto Mando): se anade a dibujos.bin. Si repite un traje, vale el nuevo.
+	public static void UnirTrajes(string binPath, string trajesPath)
+	{
+		var a = File.ReadAllBytes(binPath); var b = File.ReadAllBytes(trajesPath);
+		if (a[0] != 'V' || a[1] != 'I' || a[2] != 'S' || a[3] != '2') throw new Exception("dibujos.bin no es valido");
+		if (b[0] != 'T' || b[1] != 'R' || b[2] != 'A' || b[3] != '1') throw new Exception("trajes.bin no es valido");
+		int na = BitConverter.ToInt32(a, 4), nb = BitConverter.ToInt32(b, 4), pa = 8, pb = 8;
+		for (int i = 0; i < na; i++) pa += 4 + BitConverter.ToInt32(a, pa);
+		for (int i = 0; i < nb; i++) pb += 4 + BitConverter.ToInt32(b, pb);
+		int fa = Saltar(a, pa, 0), ma = BitConverter.ToInt32(a, fa), mb = BitConverter.ToInt32(b, pb); // detras de los objetos van los trajes
+		int ta = SaltarTrajes(a, fa, 0);
+		if (SaltarTrajes(b, pb, na) != b.Length) throw new Exception("trajes.bin no es valido");
+		using (var fs = new FileStream(binPath, FileMode.Create))
+		{
+			fs.Write(a, 0, 4); fs.Write(BitConverter.GetBytes(na + nb), 0, 4);
+			fs.Write(a, 8, pa - 8); fs.Write(b, 8, pb - 8);
+			fs.Write(a, pa, fa - pa);
+			fs.Write(BitConverter.GetBytes(ma + mb), 0, 4);
+			fs.Write(a, fa + 4, ta - fa - 4); fs.Write(b, pb + 4, b.Length - pb - 4);
+			fs.Write(a, ta, a.Length - ta);
+		}
+	}
+
+	// pasa por la lista de trajes sumando "suma" a los numeros de dibujo; devuelve donde acaba
+	static int SaltarTrajes(byte[] d, int p, int suma)
+	{
+		int n = BitConverter.ToInt32(d, p); p += 4;
+		for (int k = 0; k < n; k++)
+		{
+			int partes = BitConverter.ToUInt16(d, p + 2); p += 4;
+			for (int i = 0; i < partes; i++)
+			{
+				int tipo = d[p], largo = BitConverter.ToInt32(d, p + 1); p += 5;
+				if (tipo == 0) { p += largo; continue; }
+				for (int j = 0; j < largo; j++, p += 4)
+				{
+					uint v = BitConverter.ToUInt32(d, p);
+					if (suma > 0 && v != 0) Array.Copy(BitConverter.GetBytes((uint)(v + suma)), 0, d, p, 4);
+				}
+			}
+		}
+		return p;
+	}
+
 	// Tibia.spr.base: los dibujos que traia el cliente, enteros. Tibia.spr es la version ligera (sin lo que nada usa),
 	// asi que siempre se parte de la base. Se saca una vez del Tibia.spr completo y se rehace si se instalo con "completo".
 	public static void PrepararBase(string sprPath, string estadoPath, string basePath)

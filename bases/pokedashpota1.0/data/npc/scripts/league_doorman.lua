@@ -12,7 +12,7 @@ function onCreatureSay(cid, type, msg)		npcHandler:onCreatureSay(cid, type, msg)
 function onThink()				npcHandler:onThink()					end
 
 local leagueCooldownHours = 7 * 24
-local leagueEntrance = Position(254, 1071, 7) -- sala de Lorelei
+local leagueEntrance = Position(251, 1071, 7) -- sala de Lorelei
 
 local function missingBadges(player)
 	local missing = {}

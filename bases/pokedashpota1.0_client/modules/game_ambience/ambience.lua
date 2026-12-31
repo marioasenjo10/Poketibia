@@ -85,7 +85,15 @@ local function setCaveLight(cave)
   mapPanel():setMinimumAmbientLight(cave and math.max(user, CAVE_LIGHT) or user)
 end
 
+-- edificios que en el mapa no tienen tejado encima: {x1, y1, x2, y2, z}
+local INDOORS = {
+  { 184, 1066, 268, 1082, 7 }, -- Liga Pokemon: entrada y salas
+}
+
 local function underRoof(pos)
+  for _, area in ipairs(INDOORS) do
+    if pos.z == area[5] and pos.x >= area[1] and pos.x <= area[3] and pos.y >= area[2] and pos.y <= area[4] then return true end
+  end
   local ok, covered = pcall(function() return g_map.isCovered(pos, 0) end)
   return ok and covered
 end

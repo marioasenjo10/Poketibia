@@ -16,6 +16,8 @@ local pokemons =
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
+npcHandler.talkRadius = 9 -- se le habla desde toda la sala
+local introEnds = {} -- hasta cuando dura la escena "VS" (leagueIntro, lib/core/gymfight.lua)
 
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
 function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
@@ -85,6 +87,8 @@ local function creatureSayCallback(cid, type, msg)
 	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') or msgcontains(msg, 'n\227o') or msgcontains(msg, 'nao') then
 		selfSay(T(player, "league.wait"), cid)
 		npcHandler:releaseFocus(cid)
+	elseif npcHandler.topic[cid] == 1 then
+		return true -- ya esta luchando
 	elseif msgcontains(msg, 'yes') or msgcontains(msg, 'si') then
 		if not player:isOnLeague() then
 			selfSay(T(player, "league.not_in"), cid)
@@ -98,12 +102,14 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler.topic[cid] = 1
 			npcHandler:setMaxIdleTime(600)
 			player:setDuelWithNpc()
+			introEnds[cid] = leagueIntro(player, "agatha", pokemons)
 		end
 	end
 	return true
 end
 
 local function creatureOnReleaseFocusCallback(cid)
+	introEnds[cid] = nil
 	local npc = Npc()
 	if hasSummons(npc) then
 		local monster = npc:getSummons()[1]
@@ -159,7 +165,7 @@ local function creatureOnThinkCallback()
 		for i = 1, #spectators do
 			local player = spectators[i]
 			local cid = player:getId()
-			if npcHandler:isFocused(cid) and npcHandler.topic[cid] == 1 then
+			if npcHandler:isFocused(cid) and npcHandler.topic[cid] == 1 and os.time() >= (introEnds[cid] or 0) then
 				local duelStatus = player:getDuelWithNpcStatus()
 				local monster = npc:getSummons()[1]
 				if not monster then

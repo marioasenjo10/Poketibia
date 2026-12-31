@@ -63,6 +63,17 @@ function ballCanFight(player, ball)
 	return not name or player:getLevel() >= (getPokemonRequiredLevel(name) or 0)
 end
 
+-- Alto Mando: la misma escena "VS" al aceptar el reto. Devuelve cuando acaba; hasta entonces el lider no saca nada
+function leagueIntro(player, leader, pokemons)
+	local team = {}
+	for _, pokemon in ipairs(pokemons) do
+		team[#team + 1] = pokemon.name
+	end
+	player:sendExtendedOpcode(OPCODE_GYM_FIGHT, table.concat({"vs", leader, GYM_INTRO_SECONDS,
+		table.concat(team, ","), playerTeam(player)}, "|"))
+	return os.time() + GYM_INTRO_SECONDS
+end
+
 function GymFight:victory(player, medal)
 	player:sendExtendedOpcode(OPCODE_GYM_FIGHT, "win|" .. self.leader .. "|" .. (medal and 1 or 0))
 end

@@ -93,6 +93,39 @@ local LEADERS = {
     rematchWords = function() return tr('Good battle. You are still very strong.') end,
     badge = function() return tr('Earth Badge') end,
   },
+  -- Alto Mando de la Liga: solo la presentacion (al ganar se pasa a la sala siguiente)
+  lorelei = {
+    name = 'Lorelei',
+    art = 'images/lorelei',
+    artWidth = 186, artHeight = 412,
+    color = '#2b6a8ed0',
+    title = function() return tr('Elite Four - Ice type') end,
+    quote = function() return tr('Nothing escapes the cold. Let us see how long you can stand it.') end,
+  },
+  bruno = {
+    name = 'Bruno',
+    art = 'images/bruno',
+    artWidth = 222, artHeight = 412,
+    color = '#7a4326d0',
+    title = function() return tr('Elite Four - Fighting type') end,
+    quote = function() return tr('We train every single day. Show me the strength of your team!') end,
+  },
+  agatha = {
+    name = 'Agatha',
+    art = 'images/agatha',
+    artWidth = 205, artHeight = 412,
+    color = '#4b2c66d0',
+    title = function() return tr('Elite Four - Ghost type') end,
+    quote = function() return tr('The shadows in this room are my friends. Do not lose sight of yours.') end,
+  },
+  lance = {
+    name = 'Lance',
+    art = 'images/lance',
+    artWidth = 253, artHeight = 412,
+    color = '#7a2030d0',
+    title = function() return tr('Elite Four - Dragon type') end,
+    quote = function() return tr('Only the best get this far. My dragons will decide if you go on.') end,
+  },
 }
 
 -- retrato grande del retador: solo los trajes propios (images/player_<nombre>.png y sus cuatro capas de color).

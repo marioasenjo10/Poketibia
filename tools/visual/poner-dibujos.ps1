@@ -52,6 +52,11 @@ try {
 			Expand-Archive -Path "$PSScriptRoot\salas.zip" -DestinationPath $tmp -Force
 			[DibujosMapa]::Unir("$tmp\dibujos.bin", "$tmp\salas.bin")
 		}
+		# personajes hechos despues (trajes.zip): Alto Mando de Kanto
+		if (Test-Path "$PSScriptRoot\trajes.zip") {
+			Expand-Archive -Path "$PSScriptRoot\trajes.zip" -DestinationPath $tmp -Force
+			[DibujosMapa]::UnirTrajes("$tmp\dibujos.bin", "$tmp\trajes.bin")
+		}
 		[DibujosMapa]::PrepararBase("$c\Tibia.spr", "$PSScriptRoot\estado.txt", $base); [GC]::Collect()
 		$r = [DibujosMapa]::Poner("$c\Tibia.dat", "$c\Tibia.spr", "$tmp\dibujos.bin", "$PSScriptRoot\estado.txt", $copia, [bool]$SinEntrenadores, $base, [bool]$Completo)
 		# la tabla del servidor va a la par con los dibujos

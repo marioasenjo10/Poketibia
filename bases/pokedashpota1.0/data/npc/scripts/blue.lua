@@ -18,6 +18,7 @@ local pokemons =
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
+npcHandler.talkRadius = 9 -- se le habla desde toda la sala
 
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
 function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
@@ -87,6 +88,8 @@ local function creatureSayCallback(cid, type, msg)
 	elseif msgcontains(msg, 'bye') or msgcontains(msg, 'adios') or msgcontains(msg, 'no') or msgcontains(msg, 'n\227o') or msgcontains(msg, 'nao') then
 		selfSay(T(player, "league.wait"), cid)
 		npcHandler:releaseFocus(cid)
+	elseif npcHandler.topic[cid] == 1 then
+		return true -- ya esta luchando
 	elseif msgcontains(msg, 'yes') or msgcontains(msg, 'si') then
 		if not player:isOnLeague() then
 			selfSay(T(player, "league.not_in"), cid)
