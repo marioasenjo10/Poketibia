@@ -4,6 +4,7 @@
 -- Cliente: modules/game_tcgcards (album). Mensajes al cliente por el opcode 97.
 --   all|n:c:b,...     cartas del album (numero de carta : copias : cuantas son ligadas)
 --   set|n|c|b         una carta cambia
+--   reveal|n|titulo|texto   escena de la carta dando vueltas (full art, especiales y la primera de cada legendario)
 --   open              abrir la ventana del album (al usar el archivador)
 -- El cliente pide cosas con comandos ocultos por el chat (talkaction "tcgalbum"):
 --   tcgalbum abrir      -> manda el album entero
@@ -187,6 +188,15 @@ function tcgGiveBound(player, n)
 	return true
 end
 
+-- la carta dando vueltas a pantalla completa (cliente: cardreveal.lua)
+function tcgReveal(player, n)
+	local card = tcgCards[n]
+	if card then
+		local title = card.artKey == "special" and "cards.reveal_special" or card.artKey == "art" and "cards.reveal_art" or "cards.reveal_legend"
+		sendTcg(player, table.concat({"reveal", n, T(player, title), T(player, "cards.reveal_count", player:getTcgCollected(), tcgCardSet.total)}, "|"))
+	end
+end
+
 -- premio por la primera captura de una especie (shiny o normal). Devuelve la carta dada y si es ligada
 local function firstCatch(player, dex, shiny)
 	if not shiny then
@@ -214,6 +224,9 @@ function tcgOnCatch(player, number, quiet)
 	local shiny = number > 2000
 	local n, bound = firstCatch(player, shiny and number - 2000 or number, shiny)
 	if n then
+		if tcgCards[n].artKey then
+			tcgReveal(player, n)
+		end
 		player:sendTextMessage(quiet and MESSAGE_STATUS_CONSOLE_BLUE or MESSAGE_EVENT_ADVANCE, T(player, bound and "cards.bound" or "cards.new", tcgCardLabel(n), player:getTcgCollected(), tcgCardSet.total))
 	end
 	return n
@@ -273,7 +286,7 @@ end
 
 -- llamada desde creaturescripts/scripts/corpseloot.lua cuando muere un salvaje con cuerpo
 function tcgOnWildDeath(creature, player)
-	if not TCG_ENABLED or not player or creature:getMaster() or not player:hasTcgBinder() then
+	if not TCG_ENABLED or not player or creature:getMaster() or not player:hasTcgBinder() or isRetoBoss(creature) then
 		return
 	end
 	local name = creature:getName()
@@ -299,11 +312,55 @@ function tcgOnWildDeath(creature, player)
 		return
 	end
 	if tcgAddCard(player, n, true) then
+		if tcgCards[n].artKey then
+			tcgReveal(player, n)
+		end
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 		local count = player:getTcgCount(n)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, count == 1
 			and T(player, "cards.drop_new", name, tcgCardLabel(n), player:getTcgCollected(), tcgCardSet.total)
 			or T(player, "cards.drop_repeated", name, tcgCardLabel(n), count))
+	end
+end
+
+-- ha vencido a un legendario en su reto de grupo (retos.lua): a cada uno del equipo, aunque ya tuviera el premio de la semana.
+-- La carta comun, segura la primera vez; ademas, siempre, la especial y la full art con su probabilidad de siempre
+function tcgOnRetoWin(player, name)
+	if not TCG_ENABLED or not player:hasTcgBinder() then
+		return
+	end
+	local dex = getDexByName(name)
+	local regular = dex and tcgRegularByDex[dex]
+	if not regular then
+		return -- de momento solo hay cartas de Kanto
+	end
+	local reveal, text
+	if tcgGiveBound(player, regular) then
+		reveal = regular
+		text = T(player, "cards.bound", tcgCardLabel(regular), player:getTcgCollected(), tcgCardSet.total)
+	elseif math.random() * 100 < (tcgDropChance[tcgCards[regular].rarityKey] or tcgDropChance.other) then
+		tcgAddCard(player, regular, true)
+		text = T(player, "cards.repeated", tcgCardLabel(regular), player:getTcgCount(regular))
+	end
+	for _, option in ipairs({{tcgSpecialByDex[dex], shinyEvoTierChance.legendary}, {tcgArtByDex[dex], tcgShinyArtChance}}) do
+		if option[1] and math.random() * 100 < option[2] then
+			tcgAddCard(player, option[1], true)
+			reveal = option[1]
+			text = T(player, "cards.drop_new", name, tcgCardLabel(reveal), player:getTcgCollected(), tcgCardSet.total)
+			break
+		end
+	end
+	if text then
+		-- despues del aviso del premio, que sale a los 4 segundos
+		addEvent(function(playerId)
+			local winner = Player(playerId)
+			if winner then
+				winner:sendTextMessage(MESSAGE_EVENT_ADVANCE, text)
+				if reveal then
+					tcgReveal(winner, reveal)
+				end
+			end
+		end, 7000, player:getId())
 	end
 end
 

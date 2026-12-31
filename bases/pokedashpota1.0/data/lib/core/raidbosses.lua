@@ -3,7 +3,7 @@
 -- La fuerza de cada uno esta en su ficha (monster/Pokes1). Giratina (cripta) y los de los retos de grupo (retos.lua).
 
 RAID_BOSSES = {["giratina"] = true, ["articuno"] = true, ["zapdos"] = true, ["moltres"] = true,
-	["raikou"] = true, ["entei"] = true, ["suicune"] = true} -- en minusculas
+	["raikou"] = true, ["entei"] = true, ["suicune"] = true, ["mewtwo"] = true, ["mew"] = true, ["celebi"] = true, ["lugia"] = true, ["ho-oh"] = true} -- en minusculas
 
 RAID_TAUNT_MS = 10000 -- Knight: el legendario ataca a su Pokemon durante este tiempo
 RAID_DRUID_COOLDOWN = 12 -- Druid: segundos entre curas con el legendario cerca (lo normal son 30)

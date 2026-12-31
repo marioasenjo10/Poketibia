@@ -4,6 +4,7 @@
 -- El servidor manda por el opcode 97 que cartas tiene el jugador (data/lib/core/tcgcards.lua):
 --   all|n:c:b,...     todo el album (carta : copias : ligadas)      set|n|c|b   una carta cambia
 --   packs|c           sobres sin abrir      opened|quedan|carta:nueva:rareza,...   lo que ha salido (tcgpacks.lua)
+--   reveal|n|titulo|texto   escena de una carta especial (cardreveal.lua)
 --   open              abrir la ventana (el jugador ha usado su archivador de cartas)
 --   decks|activa|max  las barajas, una por linea (data/lib/core/tcgdecks.lua): id~nombre~n,n,n~prestada~problema
 --   ranked|...        las clasificatorias: mi Elo, los 10 mejores y mis ultimas partidas (data/lib/core/tcgranked.lua)
@@ -632,6 +633,8 @@ function onTcgOpcode(protocol, opcode, buffer)
     return
   elseif kind == 'catch' then
     return onCatchToast(rest)
+  elseif kind == 'reveal' then
+    return onCardReveal(rest)
   end
   if window and window:isVisible() then
     -- el ancho de la barra se conoce despues del layout
@@ -664,6 +667,7 @@ end
 function onGameEnd()
   hide()
   clearCatchToasts()
+  clearCardReveal()
   owned, bound = {}, {}
   selected = nil
   stopReveal()
@@ -681,6 +685,7 @@ function init()
   table.sort(numbers)
 
   initCatchToast()
+  initCardReveal()
   window = g_ui.displayUI('tcgcards')
   window:hide()
   child('windowTitle'):setText(tr('Card binder') .. ' - ' .. tcgCardSet.name)
@@ -722,6 +727,7 @@ function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE_TCG)
   disconnect(g_game, { onGameEnd = onGameEnd })
   clearCatchToasts()
+  clearCardReveal()
   window:destroy()
   if cardsButton then cardsButton:destroy() end
 end

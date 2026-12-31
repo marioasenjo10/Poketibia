@@ -2,17 +2,23 @@
 -- misiones y retos). Articuno es el modelo: para otro, su entrada en retoList, su sala y entrada en
 -- retos_datos.lua, su actionid en movements.xml, su npc y su nombre en RAID_BOSSES (raidbosses.lua).
 --
--- * Se entra por el portal. Desde el primero que entra hay un rato para que lleguen los demas y luego se cierra.
+-- * Cada uno tiene su altar en un sitio dificil de alcanzar (cueva, volcan, cima...), nunca en una ciudad (Mario, 31/12).
+--   Al pisar la runa sale una ventana con el nivel, el equipo recomendado y el premio (cliente: modules/game_retos).
+-- * Desde el primero que entra hay un rato para que lleguen los demas y luego se cierra.
 -- * Fases: escudo con guardianes al bajar de cada marca de shieldAt; hay que vencerlos para poder seguir haciendole dano.
 -- * Circulos: salen bajo un entrenador; al estallar, dana al Pokemon de quien siga dentro. Con "burn" (Moltres), el
 --   suelo sigue ardiendo un rato y hay que pelear en otro sitio.
 -- * Gran ventisca (desde blizzard.from): se enciende uno de los cuatro objetos de las esquinas y hay que ponerse a su lado.
 --   Con "invert" (Zapdos) es al reves: se encienden tres y hay que ir al que sigue apagado.
 -- * circle.kind: "cross" (Raikou) cae en toda la fila y la columna del entrenador; "nova" (Entei) estalla alrededor del
---   legendario; "wave" (Suicune) es una ola que cruza la sala y deja libre una franja marcada.
+--   legendario; "wave" (Suicune) es una ola que cruza la sala y deja libre una franja marcada (Lugia, dos seguidas: "waves").
+--   "mind" (Mewtwo): unas veces hay que alejarse de el y otras pegarse; "board" (Mew): media sala, a cuadros; "seeds" (Celebi):
+--   semillas por donde vas pasando; "rain" (Ho-Oh): muchos circulos a la vez.
 -- * "text": sus frases propias, "reto.<frase>.<text>" en data/lang/retos.lua; sin el, las de Articuno.
 -- * Cuenta donde esta el ENTRENADOR, porque es lo que el jugador mueve.
 -- * Premio una vez por semana a todos los que sigan dentro al ganar.
+-- * Carta: su carta comun, segura la primera vez para todos los que ganen; ademas, siempre, una probabilidad baja de
+--   las especiales (tcgOnRetoWin, tcgcards.lua).
 -- Dano y escudo: creaturescripts/scripts/monsterhealthchange.lua. Muerte: corpselevel.lua. Portales: movements/scripts/reto.lua
 
 retoSettings = {
@@ -22,6 +28,7 @@ retoSettings = {
 	duration = 20 * 60,     -- tiempo maximo de la pelea
 	lootTime = 60,          -- segundos dentro despues de ganar
 	tick = 500,
+	opcode = 103,           -- ventana de entrada en el cliente
 }
 
 retoList = {
@@ -98,6 +105,67 @@ retoList = {
 		brazierOff = 1378, brazierOn = 8634,
 		prize = {money = 250000, item = "water stone", count = 15, runes = 4},
 	},
+	-- Mew, de la Liga de Kanto; Celebi, de Johto; y los tres mayores, para despues
+	{
+		id = "mew", name = "Mew", entryActionId = 47158, level = 100, text = "mew",
+		health = 370000, healthPerPlayer = 265000,
+		damage = 0.33, rageAt = 0.15, rageDamage = 0.46,
+		guards = {"Clefable", "Wigglytuff", "Girafarig", "Hypno"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "board", every = 13, delay = 3000, part = 0.35, mark = CONST_ME_MAGIC_RED},
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.70, near = 2, safe = CONST_ME_MAGIC_BLUE},
+		effect = 421, combat = COMBAT_PSYCHICDAMAGE,
+		brazierOff = 26123, brazierOn = 8633,
+		prize = {money = 150000, item = "enigma stone", count = 10, runes = 3},
+	},
+	{
+		id = "celebi", name = "Celebi", entryActionId = 47159, level = 130, text = "celebi",
+		health = 560000, healthPerPlayer = 400000,
+		damage = 0.40, rageAt = 0.15, rageDamage = 0.55,
+		guards = {"Meganium", "Bellossom", "Vileplume", "Victreebel"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "seeds", count = 6, every = 18, delay = 2000, part = 0.25, mark = CONST_ME_MAGIC_GREEN, length = 6},
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.70, near = 2, safe = CONST_ME_MAGIC_BLUE},
+		effect = 488, combat = COMBAT_GRASSDAMAGE,
+		brazierOff = 2767, brazierOn = 12173,
+		prize = {money = 250000, item = "leaf stone", count = 15, runes = 4},
+	},
+	{
+		id = "mewtwo", name = "Mewtwo", entryActionId = 47157, level = 150, text = "mewtwo",
+		health = 825000, healthPerPlayer = 590000,
+		damage = 0.30, rageAt = 0.15, rageDamage = 0.42,
+		guards = {"Alakazam", "Hypno", "Gengar", "Slowking"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "mind", radius = 3, every = 13, delay = 3500, part = 0.45, mark = CONST_ME_MAGIC_RED, safe = CONST_ME_MAGIC_GREEN},
+		blizzard = {from = 0.35, every = 26, delay = 8000, part = 0.75, near = 2, safe = CONST_ME_MAGIC_BLUE},
+		effect = 253, combat = COMBAT_PSYCHICDAMAGE,
+		brazierOff = 8635, brazierOn = 8633,
+		prize = {money = 375000, item = "enigma stone", count = 20, runes = 5},
+	},
+	{
+		id = "lugia", name = "Lugia", entryActionId = 47160, level = 150, text = "lugia",
+		health = 750000, healthPerPlayer = 540000,
+		damage = 0.42, rageAt = 0.15, rageDamage = 0.58,
+		guards = {"Slowking", "Starmie", "Dewgong", "Lapras"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "wave", waves = 2, every = 27, delay = 5000, part = 0.40, mark = CONST_ME_MAGIC_GREEN, step = 150, length = 15},
+		blizzard = {from = 0.35, every = 30, delay = 8000, part = 0.75, near = 2, safe = CONST_ME_HITBYFIRE},
+		effect = 461, combat = COMBAT_WATERDAMAGE,
+		brazierOff = 1378, brazierOn = 26124,
+		prize = {money = 375000, item = "water stone", count = 20, runes = 5},
+	},
+	{
+		id = "hooh", name = "Ho-oh", entryActionId = 47161, level = 150, text = "hooh",
+		health = 750000, healthPerPlayer = 540000,
+		damage = 0.40, rageAt = 0.15, rageDamage = 0.55,
+		guards = {"Charizard", "Typhlosion", "Ninetales", "Pidgeot"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "rain", count = 14, every = 13, delay = 3000, part = 0.40, mark = CONST_ME_HITBYFIRE},
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.75, near = 2, safe = CONST_ME_MAGIC_BLUE},
+		effect = 379, combat = COMBAT_FIREDAMAGE,
+		brazierOff = 14789, brazierOn = 8634,
+		prize = {money = 375000, item = "fire stone", count = 20, runes = 5},
+	},
 }
 
 local STORAGE_X, STORAGE_Y, STORAGE_Z = 5200011, 5200012, 5200013
@@ -108,12 +176,25 @@ local strikeVictim = nil    -- a quien le cae ahora mismo un ataque del reto (su
 local shielded = {}         -- [id de criatura] = true mientras tiene escudo
 
 for index, reto in ipairs(retoList) do
-	local room = RETO_ROOMS[reto.id]
-	reto.index, reto.room, reto.site = index, room, RETO_SITES[reto.id]
+	local site = RETO_SITES[reto.id]
+	local stele = site.stele
+	site.rune = Position(stele.x, stele.y + 2, stele.z)
+	site.front = Position(stele.x, stele.y + 3, stele.z)
+	reto.index, reto.room, reto.site = index, RETO_ROOMS[reto.id], site
 end
 
 function isRetoStrike(creature)
 	return strikeVictim ~= nil and creature:getId() == strikeVictim
+end
+
+-- el legendario de un reto (tambien recien vencido): su carta la da el reto, no el cadaver
+function isRetoBoss(creature)
+	for _, state in pairs(retoState) do
+		if state.boss == creature:getId() then
+			return true
+		end
+	end
+	return false
 end
 
 function isRetoShielded(creature)
@@ -332,9 +413,15 @@ local function castNova(reto, state, players)
 end
 
 -- la ola entra por un lado y cruza la sala columna a columna; se salva quien este en la franja (tres filas)
-local function castWave(reto, state, players)
+-- con circle.waves vienen varias seguidas, cada una con su franja lejos de la anterior
+local castWave
+castWave = function(reto, state, players, number, before)
 	local box, z = reto.room.box, reto.room.z
-	local safe = math.random(reto.room.center[2] - 3, reto.room.center[2] + 3)
+	number = number or 1
+	local safe
+	repeat
+		safe = math.random(reto.room.center[2] - 3, reto.room.center[2] + 3)
+	until not before or math.abs(safe - before) >= 3
 	local fromLeft = math.random(2) == 1
 	for _, player in ipairs(players) do
 		-- la franja puede quedar fuera de la vista: se dice hacia donde esta
@@ -343,7 +430,12 @@ local function castWave(reto, state, players)
 		player:sendTextMessage(MESSAGE_STATUS_WARNING, T(player, key(reto, fromLeft and "circle_left" or "circle_right"), T(player, "reto.strip_" .. where)))
 	end
 	local function sweep(step)
-		if not alive(reto, state) or step > box[3] - box[1] then
+		if not alive(reto, state) then
+			return
+		elseif step > box[3] - box[1] then
+			if number < (reto.circle.waves or 1) then
+				castWave(reto, state, membersOf(reto, state), number + 1, safe)
+			end
 			return
 		end
 		local x = fromLeft and box[1] + step or box[3] - step
@@ -378,8 +470,119 @@ local function castWave(reto, state, players)
 	mark(reto.circle.delay)
 end
 
+local function warn(players, text, ...)
+	for _, player in ipairs(players) do
+		player:sendTextMessage(MESSAGE_STATUS_WARNING, T(player, text, ...))
+	end
+end
+
+-- Mewtwo: o hay que alejarse de el o hay que pegarse a el (lo rojo es peligro; lo verde, el sitio seguro)
+local function castMind(reto, state, players)
+	local center, radius = Monster(state.boss):getPosition(), reto.circle.radius
+	local far = math.random(2) == 1
+	warn(players, key(reto, far and "circle_far" or "circle_near"), reto.name)
+	local function near(position)
+		return math.max(math.abs(position.x - center.x), math.abs(position.y - center.y)) <= radius
+	end
+	local function mark(left)
+		if not alive(reto, state) then
+			return
+		end
+		if left > 0 then
+			circleTiles(center, radius, function(position) position:sendMagicEffect(far and reto.circle.mark or reto.circle.safe) end)
+			addEvent(mark, 500, left - 500)
+			return
+		end
+		if far then
+			circleTiles(center, radius, function(position) position:sendMagicEffect(reto.effect) end)
+		else
+			for _, player in ipairs(membersOf(reto, state)) do
+				if not near(player:getPosition()) then
+					circleTiles(player:getPosition(), 1, function(position) position:sendMagicEffect(reto.effect) end)
+				end
+			end
+		end
+		for _, player in ipairs(membersOf(reto, state)) do
+			if near(player:getPosition()) == far then
+				strike(reto, state, player, reto.circle.part)
+			end
+		end
+	end
+	mark(reto.circle.delay)
+end
+
+-- Mew: la sala es un tablero de cuadros de 2x2 y estallan los de un color
+local function castBoard(reto, state, players)
+	local box, z = reto.room.box, reto.room.z
+	local parity = math.random(0, 1)
+	local function hit(position)
+		return (math.floor((position.x - box[1]) / 2) + math.floor((position.y - box[2]) / 2)) % 2 == parity
+	end
+	warn(players, key(reto, "circle"))
+	castShape(reto, state, function(call)
+		for x = box[1], box[3] do
+			for y = box[2], box[4] do
+				local position = Position(x, y, z)
+				if hit(position) then
+					circleTiles(position, 0, call)
+				end
+			end
+		end
+	end, hit)
+end
+
+-- circulos de radio 1 en "spots": a quien este en alguno le cae un solo golpe
+local function castSpots(reto, state, spots)
+	castShape(reto, state, function(call)
+		for _, spot in ipairs(spots) do
+			circleTiles(spot, 1, call)
+		end
+	end, function(position)
+		for _, spot in ipairs(spots) do
+			if math.max(math.abs(position.x - spot.x), math.abs(position.y - spot.y)) <= 1 then
+				return true
+			end
+		end
+		return false
+	end)
+end
+
+-- Celebi: durante unos segundos deja una semilla donde esta cada uno, que estalla poco despues
+local function castSeeds(reto, state, players)
+	warn(players, key(reto, "circle"))
+	local function sow(left)
+		if left <= 0 or not alive(reto, state) then
+			return
+		end
+		local spots = {}
+		for _, player in ipairs(membersOf(reto, state)) do
+			spots[#spots + 1] = player:getPosition()
+		end
+		castSpots(reto, state, spots)
+		addEvent(sow, 1000, left - 1)
+	end
+	sow(reto.circle.count)
+end
+
+-- Ho-Oh: una lluvia de circulos por toda la sala; uno, seguro, bajo la mitad del equipo
+local function castRain(reto, state, players)
+	warn(players, key(reto, "circle"))
+	local box, spots = reto.room.box, {}
+	for i = 1, reto.circle.count do
+		spots[i] = Position(math.random(box[1] + 1, box[3] - 1), math.random(box[2] + 1, box[4] - 1), reto.room.z)
+	end
+	for i = 1, math.ceil(#players / 2) do
+		spots[#spots + 1] = players[math.random(#players)]:getPosition()
+	end
+	castSpots(reto, state, spots)
+end
+
+local CASTS = {mind = castMind, board = castBoard, seeds = castSeeds, rain = castRain}
+
 local function castCircle(reto, state, players)
-	if reto.circle.kind == "cross" then
+	if CASTS[reto.circle.kind] then
+		return CASTS[reto.circle.kind](reto, state, players)
+	elseif reto.circle.kind == "cross" then
 		return castCross(reto, state, players)
 	elseif reto.circle.kind == "nova" then
 		return castNova(reto, state, players)
@@ -536,7 +739,7 @@ local function fight(reto, state, players, now)
 	elseif now >= state.nextCircle then
 		state.nextCircle = now + reto.circle.every
 		-- y al reves: el ataque grande espera a que acabe este
-		state.nextBlizzard = math.max(state.nextBlizzard, now + reto.circle.delay / 1000 + (reto.circle.kind == "wave" and 5 or 1))
+		state.nextBlizzard = math.max(state.nextBlizzard, now + reto.circle.delay / 1000 + (reto.circle.length or reto.circle.kind == "wave" and 5 or 1))
 		castCircle(reto, state, players)
 	end
 end
@@ -601,33 +804,74 @@ function retoOnDeath(creature)
 			gymSummonDamage[id] = nil
 			for _, player in ipairs(membersOf(reto, state)) do
 				reward(reto, player)
+				tcgOnRetoWin(player, reto.name)
 			end
 			return
 		end
 	end
 end
 
--- portal de entrada; back: casilla a la que se vuelve. Devuelve true si ha entrado
+-- por que no puede entrar ahora mismo: la clave del texto y sus datos, o nil si puede
+local function refusal(player, reto)
+	local state = retoState[reto.id]
+	if not guaridaUnlocked(player) then
+		return "reto.locked"
+	elseif player:getStorageValue(storageFly) == 1 or player:getStorageValue(storageRide) == 1 or player:getStorageValue(storageSurf) > 0 then
+		return "den.no_ride"
+	elseif not player:getGroup():getAccess() and player:getLevel() < reto.level then
+		return "den.need_level", reto.level
+	elseif state and state.phase ~= "gather" then
+		return "reto.busy", reto.name
+	elseif state and #membersOf(reto, state) >= retoSettings.maxPlayers then
+		return "reto.full", retoSettings.maxPlayers
+	end
+end
+
+local function sendClient(player, ...)
+	player:sendExtendedOpcode(retoSettings.opcode, table.concat({...}, "|"))
+end
+
+-- ha pisado la runa del altar: se le cuenta lo que hay y decide el
+function retoAsk(player, reto)
+	local prize = reto.prize
+	local done = player:getStorageValue(STORAGE_WEEK + reto.index) == week()
+	local problem = {refusal(player, reto)}
+	local state = retoState[reto.id]
+	local note
+	if problem[1] then
+		note = T(player, unpack(problem))
+	elseif state then
+		note = T(player, "reto.ask_waiting", #membersOf(reto, state), math.max(1, state.startsAt - os.time()))
+	else
+		note = T(player, "reto.ask_gather", retoSettings.gather)
+	end
+	sendClient(player, "ask", reto.id, reto.name, problem[1] and "0" or "1",
+		T(player, "reto.ask_title", reto.name),
+		T(player, "reto.ask_level", reto.level),
+		T(player, "reto.ask_team", reto.level >= 150 and 5 or 4, retoSettings.maxPlayers),
+		T(player, "reto.ask_warning"),
+		T(player, done and "reto.guard_done" or "reto.ask_prize", prize.money, prize.count, T(player, "den.stone." .. prize.item), prize.runes),
+		note, T(player, "reto.ask_enter"), T(player, "reto.ask_cancel"))
+end
+
+-- respuesta de la ventana (extendedopcode.lua): solo vale si sigue sobre la runa de ese altar
+function retoOnAnswer(player, id)
+	for _, reto in ipairs(retoList) do
+		if reto.id == id and player:getPosition() == reto.site.rune then
+			retoEnter(player, reto, reto.site.front)
+			return
+		end
+	end
+end
+
+-- back: casilla a la que se vuelve. Devuelve true si ha entrado
 function retoEnter(player, reto, back)
-	local function refuse(key, ...)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, key, ...))
+	local problem = {refusal(player, reto)}
+	if problem[1] then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, unpack(problem)))
 		return false
 	end
-	local staff = player:getGroup():getAccess()
-	if not guaridaUnlocked(player) then
-		return refuse("den.locked")
-	elseif player:getStorageValue(storageFly) == 1 or player:getStorageValue(storageRide) == 1 or player:getStorageValue(storageSurf) > 0 then
-		return refuse("den.no_ride")
-	elseif not staff and player:getLevel() < reto.level then
-		return refuse("den.need_level", reto.level)
-	end
 	local state = retoState[reto.id]
-	if state and state.phase ~= "gather" then
-		return refuse("reto.busy", reto.name)
-	end
-	if state and #membersOf(reto, state) >= retoSettings.maxPlayers then
-		return refuse("reto.full", retoSettings.maxPlayers)
-	end
 	local first = state == nil
 	if first then
 		state = {phase = "gather", members = {}, startsAt = os.time() + retoSettings.gather, lastMark = retoSettings.gather}
@@ -687,24 +931,13 @@ local function retoNear(player)
 		return best
 	end
 	for _, reto in ipairs(retoList) do
-		local spot = reto.site.guard
-		local distance = math.max(math.abs(spot.x - position.x), math.abs(spot.y - position.y))
+		local spot = reto.site.rune
+		local distance = math.max(math.abs(spot.x - position.x), math.abs(spot.y - position.y)) + 50 * math.abs(spot.z - position.z)
 		if not best or distance < bestDistance then
 			best, bestDistance = reto, distance
 		end
 	end
 	return best
-end
-
--- lo que dice el guarda de la entrada
-function retoGuardText(player)
-	local reto = retoNear(player)
-	if not guaridaUnlocked(player) then
-		return T(player, "den.guard_locked", player:getName())
-	end
-	local done = player:getStorageValue(STORAGE_WEEK + reto.index) == week()
-	return T(player, "reto.guard", player:getName(), reto.name, reto.level, retoSettings.maxPlayers)
-		.. " " .. T(player, done and "reto.guard_done" or "reto.guard_prize")
 end
 
 -- pruebas (/progreso reto ...): vida en %, premio de la semana, o a la entrada (reto, reto zapdos, reto raikou...)
@@ -723,6 +956,8 @@ function retoTest(player, what, value)
 		-- sin mas escudos y a punto de caer
 		state.nextShield, state.guards = 99, {}
 		Monster(state.boss):setHealth(1)
+	elseif what == "carta" and value then
+		tcgReveal(player, value)
 	elseif what == "semana" then
 		player:setStorageValue(STORAGE_WEEK + reto.index, 0)
 	elseif not what then
@@ -733,20 +968,38 @@ function retoTest(player, what, value)
 	end
 end
 
--- pone las entradas y las salas al arrancar (globalevents/scripts/startup.lua)
+-- la estela entre sus dos columnas, y la runa que se pisa
+local function placeAltar(reto)
+	local stele, rune = reto.site.stele, reto.site.rune
+	for dx = -1, 1 do
+		local position = Position(stele.x + dx, stele.y, stele.z)
+		local tile = Tile(position)
+		if not tile then
+			print("[Retos] Falta el suelo del altar de " .. reto.name)
+			return
+		end
+		for _, item in ipairs(tile:getItems() or {}) do
+			item:remove()
+		end
+		Game.createItem(dx == 0 and 20718 or reto.site.column, 1, position)
+		if dx == 1 then
+			Game.createItem(reto.site.image, 1, position) -- su dibujo ocupa las tres casillas
+		end
+	end
+	local tile = Tile(rune)
+	for _, item in ipairs(tile:getItems() or {}) do
+		item:remove()
+	end
+	tile:getGround():remove()
+	local item = Game.createItem(11994, 1, rune)
+	item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, reto.entryActionId)
+end
+
+-- pone los altares y las salas al arrancar (globalevents/scripts/startup.lua)
 function retoBuild()
 	for _, reto in ipairs(retoList) do
-		local entry, room = reto.site.build, reto.room
-		guaridaPlaceRows(entry, entry.x, entry.y, entry.z, true)
-		guaridaPlaceRows(room, room.x, room.y, room.z)
-		for _, who in ipairs({{"Guarda de Retos", reto.site.guard}, {"Reto " .. reto.name, reto.site.pokemon}}) do
-			local npc = Game.createNpc(who[1], who[2])
-			if not npc then
-				print("[Retos] No se ha podido colocar a " .. who[1])
-			elseif npc.setMasterPos then
-				npc:setMasterPos(who[2])
-			end
-		end
+		placeAltar(reto)
+		guaridaPlaceRows(reto.room, reto.room.x, reto.room.y, reto.room.z)
 	end
 	print(">> Retos de grupo: " .. #retoList)
 end

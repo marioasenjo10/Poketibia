@@ -1,0 +1,68 @@
+// Escena de carta especial. La usa cardreveal.lua
+CardRevealSpark < UIWidget
+  anchors.centerIn: parent
+  image-source: /game_tcgcards/images/spark
+  image-smooth: true
+  phantom: true
+  focusable: false
+
+CardRevealText < Label
+  anchors.left: parent.left
+  anchors.right: parent.right
+  text-align: center
+  visible: false
+  phantom: true
+
+CardReveal < UIWidget
+  id: cardReveal
+  anchors.fill: parent
+  background-color: #05070dd8
+  focusable: false
+
+  UIWidget
+    id: rays
+    size: 900 900
+    anchors.centerIn: parent
+    margin-top: -20
+    image-source: /game_tcgcards/images/rays
+    image-smooth: true
+    phantom: true
+
+  UIWidget
+    id: glow
+    size: 640 720
+    anchors.centerIn: parent
+    margin-top: -20
+    image-source: /game_tcgcards/images/glow
+    image-smooth: true
+    phantom: true
+
+  UIWidget
+    id: card
+    size: 290 399
+    anchors.centerIn: parent
+    image-smooth: true
+    phantom: true
+
+  CardRevealText
+    id: title
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: -262
+    height: 34
+    font: poppins-bold-16px
+
+  CardRevealText
+    id: name
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: 206
+    height: 28
+    font: poppins-bold-16px
+    color: #ffffff
+
+  CardRevealText
+    id: info
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: 232
+    height: 20
+    font: poppins-12px
+    color: #c9d1dc

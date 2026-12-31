@@ -1,4 +1,4 @@
--- Portales de los retos de grupo (lib/core/retos.lua)
+-- Runas de los altares y salida de los retos de grupo (lib/core/retos.lua)
 function onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if not player then
@@ -10,10 +10,7 @@ function onStepIn(creature, item, position, fromPosition)
 	end
 	for _, reto in ipairs(retoList) do
 		if item.actionid == reto.entryActionId then
-			local back = Position(fromPosition.x, fromPosition.y, fromPosition.z)
-			if not retoEnter(player, reto, back) then
-				player:teleportTo(back, true)
-			end
+			retoAsk(player, reto)
 			break
 		end
 	end

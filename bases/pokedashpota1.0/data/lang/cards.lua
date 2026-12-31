@@ -26,6 +26,10 @@ i18nAdd("cards.bound", "¡Carta asegurada: %s! Es tuya para siempre. (%d/%d)",
 i18nAdd("cards.bound_many", "Has recibido %d cartas por los Pokémon que ya habías capturado.",
 	"Você recebeu %d cartas pelos Pokémon que já tinha capturado.",
 	"You received %d cards for the Pokémon you had already caught.")
+i18nAdd("cards.reveal_special", "¡ILUSTRACIÓN ESPECIAL!", "ILUSTRAÇÃO ESPECIAL!", "SPECIAL ILLUSTRATION!")
+i18nAdd("cards.reveal_art", "¡FULL ART!", "FULL ART!", "FULL ART!")
+i18nAdd("cards.reveal_legend", "¡CARTA DE LEGENDARIO!", "CARTA DE LENDÁRIO!", "LEGENDARY CARD!")
+i18nAdd("cards.reveal_count", "Colección: %d/%d", "Coleção: %d/%d", "Collection: %d/%d")
 
 -- sobres (lib/core/tcgpacks.lua)
 i18nAdd("packs.badge", "Has ganado %d sobre(s) de cartas por tus medallas. Ábrelos en el archivador.",

@@ -1,0 +1,95 @@
+// Estela con el retrato del legendario. La usa retos.lua
+RetoStele < UIWidget
+  image-smooth: true
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: face
+    anchors.left: parent.left
+    anchors.top: parent.top
+    image-smooth: true
+    phantom: true
+
+RetoText < Label
+  anchors.left: stele.right
+  anchors.right: parent.right
+  margin-left: 18
+  margin-right: 24
+  text-wrap: true
+  text-align: topLeft
+  font: poppins-12px
+  color: #c9d1dc
+  phantom: true
+
+RetoWindow < UIWidget
+  size: 640 380
+  anchors.centerIn: parent
+  image-source: /game_pokedex/images/panel
+  image-border: 16
+  focusable: true
+
+  RetoStele
+    id: stele
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 16
+
+  RetoText
+    id: title
+    anchors.top: parent.top
+    margin-top: 28
+    height: 28
+    font: poppins-bold-16px
+    color: #ffd54a
+
+  RetoText
+    id: level
+    anchors.top: title.bottom
+    margin-top: 6
+    height: 20
+    font: poppins-semibold-13px
+    color: #ffffff
+
+  RetoText
+    id: team
+    anchors.top: level.bottom
+    margin-top: 2
+    height: 20
+    font: poppins-semibold-13px
+    color: #ffffff
+
+  RetoText
+    id: warning
+    anchors.top: team.bottom
+    margin-top: 10
+    height: 58
+    color: #ffb86b
+
+  RetoText
+    id: prize
+    anchors.top: warning.bottom
+    margin-top: 6
+    height: 56
+
+  RetoText
+    id: note
+    anchors.top: prize.bottom
+    margin-top: 6
+    height: 40
+
+  Button
+    id: enter
+    anchors.left: stele.right
+    anchors.bottom: parent.bottom
+    margin-left: 18
+    margin-bottom: 26
+    size: 150 34
+
+  Button
+    id: cancel
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 24
+    margin-bottom: 26
+    size: 150 34

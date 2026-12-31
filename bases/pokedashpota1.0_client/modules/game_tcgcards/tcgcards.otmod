@@ -4,7 +4,7 @@ Module
   author: Poketibia
   autoload: true
   autoload-priority: 1000
-  scripts: [ cards_data, catchtoast, tcgcards ]
+  scripts: [ cards_data, catchtoast, cardreveal, tcgcards ]
   sandboxed: true
   @onLoad: init()
   @onUnload: terminate()

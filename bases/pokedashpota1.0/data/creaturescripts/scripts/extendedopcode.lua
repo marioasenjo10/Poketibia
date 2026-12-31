@@ -23,6 +23,9 @@ function onExtendedOpcode(player, opcode, buffer)
 			player:sendExtendedOpcode(70, "")
 		end
 		player:refreshPokemonBar({}, {})
+	elseif opcode == retoSettings.opcode then
+		-- ventana del altar de un legendario (lib/core/retos.lua)
+		retoOnAnswer(player, buffer)
 	elseif opcode == OPCODE_POKEDEX then
 		onPokedexOpcode(player, buffer)
 	end

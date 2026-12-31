@@ -130,39 +130,21 @@
 		<monster name="Raichu" x="-12" y="-5" z="2" spawntime="60" />
 		<monster name="Magneton" x="-7" y="-5" z="2" spawntime="60" />
 		<monster name="Electrode" x="-3" y="-5" z="2" spawntime="60" />
-		<monster name="Raichu" x="1" y="-5" z="2" spawntime="60" />
-		<monster name="Magneton" x="6" y="-5" z="2" spawntime="60" />
-		<monster name="Electivire" x="12" y="-5" z="2" spawntime="60" />
-		<monster name="Raichu" x="14" y="-4" z="2" spawntime="60" />
 		<monster name="Electrode" x="-10" y="-2" z="2" spawntime="60" />
 		<monster name="Magneton" x="-5" y="-2" z="2" spawntime="60" />
 		<monster name="Electrode" x="-16" y="-1" z="2" spawntime="60" />
-		<monster name="Magneton" x="1" y="-1" z="2" spawntime="60" />
-		<monster name="Magneton" x="12" y="-1" z="2" spawntime="60" />
-		<monster name="Electrode" x="3" y="0" z="2" spawntime="60" />
-		<monster name="Electrode" x="9" y="0" z="2" spawntime="60" />
 		<monster name="Magneton" x="-13" y="1" z="2" spawntime="60" />
 		<monster name="Raichu" x="-9" y="1" z="2" spawntime="60" />
 		<monster name="Magneton" x="-2" y="2" z="2" spawntime="60" />
-		<monster name="Raichu" x="9" y="2" z="2" spawntime="60" />
 		<monster name="Magneton" x="-18" y="3" z="2" spawntime="60" />
 		<monster name="Electrode" x="-9" y="3" z="2" spawntime="60" />
 		<monster name="Electrode" x="-5" y="3" z="2" spawntime="60" />
-		<monster name="Raichu" x="-1" y="3" z="2" spawntime="60" />
 		<monster name="Electrode" x="-14" y="5" z="2" spawntime="60" />
-		<monster name="Magneton" x="0" y="5" z="2" spawntime="60" />
-		<monster name="Magneton" x="4" y="5" z="2" spawntime="60" />
-		<monster name="Magneton" x="10" y="5" z="2" spawntime="60" />
 		<monster name="Raichu" x="-18" y="6" z="2" spawntime="60" />
-		<monster name="Magneton" x="14" y="7" z="2" spawntime="60" />
 		<monster name="Electrode" x="-11" y="8" z="2" spawntime="60" />
 		<monster name="Raichu" x="-9" y="8" z="2" spawntime="60" />
 		<monster name="Magneton" x="-7" y="8" z="2" spawntime="60" />
-		<monster name="Raichu" x="1" y="8" z="2" spawntime="60" />
 		<monster name="Magneton" x="-15" y="9" z="2" spawntime="60" />
-		<monster name="Magneton" x="5" y="9" z="2" spawntime="60" />
-		<monster name="Raichu" x="8" y="9" z="2" spawntime="60" />
-		<monster name="Electrode" x="13" y="9" z="2" spawntime="60" />
 	</spawn>
 	<spawn centerx="1366" centery="1160" centerz="2" radius="4">
 		<monster name="Abra" x="-3" y="-3" z="2" spawntime="60" />
@@ -1535,10 +1517,6 @@
 	<spawn centerx="2167" centery="1127" centerz="5" radius="1">
 		<monster name="Bronzong" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
-	<spawn centerx="3289" centery="1127" centerz="5" radius="1" />
-	<spawn centerx="2162" centery="1129" centerz="5" radius="1">
-		<monster name="Baltoy" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
 	<spawn centerx="2165" centery="1130" centerz="5" radius="1">
 		<monster name="Bronzong" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
@@ -1548,13 +1526,6 @@
 	</spawn>
 	<spawn centerx="877" centery="1131" centerz="5" radius="1">
 		<npc name="Henry" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
-	<spawn centerx="3291" centery="1131" centerz="5" radius="5">
-		<monster name="Glameow" x="-3" y="-2" z="5" spawntime="60" />
-		<monster name="Glameow" x="-5" y="-1" z="5" spawntime="60" />
-		<monster name="Glameow" x="-2" y="0" z="5" spawntime="60" />
-		<monster name="Glameow" x="-2" y="2" z="5" spawntime="60" />
-		<monster name="Glameow" x="-2" y="3" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="2161" centery="1133" centerz="5" radius="1">
 		<monster name="Claydol" x="0" y="0" z="5" spawntime="60" />
@@ -32416,9 +32387,6 @@
 	<spawn centerx="1363" centery="1042" centerz="8" radius="1">
 		<monster name="Elder Charizard" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="3002" centery="1042" centerz="8" radius="1">
-		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
 	<spawn centerx="3052" centery="1042" centerz="8" radius="1">
 		<monster name="Electabuzz" x="-1" y="1" z="8" spawntime="60" />
 	</spawn>
@@ -32460,9 +32428,6 @@
 	<spawn centerx="2980" centery="1043" centerz="8" radius="1">
 		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="3007" centery="1043" centerz="8" radius="1">
-		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
 	<spawn centerx="3020" centery="1043" centerz="8" radius="1">
 		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
@@ -32500,17 +32465,7 @@
 		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2998" centery="1044" centerz="8" radius="1">
-		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
 		<monster name="Electabuzz" x="-1" y="1" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="3003" centery="1044" centerz="8" radius="1">
-		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="3009" centery="1044" centerz="8" radius="1">
-		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="3014" centery="1044" centerz="8" radius="1">
-		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="3017" centery="1044" centerz="8" radius="1">
 		<monster name="Electabuzz" x="0" y="0" z="8" spawntime="60" />
@@ -38348,9 +38303,6 @@
 	<spawn centerx="2832" centery="1186" centerz="8" radius="1">
 		<monster name="Politoed" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="2845" centery="1186" centerz="8" radius="1">
-		<monster name="Lanturn" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
 	<spawn centerx="2302" centery="1187" centerz="8" radius="1">
 		<monster name="Metagross" x="0" y="0" z="8" spawntime="60" />
 		<monster name="Metagross" x="1" y="0" z="8" spawntime="60" />
@@ -38470,10 +38422,6 @@
 	<spawn centerx="2817" centery="1191" centerz="8" radius="1">
 		<monster name="Milotic" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="2843" centery="1191" centerz="8" radius="1">
-		<monster name="Mantine" x="-1" y="0" z="8" spawntime="60" />
-		<monster name="Mantine" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
 	<spawn centerx="2158" centery="1192" centerz="8" radius="1">
 		<monster name="Alakazam" x="0" y="0" z="8" spawntime="60" />
 		<monster name="Gallade" x="1" y="0" z="8" spawntime="60" />
@@ -38550,9 +38498,6 @@
 	</spawn>
 	<spawn centerx="2810" centery="1193" centerz="8" radius="1">
 		<monster name="Mantine" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="2841" centery="1193" centerz="8" radius="1">
-		<monster name="Marshtomp" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2159" centery="1194" centerz="8" radius="1">
 		<monster name="Gallade" x="0" y="0" z="8" spawntime="60" />
@@ -42485,16 +42430,9 @@
 		<monster name="Charizard" x="-15" y="7" z="8" spawntime="60" />
 		<monster name="Charizard" x="15" y="7" z="8" spawntime="60" />
 		<monster name="Charizard" x="11" y="10" z="8" spawntime="60" />
-		<monster name="Charizard" x="-17" y="11" z="8" spawntime="60" />
-		<monster name="Charizard" x="0" y="11" z="8" spawntime="60" />
-		<monster name="Charizard" x="-5" y="12" z="8" spawntime="60" />
 		<monster name="Charizard" x="6" y="12" z="8" spawntime="60" />
-		<monster name="Charizard" x="-8" y="14" z="8" spawntime="60" />
 		<monster name="Charizard" x="12" y="15" z="8" spawntime="60" />
-		<monster name="Charizard" x="-10" y="16" z="8" spawntime="60" />
 		<monster name="Charizard" x="7" y="16" z="8" spawntime="60" />
-		<monster name="Charizard" x="-9" y="20" z="8" spawntime="60" />
-		<monster name="Charizard" x="-4" y="23" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="225" centery="1561" centerz="8" radius="1">
 		<monster name="Ekans" x="1" y="-1" z="8" spawntime="60" />
@@ -52045,10 +51983,6 @@
 		<monster name="Muk" x="-1" y="-3" z="9" spawntime="60" />
 		<monster name="Roserade" x="-2" y="2" z="9" spawntime="60" />
 	</spawn>
-	<spawn centerx="2204" centery="1179" centerz="9" radius="1">
-		<monster name="Metagross" x="0" y="0" z="9" spawntime="60" />
-		<monster name="Metagross" x="-1" y="1" z="9" spawntime="60" />
-	</spawn>
 	<spawn centerx="3030" centery="1181" centerz="9" radius="5">
 		<monster name="Roserade" x="5" y="-5" z="9" spawntime="60" />
 		<monster name="Roserade" x="-4" y="1" z="9" spawntime="60" />
@@ -52060,9 +51994,6 @@
 	</spawn>
 	<spawn centerx="3048" centery="1184" centerz="9" radius="1">
 		<monster name="Roserade" x="0" y="0" z="9" spawntime="60" />
-	</spawn>
-	<spawn centerx="2200" centery="1185" centerz="9" radius="1">
-		<monster name="Metagross" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="3044" centery="1188" centerz="9" radius="1">
 		<monster name="Victreebel" x="0" y="0" z="9" spawntime="60" />
@@ -53536,10 +53467,6 @@
 		<monster name="Jynx" x="5" y="1" z="9" spawntime="60" />
 		<monster name="Jynx" x="-3" y="2" z="9" spawntime="60" />
 		<monster name="Lapras" x="3" y="4" z="9" spawntime="60" />
-	</spawn>
-	<spawn centerx="1323" centery="1754" centerz="9" radius="3">
-		<monster name="Lapras" x="-2" y="-1" z="9" spawntime="60" />
-		<monster name="Lapras" x="3" y="3" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1197" centery="1758" centerz="9" radius="5">
 		<monster name="Lapras" x="-1" y="-4" z="9" spawntime="60" />
@@ -55132,7 +55059,6 @@
 	</spawn>
 	<spawn centerx="1343" centery="826" centerz="10" radius="1">
 		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="1" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="1348" centery="826" centerz="10" radius="1">
 		<monster name="Gengar" x="-1" y="-1" z="10" spawntime="60" />
@@ -55142,61 +55068,6 @@
 	</spawn>
 	<spawn centerx="1350" centery="826" centerz="10" radius="1">
 		<monster name="Misdreavus" x="0" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1346" centery="827" centerz="10" radius="1">
-		<monster name="Gengar" x="-1" y="0" z="10" spawntime="60" />
-		<monster name="Misdreavus" x="0" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1344" centery="828" centerz="10" radius="1">
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="0" y="1" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1348" centery="828" centerz="10" radius="1">
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1345" centery="831" centerz="10" radius="1">
-		<monster name="Gengar" x="-1" y="-1" z="10" spawntime="60" />
-		<monster name="Gengar" x="-1" y="0" z="10" spawntime="60" />
-		<monster name="Misdreavus" x="0" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1347" centery="831" centerz="10" radius="1">
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1344" centery="834" centerz="10" radius="1">
-		<monster name="Gengar" x="1" y="-1" z="10" spawntime="60" />
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1347" centery="834" centerz="10" radius="1">
-		<monster name="Gengar" x="1" y="-1" z="10" spawntime="60" />
-		<monster name="Gengar" x="-1" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="1" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1345" centery="836" centerz="10" radius="1">
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="1" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1347" centery="837" centerz="10" radius="1">
-		<monster name="Gengar" x="1" y="-1" z="10" spawntime="60" />
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="-1" y="1" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1344" centery="838" centerz="10" radius="1">
-		<monster name="Gengar" x="-1" y="-1" z="10" spawntime="60" />
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="0" y="1" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="1" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1346" centery="839" centerz="10" radius="1">
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="1348" centery="839" centerz="10" radius="1">
-		<monster name="Gengar" x="1" y="-1" z="10" spawntime="60" />
-		<monster name="Gengar" x="0" y="0" z="10" spawntime="60" />
-		<monster name="Gengar" x="1" y="1" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="272" centery="916" centerz="10" radius="1">
 		<monster name="Dewgong" x="0" y="0" z="10" spawntime="60" />
@@ -72874,28 +72745,12 @@
 	<spawn centerx="249" centery="1054" centerz="13" radius="1">
 		<monster name="Walrein" x="0" y="0" z="13" spawntime="60" />
 	</spawn>
-	<spawn centerx="1393" centery="1307" centerz="13" radius="5">
-		<monster name="Alakazam" x="-4" y="-4" z="13" spawntime="60" />
-		<monster name="Girafarig" x="0" y="-3" z="13" spawntime="60" />
-		<monster name="Alakazam" x="3" y="-3" z="13" spawntime="60" />
-		<monster name="Alakazam" x="-3" y="-1" z="13" spawntime="60" />
-		<monster name="Alakazam" x="0" y="-1" z="13" spawntime="60" />
-		<monster name="Alakazam" x="5" y="-1" z="13" spawntime="60" />
-		<monster name="Girafarig" x="-2" y="1" z="13" spawntime="60" />
-		<monster name="Alakazam" x="4" y="1" z="13" spawntime="60" />
-		<monster name="Alakazam" x="-3" y="3" z="13" spawntime="60" />
-		<monster name="Girafarig" x="3" y="3" z="13" spawntime="60" />
-		<monster name="Alakazam" x="1" y="4" z="13" spawntime="60" />
-		<monster name="Alakazam" x="-5" y="5" z="13" spawntime="60" />
-		<monster name="Alakazam" x="5" y="5" z="13" spawntime="60" />
-	</spawn>
 	<spawn centerx="1385" centery="1309" centerz="13" radius="1">
 		<monster name="Alakazam" x="1" y="-1" z="13" spawntime="60" />
 		<monster name="Alakazam" x="-1" y="1" z="13" spawntime="60" />
 	</spawn>
 	<spawn centerx="1406" centery="1309" centerz="13" radius="1">
 		<monster name="Alakazam" x="1" y="-1" z="13" spawntime="60" />
-		<monster name="Alakazam" x="-1" y="0" z="13" spawntime="60" />
 		<monster name="Girafarig" x="1" y="0" z="13" spawntime="60" />
 		<monster name="Alakazam" x="1" y="1" z="13" spawntime="60" />
 	</spawn>
@@ -74175,9 +74030,6 @@
 		<monster name="Charizard" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
 	<spawn centerx="848" centery="1573" centerz="14" radius="1">
-		<monster name="Charizard" x="0" y="0" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="835" centery="1576" centerz="14" radius="1">
 		<monster name="Charizard" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
 	<spawn centerx="249" centery="320" centerz="15" radius="1">
