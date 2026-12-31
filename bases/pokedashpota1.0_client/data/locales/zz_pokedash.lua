@@ -4,6 +4,8 @@
 modules.client_locales.installLocale({name = 'es', translation = {
   ['Your tasks have been updated.'] = 'Tus misiones se han actualizado.',
   ['Randomize'] = 'Al azar',
+  ['Right-click a rival to use: %s'] = 'Marca a un rival con clic derecho para usar: %s',
+  ['Your attacks are recharging.'] = 'Tus ataques se están recargando.',
   ['%s, destroy it!'] = '¡%s, rómpelo!',
   ['%s, cut it!'] = '¡%s, córtalo!',
   ['%s, move there!'] = '¡%s, ve ahí!',
@@ -907,6 +909,8 @@ modules.client_locales.installLocale({name = 'es', translation = {
 }})
 
 modules.client_locales.installLocale({name = 'pt', translation = {
+  ['Right-click a rival to use: %s'] = 'Marque um rival com o clique direito para usar: %s',
+  ['Your attacks are recharging.'] = 'Seus ataques estão recarregando.',
   ['%s, destroy it!'] = '%s, quebre isso!',
   ['%s, cut it!'] = '%s, corte isso!',
   ['%s, move there!'] = '%s, vá para lá!',

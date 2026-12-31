@@ -356,6 +356,11 @@ function guaridaNear(position)
 	return best
 end
 
+-- quita la espera para volver a entrar (/progreso espera)
+function guaridaClearWait(player)
+	player:setStorageValue(STORAGE_WAIT, 0)
+end
+
 -- suelo de las entradas (6 x 3 casillas): ahi los salvajes no hacen dano (creaturescripts/monsterhealthchange.lua)
 local safeTiles
 

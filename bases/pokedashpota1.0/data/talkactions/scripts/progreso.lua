@@ -7,6 +7,10 @@
 --   /progreso nivel 30    -> sube al nivel indicado (respeta el tope de la historia; no baja)
 --   /progreso orbe shiny charmeleon -> orbe de evolucion shiny con ese destino
 --   /progreso guarida gengar -> a la entrada de esa guarida (nombre o numero de guaridaList; pruebas)
+--   /progreso a 1010 1268 5 -> a esa casilla (sin estar en combate)
+--   /progreso invasion rattata -> lanza esa invasion (rattata o aquatica)
+--   /progreso espera      -> quita la espera de las guaridas
+--   /progreso sin profesion -> deja la profesion (para probar precios)
 --   /progreso liga        -> quita la espera de 20 horas para volver a intentar la Liga
 --   /progreso escena vs [misty] -> ver las escenas del gimnasio sin combatir (vs, win o revancha; brock si no se dice)
 -- Tambien lo pueden usar las cuentas de prueba de TEST_ACCOUNTS, aunque no sean GM.
@@ -41,6 +45,29 @@ function onSay(player, words, param)
 			end
 			player:teleportTo(GUARIDA_SITES[guarida.name].front)
 			player:sendTextMessage(MESSAGE_INFO_DESCR, "Entrada de la guarida de " .. guarida.name .. ".")
+		end
+	elseif param:match("^a%s+%d+%D+%d+%D+%d+$") then
+		-- a una casilla cualquiera, para revisar el mapa
+		local x, y, z = param:match("^a%s+(%d+)%D+(%d+)%D+(%d+)$")
+		local position = Position(tonumber(x), tonumber(y), tonumber(z))
+		if player:isPzLocked() then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "En combate no. Espera a que se quite.")
+		elseif not Tile(position) or not Tile(position):getGround() then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Ahi no hay suelo.")
+		else
+			if hasSummons(player) then
+				doRemoveSummon(player:getId())
+			end
+			player:teleportTo(position)
+		end
+	elseif param:match("^invasion%s+.+$") then
+		-- lanza una invasion de data/raids/raids.xml sin esperar a que toque
+		local wanted = param:match("^invasion%s+(.+)$")
+		local names = {rattata = "Rattata", aquatica = "Aquatica"}
+		if names[wanted] then
+			Game.startRaid(names[wanted])
+		else
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Invasiones de prueba: rattata o aquatica.")
 		end
 	elseif param:match("^nivel%s+(%d+)$") then
 		local level = math.min(tonumber(param:match("^nivel%s+(%d+)$")), 200)
@@ -77,6 +104,12 @@ function onSay(player, words, param)
 				player:sendTextMessage(MESSAGE_INFO_DESCR, "Orbe " .. SHINY_ORB_NAMES[entry.orb] .. " para " .. entry.target .. ".")
 			end
 		end
+	elseif param == "espera" then
+		guaridaClearWait(player)
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "Ya puedes volver a entrar en una guarida.")
+	elseif param == "sin profesion" then
+		player:setVocation(0)
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "Sin profesion.")
 	elseif param == "liga" then
 		player:setStorageValue(storageLeagueWinTime, 0)
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "Ya puedes volver a intentar la Liga.")

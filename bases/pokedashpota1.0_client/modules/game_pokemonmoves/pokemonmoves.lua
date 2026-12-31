@@ -926,19 +926,38 @@ function onComboMoveUsed(words)
   updateComboToggle()
 end
 
+-- los motivos llegan en el idioma del jugador (data/lang/systems.lua)
+local NO_TARGET = { ['sin objetivo'] = true, ['sem alvo'] = true, ['no target'] = true }
+local COOLDOWN = { ['recarga'] = true, ['cooldown'] = true }
+
 -- Opcode 61: "lanzados|slot:motivo,slot:motivo"
 function onComboDone(protocol, opcode, buffer)
   local parts = buffer:split('|')
-  local skipped = {}
+  local cast = tonumber(parts[1]) or 0
+  local noTarget, waiting, others = {}, {}, {}
   for _, entry in ipairs((parts[2] or ''):split(',')) do
     local slot, reason = entry:match('^(%d+):(.*)$')
     slot = tonumber(slot)
     if slot and spells[slot] then
-      skipped[#skipped + 1] = titleCase(spells[slot].words) .. ' (' .. reason .. ')'
+      local name = titleCase(spells[slot].words)
+      if NO_TARGET[reason] then
+        noTarget[#noTarget + 1] = name
+      elseif COOLDOWN[reason] then
+        waiting[#waiting + 1] = name
+      else
+        others[#others + 1] = name .. ' (' .. reason .. ')'
+      end
     end
   end
-  if #skipped > 0 then
-    modules.game_textmessage.displayFailureMessage(tr('Combo: these did not fire: %s', table.concat(skipped, ', ')))
+  -- la recarga ya se ve en la barra: solo se avisa si no ha salido nada
+  local message
+  if #noTarget > 0 then
+    message = tr('Right-click a rival to use: %s', table.concat(noTarget, ', '))
+  elseif #others > 0 then
+    message = tr('Combo: these did not fire: %s', table.concat(others, ', '))
+  elseif cast == 0 and #waiting > 0 then
+    message = tr('Your attacks are recharging.')
   end
+  if message then modules.game_textmessage.displayFailureMessage(message) end
   stopCombo()
 end

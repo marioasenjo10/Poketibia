@@ -513,9 +513,9 @@ i18nAdd("move.need_summon", "Saca a un Pokémon para usar sus ataques.",
 i18nAdd("move.pz", "No es posible en zona protegida.",
 	"Não é possível em área protegida.",
 	"Sorry, not possible in protection zone.")
-i18nAdd("move.target", "Necesitas un objetivo.",
-	"Você precisa de um alvo.",
-	"Sorry, not possible. You need a target.")
+i18nAdd("move.target", "Marca a un rival con clic derecho.",
+	"Marque um rival com o clique direito.",
+	"Right-click a rival first.")
 i18nAdd("move.far", "Estás demasiado lejos.",
 	"Você está longe demais.",
 	"Sorry, not possible. You are too far.")
