@@ -13877,16 +13877,6 @@
 		<monster name="Lumineon" x="-9" y="9" z="7" spawntime="60" />
 		<monster name="Exeggutor" x="-6" y="10" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="2356" centery="1114" centerz="7" radius="9">
-		<monster name="Toxicroak" x="-7" y="-1" z="7" spawntime="60" />
-		<monster name="Toxicroak" x="-5" y="1" z="7" spawntime="60" />
-		<monster name="Toxicroak" x="8" y="1" z="7" spawntime="60" />
-		<monster name="Toxicroak" x="8" y="2" z="7" spawntime="60" />
-		<monster name="Toxicroak" x="9" y="2" z="7" spawntime="60" />
-		<monster name="Toxicroak" x="-2" y="3" z="7" spawntime="60" />
-		<monster name="Toxicroak" x="5" y="4" z="7" spawntime="60" />
-		<monster name="Toxicroak" x="8" y="4" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="2834" centery="1114" centerz="7" radius="21">
 		<monster name="Butterfree" x="-14" y="-19" z="7" spawntime="60" />
 		<monster name="Manectric" x="-10" y="-19" z="7" spawntime="60" />
@@ -14042,10 +14032,6 @@
 	</spawn>
 	<spawn centerx="622" centery="1116" centerz="7" radius="5">
 		<monster name="Mankey" x="-1" y="1" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="2340" centery="1116" centerz="7" radius="1">
-		<monster name="Delcatty" x="0" y="0" z="7" spawntime="60" />
-		<monster name="Delcatty" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="451" centery="1117" centerz="7" radius="1">
 		<monster name="Rhyhorn" x="0" y="0" z="7" spawntime="60" />
