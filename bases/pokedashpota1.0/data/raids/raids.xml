@@ -16,5 +16,6 @@
 
 	<raid name="Rattata" file="poke/rattata.xml" interval2="500" margin="180" />
 	<raid name="Aquatica" file="poke/aquatica.xml" interval2="600" margin="180" />
-	<raid name="Raikou" file="poke/raikou.xml" interval2="1500" margin="180" />
+	<!-- Los legendarios solo salen en misiones y retos de grupo (31-12-2026)
+	<raid name="Raikou" file="poke/raikou.xml" interval2="1500" margin="180" /> -->
 </raids>

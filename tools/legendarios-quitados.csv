@@ -1,0 +1,292 @@
+nombre,x,y,z,reaparicion_s
+Articuno,52,959,13,60
+Articuno,270,948,10,60
+Articuno,1056,1128,10,60
+Articuno,1303,1704,8,120
+Articuno,1306,1720,8,120
+Articuno,1309,1710,8,60
+Articuno,1311,1697,8,60
+Articuno,1314,1713,8,120
+Articuno,1315,1700,8,60
+Articuno,1319,1719,8,120
+Articuno,1324,1703,8,120
+Articuno,3032,810,8,60
+Articuno,3033,806,7,60
+Articuno,3034,809,8,180
+Articuno,3036,805,8,60
+Articuno,3036,808,8,60
+Articuno,3039,805,8,60
+Articuno,3040,808,8,60
+Articuno,3059,794,8,60
+Articuno,3060,794,8,180
+Articuno,3061,794,8,180
+Articuno,3064,795,8,60
+Articuno,3068,825,8,60
+Articuno,3069,805,8,60
+Articuno,3072,816,8,60
+Articuno,3072,821,8,60
+Articuno,3073,805,8,60
+Articuno,3081,794,8,60
+Articuno,3082,794,8,180
+Articuno,3082,818,8,60
+Articuno,3085,795,8,60
+Articuno,3086,796,8,180
+Articuno,3087,799,8,60
+Azelf,3116,1113,8,60
+Celebi,316,584,13,60
+Celebi,484,864,13,60
+Celebi,518,460,12,60
+Darkrai,1187,1033,1,60
+Darkrai,1216,955,9,180
+Darkrai,1218,955,9,180
+Darkrai,1222,954,9,180
+Darkrai,1222,958,9,180
+Darkrai,1224,954,9,180
+Darkrai,3178,1280,9,60
+Deoxys,1061,1117,10,60
+Dialga,1163,1122,10,60
+Entei,586,1551,8,70
+Giratina,3119,1278,9,60
+Heatran,3369,1005,8,60
+Ho-Oh,1510,988,9,60
+Ho-Oh,1525,997,9,60
+Ho-Oh,1558,975,9,60
+Ho-Oh,3348,1029,8,60
+Jirachi,1298,1034,9,60
+Jirachi,1336,1055,9,60
+Jirachi,1395,1042,9,60
+Jirachi,1457,996,9,60
+Jirachi,1473,997,9,60
+Kyogre,3081,827,8,60
+Kyogre,3100,832,8,60
+Kyogre,3119,798,8,60
+Kyogre,3153,733,8,60
+Kyogre,3163,733,8,60
+Kyogre,3183,758,8,60
+Latias,1179,986,9,60
+Latias,1282,1158,10,60
+Latios,1177,964,9,60
+Latios,1178,964,9,60
+Latios,1217,1179,10,60
+Latios,1238,946,9,60
+Latios,1245,1008,9,60
+Latios,1250,946,9,60
+Latios,1251,947,9,180
+Latios,1252,1033,9,60
+Latios,1254,1014,9,60
+Latios,1263,978,9,60
+Latios,1266,1010,9,60
+Latios,1292,985,9,60
+Latios,1296,1020,9,60
+Latios,1298,1004,9,60
+Lugia,421,377,12,60
+Lugia,1061,1122,10,60
+Lugia,1079,1197,11,180
+Lugia,1407,1083,8,60
+Lugia,1417,1058,8,60
+Lugia,3120,735,8,60
+Lugia,3182,796,8,60
+Lugia,3211,794,8,60
+Lugia,3212,800,8,60
+Lugia,3226,797,8,60
+Lugia,3227,798,8,180
+Lugia,3228,798,8,180
+Lugia,3232,800,8,60
+Lugia,3233,801,8,180
+Lugia,3265,802,8,60
+Lugia,3281,800,8,60
+Lugia,3299,785,8,60
+Mesprit,3120,1124,8,60
+Mew,117,568,12,60
+Mew,1409,1291,11,60
+Mew,1409,1297,11,60
+Mew,1737,1988,8,60
+Mewtwo,1061,1120,10,60
+Mewtwo,1216,938,9,60
+Mewtwo,1407,1291,11,60
+Mewtwo,1407,1297,11,60
+Mewtwo,1529,911,9,60
+Mewtwo,1536,943,9,60
+Mewtwo,1536,952,9,60
+Mewtwo,1539,926,9,60
+Mewtwo,1554,944,9,60
+Mewtwo,1557,915,9,60
+Mewtwo,1586,915,9,60
+Mewtwo,1587,932,9,60
+Mewtwo,1737,2006,8,60
+Moltres,446,1083,8,60
+Moltres,473,711,12,60
+Moltres,838,1578,14,60
+Moltres,842,1564,14,60
+Moltres,1081,1118,10,60
+Moltres,1129,742,8,180
+Moltres,1312,1029,9,60
+Moltres,1330,1021,9,60
+Moltres,1411,1294,11,60
+Palkia,3332,973,8,60
+Raikou,1180,1018,9,60
+Raikou,1542,917,9,60
+Rayquaza,1169,1173,10,60
+Rayquaza,1198,989,9,60
+Regice,28,1030,12,60
+Regice,1081,1121,10,60
+Regice,1552,914,9,60
+Regice,1555,928,9,60
+Regice,2995,1984,6,60
+Regice,3132,709,8,60
+Regice,3136,728,8,60
+Regice,3148,716,8,60
+Regice,3300,967,8,60
+Regice,3324,967,8,60
+Regigigas,1223,1168,10,60
+Regigigas,1241,1161,10,60
+Regirock,1086,1118,10,60
+Registeel,586,702,11,60
+Registeel,587,698,11,180
+Registeel,590,699,11,60
+Registeel,592,703,11,60
+Registeel,1085,1120,10,60
+Shaymin,3027,1155,9,60
+Shaymin,3045,1142,9,60
+Shaymin,3054,1158,9,60
+Shaymin,3072,1154,9,60
+Shiny Articuno,1083,1119,10,60
+Shiny Articuno,1364,1036,8,60
+Shiny Articuno,1364,1037,8,60
+Shiny Articuno,1416,1081,8,60
+Shiny Articuno,1436,1081,8,60
+Shiny Articuno,1458,1082,8,60
+Shiny Celebi,333,607,12,60
+Shiny Celebi,1057,1130,10,60
+Shiny Celebi,1080,1118,10,60
+Shiny Celebi,1393,1056,8,60
+Shiny Celebi,1396,1055,8,60
+Shiny Celebi,1399,1055,8,60
+Shiny Deoxys,1081,1120,10,60
+Shiny Entei,340,815,14,180
+Shiny Entei,1438,1066,8,60
+Shiny Entei,1440,1067,8,60
+Shiny Groudon,1144,1027,8,60
+Shiny Groudon,1337,1056,9,60
+Shiny Groudon,1353,1080,8,60
+Shiny Groudon,1359,1077,8,60
+Shiny Groudon,1363,1081,8,60
+Shiny Groudon,1402,1084,8,60
+Shiny Groudon,1490,1067,8,60
+Shiny Groudon,1565,1030,9,60
+Shiny Groudon,1577,958,9,60
+Shiny Ho-Oh,1047,1122,10,60
+Shiny Ho-Oh,1084,1117,10,60
+Shiny Ho-Oh,1399,1085,8,60
+Shiny Ho-Oh,1400,1092,8,60
+Shiny Ho-Oh,1406,1086,8,60
+Shiny Ho-Oh,1413,1081,8,60
+Shiny Jirachi,1053,1123,10,60
+Shiny Jirachi,1083,1121,10,60
+Shiny Jirachi,1497,1073,8,60
+Shiny Jirachi,1498,1058,8,60
+Shiny Jirachi,1694,2123,6,180
+Shiny Kyogre,1061,1134,10,60
+Shiny Kyogre,1353,1077,8,60
+Shiny Kyogre,1357,1081,8,60
+Shiny Kyogre,1362,1078,8,60
+Shiny Kyogre,1386,1029,9,60
+Shiny Kyogre,1429,1002,9,60
+Shiny Kyogre,1499,1073,8,60
+Shiny Kyogre,1500,1002,9,60
+Shiny Kyogre,1542,1005,9,60
+Shiny Latias,1057,1121,10,60
+Shiny Latias,1480,1031,8,60
+Shiny Latias,2151,1126,8,60
+Shiny Latias,2152,1148,8,60
+Shiny Latias,2154,1213,8,60
+Shiny Latias,2161,1193,8,60
+Shiny Latias,2164,1149,8,60
+Shiny Latias,2175,1119,8,60
+Shiny Latias,2188,1219,8,60
+Shiny Latias,2203,1209,8,60
+Shiny Latias,2238,1094,8,60
+Shiny Latios,1056,1117,10,60
+Shiny Latios,1491,1054,8,60
+Shiny Latios,1491,1055,8,60
+Shiny Latios,1492,1050,8,60
+Shiny Latios,1492,1054,8,60
+Shiny Latios,1492,1055,8,60
+Shiny Latios,1493,1016,8,60
+Shiny Latios,2236,1098,8,60
+Shiny Latios,2237,1160,8,60
+Shiny Lugia,1053,1132,10,60
+Shiny Lugia,1395,1089,8,60
+Shiny Lugia,1400,1082,8,60
+Shiny Lugia,1408,1092,8,60
+Shiny Lugia,3222,737,8,60
+Shiny Mew,350,651,1,60
+Shiny Mew,1425,986,8,60
+Shiny Mew,1431,989,8,60
+Shiny Mew,1433,993,8,60
+Shiny Mew,1435,988,8,60
+Shiny Mew,2201,1179,9,60
+Shiny Mewtwo,1061,1129,10,60
+Shiny Mewtwo,1183,575,10,60
+Shiny Mewtwo,1429,991,8,60
+Shiny Mewtwo,1433,987,8,60
+Shiny Mewtwo,1435,995,8,60
+Shiny Mewtwo,1437,991,8,60
+Shiny Mewtwo,2189,1214,9,60
+Shiny Mewtwo,2197,1178,9,60
+Shiny Mewtwo,2203,1220,9,60
+Shiny Mewtwo,2207,1213,9,60
+Shiny Mewtwo,2243,1234,9,60
+Shiny Mewtwo,2250,1241,9,60
+Shiny Mewtwo,2323,1272,9,60
+Shiny Mewtwo,2327,1292,9,60
+Shiny Mewtwo,2349,1294,9,60
+Shiny Mewtwo,2354,1283,9,60
+Shiny Moltres,421,1083,8,60
+Shiny Moltres,864,1517,14,60
+Shiny Moltres,1052,1126,10,60
+Shiny Moltres,1086,1121,10,60
+Shiny Moltres,1388,985,8,60
+Shiny Moltres,1392,985,8,60
+Shiny Moltres,1412,1294,11,60
+Shiny Moltres,1429,1081,8,60
+Shiny Moltres,1452,1081,8,60
+Shiny Moltres,1469,1082,8,60
+Shiny Raikou,1056,1131,10,60
+Shiny Raikou,1464,1040,8,60
+Shiny Raikou,1465,1040,8,60
+Shiny Raikou,1644,1961,9,60
+Shiny Raikou,1654,1962,9,60
+Shiny Rayquaza,1061,1119,10,60
+Shiny Rayquaza,1168,1100,10,60
+Shiny Rayquaza,1489,1064,8,60
+Shiny Regice,1054,1122,10,60
+Shiny Regice,1362,1051,8,60
+Shiny Regice,3195,730,8,60
+Shiny Regirock,1362,1055,8,60
+Shiny Registeel,1051,1127,10,60
+Shiny Registeel,1362,1060,8,60
+Shiny Suicune,1464,1017,8,60
+Shiny Suicune,1467,1017,8,60
+Shiny Zapdos,252,321,15,180
+Shiny Zapdos,1059,1133,10,60
+Shiny Zapdos,1392,1043,8,60
+Shiny Zapdos,1394,1045,8,60
+Shiny Zapdos,1421,1081,8,60
+Shiny Zapdos,1443,1081,8,60
+Shiny Zapdos,1462,1082,8,60
+Suicune,1081,1182,11,60
+Suicune,1083,1181,11,60
+Suicune,3236,800,8,60
+Uxie,3149,1138,8,60
+Zapdos,1808,2187,9,60
+Zapdos,3011,1052,8,60
+Zapdos,3027,1066,8,60
+Zapdos,3030,1096,8,60
+Zapdos,3032,1053,8,60
+Zapdos,3036,1081,8,60
+Zapdos,3045,1097,8,60
+Zapdos,3049,1087,8,60
+Zapdos,3057,1071,8,60
+Zapdos,3057,1096,8,60
+Zapdos,3058,1087,8,60
