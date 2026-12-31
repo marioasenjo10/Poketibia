@@ -223,6 +223,48 @@ local LEADERS = {
     title = function() return tr('League Champion') end,
     quote = function() return tr('You made it to the last room. Now show me what you learned on the way!') end,
   },
+  -- Liga de Johto: el campeon tambien tiene escena de victoria (sin medalla)
+  will = {
+    name = 'Will',
+    art = 'images/will',
+    artWidth = 244, artHeight = 412,
+    color = '#4a2c74d0',
+    title = function() return tr('Johto Elite Four - Psychic type') end,
+    quote = function() return tr('Every good show needs a twist. Can you guess mine?') end,
+  },
+  kogaj = {
+    name = 'Koga',
+    art = 'images/kogaj',
+    artWidth = 224, artHeight = 412,
+    color = '#4e3a62d0',
+    title = function() return tr('Johto Elite Four - Poison type') end,
+    quote = function() return tr('You will not hear the first strike. Nor the second.') end,
+  },
+  brunoj = {
+    name = 'Bruno',
+    art = 'images/brunoj',
+    artWidth = 216, artHeight = 412,
+    color = '#7a4326d0',
+    title = function() return tr('Johto Elite Four - Fighting type') end,
+    quote = function() return tr('I have broken every bag in this room waiting for you!') end,
+  },
+  karen = {
+    name = 'Karen',
+    art = 'images/karen',
+    artWidth = 186, artHeight = 412,
+    color = '#5c1c30d0',
+    title = function() return tr('Johto Elite Four - Dark type') end,
+    quote = function() return tr('The night is long, and it is on my side.') end,
+  },
+  lancej = {
+    name = 'Lance',
+    art = 'images/lancej',
+    artWidth = 266, artHeight = 412,
+    color = '#7a2030d0',
+    title = function() return tr('Johto League Champion') end,
+    quote = function() return tr('My dragons have been calling you for years. Show them they were right!') end,
+    rematchWords = function() return tr('The dragons have gone quiet. You are the Johto Champion!') end,
+  },
 }
 
 -- retrato grande del retador: solo los trajes propios (images/player_<nombre>.png y sus cuatro capas de color).

@@ -9599,9 +9599,6 @@
 	<spawn centerx="1084" centery="933" centerz="7" radius="1">
 		<npc name="mark" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="3126" centery="933" centerz="7" radius="1">
-		<monster name="Granbull" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="1135" centery="934" centerz="7" radius="10">
 		<monster name="Metapod" x="-7" y="-4" z="7" spawntime="60" />
 		<monster name="Mankey" x="-5" y="-4" z="7" spawntime="60" />
@@ -9612,9 +9609,6 @@
 	<spawn centerx="1407" centery="934" centerz="7" radius="5">
 		<monster name="Vileplume" x="-2" y="-3" z="7" spawntime="60" />
 		<monster name="Treecko" x="2" y="4" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="3132" centery="934" centerz="7" radius="1">
-		<monster name="Granbull" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="3049" centery="935" centerz="7" radius="1">
 		<monster name="Rampardos" x="0" y="0" z="7" spawntime="60" />
@@ -9629,10 +9623,6 @@
 		<monster name="Aggron" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="3212" centery="935" centerz="7" radius="1" />
-	<spawn centerx="3134" centery="936" centerz="7" radius="1">
-		<monster name="Granbull" x="0" y="0" z="7" spawntime="60" />
-		<monster name="Granbull" x="0" y="1" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="763" centery="937" centerz="7" radius="10" />
 	<spawn centerx="1082" centery="937" centerz="7" radius="1" />
 	<spawn centerx="3077" centery="937" centerz="7" radius="1">
@@ -9721,9 +9711,6 @@
 	<spawn centerx="1492" centery="940" centerz="7" radius="1">
 		<npc name="Nurse Chansey" x="-1" y="0" z="7" spawntime="180" />
 		<npc name="Nurse" x="0" y="0" z="7" spawntime="180" />
-	</spawn>
-	<spawn centerx="3133" centery="940" centerz="7" radius="1">
-		<monster name="Granbull" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="3214" centery="940" centerz="7" radius="1" />
 	<spawn centerx="556" centery="941" centerz="7" radius="30">
@@ -9855,9 +9842,6 @@
 	</spawn>
 	<spawn centerx="3036" centery="944" centerz="7" radius="1">
 		<monster name="Aggron" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="3120" centery="944" centerz="7" radius="1">
-		<monster name="Granbull" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="3234" centery="944" centerz="7" radius="1" />
 	<spawn centerx="861" centery="945" centerz="7" radius="2">
@@ -9996,9 +9980,6 @@
 		<monster name="Tangela" x="1" y="3" z="7" spawntime="60" />
 		<monster name="Tangela" x="-2" y="6" z="7" spawntime="60" />
 		<monster name="Spearow" x="4" y="6" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="3120" centery="951" centerz="7" radius="1">
-		<monster name="Granbull" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="3169" centery="951" centerz="7" radius="1">
 		<npc name="Nurse Chansey" x="-1" y="0" z="7" spawntime="60" />
@@ -15637,6 +15618,9 @@
 	</spawn>
 	<spawn centerx="3109" centery="921" centerz="7" radius="1">
 		<npc name="Clair" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="3132" centery="925" centerz="7" radius="1">
+		<npc name="Guardia de la Liga" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="2855" centery="1162" centerz="7" radius="1">
 		<npc name="Falkner" x="0" y="0" z="7" spawntime="60" />

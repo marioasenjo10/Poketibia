@@ -373,6 +373,7 @@ function onStartup()
 	placeTrainStaff() -- revisores de las estaciones (lib/core/trenes.lua)
 	guaridaBuild() -- entradas de las guaridas (lib/core/guaridas.lua)
 	retoBuild() -- retos de grupo (lib/core/retos.lua)
+	johtoLeagueBuild() -- Liga de Johto (lib/core/liga_johto.lua)
 	startDayLight() -- color del dia y de la noche (lib/core/luzdia.lua)
 
 	db.query("TRUNCATE TABLE `players_online`")

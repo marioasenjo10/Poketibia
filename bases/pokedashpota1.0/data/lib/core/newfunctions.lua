@@ -190,6 +190,8 @@ storageLeague = 91006
 storageLeagueDone = 91007
 storageLeagueTime = 91008 -- ultimo intento (ya no limita nada)
 storageLeagueWinTime = 91870 -- ultima victoria: una por semana
+storageJohtoLeagueDone = 92050 -- Liga de Johto ganada alguna vez
+storageJohtoLeagueWinTime = 92051 -- ultima victoria en la Liga de Johto: una por semana
 storageLeaguePotion = 91009
 storageLeagueRevive = 910010
 
@@ -279,6 +281,23 @@ indigoLeague = {
 	},
 
 
+
+johtoLeague = {
+		prizes = {
+			[1] = {
+				uid = storageJohtoLeagueDone,
+				items = {
+					[1] = {item = "dragon stone", count = 3},
+				},
+				pokes = {
+				},
+				badges = {
+				}
+			}
+		},
+		level = 155, -- nivel para entrar (Clair se gana sobre el 156)
+		teleportCP = 0
+	},
 
 boulderBadge = {
 		prizes = {

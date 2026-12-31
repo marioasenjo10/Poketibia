@@ -415,3 +415,74 @@ i18nAdd("gym.clair.win", "Mis dragones te han reconocido, %s. La Medalla Dragón
 i18nAdd("gym.clair.lose", "Los dragones no te han escuchado, %s. Vuelve con Pokémon de tipo Hielo, Hada o Dragón.",
 	"Os dragões não ouviram você, %s. Volte com Pokémon do tipo Gelo, Fada ou Dragão.",
 	"The dragons did not listen to you, %s. Come back with Ice, Fairy or Dragon Pokémon.")
+
+-- ===================== Liga de Johto =====================
+
+-- Will
+i18nAdd("league.will.greet", "Buenas noches, |PLAYERNAME|. Soy Will. Llevo esta máscara para que nadie vea lo que ya sé: vas a dudar. ¿Empezamos? {si} / {no}. También puedes {rendirte}.",
+	"Boa noite, |PLAYERNAME|. Sou o Will. Uso esta máscara para que ninguém veja o que eu já sei: você vai hesitar. Vamos começar? {sim} / {não}. Você também pode {desistir}.",
+	"Good evening, |PLAYERNAME|. I am Will. I wear this mask so nobody sees what I already know: you will hesitate. Shall we begin? {yes} / {no}. You can also {surrender}.")
+i18nAdd("league.will.accept", "¡Arriba el telón!",
+	"Que suba a cortina!",
+	"Curtain up!")
+i18nAdd("league.will.win", "Esto no lo había visto venir... Pasa. En la sala siguiente, fíjate bien en dónde pisas.",
+	"Isso eu não tinha previsto... Passe. Na próxima sala, olhe bem onde pisa.",
+	"I did not see that coming... Go on. In the next room, watch where you step.")
+
+-- Koga
+i18nAdd("league.kogaj.greet", "Volvemos a vernos, |PLAYERNAME|. En Kanto dirijo un gimnasio; aquí no enseño, aquí pongo a prueba. ¿Estás preparado? {si} / {no}. También puedes {rendirte}.",
+	"Nos encontramos de novo, |PLAYERNAME|. Em Kanto comando um ginásio; aqui não ensino, aqui ponho à prova. Está preparado? {sim} / {não}. Você também pode {desistir}.",
+	"We meet again, |PLAYERNAME|. In Kanto I run a gym; here I do not teach, I test. Are you ready? {yes} / {no}. You can also {surrender}.")
+i18nAdd("league.kogaj.accept", "El veneno no necesita prisa.",
+	"O veneno não precisa de pressa.",
+	"Poison is never in a hurry.")
+i18nAdd("league.kogaj.win", "Has encontrado el antídoto. Sigue. Al siguiente también lo conoces, y ha entrenado mucho.",
+	"Você encontrou o antídoto. Siga. O próximo você também conhece, e ele treinou muito.",
+	"You found the antidote. Go on. You know the next one too, and he has been training hard.")
+
+-- Bruno
+i18nAdd("league.brunoj.greet", "¡|PLAYERNAME|! ¿Creías que solo entrenaba en Kanto? Desde que me ganaste, no he descansado un día. ¿Listo? {si} / {no}. También puedes {rendirte}.",
+	"|PLAYERNAME|! Achou que eu só treinava em Kanto? Desde que você me venceu, não descansei um dia. Pronto? {sim} / {não}. Você também pode {desistir}.",
+	"|PLAYERNAME|! Did you think I only trained in Kanto? Since you beat me, I have not rested a single day. Ready? {yes} / {no}. You can also {surrender}.")
+i18nAdd("league.brunoj.accept", "¡Con todo lo que tengo!",
+	"Com tudo o que eu tenho!",
+	"With everything I have got!")
+i18nAdd("league.brunoj.win", "Un día más de entrenamiento... y tampoco habría bastado. Adelante. Con Karen, cuida las sombras.",
+	"Mais um dia de treino... e também não teria bastado. Siga. Com a Karen, cuidado com as sombras.",
+	"One more day of training... and it still would not have been enough. Go ahead. With Karen, mind the shadows.")
+
+-- Karen
+i18nAdd("league.karen.greet", "Soy Karen. Casi todos llegan aquí con los Pokémon que les han dicho que son buenos. ¿Tú traes los que quieres de verdad, |PLAYERNAME|? {si} / {no}. También puedes {rendirte}.",
+	"Sou a Karen. Quase todos chegam aqui com os Pokémon que disseram que são bons. Você traz os que gosta de verdade, |PLAYERNAME|? {sim} / {não}. Você também pode {desistir}.",
+	"I am Karen. Most people get here with the Pokémon they were told are good. Did you bring the ones you truly love, |PLAYERNAME|? {yes} / {no}. You can also {surrender}.")
+i18nAdd("league.karen.accept", "Apaga la luz. Así se lucha mejor.",
+	"Apague a luz. Assim se luta melhor.",
+	"Turn off the light. We battle better that way.")
+i18nAdd("league.karen.win", "Se nota que confían en ti. Eso no se entrena. Pasa: él lleva mucho tiempo esperando a alguien.",
+	"Dá para ver que eles confiam em você. Isso não se treina. Passe: ele espera alguém há muito tempo.",
+	"I can see they trust you. You cannot train that. Go on: he has been waiting for someone for a long time.")
+
+-- Lance
+i18nAdd("league.lancej.greet", "Así que eras tú, |PLAYERNAME|. El canto lo empezaron mis dragones: llevan años llamando a quien pudiera llegar hasta aquí. En Kanto cuidaba una puerta. En Johto, yo soy la última. ¿La abres? {si} / {no}. También puedes {rendirte}.",
+	"Então era você, |PLAYERNAME|. Foram meus dragões que começaram o canto: há anos chamam quem pudesse chegar até aqui. Em Kanto eu cuidava de uma porta. Em Johto, eu sou a última. Vai abri-la? {sim} / {não}. Você também pode {desistir}.",
+	"So it was you, |PLAYERNAME|. My dragons started the song: for years they have been calling whoever could make it this far. In Kanto I guarded a door. In Johto, I am the last one. Will you open it? {yes} / {no}. You can also {surrender}.")
+i18nAdd("league.lancej.accept", "Entonces, que canten una vez más.",
+	"Então, que cantem mais uma vez.",
+	"Then let them sing one more time.")
+i18nAdd("league.lancej.win", "Se han callado... ¿Lo oyes? Es la primera noche en silencio en muchos años. Ya no buscan a nadie: te han encontrado. Enhorabuena, Campeón de Johto.",
+	"Eles se calaram... Está ouvindo? É a primeira noite de silêncio em muitos anos. Não procuram mais ninguém: encontraram você. Parabéns, Campeão de Johto.",
+	"They have gone quiet... Do you hear that? It is the first silent night in many years. They are not looking for anyone any more: they found you. Congratulations, Johto Champion.")
+
+i18nAdd("league.johto_new", "¡%s ha ganado la Liga de Johto y es Campeón de dos regiones!", "%s venceu a Liga de Johto e é Campeão de duas regiões!", "%s has won the Johto League and is Champion of two regions!")
+i18nAdd("league.johto_again", "¡%s ha vuelto a ganar la Liga de Johto esta semana!", "%s venceu a Liga de Johto de novo nesta semana!", "%s has won the Johto League again this week!")
+i18nAdd("league.johto_first_money", "Premio de Campeón de Johto: 800.000 de gold en el banco.", "Prêmio de Campeão de Johto: 800.000 de gold no banco.", "Johto Champion prize: 800,000 gold in the bank.")
+i18nAdd("doorman.johto_greet", "Alto, |PLAYERNAME|. Tras esta puerta está la {liga} de Johto. Las ocho piedras del arco se encienden con las ocho medallas. ¿Quieres intentarlo?",
+	"Alto, |PLAYERNAME|. Atrás desta porta está a {liga} de Johto. As oito pedras do arco se acendem com as oito insígnias. Quer tentar?",
+	"Halt, |PLAYERNAME|. The Johto {league} lies behind this door. The eight stones on the arch light up with the eight badges. Do you want to try?")
+i18nAdd("doorman.johto_need_badges", "La puerta no se mueve. Necesitas las 8 medallas de Johto y te faltan %d: %s.", "A porta não se mexe. Você precisa das 8 insígnias de Johto e faltam %d: %s.",
+	"The door will not move. You need all 8 Johto badges and you are missing %d: %s.")
+i18nAdd("doorman.johto_need_level", "Las ocho piedras brillan, pero ahí dentro no tendrías ninguna oportunidad: necesitas al menos nivel %d.",
+	"As oito pedras brilham, mas lá dentro você não teria chance: precisa pelo menos do nível %d.", "The eight stones are glowing, but you would not stand a chance in there: you need at least level %d.")
+i18nAdd("doorman.johto_confirm", "La puerta se abre. Lucharás contra los cuatro del Alto Mando y el campeón, uno tras otro, con solo 25 pociones y 5 revivir. Si pierdes, puedes volver a intentarlo; si ganas, tendrás que esperar una semana para repetir. Cada victoria da el premio semanal. ¿Entras? {si} / {no}",
+	"A porta se abre. Você lutará contra os quatro da Elite e o campeão, um após o outro, com apenas 25 poções e 5 revives. Se perder, pode tentar de novo; se vencer, terá que esperar uma semana para repetir. Cada vitória dá o prêmio semanal. Vai entrar? {sim} / {não}",
+	"The door opens. You will fight the Elite Four and the champion one after another, with only 25 potions and 5 revives. If you lose, you can try again; if you win, you must wait a week to do it again. Each victory gives the weekly prize. Will you enter? {yes} / {no}")

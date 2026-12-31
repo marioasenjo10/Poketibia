@@ -193,3 +193,6 @@ i18nPhraseEs("Jasmine, Lider de Gimnasio", "Jasmine, Líder de Gimnasio")
 i18nPhraseEs("Pryce, Lider de Gimnasio", "Pryce, Líder de Gimnasio")
 i18nPhraseEs("Clair, Lider de Gimnasio", "Clair, Líder de Gimnasio")
 i18nPhraseEs("Montanas al suroeste de Ciudad Endrino", "Montañas al suroeste de Ciudad Endrino")
+i18nTaskEs("johto_league", "El último canto",
+	"El canto era una llamada, y es para ti. En la montaña de Ciudad Endrino, junto a la escalera del gimnasio, se ha abierto la puerta de la Liga de Johto. Habla con el guardia y vence seguidos a Will (Psíquico), Koga (Veneno), Bruno (Lucha), Karen (Siniestro) y al campeón, Lance (Dragón). Tendrás 25 pociones y 5 revivir para todos. Recomendado: nivel 160.",
+	"800.000 de gold, 3 piedras dragón, el premio semanal y tu nombre como Campeón de Johto")

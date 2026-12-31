@@ -95,7 +95,24 @@ progressionGyms = {
 	{badge = "mineralBadge", npc = "Jasmine", leader = "Jasmine", city = "Ciudad Olivo", medal = "Medalla Mineral", type = "Acero"},
 	{badge = "glacierBadge", npc = "Pryce", leader = "Pryce", city = "Pueblo Caoba", medal = "Medalla Glaciar", type = "Hielo"},
 	{badge = "risingBadge", npc = "Clair", leader = "Clair", city = "Ciudad Endrino", medal = "Medalla Dragon", type = "Dragon"},
+	{badge = "johtoLeague", npc = "Guardia de la Liga", leader = "Liga de Johto", city = "Ciudad Endrino", medal = "Alto Mando y campeon", type = ""},
 }
+
+-- medallas que faltan para entrar en una Liga ("indigoLeague" o "johtoLeague"): las que van en la lista justo antes que ella.
+-- Cada region cuenta solo las suyas
+function progressionMissingBadges(player, league)
+	local missing = {}
+	for _, gym in ipairs(progressionGyms) do
+		if gym.badge == league then
+			return missing
+		elseif gym.badge:find("League") then
+			missing = {} -- empieza otra region
+		elseif quests[gym.badge] and player:getStorageValue(quests[gym.badge].prizes[1].uid) <= 0 then
+			missing[#missing + 1] = TPhrase(player, gym.medal)
+		end
+	end
+	return missing
+end
 
 -- Tareas de historia, en orden. kind: talk | reach | catch | defeat | badge
 --   catch: species = {nombres} o types = {tipos}; count = cuantas capturas
@@ -620,6 +637,14 @@ progressionTasks = {
 		reward = {exp = 0, money = 95000},
 		rewardText = "Medalla Dragon, 1 sobre de cartas, 1 piedra dragon y +5% de dano y defensa a tus Pokemon de tipo Dragon",
 		map = {{3109, 921, 7, "Clair, Gimnasio de Ciudad Endrino"}},
+	},
+	{
+		id = "johto_league", kind = "badge", badge = "johtoLeague", giver = "Profesor Elm",
+		title = "El ultimo canto",
+		text = "El canto era una llamada, y es para ti. En la montana de Ciudad Endrino, junto a la escalera del gimnasio, se ha abierto la puerta de la Liga de Johto. Habla con el guardia y vence seguidos a Will (Psiquico), Koga (Veneno), Bruno (Lucha), Karen (Siniestro) y al campeon, Lance (Dragon). Tendras 25 pociones y 5 revivir para todos. Recomendado: nivel 160.",
+		reward = {exp = 0, money = 100000},
+		rewardText = "800.000 de gold, 3 piedras dragon, el premio semanal y tu nombre como Campeon de Johto",
+		map = {{3130, 925, 7, "Puerta de la Liga de Johto"}},
 	},
 }
 
@@ -1536,6 +1561,9 @@ end
 function progressionElmText(player)
 	if not player:isOnProgression() then
 		return nil
+	end
+	if player:getStorageValue(storageJohtoLeagueDone) > 0 then
+		return T(player, "johto.elm_champion", player:getName())
 	end
 	local index, task = progressionGetActiveTask(player)
 	if index and not task.optional and index > taskIndexById(JOHTO_TASK) then

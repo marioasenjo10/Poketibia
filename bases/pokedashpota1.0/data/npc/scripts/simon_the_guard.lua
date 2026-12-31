@@ -11,15 +11,9 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
 function onThink()                          npcHandler:onThink()                        end
 
+-- solo las de Kanto: la lista tambien lleva las de Johto (lib/core/progression.lua)
 local function missingBadges(player)
-	local missing = {}
-	for _, gym in ipairs(progressionGyms or {}) do
-		local quest = quests[gym.badge]
-		if gym.badge ~= "indigoLeague" and quest and player:getStorageValue(quest.prizes[1].uid) <= 0 then
-			missing[#missing + 1] = TPhrase(player, gym.medal)
-		end
-	end
-	return missing
+	return progressionMissingBadges(player, "indigoLeague")
 end
 
 local function creatureSayCallback(cid, type, msg)

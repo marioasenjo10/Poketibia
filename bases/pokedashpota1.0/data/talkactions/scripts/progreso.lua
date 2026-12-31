@@ -12,6 +12,7 @@
 --   /progreso reto        -> a la entrada del reto de grupo; reto vida 40 = legendario al 40 %; reto semana = otra vez con premio
 --   /progreso espera      -> quita la espera de las guaridas
 --   /progreso sin profesion -> deja la profesion (para probar precios)
+--   /progreso ligajohto 3 -> entra en esa sala de la Liga de Johto
 --   /progreso liga        -> quita la espera de 20 horas para volver a intentar la Liga
 --   /progreso escena vs [misty] -> ver las escenas del gimnasio sin combatir (vs, win o revancha; brock si no se dice)
 -- Tambien lo pueden usar las cuentas de prueba de TEST_ACCOUNTS, aunque no sean GM.
@@ -91,7 +92,12 @@ function onSay(player, words, param)
 			chuck = "Primeape,Breloom,Hariyama,Machamp,Shiny Poliwrath",
 			jasmine = "Magnezone,Bastiodon,Aggron,Metagross,Shiny Steelix",
 			pryce = "Dewgong,Cloyster,Weavile,Mamoswine,Shiny Lapras",
-			clair = "Altaria,Flygon,Salamence,Dragonite,Shiny Kingdra"}
+			clair = "Altaria,Flygon,Salamence,Dragonite,Shiny Kingdra",
+			will = "Slowbro,Jynx,Gallade,Gardevoir,Shiny Alakazam",
+			kogaj = "Venomoth,Muk,Toxicroak,Crobat,Shiny Weezing",
+			brunoj = "Hitmonlee,Hitmonchan,Medicham,Lucario,Shiny Machamp",
+			karen = "Umbreon,Honchkrow,Absol,Houndoom,Shiny Tyranitar",
+			lancej = "Gyarados,Aerodactyl,Charizard,Garchomp,Kingdra,Shiny Dragonite"}
 		leader = teams[leader] and leader or "brock"
 		local message = {vs = "vs|" .. leader .. "|8|" .. teams[leader] .. "|Squirtle,Oddish,Sunkern,Geodude",
 			win = "win|" .. leader .. "|1", revancha = "win|" .. leader .. "|0"}
@@ -122,8 +128,17 @@ function onSay(player, words, param)
 	elseif param == "sin profesion" then
 		player:setVocation(0)
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "Sin profesion.")
+	elseif param:match("^ligajohto%s*(%d*)$") then
+		-- entra en la Liga de Johto por la sala que se diga (1 a 5), sin medallas ni espera
+		local arrival = johtoLeagueArrival(tonumber(param:match("(%d+)$")) or 1)
+		if arrival then
+			player:setStorageValue(storageJohtoLeagueWinTime, 0)
+			player:teleportTo(arrival)
+			player:setOnLeague()
+		end
 	elseif param == "liga" then
 		player:setStorageValue(storageLeagueWinTime, 0)
+		player:setStorageValue(storageJohtoLeagueWinTime, 0)
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "Ya puedes volver a intentar la Liga.")
 	elseif param == "tareas" then
 		player:showTextDialog(2263, "Tareas de la historia (para /progreso ir <id>):\n\n" .. table.concat(progressionTaskIds(), "\n"))

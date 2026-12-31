@@ -360,3 +360,10 @@ i18nPhrase("Pryce, Gimnasio de Pueblo Caoba", "Pryce, Ginásio de Mahogany Town"
 i18nPhrase("Clair, Lider de Gimnasio", "Clair, Líder de Ginásio", "Clair, Gym Leader")
 i18nPhrase("Montanas al suroeste de Ciudad Endrino", "Montanhas a sudoeste de Blackthorn City", "Mountains southwest of Blackthorn City")
 i18nPhrase("Clair, Gimnasio de Ciudad Endrino", "Clair, Ginásio de Blackthorn City", "Clair, Blackthorn City Gym")
+i18nTask("johto_league",
+	{"O último canto", "O canto era um chamado, e é para você. Na montanha de Blackthorn City, ao lado da escada do ginásio, abriu-se a porta da Liga de Johto. Fale com o guarda e vença em sequência Will (Psíquico), Koga (Veneno), Bruno (Lutador), Karen (Sombrio) e o campeão, Lance (Dragão). Você terá 25 poções e 5 revives para todos. Recomendado: nível 160.",
+		"800.000 de gold, 3 pedras do dragão, o prêmio semanal e seu nome como Campeão de Johto"},
+	{"The last song", "The song was a call, and it is for you. On the mountain of Blackthorn City, next to the gym stairs, the gate of the Johto League has opened. Talk to the guard and beat Will (Psychic), Koga (Poison), Bruno (Fighting), Karen (Dark) and the champion, Lance (Dragon), one after another. You will have 25 potions and 5 revives for all of them. Recommended: level 160.",
+		"800,000 gold, 3 dragon stones, the weekly prize and your name as Johto Champion"})
+i18nPhrase("Puerta de la Liga de Johto", "Porta da Liga de Johto", "Johto League gate")
+i18nPhrase("Liga de Johto", "Liga de Johto", "Johto League")

@@ -64,3 +64,4 @@ dofile('data/lib/core/restos_datos.lua') -- despues de fachadas_datos: usa su mi
 dofile('data/lib/core/retoques_datos.lua')
 dofile('data/lib/core/trenes.lua')
 dofile('data/lib/core/luzdia.lua')
+dofile('data/lib/core/liga_johto.lua') -- Liga de Johto: puerta, salas y premio
