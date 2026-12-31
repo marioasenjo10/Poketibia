@@ -22,3 +22,34 @@ i18nAdd("reto.won", "¡Habéis vencido a %s! Premio de la semana: $%d, %d %s y %
 i18nAdd("reto.won_again", "¡Habéis vencido a %s! Ya tenías el premio de esta semana.", "Vocês venceram %s! Você já tinha o prêmio desta semana.", "You defeated %s! You already had this week's prize.")
 i18nAdd("reto.time_over", "Se acabó el tiempo: %s se ha marchado.", "O tempo acabou: %s foi embora.", "Time is up: %s has left.")
 i18nAdd("reto.error", "El reto se ha cerrado por un problema. Vuelve a entrar.", "O desafio foi encerrado por um problema. Entre de novo.", "The challenge closed because of a problem. Enter again.")
+-- Frases propias de Zapdos y Moltres
+i18nAdd("reto.start.zapdos", "¡%s ha despertado! Vigila dónde pisas: los rayos caen muy seguidos.",
+	"%s despertou! Cuidado onde pisa: os raios caem sem parar.",
+	"%s has awoken! Watch your step: lightning strikes fast.")
+i18nAdd("reto.circle.zapdos", "¡Va a caer un rayo aquí! ¡Muévete!",
+	"Vai cair um raio aqui! Mova-se!",
+	"Lightning is about to strike here! Move!")
+i18nAdd("reto.shield.zapdos", "%s se envuelve en electricidad: no recibe daño hasta que venzáis a sus guardianes.",
+	"%s se envolve em eletricidade: não recebe dano até vocês vencerem os guardiões.",
+	"%s wraps itself in electricity: it takes no damage until you defeat its guardians.")
+i18nAdd("reto.shield_down.zapdos", "¡Se ha quedado sin carga! ¡A por %s!",
+	"Ficou sem carga! Ataquem %s!",
+	"It is out of charge! Get %s!")
+i18nAdd("reto.blizzard.zapdos", "¡%s prepara una gran descarga! Tres bobinas echan chispas: corre a la que está APAGADA, %s. Tienes %d segundos.",
+	"%s prepara uma grande descarga! Três bobinas soltam faíscas: corra para a APAGADA, %s. Você tem %d segundos.",
+	"%s is gathering a great discharge! Three coils are sparking: run to the one that is OFF, %s. You have %d seconds.")
+i18nAdd("reto.start.moltres", "¡%s ha despertado! Donde caiga su fuego, el suelo seguirá ardiendo.",
+	"%s despertou! Onde o fogo cair, o chão continuará queimando.",
+	"%s has awoken! Wherever its fire lands, the ground keeps burning.")
+i18nAdd("reto.circle.moltres", "¡Fuego bajo tus pies! ¡Muévete y no vuelvas hasta que se apague!",
+	"Fogo sob seus pés! Mova-se e não volte até apagar!",
+	"Fire under your feet! Move, and stay away until it burns out!")
+i18nAdd("reto.shield.moltres", "%s se cubre de llamas: no recibe daño hasta que venzáis a sus guardianes.",
+	"%s se cobre de chamas: não recebe dano até vocês vencerem os guardiões.",
+	"%s covers itself in flames: it takes no damage until you defeat its guardians.")
+i18nAdd("reto.shield_down.moltres", "¡Las llamas se han apagado! ¡A por %s!",
+	"As chamas se apagaram! Ataquem %s!",
+	"The flames are out! Get %s!")
+i18nAdd("reto.blizzard.moltres", "¡%s prepara una lluvia de fuego! Una antorcha se ha convertido en fuente: corre al agua, %s. Tienes %d segundos.",
+	"%s prepara uma chuva de fogo! Uma tocha virou fonte: corra para a água, %s. Você tem %d segundos.",
+	"%s is gathering a rain of fire! One torch has turned into a fountain: run to the water, %s. You have %d seconds.")

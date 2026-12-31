@@ -1,11 +1,14 @@
 -- Retos de grupo: un legendario en su propia sala, para un equipo (Mario, 31/12: los legendarios solo salen en
--- misiones y retos). Este es el primero y sirve de modelo: para otro, su entrada en retoList, su sala y entrada en
+-- misiones y retos). Articuno es el modelo: para otro, su entrada en retoList, su sala y entrada en
 -- retos_datos.lua, su actionid en movements.xml, su npc y su nombre en RAID_BOSSES (raidbosses.lua).
 --
 -- * Se entra por el portal. Desde el primero que entra hay un rato para que lleguen los demas y luego se cierra.
 -- * Fases: escudo con guardianes al bajar de cada marca de shieldAt; hay que vencerlos para poder seguir haciendole dano.
--- * Circulos de hielo: salen bajo un entrenador; al estallar, dana al Pokemon de quien siga dentro.
--- * Gran ventisca (desde blizzard.from): se enciende un pebetero y hay que ponerse a su lado.
+-- * Circulos: salen bajo un entrenador; al estallar, dana al Pokemon de quien siga dentro. Con "burn" (Moltres), el
+--   suelo sigue ardiendo un rato y hay que pelear en otro sitio.
+-- * Gran ventisca (desde blizzard.from): se enciende uno de los cuatro objetos de las esquinas y hay que ponerse a su lado.
+--   Con "invert" (Zapdos) es al reves: se encienden tres y hay que ir al que sigue apagado.
+-- * "text": sus frases propias, "reto.<frase>.<text>" en data/lang/retos.lua; sin el, las de Articuno.
 -- * Cuenta donde esta el ENTRENADOR, porque es lo que el jugador mueve.
 -- * Premio una vez por semana a todos los que sigan dentro al ganar.
 -- Dano y escudo: creaturescripts/scripts/monsterhealthchange.lua. Muerte: corpselevel.lua. Portales: movements/scripts/reto.lua
@@ -31,6 +34,30 @@ retoList = {
 		effect = 53, combat = COMBAT_ICEDAMAGE,
 		brazierOff = 9779, brazierOn = 9440,
 		prize = {money = 150000, item = "ice stone", count = 10, runes = 3},
+	},
+	{
+		id = "zapdos", name = "Zapdos", entryActionId = 47152, level = 100, text = "zapdos",
+		health = 385000, healthPerPlayer = 275000,
+		damage = 0.27, rageAt = 0.15, rageDamage = 0.38, -- pega mas que Articuno de base (375 contra 285)
+		guards = {"Electabuzz", "Raichu", "Jolteon", "Magneton"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {every = 11, delay = 2000, part = 0.30, mark = CONST_ME_LOSEENERGY}, -- mas seguidos y mas rapidos
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.70, near = 2, invert = true, safe = CONST_ME_MAGIC_GREEN},
+		effect = 772, combat = COMBAT_ELECTRICDAMAGE,
+		brazierOff = 12171, brazierOn = 11811,
+		prize = {money = 150000, item = "thunder stone", count = 10, runes = 3},
+	},
+	{
+		id = "moltres", name = "Moltres", entryActionId = 47153, level = 100, text = "moltres",
+		health = 400000, healthPerPlayer = 290000,
+		damage = 0.27, rageAt = 0.15, rageDamage = 0.38,
+		guards = {"Rapidash", "Magmar", "Arcanine", "Ninetales"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {every = 16, delay = 2500, part = 0.30, mark = CONST_ME_HITBYFIRE, burn = {seconds = 8, part = 0.06}}, -- burn: parte por segundo
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.70, near = 2, safe = CONST_ME_MAGIC_BLUE},
+		effect = 379, combat = COMBAT_FIREDAMAGE,
+		brazierOff = 26124, brazierOn = 1378,
+		prize = {money = 150000, item = "fire stone", count = 10, runes = 3},
 	},
 }
 
@@ -82,6 +109,11 @@ local function tell(players, key, ...)
 	for _, player in ipairs(players) do
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, key, ...))
 	end
+end
+
+-- la frase propia del reto, si la tiene
+local function key(reto, name)
+	return reto.text and "reto." .. name .. "." .. reto.text or "reto." .. name
 end
 
 local function sendOut(player)
@@ -190,19 +222,34 @@ local function circleTiles(center, radius, call)
 	end
 end
 
+-- el suelo sigue ardiendo donde estallo el circulo
+local function burnGround(reto, state, center, left)
+	if left <= 0 or not alive(reto, state) then
+		return
+	end
+	circleTiles(center, 1, function(position) position:sendMagicEffect(reto.circle.mark) end)
+	for _, player in ipairs(membersOf(reto, state)) do
+		local position = player:getPosition()
+		if math.max(math.abs(position.x - center.x), math.abs(position.y - center.y)) <= 1 then
+			strike(reto, state, player, reto.circle.burn.part)
+		end
+	end
+	addEvent(burnGround, 1000, reto, state, center, left - 1)
+end
+
 local function castCircle(reto, state, players)
 	local targets = math.ceil(#players / 2)
 	for i = 1, targets do
 		local j = math.random(i, #players)
 		players[i], players[j] = players[j], players[i]
 		local center = players[i]:getPosition()
-		players[i]:sendTextMessage(MESSAGE_STATUS_WARNING, T(players[i], "reto.circle"))
+		players[i]:sendTextMessage(MESSAGE_STATUS_WARNING, T(players[i], key(reto, "circle")))
 		local function mark(left)
 			if not alive(reto, state) then
 				return
 			end
 			if left > 0 then
-				circleTiles(center, 1, function(position) position:sendMagicEffect(CONST_ME_MAGIC_BLUE) end)
+				circleTiles(center, 1, function(position) position:sendMagicEffect(reto.circle.mark or CONST_ME_MAGIC_BLUE) end)
 				addEvent(mark, 500, left - 500)
 				return
 			end
@@ -213,6 +260,9 @@ local function castCircle(reto, state, players)
 					strike(reto, state, player, reto.circle.part)
 				end
 			end
+			if reto.circle.burn then
+				addEvent(burnGround, 1000, reto, state, center, reto.circle.burn.seconds)
+			end
 		end
 		mark(reto.circle.delay)
 	end
@@ -221,10 +271,12 @@ end
 local function castBlizzard(reto, state, players)
 	local index = math.random(#reto.room.braziers)
 	local spot = reto.room.braziers[index]
-	setBrazier(reto, index, true)
+	for i = 1, #reto.room.braziers do
+		setBrazier(reto, i, (i == index) ~= (reto.blizzard.invert == true))
+	end
 	-- el fuego puede quedar fuera de la vista: se dice en que esquina esta
 	for _, player in ipairs(players) do
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "reto.blizzard", reto.name, T(player, "reto.corner" .. index), reto.blizzard.delay / 1000))
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, key(reto, "blizzard"), reto.name, T(player, "reto.corner" .. index), reto.blizzard.delay / 1000))
 	end
 	local function wait(left)
 		if not alive(reto, state) then
@@ -232,7 +284,7 @@ local function castBlizzard(reto, state, players)
 		end
 		if left > 0 then
 			circleTiles(Position(spot[1], spot[2], reto.room.z), reto.blizzard.near, function(position)
-				position:sendMagicEffect(CONST_ME_HITBYFIRE)
+				position:sendMagicEffect(reto.blizzard.safe or CONST_ME_HITBYFIRE)
 			end)
 			addEvent(wait, 1000, left - 1000)
 			return
@@ -251,7 +303,9 @@ local function castBlizzard(reto, state, players)
 				strike(reto, state, player, reto.blizzard.part)
 			end
 		end
-		setBrazier(reto, index, false)
+		for i = 1, #reto.room.braziers do
+			setBrazier(reto, i, false)
+		end
 	end
 	wait(reto.blizzard.delay)
 end
@@ -271,7 +325,7 @@ local function raiseShield(reto, state, boss, players)
 			guard:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 		end
 	end
-	tell(players, "reto.shield", reto.name)
+	tell(players, key(reto, "shield"), reto.name)
 end
 
 local function startFight(reto, state, players)
@@ -292,7 +346,7 @@ local function startFight(reto, state, players)
 	boss:setHealth(health)
 	gymSummonDamage[state.boss] = reto.damage
 	boss:getPosition():sendMagicEffect(reto.effect)
-	tell(players, "reto.start", reto.name)
+	tell(players, key(reto, "start"), reto.name)
 end
 
 local function fight(reto, state, players, now)
@@ -313,7 +367,7 @@ local function fight(reto, state, players, now)
 		if left == 0 then
 			state.shield = false
 			shielded[state.boss] = nil
-			tell(players, "reto.shield_down", reto.name)
+			tell(players, key(reto, "shield_down"), reto.name)
 		elseif now % 2 == 0 then
 			boss:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		end
@@ -475,9 +529,26 @@ function retoOnLogin(player)
 	end
 end
 
+-- el reto en el que esta el jugador o, si no, el de la entrada mas cercana
+local function retoNear(player)
+	local position = player:getPosition()
+	local best, bestDistance = roomOf(position), nil
+	if best then
+		return best
+	end
+	for _, reto in ipairs(retoList) do
+		local spot = reto.site.guard
+		local distance = math.max(math.abs(spot.x - position.x), math.abs(spot.y - position.y))
+		if not best or distance < bestDistance then
+			best, bestDistance = reto, distance
+		end
+	end
+	return best
+end
+
 -- lo que dice el guarda de la entrada
 function retoGuardText(player)
-	local reto = retoList[1]
+	local reto = retoNear(player)
 	if not guaridaUnlocked(player) then
 		return T(player, "den.guard_locked", player:getName())
 	end
@@ -486,9 +557,14 @@ function retoGuardText(player)
 		.. " " .. T(player, done and "reto.guard_done" or "reto.guard_prize")
 end
 
--- pruebas (/progreso reto ...): vida en %, premio de la semana, o a la entrada
+-- pruebas (/progreso reto ...): vida en %, premio de la semana, o a la entrada (reto, reto zapdos, reto moltres)
 function retoTest(player, what, value)
-	local reto = retoList[1]
+	local reto = retoNear(player)
+	for _, entry in ipairs(retoList) do
+		if entry.id == what then
+			reto, what = entry, nil
+		end
+	end
 	local state = retoState[reto.id]
 	if what == "vida" and value and state and state.boss and Monster(state.boss) then
 		local boss = Monster(state.boss)

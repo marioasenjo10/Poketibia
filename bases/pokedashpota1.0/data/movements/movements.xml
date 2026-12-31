@@ -6,6 +6,8 @@
 	<!-- Retos de grupo (lib/core/retos.lua): salida y entradas -->
 	<movevent event="StepIn" actionid="47150" script="reto.lua" />
 	<movevent event="StepIn" actionid="47151" script="reto.lua" />
+	<movevent event="StepIn" actionid="47152" script="reto.lua" />
+	<movevent event="StepIn" actionid="47153" script="reto.lua" />
 	<movevent event="StepIn" actionid="47111" script="guarida.lua" />
 	<movevent event="StepIn" actionid="47112" script="guarida.lua" />
 	<movevent event="StepIn" actionid="47113" script="guarida.lua" />
