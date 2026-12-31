@@ -13,6 +13,15 @@ local function moveToolTip(first)
   local windowSize = g_window.getSize()
   local labelSize = toolTipLabel:getSize()
 
+  -- widget.tooltipSide: el recuadro se queda quieto a la derecha del widget, a esa distancia
+  local widget = currentHoveredWidget
+  if widget and widget.tooltipSide and not widget:isDestroyed() then
+    pos.x = widget:getX() + widget:getWidth() + widget.tooltipSide
+    pos.y = math.max(0, math.min(widget:getY(), windowSize.height - labelSize.height - 10))
+    toolTipLabel:setPosition(pos)
+    return
+  end
+
   pos.x = pos.x + 1
   pos.y = pos.y + 1
 
@@ -34,8 +43,8 @@ end
 local function onWidgetHoverChange(widget, hovered)
   if hovered then
     if widget.tooltip and not g_mouse.isPressed() then
-      g_tooltip.display(widget.tooltip)
       currentHoveredWidget = widget
+      g_tooltip.display(widget.tooltip)
     end
   else
     if widget == currentHoveredWidget then

@@ -356,8 +356,29 @@ function guaridaNear(position)
 	return best
 end
 
+-- suelo de las entradas (6 x 3 casillas): ahi los salvajes no hacen dano (creaturescripts/monsterhealthchange.lua)
+local safeTiles
+
+function guaridaSafe(position)
+	if not safeTiles then
+		safeTiles = {}
+		for _, guarida in ipairs(guaridaList) do
+			local portal = GUARIDA_SITES[guarida.name].portal
+			for x = portal.x - 2, portal.x + 3 do
+				for y = portal.y - 1, portal.y + 1 do
+					safeTiles[x .. ":" .. y .. ":" .. portal.z] = true
+				end
+			end
+		end
+	end
+	return safeTiles[position.x .. ":" .. position.y .. ":" .. position.z] == true
+end
+
 -- lo que dice el guarda de una entrada al saludarle
 function guaridaGuardText(player)
+	if not guaridaUnlocked(player) then
+		return T(player, "den.guard_locked", player:getName())
+	end
 	local guarida = guaridaNear(player:getPosition()) or guaridaList[1]
 	return T(player, "den.guard_greet", player:getName(), guarida.name, minutes(guaridaSettings.duration, player),
 		formatMoney(guaridaPrice(guarida)), guaridaLevel(guarida))

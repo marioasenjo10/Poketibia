@@ -68,6 +68,11 @@ function onHealthChange(creature, attacker, primaryDamage, primaryType, secondar
 	if creature:isMonster() and creature:getMaster() and creature:isEvolving() and primaryType ~= COMBAT_HEALING then
 		return 0, primaryType, 0, secondaryType
 	end
+	-- entrada de una guarida: los salvajes de alrededor no hacen dano a quien esta hablando con el guarda ni a su Pokemon
+	if guaridaSafe and attacker and primaryType ~= COMBAT_HEALING and attacker:isMonster() and not attacker:getMaster()
+		and guaridaSafe(creature:getPosition()) and (creature:isPlayer() or creature:getMaster()) then
+		return 0, primaryType, 0, secondaryType
+	end
 	-- runas de profesion (lib/core/profrunes.lua): la invulnerabilidad del Knight y el golpe del Hunter,
 	-- que quita justo su parte de vida sin pasar por la formula
 	if isRuneShielded and primaryType ~= COMBAT_HEALING and isRuneShielded(creature) then

@@ -101,9 +101,14 @@ local function onLoginWait(message, time)
   resendWaitEvent = scheduleEvent(resendWait, time * 1000)
 end
 
+-- los errores de entrada los escribe el servidor en ingles
+local function serverText(message)
+  return message:find('%', 1, true) and message or tr(message)
+end
+
 function onGameLoginError(message)
   CharacterList.destroyLoadBox()
-  errorBox = displayErrorBox(tr("Login Error"), message)
+  errorBox = displayErrorBox(tr("Login Error"), serverText(message))
   errorBox.onOk = function()
     errorBox = nil
     CharacterList.showAgain()

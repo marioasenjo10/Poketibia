@@ -190,7 +190,7 @@ local function creatureOnThinkCallback()
 				local pokemonsAlive = 0
 				for i = 1, #pokeballs do
 					local ball = pokeballs[i]
-					if ball:getSpecialAttribute("pokeHealth") > 0 then
+					if ballCanFight(player, ball) then
 						pokemonsAlive = pokemonsAlive + 1
 					end
 				end

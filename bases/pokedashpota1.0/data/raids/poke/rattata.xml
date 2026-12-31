@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <raid>
-	<announce delay="1000" type="event" message="A populacao de ratos de Saffron esta acima do normal." />
-	<announce delay="60000" type="event" message="Infestacao de ratos em Saffron. Ajude a limpar a cidade!" />
-	<announce delay="110000" type="event" message="Shinys avistados em frente ao CP de Saffron!" />
+	<script delay="1000" script="avisos/rattata1.lua" />
+	<script delay="60000" script="avisos/rattata2.lua" />
+	<script delay="110000" script="avisos/rattata3.lua" />
 	<areaspawn delay="68000" fromx="1017" fromy="1081" fromz="7" tox="1100" toy="1021" toz="7">
 		<monster name="Rattata" amount="150" />
 		<monster name="Raticate" amount="20" />

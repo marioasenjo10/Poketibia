@@ -1,16 +1,6 @@
 -- /hora: dice la hora del juego. /hora 23:30 la fija para probar la luz (sin parar el reloj). /hora no: vuelve a la normal.
 -- Para GM y para las cuentas de prueba (servidor local).
-local TEST_ACCOUNTS = {claudetest1 = true}
-
-local function isTestAccount(player)
-	local resultId = db.storeQuery("SELECT `name` FROM `accounts` WHERE `id` = " .. player:getAccountId())
-	if not resultId then
-		return false
-	end
-	local name = result.getDataString(resultId, "name")
-	result.free(resultId)
-	return TEST_ACCOUNTS[name:lower()] == true
-end
+-- isTestAccount: data/lib/core/testaccounts.lua
 
 function onSay(player, words, param)
 	if not player:getGroup():getAccess() and not isTestAccount(player) then

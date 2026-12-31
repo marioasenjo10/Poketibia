@@ -12,6 +12,11 @@ local motdEnabled = true
 local serverIp = '127.0.0.1'
 
 -- private functions
+-- los errores de entrada los escribe el servidor en ingles
+local function serverText(message)
+  return message:find('%', 1, true) and message or tr(message)
+end
+
 local function onError(protocol, message, errorCode)
   if loadBox then
     loadBox:destroy()
@@ -22,7 +27,7 @@ local function onError(protocol, message, errorCode)
     EnterGame.clearAccountFields()
   end
 
-  local errorBox = displayErrorBox(tr('Login Error'), message)
+  local errorBox = displayErrorBox(tr('Login Error'), serverText(message))
   connect(errorBox, { onOk = EnterGame.show })
 end
 

@@ -401,10 +401,17 @@ local function showChampion(d)
   fadeIn(w)
 end
 
-local DONE_HEIGHT = 360
+local DONE_HEIGHT = 372
+local DONE_REWARD_HEIGHT = 34
 
 local function fitDoneWindow()
   if doneWindow ~= taskWindow or not doneWindow or doneWindow:isDestroyed() then return end
+  local reward = doneWindow:getChildById('doneReward')
+  local more = reward:getTextSize().height + 4 - reward:getHeight()
+  if more > 0 then
+    reward:setHeight(reward:getHeight() + more)
+    doneWindow:setHeight(doneWindow:getHeight() + more)
+  end
   local text = doneWindow:getChildById('nextText')
   if not text:isVisible() then return end
   local missing = text:getTextSize().height + 6 - text:getHeight()
@@ -433,12 +440,25 @@ function showNextDone()
     showChampion(d)
     return
   end
+  -- al ganar una medalla sin hacer antes las misiones previas se completan varias de golpe: van en una sola
+  -- ventana, con la ultima (que es la que dice que toca ahora) y las demas debajo de la recompensa
+  local also = {}
+  while #doneQueue > 0 and doneQueue[1].champion == '' do
+    also[#also + 1] = d
+    d = table.remove(doneQueue, 1)
+  end
   if not taskWindow then taskWindow = createDoneWindow() end
   doneWindow = taskWindow
   local w = taskWindow
   w:getChildById('doneHeader'):setText(tr('MISSION COMPLETE!'))
   w:getChildById('doneTitle'):setText(d.title)
-  w:getChildById('doneReward'):setText(d.reward ~= '' and tr('Reward: %s', d.reward) or '')
+  local rewards = {}
+  if d.reward ~= '' then rewards[1] = tr('Reward: %s', d.reward) end
+  for _, task in ipairs(also) do
+    rewards[#rewards + 1] = tr('Also completed: %s', task.title) .. (task.reward ~= '' and ' (' .. task.reward .. ')' or '')
+  end
+  w:getChildById('doneReward'):setText(table.concat(rewards, '\n'))
+  w:getChildById('doneReward'):setHeight(DONE_REWARD_HEIGHT)
   local hasNext = d.nextTitle ~= ''
   w:getChildById('nextOptional'):hide()
   for _, id in ipairs({'separator', 'nextHeader', 'giverBox', 'nextKind', 'nextGiver', 'nextTitle', 'nextText'}) do

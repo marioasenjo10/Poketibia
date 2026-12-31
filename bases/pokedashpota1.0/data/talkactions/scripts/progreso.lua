@@ -10,18 +10,7 @@
 --   /progreso liga        -> quita la espera de 20 horas para volver a intentar la Liga
 --   /progreso escena vs [misty] -> ver las escenas del gimnasio sin combatir (vs, win o revancha; brock si no se dice)
 -- Tambien lo pueden usar las cuentas de prueba de TEST_ACCOUNTS, aunque no sean GM.
--- cuentas de prueba (servidor local) que pueden usar el comando sin ser GM
-local TEST_ACCOUNTS = {claudetest1 = true}
-
-local function isTestAccount(player)
-	local resultId = db.storeQuery("SELECT `name` FROM `accounts` WHERE `id` = " .. player:getAccountId())
-	if not resultId then
-		return false
-	end
-	local name = result.getDataString(resultId, "name")
-	result.free(resultId)
-	return TEST_ACCOUNTS[name:lower()] == true
-end
+-- isTestAccount: data/lib/core/testaccounts.lua
 
 function onSay(player, words, param)
 	if not player:getGroup():getAccess() and not isTestAccount(player) then

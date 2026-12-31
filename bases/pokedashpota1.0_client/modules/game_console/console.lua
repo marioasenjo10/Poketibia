@@ -1044,6 +1044,16 @@ function applyMessagePrefixies(name, level, message)
   return message
 end
 
+local OTHER_ORDERS = {
+  { '^(.-), destroy it!$', '%s, destroy it!' },
+  { '^(.-), cut it!$', '%s, cut it!' },
+  { '^(.-), move there!$', '%s, move there!' },
+  { '^(.-), take this!$', '%s, take this!' },
+  { '^Wow, my (.-) is evolving!$', 'Wow, my %s is evolving!' },
+  { '^(.-), transform into an? (.-)!$', '%s, transform into %s!' },
+  { '^(.-), bring me to (.-)!$', '%s, bring me to %s!' },
+}
+
 -- "Bulbasaur, use Tackle!" y parecidos en el idioma del jugador
 function translateOrder(text)
   local pokemon, move = text:match('^(.-), use (.+)!$')
@@ -1052,6 +1062,10 @@ function translateOrder(text)
   if pokemon then return tr('Go, %s!', pokemon) end
   pokemon = text:match('^Thanks, (.-)!$')
   if pokemon then return tr('Good job, %s!', pokemon) end
+  for _, order in ipairs(OTHER_ORDERS) do
+    local first, second = text:match(order[1])
+    if first then return tr(order[2], first, second) end
+  end
   return text
 end
 

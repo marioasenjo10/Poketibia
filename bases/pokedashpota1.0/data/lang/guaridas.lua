@@ -41,6 +41,9 @@ i18nAdd("den.order_already", "El encargo de hoy, %s, ya lo has hecho. Mañana ha
 i18nAdd("den.guard_greet", "¡Hola, %s! Este portal lleva a la guarida de %s, solo para ti durante %s. Cuesta %s y hace falta nivel %d. Dime {encargo} para ver el del día.",
 	"Olá, %s! Este portal leva à toca de %s, só para você durante %s. Custa %s e precisa de nível %d. Diga {encomenda} para ver a do dia.",
 	"Hello, %s! This portal leads to the den of %s, all to yourself for %s. It costs %s and you need level %d. Say {order} to see today's.")
+i18nAdd("den.guard_locked", "¡Hola, %s! Detrás de este portal hay Pokémon muy fuertes: solo dejo pasar a los Campeones de la Liga Pokémon. Vuelve cuando hayas ganado al Alto Mando.",
+	"Olá, %s! Atrás deste portal há Pokémon muito fortes: só deixo passar os Campeões da Liga Pokémon. Volte quando tiver vencido a Elite dos Quatro.",
+	"Hello, %s! There are very strong Pokémon behind this portal: only Champions of the Pokémon League may enter. Come back when you have beaten the Elite Four.")
 i18nAdd("den.guard_bye", "¡Buena caza!", "Boa caçada!", "Good hunting!")
 i18nAdd("den.stone.fire stone", "piedras fuego", "pedras de fogo", "fire stones")
 i18nAdd("den.stone.water stone", "piedras agua", "pedras de água", "water stones")

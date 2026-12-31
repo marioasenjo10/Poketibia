@@ -91,6 +91,78 @@ local ENGINE_MESSAGES = {
   ['You cannot put more objects in this container.'] = function() return tr('You cannot put more objects in this container.') end,
 }
 
+-- estos solo cambian de idioma (data/locales/zz_pokedash.lua)
+for _, text in ipairs({
+  'Destination is out of reach.',
+  'First go downstairs.',
+  'First go upstairs.',
+  'This object is too heavy for you to carry.',
+  'You cannot take this object.',
+  'You cannot dress this object there.',
+  'You are already trading.',
+  'This player is already trading.',
+  'You do not have enough level.',
+  'This is impossible.',
+  'You can not enter a protection zone after attacking another player.',
+  'You are not invited.',
+  'Creature does not exist.',
+  'You cannot put more items in this depot.',
+  'A player with this name is not online.',
+  'A player with this name does not exist.',
+  'You can only use it on creatures.',
+  'You need a premium account.',
+  'Player is not reachable.',
+  'Creature is not reachable.',
+  'This action is not permitted in a protection zone.',
+  'You may not attack a person while you are in a protection zone.',
+  'You may not attack a person in a protection zone.',
+  'You may not attack this player.',
+  'You may not attack this creature.',
+  'You are not the owner.',
+  'You can not logout here.',
+  'Target lost.',
+  'This item is already being traded.',
+  'Trade cancelled.',
+  'Trade could not be completed.',
+  'You can not trade more than 100 items.',
+  'You can not add this player.',
+  'This player is already in your list.',
+  'You cannot add yourself.',
+  'You cannot add more buddies.',
+  'You are already in a party.',
+  'Your party has been disbanded.',
+  'You have left the party.',
+  'You are now the leader of the party.',
+  'Shared Experience is now active.',
+  'Shared Experience has been deactivated.',
+  'Shared Experience has been activated, but some members of your party are inactive.',
+  'You may not yell as long as you are on level 1.',
+  'You are dazzled.',
+  'You are drunk.',
+  'Account name or password is not correct.',
+  'Invalid password.',
+  'You must enter your account name.',
+  'You are already logged in.',
+  'Your character could not be loaded.',
+}) do
+  ENGINE_MESSAGES[text] = function() return tr(text) end
+end
+
+-- los que llevan un nombre o un numero dentro
+local ENGINE_PATTERNS = {
+  { '^You lost (%d+) experience points?%.?$', 'You lost %s experience points.' },
+  { '^You were downgraded from [Ll]evel (%d+) to [Ll]evel (%d+)%.?$', 'You dropped from level %s to level %s.' },
+  { '^(.+) has joined the party%.$', '%s has joined the party.' },
+  { '^(.+) has left the party%.$', '%s has left the party.' },
+  { '^(.+) is now the leader of the party%.$', '%s is now the leader of the party.' },
+  { '^(.+) has been invited%.', '%s has been invited to the party.' },
+  { '^(.+) has invited you to .+ party%.$', '%s invites you to join a party.' },
+  { '^You have joined (.+)\'s? party%.', 'You have joined the party of %s.' },
+  { '^(.+) wants to trade with you%.$', '%s wants to trade with you.' },
+  { '^You have been idle for (%d+) minutes?%.', 'You have been idle for %s minutes. You will be disconnected in one minute.' },
+  { '^You are muted for (%d+) seconds?%.$', 'You are muted for %s seconds.' },
+}
+
 local function translateEngineText(text)
   local exact = ENGINE_MESSAGES[text]
   if exact then return exact() end
@@ -98,6 +170,10 @@ local function translateEngineText(text)
   if amount then return tr('You gained %s experience points.', amount) end
   local from, to = text:match('^You advanced from [Ll]evel (%d+) to [Ll]evel (%d+)%.?$')
   if from then return tr('You advanced from level %s to level %s.', from, to) end
+  for _, entry in ipairs(ENGINE_PATTERNS) do
+    local first, second = text:match(entry[1])
+    if first then return tr(entry[2], first, second) end
+  end
   return translateCombatText(text)
 end
 

@@ -150,7 +150,10 @@ local function tooltipFor(poke, isActive, health)
   local moves = {}
   local now = g_clock.millis()
   if isActive and modules.game_pokemonmoves and modules.game_pokemonmoves.getMoveCooldowns then
-    for _, move in ipairs(modules.game_pokemonmoves.getMoveCooldowns()) do
+    local current = modules.game_pokemonmoves.getMoveCooldowns()
+    -- recien sacado, la barra de ataques todavia tiene los del Pokemon anterior
+    local same = #poke.moves == 0 or (#current == #poke.moves and current[1].name:lower() == poke.moves[1]:lower())
+    for _, move in ipairs(same and current or {}) do
       moves[#moves + 1] = { name = move.name, remaining = move.remaining }
     end
   end
@@ -269,7 +272,9 @@ local function buildRows()
     end
     row:getChildById('slotBadge'):setText(tostring(i))
     row:getChildById('shinyBadge'):setVisible(poke.name:lower():find('^shiny ') ~= nil)
+    row.tooltipSide = 60 -- el recuadro sale a la derecha, sin tapar al resto del equipo ni los ataques
     row.onClick = function()
+      if g_tooltip then g_tooltip.hide() end
       g_game.talk('!p ' .. i)
     end
     row.onMouseRelease = function(self, mousePos, mouseButton)

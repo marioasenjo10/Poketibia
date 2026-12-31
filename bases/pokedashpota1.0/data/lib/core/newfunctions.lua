@@ -2507,6 +2507,31 @@ function moveNeedsTarget(move)
 	return getMoveInfo(move.name).target
 end
 
+-- Contra un lider (gimnasio o Liga) solo hay un rival: si no hay nadie marcado, se marca solo.
+-- Tambien se avisa al cliente para que salga el recuadro rojo (game_gymfight/gymscene.lua).
+local DUEL_TARGET_RANGE = 12
+
+local function duelTarget(player, summon)
+	if not player:isDuelingWithNpc() then
+		return nil
+	end
+	local best, bestDistance
+	for _, creature in ipairs(Game.getSpectators(summon:getPosition(), false, false, DUEL_TARGET_RANGE, DUEL_TARGET_RANGE, DUEL_TARGET_RANGE, DUEL_TARGET_RANGE)) do
+		local master = creature:isMonster() and creature:getMaster()
+		if master and master:isNpc() and creature:getHealth() > 0 then
+			local distance = getDistanceBetween(summon:getPosition(), creature:getPosition())
+			if not best or distance < bestDistance then
+				best, bestDistance = creature, distance
+			end
+		end
+	end
+	if best then
+		player:setTarget(best)
+		player:sendExtendedOpcode(OPCODE_GYM_FIGHT, "target|" .. best:getId())
+	end
+	return best
+end
+
 -- Lanza el ataque numero i del pokemon del jugador (m1..m12 y Smart Combo).
 -- Con quiet = true no manda avisos y devuelve el motivo del fallo (lo usa el combo).
 function doSummonMove(player, i, quiet)
@@ -2534,7 +2559,7 @@ function doSummonMove(player, i, quiet)
 		return fail(T(player, "no.generic"), "no existe")
 	end
 
-	local target = summon:getTarget()
+	local target = summon:getTarget() or duelTarget(player, summon)
 	local needsTarget = moveNeedsTarget(move)
 	local range = tonumber(move.range) or 0
 	if needsTarget and not target then

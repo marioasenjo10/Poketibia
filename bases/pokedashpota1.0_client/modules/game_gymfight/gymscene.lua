@@ -280,6 +280,14 @@ end
 
 -- devuelve true si el mensaje era de una escena
 function onGymScene(buffer)
+  -- target|<id>: el servidor ha marcado al Pokemon del lider
+  local targetId = tonumber(buffer:match('^target|(%d+)$'))
+  if targetId then
+    local creature = g_map.getCreatureById(targetId)
+    -- el servidor ya le ataca; aqui solo se pinta el recuadro rojo (el cliente no deja atacar sin pulsar nada)
+    if creature and g_game.getAttackingCreature() ~= creature then creature:showStaticSquare('#ff0000') end
+    return true
+  end
   local kind, id, rest = buffer:match('^(%a+)|(%a+)|?(.*)$')
   local leader = id and LEADERS[id]
   if kind ~= 'vs' and kind ~= 'win' then return false end
