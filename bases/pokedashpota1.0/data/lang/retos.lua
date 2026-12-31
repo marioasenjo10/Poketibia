@@ -53,3 +53,61 @@ i18nAdd("reto.shield_down.moltres", "¡Las llamas se han apagado! ¡A por %s!",
 i18nAdd("reto.blizzard.moltres", "¡%s prepara una lluvia de fuego! Una antorcha se ha convertido en fuente: corre al agua, %s. Tienes %d segundos.",
 	"%s prepara uma chuva de fogo! Uma tocha virou fonte: corra para a água, %s. Você tem %d segundos.",
 	"%s is gathering a rain of fire! One torch has turned into a fountain: run to the water, %s. You have %d seconds.")
+-- Frases propias de Raikou, Entei y Suicune
+i18nAdd("reto.start.raikou", "¡%s ha despertado! Sus rayos caen en línea recta: apártate en diagonal.",
+	"%s despertou! Seus raios caem em linha reta: saia na diagonal.",
+	"%s has awoken! Its lightning strikes in straight lines: step away diagonally.")
+i18nAdd("reto.circle.raikou", "¡Rayo en cruz! ¡Sal de tu fila y de tu columna!",
+	"Raio em cruz! Saia da sua linha e da sua coluna!",
+	"Cross lightning! Leave your row and your column!")
+i18nAdd("reto.shield.raikou", "%s se rodea de truenos: no recibe daño hasta que venzáis a sus guardianes.",
+	"%s se cerca de trovões: não recebe dano até vocês vencerem os guardiões.",
+	"%s surrounds itself with thunder: it takes no damage until you defeat its guardians.")
+i18nAdd("reto.shield_down.raikou", "¡Los truenos han callado! ¡A por %s!",
+	"Os trovões se calaram! Ataquem %s!",
+	"The thunder has gone quiet! Get %s!")
+i18nAdd("reto.blizzard.raikou", "¡%s llama a la tormenta! Una bobina hace de PARARRAYOS: corre a la que echa chispas, %s. Tienes %d segundos.",
+	"%s chama a tempestade! Uma bobina serve de PARA-RAIOS: corra para a que solta faíscas, %s. Você tem %d segundos.",
+	"%s calls the storm! One coil works as a LIGHTNING ROD: run to the sparking one, %s. You have %d seconds.")
+i18nAdd("reto.start.entei", "¡%s ha despertado! Cuando el suelo arda a su alrededor, aléjate de él.",
+	"%s despertou! Quando o chão arder em volta dele, afaste-se.",
+	"%s has awoken! When the ground burns around it, get away from it.")
+i18nAdd("reto.circle.entei", "¡%s va a estallar! ¡Aléjate de él!",
+	"%s vai explodir! Afaste-se dele!",
+	"%s is about to erupt! Get away from it!")
+i18nAdd("reto.shield.entei", "%s se cubre de magma: no recibe daño hasta que venzáis a sus guardianes.",
+	"%s se cobre de magma: não recebe dano até vocês vencerem os guardiões.",
+	"%s covers itself in magma: it takes no damage until you defeat its guardians.")
+i18nAdd("reto.shield_down.entei", "¡El magma se ha roto! ¡A por %s!",
+	"O magma se quebrou! Ataquem %s!",
+	"The magma has cracked! Get %s!")
+i18nAdd("reto.blizzard.entei", "¡%s hace rugir el volcán! Una antorcha se ha APAGADO y ahora es roca fría: corre allí, %s. Tienes %d segundos.",
+	"%s faz o vulcão rugir! Uma tocha se APAGOU e agora é rocha fria: corra para lá, %s. Você tem %d segundos.",
+	"%s makes the volcano roar! One torch has gone OUT and is now cold rock: run there, %s. You have %d seconds.")
+i18nAdd("reto.start.suicune", "¡%s ha despertado! Cuando venga una ola, ponte en la franja marcada.",
+	"%s despertou! Quando vier uma onda, fique na faixa marcada.",
+	"%s has awoken! When a wave comes, stand on the marked strip.")
+i18nAdd("reto.circle_left.suicune", "¡Viene una ola por la IZQUIERDA! Ponte en la franja verde: %s.",
+	"Vem uma onda pela ESQUERDA! Fique na faixa verde: %s.",
+	"A wave is coming from the LEFT! Stand on the green strip: %s.")
+i18nAdd("reto.circle_right.suicune", "¡Viene una ola por la DERECHA! Ponte en la franja verde: %s.",
+	"Vem uma onda pela DIREITA! Fique na faixa verde: %s.",
+	"A wave is coming from the RIGHT! Stand on the green strip: %s.")
+i18nAdd("reto.strip_up", "corre hacia ARRIBA",
+	"corra para CIMA",
+	"run UP")
+i18nAdd("reto.strip_down", "corre hacia ABAJO",
+	"corra para BAIXO",
+	"run DOWN")
+i18nAdd("reto.strip_here", "ya estás en ella, NO TE MUEVAS",
+	"você já está nela, NÃO SE MOVA",
+	"you are on it, DO NOT MOVE")
+i18nAdd("reto.shield.suicune", "%s se envuelve en agua: no recibe daño hasta que venzáis a sus guardianes.",
+	"%s se envolve em água: não recebe dano até vocês vencerem os guardiões.",
+	"%s wraps itself in water: it takes no damage until you defeat its guardians.")
+i18nAdd("reto.shield_down.suicune", "¡El agua ha caído! ¡A por %s!",
+	"A água caiu! Ataquem %s!",
+	"The water has fallen! Get %s!")
+i18nAdd("reto.blizzard.suicune", "¡%s levanta el mar! Una fuente se ha CONGELADO: refúgiate tras el hielo, %s. Tienes %d segundos.",
+	"%s levanta o mar! Uma fonte CONGELOU: abrigue-se atrás do gelo, %s. Você tem %d segundos.",
+	"%s raises the sea! One fountain has FROZEN: take shelter behind the ice, %s. You have %d seconds.")

@@ -8,6 +8,8 @@
 --   suelo sigue ardiendo un rato y hay que pelear en otro sitio.
 -- * Gran ventisca (desde blizzard.from): se enciende uno de los cuatro objetos de las esquinas y hay que ponerse a su lado.
 --   Con "invert" (Zapdos) es al reves: se encienden tres y hay que ir al que sigue apagado.
+-- * circle.kind: "cross" (Raikou) cae en toda la fila y la columna del entrenador; "nova" (Entei) estalla alrededor del
+--   legendario; "wave" (Suicune) es una ola que cruza la sala y deja libre una franja marcada.
 -- * "text": sus frases propias, "reto.<frase>.<text>" en data/lang/retos.lua; sin el, las de Articuno.
 -- * Cuenta donde esta el ENTRENADOR, porque es lo que el jugador mueve.
 -- * Premio una vez por semana a todos los que sigan dentro al ganar.
@@ -58,6 +60,43 @@ retoList = {
 		effect = 379, combat = COMBAT_FIREDAMAGE,
 		brazierOff = 26124, brazierOn = 1378,
 		prize = {money = 150000, item = "fire stone", count = 10, runes = 3},
+	},
+	-- los tres de Johto: mas nivel, mas premio y, en vez del circulo, cada uno su ataque ("kind")
+	{
+		id = "raikou", name = "Raikou", entryActionId = 47154, level = 130, text = "raikou",
+		health = 560000, healthPerPlayer = 400000,
+		damage = 0.35, rageAt = 0.15, rageDamage = 0.48,
+		guards = {"Ampharos", "Lanturn", "Jolteon", "Magneton"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "cross", every = 11, delay = 2000, part = 0.30, mark = CONST_ME_LOSEENERGY},
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.70, near = 2, safe = CONST_ME_MAGIC_GREEN},
+		effect = 772, combat = COMBAT_ELECTRICDAMAGE,
+		brazierOff = 12171, brazierOn = 11811,
+		prize = {money = 250000, item = "thunder stone", count = 15, runes = 4},
+	},
+	{
+		id = "entei", name = "Entei", entryActionId = 47155, level = 130, text = "entei",
+		health = 700000, healthPerPlayer = 500000,
+		damage = 0.42, rageAt = 0.15, rageDamage = 0.58,
+		guards = {"Houndoom", "Typhlosion", "Magmar", "Arcanine"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "nova", radius = 3, every = 13, delay = 3000, part = 0.40, mark = CONST_ME_HITBYFIRE},
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.70, near = 2, safe = CONST_ME_MAGIC_BLUE},
+		effect = 379, combat = COMBAT_FIREDAMAGE,
+		brazierOff = 26124, brazierOn = 14789,
+		prize = {money = 250000, item = "fire stone", count = 15, runes = 4},
+	},
+	{
+		id = "suicune", name = "Suicune", entryActionId = 47156, level = 130, text = "suicune",
+		health = 600000, healthPerPlayer = 430000,
+		damage = 0.45, rageAt = 0.15, rageDamage = 0.62,
+		guards = {"Feraligatr", "Quagsire", "Vaporeon", "Lapras"}, guardsBase = 2, guardHealth = 3,
+		shieldAt = {0.70, 0.35},
+		circle = {kind = "wave", every = 17, delay = 5000, part = 0.40, mark = CONST_ME_MAGIC_GREEN, step = 150},
+		blizzard = {from = 0.35, every = 28, delay = 8000, part = 0.70, near = 2, safe = CONST_ME_MAGIC_BLUE},
+		effect = 461, combat = COMBAT_WATERDAMAGE,
+		brazierOff = 1378, brazierOn = 8634,
+		prize = {money = 250000, item = "water stone", count = 15, runes = 4},
 	},
 }
 
@@ -237,7 +276,116 @@ local function burnGround(reto, state, center, left)
 	addEvent(burnGround, 1000, reto, state, center, left - 1)
 end
 
+-- marca las casillas que "call" recorre y, al acabar el aviso, golpea a quien siga en ellas
+local function castShape(reto, state, tiles, hits)
+	local function mark(left)
+		if not alive(reto, state) then
+			return
+		end
+		if left > 0 then
+			tiles(function(position) position:sendMagicEffect(reto.circle.mark) end)
+			addEvent(mark, 500, left - 500)
+			return
+		end
+		tiles(function(position) position:sendMagicEffect(reto.effect) end)
+		for _, player in ipairs(membersOf(reto, state)) do
+			if hits(player:getPosition()) then
+				strike(reto, state, player, reto.circle.part)
+			end
+		end
+	end
+	mark(reto.circle.delay)
+end
+
+local function castCross(reto, state, players)
+	local box = reto.room.box
+	for i = 1, math.ceil(#players / 2) do
+		local j = math.random(i, #players)
+		players[i], players[j] = players[j], players[i]
+		local center = players[i]:getPosition()
+		players[i]:sendTextMessage(MESSAGE_STATUS_WARNING, T(players[i], key(reto, "circle")))
+		castShape(reto, state, function(call)
+			for x = box[1], box[3] do
+				circleTiles(Position(x, center.y, center.z), 0, call)
+			end
+			for y = box[2], box[4] do
+				if y ~= center.y then
+					circleTiles(Position(center.x, y, center.z), 0, call)
+				end
+			end
+		end, function(position)
+			return position.x == center.x or position.y == center.y
+		end)
+	end
+end
+
+local function castNova(reto, state, players)
+	local center = Monster(state.boss):getPosition()
+	for _, player in ipairs(players) do
+		player:sendTextMessage(MESSAGE_STATUS_WARNING, T(player, key(reto, "circle"), reto.name))
+	end
+	castShape(reto, state, function(call)
+		circleTiles(center, reto.circle.radius, call)
+	end, function(position)
+		return math.max(math.abs(position.x - center.x), math.abs(position.y - center.y)) <= reto.circle.radius
+	end)
+end
+
+-- la ola entra por un lado y cruza la sala columna a columna; se salva quien este en la franja (tres filas)
+local function castWave(reto, state, players)
+	local box, z = reto.room.box, reto.room.z
+	local safe = math.random(reto.room.center[2] - 3, reto.room.center[2] + 3)
+	local fromLeft = math.random(2) == 1
+	for _, player in ipairs(players) do
+		-- la franja puede quedar fuera de la vista: se dice hacia donde esta
+		local y = player:getPosition().y
+		local where = y > safe + 1 and "up" or y < safe - 1 and "down" or "here"
+		player:sendTextMessage(MESSAGE_STATUS_WARNING, T(player, key(reto, fromLeft and "circle_left" or "circle_right"), T(player, "reto.strip_" .. where)))
+	end
+	local function sweep(step)
+		if not alive(reto, state) or step > box[3] - box[1] then
+			return
+		end
+		local x = fromLeft and box[1] + step or box[3] - step
+		for y = box[2], box[4] do
+			if math.abs(y - safe) > 1 then
+				circleTiles(Position(x, y, z), 0, function(position) position:sendMagicEffect(reto.effect) end)
+			end
+		end
+		for _, player in ipairs(membersOf(reto, state)) do
+			local position = player:getPosition()
+			if position.x == x and math.abs(position.y - safe) > 1 then
+				strike(reto, state, player, reto.circle.part)
+			end
+		end
+		addEvent(sweep, reto.circle.step, step + 1)
+	end
+	local function mark(left)
+		if not alive(reto, state) then
+			return
+		end
+		if left <= 0 then
+			sweep(0)
+			return
+		end
+		for x = box[1], box[3] do
+			for y = safe - 1, safe + 1 do
+				circleTiles(Position(x, y, z), 0, function(position) position:sendMagicEffect(reto.circle.mark) end)
+			end
+		end
+		addEvent(mark, 1000, left - 1000)
+	end
+	mark(reto.circle.delay)
+end
+
 local function castCircle(reto, state, players)
+	if reto.circle.kind == "cross" then
+		return castCross(reto, state, players)
+	elseif reto.circle.kind == "nova" then
+		return castNova(reto, state, players)
+	elseif reto.circle.kind == "wave" then
+		return castWave(reto, state, players)
+	end
 	local targets = math.ceil(#players / 2)
 	for i = 1, targets do
 		local j = math.random(i, #players)
@@ -387,6 +535,8 @@ local function fight(reto, state, players, now)
 		castBlizzard(reto, state, players)
 	elseif now >= state.nextCircle then
 		state.nextCircle = now + reto.circle.every
+		-- y al reves: el ataque grande espera a que acabe este
+		state.nextBlizzard = math.max(state.nextBlizzard, now + reto.circle.delay / 1000 + (reto.circle.kind == "wave" and 5 or 1))
 		castCircle(reto, state, players)
 	end
 end
@@ -557,7 +707,7 @@ function retoGuardText(player)
 		.. " " .. T(player, done and "reto.guard_done" or "reto.guard_prize")
 end
 
--- pruebas (/progreso reto ...): vida en %, premio de la semana, o a la entrada (reto, reto zapdos, reto moltres)
+-- pruebas (/progreso reto ...): vida en %, premio de la semana, o a la entrada (reto, reto zapdos, reto raikou...)
 function retoTest(player, what, value)
 	local reto = retoNear(player)
 	for _, entry in ipairs(retoList) do
