@@ -12,9 +12,9 @@
 param([switch]$Auto, [switch]$Forzar)
 
 $Repo   = "marioasenjo10/Poketibia"
-$Tag    = "datos-v10"
+$Tag    = "datos-v11"
 $Nombre = "Tibia.spr"
-$Sha256 = "935AE8D0025B4B17AE57159A04D05E50F3E0910E13448BE67A49A2FA3C6B466C"
+$Sha256 = "D685CC4F0725CA578BFBD208123B220C774B574E9B79340A039447610DBB3AFA"
 
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"   # con la barra, PowerShell 5.1 descarga muchisimo mas lento
