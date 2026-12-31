@@ -78,6 +78,14 @@ function onHealthChange(creature, attacker, primaryDamage, primaryType, secondar
 	if isRuneShielded and primaryType ~= COMBAT_HEALING and isRuneShielded(creature) then
 		return 0, primaryType, 0, secondaryType
 	end
+	-- retos de grupo (lib/core/retos.lua): legendario cubierto de hielo, y golpes que quitan una parte fija de la vida
+	if isRetoShielded and primaryType ~= COMBAT_HEALING and isRetoShielded(creature) then
+		Game.sendAnimatedText(creature:getPosition(), "ESCUDO", TEXTCOLOR_LIGHTGREY)
+		return 0, primaryType, 0, secondaryType
+	end
+	if isRetoStrike and attacker and isRetoStrike(creature) then
+		return primaryDamage, primaryType, secondaryDamage, secondaryType
+	end
 	if isRuneStrike and attacker and isRuneStrike(creature) then
 		wakePassiveWild(creature, attacker)
 		return primaryDamage, primaryType, secondaryDamage, secondaryType

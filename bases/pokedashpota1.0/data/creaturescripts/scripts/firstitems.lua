@@ -95,6 +95,7 @@ function onLogin(player)
 	-- archivador de cartas, fijo en la casilla CARTAS (lib/core/tcgcards.lua)
 	player:ensureTcgBinder()
 	guaridaOnLogin(player)
+	retoOnLogin(player)
 	player:checkLevelMilestones()
 	-- panel de tareas: al entrar y otra vez al segundo (por si el cliente aun no estaba listo)
 	if player:isOnProgression() then

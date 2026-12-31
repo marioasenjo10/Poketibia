@@ -126,6 +126,14 @@ local LEADERS = {
     title = function() return tr('Elite Four - Dragon type') end,
     quote = function() return tr('Only the best get this far. My dragons will decide if you go on.') end,
   },
+  blue = {
+    name = 'Blue',
+    art = 'images/blue',
+    artWidth = 182, artHeight = 412,
+    color = '#24508ad0',
+    title = function() return tr('League Champion') end,
+    quote = function() return tr('You made it to the last room. Now show me what you learned on the way!') end,
+  },
 }
 
 -- retrato grande del retador: solo los trajes propios (images/player_<nombre>.png y sus cuatro capas de color).

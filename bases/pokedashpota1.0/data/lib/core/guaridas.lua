@@ -430,6 +430,7 @@ local function placeRows(part, x, y, z, clean)
 	end
 	return tiles
 end
+guaridaPlaceRows = placeRows -- tambien la usan los retos de grupo (retos.lua)
 
 -- una sala libre de ese ambiente; si no queda ninguna, se construye otra en el siguiente hueco
 local function freeSlot(theme)

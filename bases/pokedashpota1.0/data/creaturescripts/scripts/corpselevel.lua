@@ -1,4 +1,7 @@
 function onDeath(creature, corpse, killer, mostDamage, unjustified, mostDamage_unjustified)
+	if creature then
+		retoOnDeath(creature) -- legendario de un reto de grupo (lib/core/retos.lua)
+	end
 	if type(corpse) ~= "userdata" then
 		return true
 	end

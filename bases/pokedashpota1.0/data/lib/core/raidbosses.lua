@@ -1,8 +1,8 @@
 -- Legendarios de grupo: pensados para un equipo con Knight (aguanta), Druid (cura) y los demas pegando.
 -- Aqui va la lista y lo que cambia contra ellos en las habilidades de profesion (lib/core/profrunes.lua).
--- La fuerza de cada uno esta en su ficha (monster/Pokes1). De momento solo Giratina (decision de Mario, 26/12).
+-- La fuerza de cada uno esta en su ficha (monster/Pokes1). Giratina (cripta) y Articuno (reto de grupo, retos.lua).
 
-RAID_BOSSES = {["giratina"] = true} -- en minusculas
+RAID_BOSSES = {["giratina"] = true, ["articuno"] = true} -- en minusculas
 
 RAID_TAUNT_MS = 10000 -- Knight: el legendario ataca a su Pokemon durante este tiempo
 RAID_DRUID_COOLDOWN = 12 -- Druid: segundos entre curas con el legendario cerca (lo normal son 30)

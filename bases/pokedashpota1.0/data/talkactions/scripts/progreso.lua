@@ -9,6 +9,7 @@
 --   /progreso guarida gengar -> a la entrada de esa guarida (nombre o numero de guaridaList; pruebas)
 --   /progreso a 1010 1268 5 -> a esa casilla (sin estar en combate)
 --   /progreso invasion rattata -> lanza esa invasion (rattata o aquatica)
+--   /progreso reto        -> a la entrada del reto de grupo; reto vida 40 = legendario al 40 %; reto semana = otra vez con premio
 --   /progreso espera      -> quita la espera de las guaridas
 --   /progreso sin profesion -> deja la profesion (para probar precios)
 --   /progreso liga        -> quita la espera de 20 horas para volver a intentar la Liga
@@ -28,6 +29,9 @@ function onSay(player, words, param)
 		else
 			player:sendTextMessage(MESSAGE_INFO_DESCR, "No existe la tarea '" .. jumpId .. "'. Di /progreso tareas para ver la lista.")
 		end
+	elseif param:match("^reto") then
+		local what, value = param:match("^reto%s+(%a+)%s*(%d*)$")
+		retoTest(player, what, tonumber(value))
 	elseif param:match("^guarida") then
 		-- entrada de una guarida (lib/core/guaridas.lua)
 		if player:isPzLocked() then
