@@ -486,6 +486,7 @@ function updateOverlayFloors()
           -- mas chicas en el minimapa pequeno y con el mapa alejado, para que no se tapen entre ellas
           local scale = minimapWidget:getScale()
           local size = not fullmapView and 24 or scale >= 2 and 38 or scale >= 1 and 28 or 20
+          if marker.legend then size = math.floor(size * 1.7) end -- los altares, mas grandes
           marker:setSize({ width = size, height = size })
         end
         updateMarkerFloor(marker, z)
@@ -841,6 +842,19 @@ function setDenMarkers(buffer)
       local image = '/game_minimap/dens/' .. name:lower()
       if g_resources.fileExists(image .. '.png') then
         marker:setImageSource(image) -- ya trae el circulo y el Pokemon
+        marker:getFirstChild():hide()
+      end
+      table.insert(denMarkers, marker)
+    end
+    -- altares de los legendarios (retos de grupo): "l:x:y:z:nombre:nivel:equipo", con una estrella en vez del circulo
+    local lx, ly, lz, legend, need, team = entry:match('^l:(%d+):(%d+):(%d+):([^:]+):(%d+):(%d+)$')
+    if lx then
+      local text = tr('Altar of %s', legend) .. '\n' .. tr('Level %s', need) .. ' - ' .. tr('Team of %s recommended', team) .. '\n' .. tr('Pokemon League Champions only')
+      local marker = createPokeMarker({ x = tonumber(lx), y = tonumber(ly), z = tonumber(lz), text = text }, legend, nil, true)
+      marker.legend = true
+      local image = '/game_minimap/legends/' .. legend:lower()
+      if g_resources.fileExists(image .. '.png') then
+        marker:setImageSource(image)
         marker:getFirstChild():hide()
       end
       table.insert(denMarkers, marker)

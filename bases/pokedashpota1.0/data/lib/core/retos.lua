@@ -831,6 +831,21 @@ local function sendClient(player, ...)
 	player:sendExtendedOpcode(retoSettings.opcode, table.concat({...}, "|"))
 end
 
+-- cuantos entrenadores se recomiendan
+local function teamSize(reto)
+	return reto.level >= 150 and 5 or 4
+end
+
+-- altares para el mapa del cliente (mappois.lua): su icono propio donde esta cada uno
+function retoMapPois()
+	local parts = {}
+	for _, reto in ipairs(retoList) do
+		local rune = reto.site.rune
+		parts[#parts + 1] = table.concat({"l", rune.x, rune.y, rune.z, reto.name, reto.level, teamSize(reto)}, ":")
+	end
+	return table.concat(parts, ";")
+end
+
 -- ha pisado la runa del altar: se le cuenta lo que hay y decide el
 function retoAsk(player, reto)
 	local prize = reto.prize
@@ -848,7 +863,7 @@ function retoAsk(player, reto)
 	sendClient(player, "ask", reto.id, reto.name, problem[1] and "0" or "1",
 		T(player, "reto.ask_title", reto.name),
 		T(player, "reto.ask_level", reto.level),
-		T(player, "reto.ask_team", reto.level >= 150 and 5 or 4, retoSettings.maxPlayers),
+		T(player, "reto.ask_team", teamSize(reto), retoSettings.maxPlayers),
 		T(player, "reto.ask_warning"),
 		T(player, done and "reto.guard_done" or "reto.ask_prize", prize.money, prize.count, T(player, "den.stone." .. prize.item), prize.runes),
 		note, T(player, "reto.ask_enter"), T(player, "reto.ask_cancel"))
