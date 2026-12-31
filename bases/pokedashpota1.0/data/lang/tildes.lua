@@ -131,3 +131,65 @@ i18nTaskEs("falkner", "La Medalla Céfiro",
 	"Medalla Céfiro, 1 sobre de cartas, 1 piedra pluma y +5% de daño y defensa a tus Pokémon de tipo Volador")
 i18nPhraseEs("Falkner, Lider de Gimnasio", "Falkner, Líder de Gimnasio")
 i18nPhraseEs("Islas electricas, al noroeste de Pueblo Primavera", "Islas eléctricas, al noroeste de Pueblo Primavera")
+
+-- Johto, segunda parte
+i18nTaskEs("go_azalea", "Rumbo a Pueblo Azalea",
+	"Falkner tenía razón: las aves miran al sur. El aparato de Pueblo Azalea está justo en esa dirección. Ve al suroeste desde Ciudad Malva hasta llegar allí.")
+i18nTaskEs("azalea_choir", "El coro que no duerme",
+	"Los Kricketune del bosque repiten el mismo canto todas las noches, sin parar, y están agotados. Derrota 25 al sur de Pueblo Azalea para que descansen y Elm pueda oír el sonido original.")
+i18nTaskEs("bugsy", "La Medalla Colmena",
+	"Desafía a Bugsy en el Gimnasio de Pueblo Azalea, al norte del pueblo. Sus Pokémon son Ariados, Yanmega, Pinsir, Heracross y Shiny Scizor. Recomendado: nivel 125 y Pokémon de tipo Fuego, Volador o Roca.",
+	"Medalla Colmena, 1 sobre de cartas, 1 piedra capullo y +5% de daño y defensa a tus Pokémon de tipo Bicho")
+i18nTaskEs("go_goldenrod", "Rumbo a Ciudad Trigal",
+	"Los insectos de Bugsy oyen llegar el canto desde el norte. Ve a Ciudad Trigal, al noroeste de Pueblo Azalea, y busca el siguiente aparato de Elm.")
+i18nTaskEs("golden_thieves", "Ladrones de cables",
+	"El aparato de Ciudad Trigal está mudo: los Linoone se han llevado los cables para forrar sus madrigueras. Derrota 45 en los campos del sureste para recuperarlos todos.")
+i18nTaskEs("whitney", "La Medalla Llanura",
+	"Desafía a Whitney en el Gimnasio de Ciudad Trigal, en la plaza grande, al sureste del Centro Pokémon. Sus Pokémon son Girafarig, Wigglytuff, Granbull, Ursaring y Shiny Miltank. Recomendado: nivel 130 y Pokémon de tipo Lucha, Acero o Veneno.",
+	"Medalla Llanura, 1 sobre de cartas, 1 piedra corazón y +5% de daño y defensa a tus Pokémon de tipo Normal")
+i18nTaskEs("go_ecruteak", "Rumbo a Ciudad Iris",
+	"Con el aparato arreglado, el canto se oye claro, y viene de Ciudad Iris. Ve hacia el noreste desde Ciudad Trigal hasta llegar allí.")
+i18nTaskEs("ecru_walkers", "Sombras que caminan",
+	"Cuando suena el canto, los Cacturne del sur echan a andar en fila hacia el mar y asustan a los viajeros. Derrota 35 para despejar el camino.")
+i18nTaskEs("morty", "La Medalla Niebla",
+	"Desafía a Morty en el Gimnasio de Ciudad Iris, al noroeste de la ciudad. Sus Pokémon son Dusclops, Banette, Mismagius, Drifblim y Shiny Gengar. Recomendado: nivel 135 y Pokémon de tipo Fantasma o Siniestro.",
+	"Medalla Niebla, 1 sobre de cartas, 1 piedra oscuridad y +5% de daño y defensa a tus Pokémon de tipo Fantasma")
+i18nTaskEs("go_cianwood", "Rumbo a Ciudad Orquídea",
+	"Morty dice que algo contesta al canto desde el mar. Ciudad Orquídea está en una isla al oeste de Johto: tendrás que llegar surfeando o volando.")
+i18nTaskEs("cian_bells", "Las campanas de la isla",
+	"Quien contesta son los Bronzong y los Claydol de la isla de las palmeras: repican todos a la vez, tan fuerte que levantan las olas. Ve surfeando o volando al norte de Ciudad Orquídea y derrota 50.")
+i18nTaskEs("chuck", "La Medalla Tormenta",
+	"Desafía a Chuck en el Gimnasio de Ciudad Orquídea, al noroeste de la ciudad. Sus Pokémon son Primeape, Breloom, Hariyama, Machamp y Shiny Poliwrath. Recomendado: nivel 140 y Pokémon de tipo Volador, Psíquico o Hada.",
+	"Medalla Tormenta, 1 sobre de cartas, 1 piedra puño y +5% de daño y defensa a tus Pokémon de tipo Lucha")
+i18nTaskEs("go_olivine", "Rumbo a Ciudad Olivo",
+	"Chuck cree que Jasmine puede averiguar de dónde sale el canto. Vuelve a tierra firme: Ciudad Olivo está al noreste de Ciudad Orquídea.")
+i18nTaskEs("oliv_silence", "Un minuto de silencio",
+	"Jasmine necesita silencio para escuchar a su acero, y los Exploud de la isla del oeste no paran de gritar. Ve surfeando o volando y derrota 30.")
+i18nTaskEs("jasmine", "La Medalla Mineral",
+	"Desafía a Jasmine en el Gimnasio de Ciudad Olivo, al oeste de la ciudad. Sus Pokémon son Magnezone, Bastiodon, Aggron, Metagross y Shiny Steelix. Recomendado: nivel 145 y Pokémon de tipo Tierra, Fuego o Lucha.",
+	"Medalla Mineral, 1 sobre de cartas, 1 piedra roca y +5% de daño y defensa a tus Pokémon de tipo Acero")
+i18nTaskEs("go_mahogany", "Rumbo a Pueblo Caoba",
+	"El acero de Jasmine apunta al este, hacia el frío. Cruza Johto pasando por Ciudad Iris hasta llegar a Pueblo Caoba.")
+i18nTaskEs("maho_drift", "Contra el viento",
+	"Los Drifblim que rodean Pueblo Caoba flotan contra el viento, todos hacia las montañas, y tapan la señal. Derrota 45 al oeste del pueblo.")
+i18nTaskEs("pryce", "La Medalla Glaciar",
+	"Desafía a Pryce en el Gimnasio de Pueblo Caoba, al noroeste del pueblo. Sus Pokémon son Dewgong, Cloyster, Weavile, Mamoswine y Shiny Lapras. Recomendado: nivel 150 y Pokémon de tipo Lucha, Eléctrico o Planta.",
+	"Medalla Glaciar, 1 sobre de cartas, 1 piedra hielo y +5% de daño y defensa a tus Pokémon de tipo Hielo")
+i18nTaskEs("go_blackthorn", "Rumbo a Ciudad Endrino",
+	"Pryce lo recuerda: el canto lo empiezan los dragones de Ciudad Endrino. Sigue hacia el este desde Pueblo Caoba, entre las montañas.")
+i18nTaskEs("black_pass", "El paso de piedra",
+	"El canto resuena en la roca y tiene furiosos a los Pokémon de la montaña. Derrota 50 entre Aggron, Rampardos y Rhydon para que el paso vuelva a ser seguro.")
+i18nTaskEs("clair", "La Medalla Dragón",
+	"Desafía a Clair en el Gimnasio de Ciudad Endrino, en lo alto de la escalera roja, al oeste de la ciudad. Sus Pokémon son Altaria, Flygon, Salamence, Dragonite y Shiny Kingdra. Recomendado: nivel 156 y Pokémon de tipo Hielo, Hada o Dragón.",
+	"Medalla Dragón, 1 sobre de cartas, 1 piedra dragón y +5% de daño y defensa a tus Pokémon de tipo Dragón")
+i18nPhraseEs("Bugsy, Lider de Gimnasio", "Bugsy, Líder de Gimnasio")
+i18nPhraseEs("Whitney, Lider de Gimnasio", "Whitney, Líder de Gimnasio")
+i18nPhraseEs("Morty, Lider de Gimnasio", "Morty, Líder de Gimnasio")
+i18nPhraseEs("Chuck, Lider de Gimnasio", "Chuck, Líder de Gimnasio")
+i18nPhraseEs("Ciudad Orquidea", "Ciudad Orquídea")
+i18nPhraseEs("Isla de las palmeras, al norte de Ciudad Orquidea", "Isla de las palmeras, al norte de Ciudad Orquídea")
+i18nPhraseEs("Chuck, Gimnasio de Ciudad Orquidea", "Chuck, Gimnasio de Ciudad Orquídea")
+i18nPhraseEs("Jasmine, Lider de Gimnasio", "Jasmine, Líder de Gimnasio")
+i18nPhraseEs("Pryce, Lider de Gimnasio", "Pryce, Líder de Gimnasio")
+i18nPhraseEs("Clair, Lider de Gimnasio", "Clair, Líder de Gimnasio")
+i18nPhraseEs("Montanas al suroeste de Ciudad Endrino", "Montañas al suroeste de Ciudad Endrino")

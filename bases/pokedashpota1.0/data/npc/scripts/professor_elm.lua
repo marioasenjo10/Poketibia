@@ -18,6 +18,15 @@ local function creatureSayCallback(cid, type, msg)
 		return false
 	end
 	if msgcontains(msg, 'kanto') then
+		-- pregunta antes: con el dialogo abierto, Enter pulsaba el boton y te ibas sin querer. "no" va primero por lo mismo
+		npcHandler.topic[cid] = 1
+		selfSay(T(player, "johto.travel_ask"), cid)
+	elseif npcHandler.topic[cid] == 1 and msgcontains(msg, 'no') or msgcontains(msg, 'nao') or msgcontains(msg, 'n\227o') then
+		npcHandler.topic[cid] = 0
+		selfSay(T(player, "johto.elm_bye"), cid)
+		npcHandler:releaseFocus(cid)
+	elseif npcHandler.topic[cid] == 1 and (msgcontains(msg, 'si') or msgcontains(msg, 'sim') or msgcontains(msg, 'yes')) then
+		npcHandler.topic[cid] = 0
 		selfSay(T(player, "johto.travel_back"), cid)
 		progressionTravel(player, "kanto")
 		npcHandler:releaseFocus(cid)

@@ -275,3 +275,143 @@ i18nAdd("gym.falkner.win", "Has cruzado mi tormenta, %s. La Medalla Céfiro es t
 i18nAdd("gym.falkner.lose", "Has caído, %s, pero todos caen antes de volar. Prueba con Pokémon de tipo Eléctrico, Roca o Hielo.",
 	"Você caiu, %s, mas todos caem antes de voar. Tente Pokémon do tipo Elétrico, Pedra ou Gelo.",
 	"You fell, %s, but everyone falls before they fly. Try Electric, Rock or Ice Pokémon.")
+
+-- ===================== Johto: Bugsy =====================
+i18nAdd("gym.bugsy.greet", "Hola, |PLAYERNAME|. Me llamo Bugsy y dirijo el Gimnasio de Pueblo Azalea. Conozco a cada insecto de este bosque por su zumbido. ¿Te atreves a entrar en su terreno? {si} / {no}",
+	"Olá, |PLAYERNAME|. Eu me chamo Bugsy e comando o Ginásio de Azalea Town. Conheço cada inseto deste bosque pelo zumbido. Tem coragem de entrar no terreno deles? {sim} / {não}",
+	"Hi, |PLAYERNAME|. My name is Bugsy and I run the Azalea Town Gym. I can tell every insect in this forest by its buzz. Dare to step onto their turf? {yes} / {no}")
+i18nAdd("gym.bugsy.decline", "Pisa con cuidado al salir, hay muchos por el suelo.",
+	"Pise com cuidado ao sair, há muitos pelo chão.",
+	"Watch your step on the way out, there are plenty on the ground.")
+i18nAdd("gym.bugsy.accept", "¡Genial! Voy a tomar notas de todo.",
+	"Legal! Vou anotar tudo.",
+	"Great! I am going to take notes on everything.")
+i18nAdd("gym.bugsy.beaten", "Tu combate ya está en mi cuaderno. Si quieres una segunda página, te doy una {revancha} amistosa, sin premio.",
+	"Nossa batalha já está no meu caderno. Se quiser uma segunda página, dou uma {revanche} amistosa, sem prêmio.",
+	"Our battle is already in my notebook. If you want a second page, I will give you a friendly {rematch}, no prize.")
+i18nAdd("gym.bugsy.win", "¡Qué combate, %s! La Medalla Colmena es tuya. Y apunta esto: mis insectos no inventan el canto, lo copian. Lo oyen llegar desde el norte, por Ciudad Trigal.",
+	"Que batalha, %s! A Insígnia da Colmeia é sua. E anote isto: meus insetos não inventam o canto, eles copiam. Ouvem chegar do norte, por Goldenrod City.",
+	"What a battle, %s! The Hive Badge is yours. And write this down: my bugs do not make up the song, they copy it. They hear it coming from the north, around Goldenrod City.")
+i18nAdd("gym.bugsy.lose", "Hoy ganan los insectos, %s. Prueba con Pokémon de tipo Fuego, Volador o Roca.",
+	"Hoje ganham os insetos, %s. Tente Pokémon do tipo Fogo, Voador ou Pedra.",
+	"The bugs win today, %s. Try Fire, Flying or Rock Pokémon.")
+
+-- ===================== Johto: Whitney =====================
+i18nAdd("gym.whitney.greet", "Hola, |PLAYERNAME|. ¡Yo soy Whitney, la Líder de Ciudad Trigal! Mis Pokémon son monísimos, pero no te fíes: pegan de verdad. ¿Jugamos? {si} / {no}",
+	"Olá, |PLAYERNAME|. Eu sou a Whitney, a Líder de Goldenrod City! Meus Pokémon são uma graça, mas não se engane: batem forte. Vamos jogar? {sim} / {não}",
+	"Hi, |PLAYERNAME|. I am Whitney, the Goldenrod City Leader! My Pokémon are adorable, but do not be fooled: they hit hard. Shall we play? {yes} / {no}")
+i18nAdd("gym.whitney.decline", "¡Jo! Con lo bien que lo íbamos a pasar...",
+	"Ah, não! A gente ia se divertir tanto...",
+	"Aww! We were going to have so much fun...")
+i18nAdd("gym.whitney.accept", "¡Bien! ¡Todos a la plaza, que empieza la fiesta!",
+	"Oba! Todos para a praça, a festa vai começar!",
+	"Yay! Everyone to the plaza, the party is starting!")
+i18nAdd("gym.whitney.beaten", "¡Tú otra vez! ¿Quieres una {revancha} amistosa? No hay premio, pero sí diversión.",
+	"Você de novo! Quer uma {revanche} amistosa? Não tem prêmio, mas tem diversão.",
+	"You again! Want a friendly {rematch}? No prize, but plenty of fun.")
+i18nAdd("gym.whitney.win", "¡No es justo, %s! Bueno... sí lo es. La Medalla Llanura es tuya. Oye, el canto suena más fuerte de noche en Ciudad Iris. Habla con Morty, que él entiende de cosas raras.",
+	"Não é justo, %s! Bom... é sim. A Insígnia da Planície é sua. Ei, o canto soa mais forte à noite em Ecruteak City. Fale com o Morty, ele entende de coisas estranhas.",
+	"No fair, %s! Well... okay, it was fair. The Plain Badge is yours. Hey, the song is louder at night in Ecruteak City. Talk to Morty, he knows about strange things.")
+i18nAdd("gym.whitney.lose", "¡Gané, gané! No te enfades, %s. Prueba con Pokémon de tipo Lucha, Acero o Veneno.",
+	"Ganhei, ganhei! Não fique bravo, %s. Tente Pokémon do tipo Lutador, Aço ou Veneno.",
+	"I won, I won! Do not be upset, %s. Try Fighting, Steel or Poison Pokémon.")
+
+-- ===================== Johto: Morty =====================
+i18nAdd("gym.morty.greet", "Hola, |PLAYERNAME|. Soy Morty, el Líder de Ciudad Iris. Mis fantasmas me dijeron que vendrías. No me dijeron quién gana. ¿Lo averiguamos? {si} / {no}",
+	"Olá, |PLAYERNAME|. Sou o Morty, o Líder de Ecruteak City. Meus fantasmas disseram que você viria. Não disseram quem ganha. Vamos descobrir? {sim} / {não}",
+	"Hi, |PLAYERNAME|. I am Morty, the Ecruteak City Leader. My ghosts told me you were coming. They did not say who wins. Shall we find out? {yes} / {no}")
+i18nAdd("gym.morty.decline", "La niebla no tiene prisa. Yo tampoco.",
+	"A névoa não tem pressa. Eu também não.",
+	"The fog is in no hurry. Neither am I.")
+i18nAdd("gym.morty.accept", "Entonces no mires atrás.",
+	"Então não olhe para trás.",
+	"Then do not look behind you.")
+i18nAdd("gym.morty.beaten", "Los fantasmas aún hablan de ti. ¿Una {revancha} amistosa? Sin premio.",
+	"Os fantasmas ainda falam de você. Uma {revanche} amistosa? Sem prêmio.",
+	"The ghosts still talk about you. A friendly {rematch}? No prize.")
+i18nAdd("gym.morty.win", "Has visto a través de la niebla, %s. La Medalla Niebla es tuya. Mis fantasmas recuerdan ese canto: no es una alarma, es una invitación. Y algo le contesta desde el mar, cerca de Ciudad Orquídea.",
+	"Você enxergou através da névoa, %s. A Insígnia da Névoa é sua. Meus fantasmas lembram desse canto: não é um alarme, é um convite. E algo responde do mar, perto de Cianwood City.",
+	"You saw through the fog, %s. The Fog Badge is yours. My ghosts remember that song: it is not an alarm, it is an invitation. And something answers it from the sea, near Cianwood City.")
+i18nAdd("gym.morty.lose", "La niebla te ha vencido, %s. Prueba con Pokémon de tipo Fantasma o Siniestro.",
+	"A névoa venceu você, %s. Tente Pokémon do tipo Fantasma ou Sombrio.",
+	"The fog got the better of you, %s. Try Ghost or Dark Pokémon.")
+
+-- ===================== Johto: Chuck =====================
+i18nAdd("gym.chuck.greet", "Hola, |PLAYERNAME|. ¡Soy Chuck! Entreno contra las olas de Ciudad Orquídea desde antes de que salga el sol. ¿Vienes a pelear o a mirar? {si} / {no}",
+	"Olá, |PLAYERNAME|. Sou o Chuck! Treino contra as ondas de Cianwood City desde antes do sol nascer. Veio lutar ou olhar? {sim} / {não}",
+	"Hi, |PLAYERNAME|. I am Chuck! I train against the waves of Cianwood City from before sunrise. Did you come to fight or to watch? {yes} / {no}")
+i18nAdd("gym.chuck.decline", "¡Pues a correr por la playa, que también es entrenar!",
+	"Então vá correr na praia, que também é treino!",
+	"Then go run on the beach, that is training too!")
+i18nAdd("gym.chuck.accept", "¡JA! ¡Así me gusta! ¡Planta bien los pies!",
+	"HA! É assim que eu gosto! Firme bem os pés!",
+	"HA! That is what I like! Plant your feet!")
+i18nAdd("gym.chuck.beaten", "¡Tú! ¡Todavía me duelen los brazos! ¿Una {revancha} amistosa? Sin premio, solo sudor.",
+	"Você! Meus braços ainda doem! Uma {revanche} amistosa? Sem prêmio, só suor.",
+	"You! My arms still hurt! A friendly {rematch}? No prize, just sweat.")
+i18nAdd("gym.chuck.win", "¡JA, JA! ¡Me has tumbado, %s! La Medalla Tormenta es tuya. El mar lleva el canto, pero no nace aquí. Pregúntale a Jasmine, en Ciudad Olivo: el acero de sus Pokémon nota de dónde viene un sonido.",
+	"HA, HA! Você me derrubou, %s! A Insígnia da Tempestade é sua. O mar leva o canto, mas ele não nasce aqui. Pergunte à Jasmine, em Olivine City: o aço dos Pokémon dela sente de onde vem um som.",
+	"HA, HA! You knocked me flat, %s! The Storm Badge is yours. The sea carries the song, but it does not start here. Ask Jasmine in Olivine City: the steel in her Pokémon can feel where a sound comes from.")
+i18nAdd("gym.chuck.lose", "¡Arriba, %s! Caerse es parte del entrenamiento. Prueba con Pokémon de tipo Volador, Psíquico o Hada.",
+	"Levante, %s! Cair faz parte do treino. Tente Pokémon do tipo Voador, Psíquico ou Fada.",
+	"On your feet, %s! Falling is part of training. Try Flying, Psychic or Fairy Pokémon.")
+
+-- ===================== Johto: Jasmine =====================
+i18nAdd("gym.jasmine.greet", "Hola, |PLAYERNAME|. Hola... Soy Jasmine, la Líder de Ciudad Olivo. Hablo bajito, pero mi acero no se dobla. ¿Quieres luchar? {si} / {no}",
+	"Olá, |PLAYERNAME|. Oi... Sou a Jasmine, a Líder de Olivine City. Falo baixinho, mas meu aço não dobra. Quer lutar? {sim} / {não}",
+	"Hi, |PLAYERNAME|. Hello... I am Jasmine, the Olivine City Leader. I speak softly, but my steel does not bend. Do you want to battle? {yes} / {no}")
+i18nAdd("gym.jasmine.decline", "No pasa nada. Aquí estaré.",
+	"Tudo bem. Estarei aqui.",
+	"That is all right. I will be here.")
+i18nAdd("gym.jasmine.accept", "Gracias. Lo haremos lo mejor que podamos.",
+	"Obrigada. Vamos fazer o nosso melhor.",
+	"Thank you. We will do our best.")
+i18nAdd("gym.jasmine.beaten", "Me alegra verte. Si te apetece, hacemos una {revancha} amistosa, sin premio.",
+	"Que bom ver você. Se quiser, fazemos uma {revanche} amistosa, sem prêmio.",
+	"It is good to see you. If you like, we can have a friendly {rematch}, no prize.")
+i18nAdd("gym.jasmine.win", "Has doblado mi acero, %s. La Medalla Mineral es tuya. Cuando suena el canto, mis Pokémon vibran y giran todos hacia el este, hacia el frío: Pueblo Caoba. Pryce es mayor, quizá lo recuerde.",
+	"Você dobrou meu aço, %s. A Insígnia Mineral é sua. Quando o canto soa, meus Pokémon vibram e viram para o leste, para o frio: Mahogany Town. O Pryce é idoso, talvez lembre.",
+	"You bent my steel, %s. The Mineral Badge is yours. When the song plays, my Pokémon hum and turn to the east, toward the cold: Mahogany Town. Pryce is old, he may remember it.")
+i18nAdd("gym.jasmine.lose", "El acero aguanta mucho, %s. Prueba con Pokémon de tipo Tierra, Fuego o Lucha.",
+	"O aço aguenta muito, %s. Tente Pokémon do tipo Terra, Fogo ou Lutador.",
+	"Steel can take a lot, %s. Try Ground, Fire or Fighting Pokémon.")
+
+-- ===================== Johto: Pryce =====================
+i18nAdd("gym.pryce.greet", "Hola, |PLAYERNAME|. Soy Pryce. Llevo más inviernos en Pueblo Caoba que tú años. El hielo enseña paciencia. ¿Quieres una lección? {si} / {no}",
+	"Olá, |PLAYERNAME|. Sou o Pryce. Tenho mais invernos em Mahogany Town do que você tem de anos. O gelo ensina paciência. Quer uma lição? {sim} / {não}",
+	"Hi, |PLAYERNAME|. I am Pryce. I have seen more winters in Mahogany Town than you have years. Ice teaches patience. Do you want a lesson? {yes} / {no}")
+i18nAdd("gym.pryce.decline", "Bien. Saber esperar también es una virtud.",
+	"Bem. Saber esperar também é uma virtude.",
+	"Good. Knowing how to wait is a virtue too.")
+i18nAdd("gym.pryce.accept", "Abrígate. Esto va a tardar.",
+	"Agasalhe-se. Isto vai demorar.",
+	"Bundle up. This will take a while.")
+i18nAdd("gym.pryce.beaten", "Ya aprendiste mi lección. Si quieres repasarla, te ofrezco una {revancha} amistosa, sin premio.",
+	"Você já aprendeu minha lição. Se quiser revisar, ofereço uma {revanche} amistosa, sem prêmio.",
+	"You already learned my lesson. If you want to review it, I offer a friendly {rematch}, no prize.")
+i18nAdd("gym.pryce.win", "Hasta el hielo más viejo se rompe, %s. La Medalla Glaciar es tuya. Yo oí ese canto de joven. Lo empiezan los dragones de Ciudad Endrino cuando la Liga de Johto busca aspirante. Ve a ver a Clair.",
+	"Até o gelo mais velho quebra, %s. A Insígnia da Geleira é sua. Eu ouvi esse canto quando jovem. Quem começa são os dragões de Blackthorn City, quando a Liga de Johto procura um desafiante. Vá ver a Clair.",
+	"Even the oldest ice cracks, %s. The Glacier Badge is yours. I heard that song when I was young. The dragons of Blackthorn City start it when the Johto League is looking for a challenger. Go and see Clair.")
+i18nAdd("gym.pryce.lose", "El invierno siempre gana a quien tiene prisa, %s. Prueba con Pokémon de tipo Lucha, Eléctrico o Planta.",
+	"O inverno sempre vence quem tem pressa, %s. Tente Pokémon do tipo Lutador, Elétrico ou Planta.",
+	"Winter always beats those in a hurry, %s. Try Fighting, Electric or Grass Pokémon.")
+
+-- ===================== Johto: Clair =====================
+i18nAdd("gym.clair.greet", "Hola, |PLAYERNAME|. Soy Clair, la última Líder de Johto. Los dragones de Ciudad Endrino no se inclinan ante cualquiera. ¿Traes siete medallas y aún quieres más? {si} / {no}",
+	"Olá, |PLAYERNAME|. Sou a Clair, a última Líder de Johto. Os dragões de Blackthorn City não se curvam para qualquer um. Traz sete insígnias e ainda quer mais? {sim} / {não}",
+	"Hi, |PLAYERNAME|. I am Clair, the last Leader in Johto. The dragons of Blackthorn City do not bow to just anyone. You carry seven badges and still want more? {yes} / {no}")
+i18nAdd("gym.clair.decline", "Lo suponía. Baja con cuidado, la escalera es larga.",
+	"Eu imaginava. Desça com cuidado, a escada é longa.",
+	"I thought so. Mind your step, the stairs are long.")
+i18nAdd("gym.clair.accept", "Bien. Que lo decidan los dragones.",
+	"Muito bem. Que os dragões decidam.",
+	"Good. Let the dragons decide.")
+i18nAdd("gym.clair.beaten", "No suelo repetir. Contigo haré una excepción: {revancha} amistosa, sin premio.",
+	"Não costumo repetir. Com você abro uma exceção: {revanche} amistosa, sem prêmio.",
+	"I do not usually repeat myself. For you I will make an exception: a friendly {rematch}, no prize.")
+i18nAdd("gym.clair.win", "Mis dragones te han reconocido, %s. La Medalla Dragón es tuya. El canto era suyo: llaman a quien pueda reunir las ocho medallas. Ya no hace falta que canten más. La Liga de Johto sabe tu nombre.",
+	"Meus dragões reconheceram você, %s. A Insígnia do Dragão é sua. O canto era deles: chamam quem consegue reunir as oito insígnias. Eles não precisam mais cantar. A Liga de Johto sabe o seu nome.",
+	"My dragons have accepted you, %s. The Rising Badge is yours. The song was theirs: they call for whoever can gather the eight badges. They do not need to sing any more. The Johto League knows your name.")
+i18nAdd("gym.clair.lose", "Los dragones no te han escuchado, %s. Vuelve con Pokémon de tipo Hielo, Hada o Dragón.",
+	"Os dragões não ouviram você, %s. Volte com Pokémon do tipo Gelo, Fada ou Dragão.",
+	"The dragons did not listen to you, %s. Come back with Ice, Fairy or Dragon Pokémon.")

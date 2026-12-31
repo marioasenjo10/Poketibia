@@ -259,3 +259,104 @@ i18nTask("falkner",
 i18nPhrase("Falkner, Lider de Gimnasio", "Falkner, Líder de Ginásio", "Falkner, Gym Leader")
 i18nPhrase("Falkner, Gimnasio de Ciudad Malva", "Falkner, Ginásio de Violet City", "Falkner, Violet City Gym")
 i18nPhrase("Islas electricas, al noroeste de Pueblo Primavera", "Ilhas elétricas, a noroeste de New Bark Town", "Electric islands, northwest of New Bark Town")
+
+-- ===================== Johto, segunda parte =====================
+i18nTask("go_azalea",
+	{"Rumo a Azalea Town", "Falkner tinha razão: as aves olham para o sul. O aparelho de Azalea Town fica bem nessa direção. Vá para sudoeste desde Violet City até chegar lá."},
+	{"On to Azalea Town", "Falkner was right: the birds are facing south. The device in Azalea Town is right in that direction. Head southwest from Violet City until you get there."})
+i18nTask("azalea_choir",
+	{"O coro que não dorme", "Os Kricketune do bosque repetem o mesmo canto todas as noites, sem parar, e estão exaustos. Derrote 25 ao sul de Azalea Town para que descansem e Elm possa ouvir o som original."},
+	{"The choir that never sleeps", "The Kricketune in the forest repeat the same song every night without a break, and they are worn out. Defeat 25 south of Azalea Town so they can rest and Elm can hear the original sound."})
+i18nTask("bugsy",
+	{"A Insígnia da Colmeia", "Desafie Bugsy no Ginásio de Azalea Town, no norte da cidade. Os Pokémon são Ariados, Yanmega, Pinsir, Heracross e Shiny Scizor. Recomendado: nível 125 e Pokémon do tipo Fogo, Voador ou Pedra.",
+		"Insígnia da Colmeia, 1 pacote de cartas, 1 pedra do casulo e +5% de dano e defesa para seus Pokémon do tipo Inseto"},
+	{"The Hive Badge", "Challenge Bugsy at the Azalea Town Gym, on the north side of town. The team is Ariados, Yanmega, Pinsir, Heracross and Shiny Scizor. Recommended: level 125 and Fire, Flying or Rock Pokemon.",
+		"Hive Badge, 1 card pack, 1 cocoon stone and +5% damage and defense for your Bug Pokemon"})
+i18nTask("go_goldenrod",
+	{"Rumo a Goldenrod City", "Os insetos do Bugsy ouvem o canto chegar do norte. Vá até Goldenrod City, a noroeste de Azalea Town, e procure o próximo aparelho do Elm."},
+	{"On to Goldenrod City", "Bugsy's insects hear the song coming from the north. Go to Goldenrod City, northwest of Azalea Town, and look for Elm's next device."})
+i18nTask("golden_thieves",
+	{"Ladrões de cabos", "O aparelho de Goldenrod City está mudo: os Linoone levaram os cabos para forrar as tocas. Derrote 45 nos campos do sudeste para recuperar todos."},
+	{"Cable thieves", "The device in Goldenrod City has gone silent: the Linoone took the cables to line their burrows. Defeat 45 in the fields to the southeast to get them all back."})
+i18nTask("whitney",
+	{"A Insígnia da Planície", "Desafie Whitney no Ginásio de Goldenrod City, na praça grande, a sudeste do Centro Pokémon. Os Pokémon são Girafarig, Wigglytuff, Granbull, Ursaring e Shiny Miltank. Recomendado: nível 130 e Pokémon do tipo Lutador, Aço ou Veneno.",
+		"Insígnia da Planície, 1 pacote de cartas, 1 pedra do coração e +5% de dano e defesa para seus Pokémon do tipo Normal"},
+	{"The Plain Badge", "Challenge Whitney at the Goldenrod City Gym, in the big plaza, southeast of the Pokemon Center. The team is Girafarig, Wigglytuff, Granbull, Ursaring and Shiny Miltank. Recommended: level 130 and Fighting, Steel or Poison Pokemon.",
+		"Plain Badge, 1 card pack, 1 heart stone and +5% damage and defense for your Normal Pokemon"})
+i18nTask("go_ecruteak",
+	{"Rumo a Ecruteak City", "Com o aparelho consertado, o canto se ouve claro, e vem de Ecruteak City. Vá para nordeste desde Goldenrod City até chegar lá."},
+	{"On to Ecruteak City", "With the device fixed, the song comes through clearly, and it comes from Ecruteak City. Head northeast from Goldenrod City until you get there."})
+i18nTask("ecru_walkers",
+	{"Sombras que caminham", "Quando o canto soa, os Cacturne do sul começam a andar em fila rumo ao mar e assustam os viajantes. Derrote 35 para liberar o caminho."},
+	{"Walking shadows", "When the song plays, the Cacturne to the south march in line toward the sea and scare the travellers. Defeat 35 to clear the road."})
+i18nTask("morty",
+	{"A Insígnia da Névoa", "Desafie Morty no Ginásio de Ecruteak City, no noroeste da cidade. Os Pokémon são Dusclops, Banette, Mismagius, Drifblim e Shiny Gengar. Recomendado: nível 135 e Pokémon do tipo Fantasma ou Sombrio.",
+		"Insígnia da Névoa, 1 pacote de cartas, 1 pedra da escuridão e +5% de dano e defesa para seus Pokémon do tipo Fantasma"},
+	{"The Fog Badge", "Challenge Morty at the Ecruteak City Gym, on the northwest side of town. The team is Dusclops, Banette, Mismagius, Drifblim and Shiny Gengar. Recommended: level 135 and Ghost or Dark Pokemon.",
+		"Fog Badge, 1 card pack, 1 darkness stone and +5% damage and defense for your Ghost Pokemon"})
+i18nTask("go_cianwood",
+	{"Rumo a Cianwood City", "Morty diz que algo responde ao canto do mar. Cianwood City fica numa ilha a oeste de Johto: você terá que chegar surfando ou voando."},
+	{"On to Cianwood City", "Morty says something answers the song from the sea. Cianwood City is on an island west of Johto: you will have to surf or fly there."})
+i18nTask("cian_bells",
+	{"Os sinos da ilha", "Quem responde são os Bronzong e os Claydol da ilha das palmeiras: tocam todos ao mesmo tempo, tão forte que levantam as ondas. Vá surfando ou voando ao norte de Cianwood City e derrote 50."},
+	{"The island bells", "It is the Bronzong and Claydol on the palm island that answer: they all ring at once, so loud that they raise the waves. Surf or fly north of Cianwood City and defeat 50."})
+i18nTask("chuck",
+	{"A Insígnia da Tempestade", "Desafie Chuck no Ginásio de Cianwood City, no noroeste da cidade. Os Pokémon são Primeape, Breloom, Hariyama, Machamp e Shiny Poliwrath. Recomendado: nível 140 e Pokémon do tipo Voador, Psíquico ou Fada.",
+		"Insígnia da Tempestade, 1 pacote de cartas, 1 pedra do punho e +5% de dano e defesa para seus Pokémon do tipo Lutador"},
+	{"The Storm Badge", "Challenge Chuck at the Cianwood City Gym, on the northwest side of town. The team is Primeape, Breloom, Hariyama, Machamp and Shiny Poliwrath. Recommended: level 140 and Flying, Psychic or Fairy Pokemon.",
+		"Storm Badge, 1 card pack, 1 punch stone and +5% damage and defense for your Fighting Pokemon"})
+i18nTask("go_olivine",
+	{"Rumo a Olivine City", "Chuck acha que a Jasmine pode descobrir de onde sai o canto. Volte para terra firme: Olivine City fica a nordeste de Cianwood City."},
+	{"On to Olivine City", "Chuck thinks Jasmine can find out where the song starts. Go back to the mainland: Olivine City is northeast of Cianwood City."})
+i18nTask("oliv_silence",
+	{"Um minuto de silêncio", "Jasmine precisa de silêncio para escutar o seu aço, e os Exploud da ilha do oeste não param de gritar. Vá surfando ou voando e derrote 30."},
+	{"A minute of silence", "Jasmine needs silence to listen to her steel, and the Exploud on the island to the west will not stop shouting. Surf or fly there and defeat 30."})
+i18nTask("jasmine",
+	{"A Insígnia Mineral", "Desafie Jasmine no Ginásio de Olivine City, no oeste da cidade. Os Pokémon são Magnezone, Bastiodon, Aggron, Metagross e Shiny Steelix. Recomendado: nível 145 e Pokémon do tipo Terra, Fogo ou Lutador.",
+		"Insígnia Mineral, 1 pacote de cartas, 1 pedra da rocha e +5% de dano e defesa para seus Pokémon do tipo Aço"},
+	{"The Mineral Badge", "Challenge Jasmine at the Olivine City Gym, on the west side of town. The team is Magnezone, Bastiodon, Aggron, Metagross and Shiny Steelix. Recommended: level 145 and Ground, Fire or Fighting Pokemon.",
+		"Mineral Badge, 1 card pack, 1 rock stone and +5% damage and defense for your Steel Pokemon"})
+i18nTask("go_mahogany",
+	{"Rumo a Mahogany Town", "O aço da Jasmine aponta para o leste, para o frio. Atravesse Johto passando por Ecruteak City até chegar a Mahogany Town."},
+	{"On to Mahogany Town", "Jasmine's steel points east, toward the cold. Cross Johto by way of Ecruteak City until you reach Mahogany Town."})
+i18nTask("maho_drift",
+	{"Contra o vento", "Os Drifblim em volta de Mahogany Town flutuam contra o vento, todos rumo às montanhas, e tapam o sinal. Derrote 45 a oeste da cidade."},
+	{"Against the wind", "The Drifblim around Mahogany Town drift against the wind, all toward the mountains, and they block the signal. Defeat 45 west of town."})
+i18nTask("pryce",
+	{"A Insígnia da Geleira", "Desafie Pryce no Ginásio de Mahogany Town, no noroeste da cidade. Os Pokémon são Dewgong, Cloyster, Weavile, Mamoswine e Shiny Lapras. Recomendado: nível 150 e Pokémon do tipo Lutador, Elétrico ou Planta.",
+		"Insígnia da Geleira, 1 pacote de cartas, 1 pedra do gelo e +5% de dano e defesa para seus Pokémon do tipo Gelo"},
+	{"The Glacier Badge", "Challenge Pryce at the Mahogany Town Gym, on the northwest side of town. The team is Dewgong, Cloyster, Weavile, Mamoswine and Shiny Lapras. Recommended: level 150 and Fighting, Electric or Grass Pokemon.",
+		"Glacier Badge, 1 card pack, 1 ice stone and +5% damage and defense for your Ice Pokemon"})
+i18nTask("go_blackthorn",
+	{"Rumo a Blackthorn City", "Pryce lembra: quem começa o canto são os dragões de Blackthorn City. Siga para leste desde Mahogany Town, entre as montanhas."},
+	{"On to Blackthorn City", "Pryce remembers it: the dragons of Blackthorn City start the song. Keep going east from Mahogany Town, through the mountains."})
+i18nTask("black_pass",
+	{"A passagem de pedra", "O canto ressoa na rocha e deixa furiosos os Pokémon da montanha. Derrote 50 entre Aggron, Rampardos e Rhydon para a passagem voltar a ser segura."},
+	{"The stone pass", "The song echoes through the rock and drives the mountain Pokemon wild. Defeat 50 Aggron, Rampardos and Rhydon to make the pass safe again."})
+i18nTask("clair",
+	{"A Insígnia do Dragão", "Desafie Clair no Ginásio de Blackthorn City, no alto da escada vermelha, a oeste da cidade. Os Pokémon são Altaria, Flygon, Salamence, Dragonite e Shiny Kingdra. Recomendado: nível 156 e Pokémon do tipo Gelo, Fada ou Dragão.",
+		"Insígnia do Dragão, 1 pacote de cartas, 1 pedra do dragão e +5% de dano e defesa para seus Pokémon do tipo Dragão"},
+	{"The Rising Badge", "Challenge Clair at the Blackthorn City Gym, at the top of the red stairs, west of town. The team is Altaria, Flygon, Salamence, Dragonite and Shiny Kingdra. Recommended: level 156 and Ice, Fairy or Dragon Pokemon.",
+		"Rising Badge, 1 card pack, 1 dragon stone and +5% damage and defense for your Dragon Pokemon"})
+i18nPhrase("Bugsy, Lider de Gimnasio", "Bugsy, Líder de Ginásio", "Bugsy, Gym Leader")
+i18nPhrase("Bosque al sur de Pueblo Azalea", "Bosque ao sul de Azalea Town", "Forest south of Azalea Town")
+i18nPhrase("Bugsy, Gimnasio de Pueblo Azalea", "Bugsy, Ginásio de Azalea Town", "Bugsy, Azalea Town Gym")
+i18nPhrase("Whitney, Lider de Gimnasio", "Whitney, Líder de Ginásio", "Whitney, Gym Leader")
+i18nPhrase("Campos al sureste de Ciudad Trigal", "Campos a sudeste de Goldenrod City", "Fields southeast of Goldenrod City")
+i18nPhrase("Whitney, Gimnasio de Ciudad Trigal", "Whitney, Ginásio de Goldenrod City", "Whitney, Goldenrod City Gym")
+i18nPhrase("Morty, Lider de Gimnasio", "Morty, Líder de Ginásio", "Morty, Gym Leader")
+i18nPhrase("Campo al sur de Ciudad Iris", "Campo ao sul de Ecruteak City", "Field south of Ecruteak City")
+i18nPhrase("Morty, Gimnasio de Ciudad Iris", "Morty, Ginásio de Ecruteak City", "Morty, Ecruteak City Gym")
+i18nPhrase("Chuck, Lider de Gimnasio", "Chuck, Líder de Ginásio", "Chuck, Gym Leader")
+i18nPhrase("Ciudad Orquidea", "Cianwood City", "Cianwood City")
+i18nPhrase("Isla de las palmeras, al norte de Ciudad Orquidea", "Ilha das palmeiras, ao norte de Cianwood City", "Palm island, north of Cianwood City")
+i18nPhrase("Chuck, Gimnasio de Ciudad Orquidea", "Chuck, Ginásio de Cianwood City", "Chuck, Cianwood City Gym")
+i18nPhrase("Jasmine, Lider de Gimnasio", "Jasmine, Líder de Ginásio", "Jasmine, Gym Leader")
+i18nPhrase("Isla al oeste de Ciudad Olivo", "Ilha a oeste de Olivine City", "Island west of Olivine City")
+i18nPhrase("Jasmine, Gimnasio de Ciudad Olivo", "Jasmine, Ginásio de Olivine City", "Jasmine, Olivine City Gym")
+i18nPhrase("Pryce, Lider de Gimnasio", "Pryce, Líder de Ginásio", "Pryce, Gym Leader")
+i18nPhrase("Bosque al oeste de Pueblo Caoba", "Bosque a oeste de Mahogany Town", "Forest west of Mahogany Town")
+i18nPhrase("Pryce, Gimnasio de Pueblo Caoba", "Pryce, Ginásio de Mahogany Town", "Pryce, Mahogany Town Gym")
+i18nPhrase("Clair, Lider de Gimnasio", "Clair, Líder de Ginásio", "Clair, Gym Leader")
+i18nPhrase("Montanas al suroeste de Ciudad Endrino", "Montanhas a sudoeste de Blackthorn City", "Mountains southwest of Blackthorn City")
+i18nPhrase("Clair, Gimnasio de Ciudad Endrino", "Clair, Ginásio de Blackthorn City", "Clair, Blackthorn City Gym")

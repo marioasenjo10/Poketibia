@@ -19,5 +19,8 @@ i18nAdd("johto.elm_story", "¡Tú debes de ser %s! Oak me ha hablado mucho de ti
 i18nAdd("johto.elm_task", "Hola, %s. Ahora toca: %s. %s Si quieres volver a {kanto}, dímelo.",
 	"Olá, %s. Agora é a vez de: %s. %s Se quiser voltar para {kanto}, é só dizer.",
 	"Hello, %s. Next up: %s. %s If you want to go back to {kanto}, just say so.")
+i18nAdd("johto.travel_ask", "¿Seguro que quieres volver a Kanto? Para regresar a Johto tendrás que hablar con Oak. {no} / {si}",
+	"Tem certeza de que quer voltar para Kanto? Para retornar a Johto, você terá que falar com o Oak. {não} / {sim}",
+	"Are you sure you want to go back to Kanto? To return to Johto you will have to talk to Oak. {no} / {yes}")
 i18nAdd("johto.travel_back", "Saluda a Oak de mi parte.", "Mande um abraço ao Oak por mim.", "Say hello to Oak for me.")
 i18nAdd("johto.elm_bye", "¡Hasta pronto!", "Até logo!", "See you soon!")

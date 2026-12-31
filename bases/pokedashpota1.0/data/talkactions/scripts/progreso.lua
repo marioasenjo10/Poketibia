@@ -84,7 +84,14 @@ function onSay(player, words, param)
 	elseif param:match("^escena%s+%a+%s*%a*$") then
 		local which, leader = param:match("^escena%s+(%a+)%s*(%a*)$")
 		local teams = {brock = "Geodude,Onix", misty = "Shiny Staryu,Golduck,Quagsire,Starmie",
-			falkner = "Noctowl,Xatu,Fearow,Skarmory,Shiny Pidgeot"}
+			falkner = "Noctowl,Xatu,Fearow,Skarmory,Shiny Pidgeot",
+			bugsy = "Ariados,Yanmega,Pinsir,Heracross,Shiny Scizor",
+			whitney = "Girafarig,Wigglytuff,Granbull,Ursaring,Shiny Miltank",
+			morty = "Dusclops,Banette,Mismagius,Drifblim,Shiny Gengar",
+			chuck = "Primeape,Breloom,Hariyama,Machamp,Shiny Poliwrath",
+			jasmine = "Magnezone,Bastiodon,Aggron,Metagross,Shiny Steelix",
+			pryce = "Dewgong,Cloyster,Weavile,Mamoswine,Shiny Lapras",
+			clair = "Altaria,Flygon,Salamence,Dragonite,Shiny Kingdra"}
 		leader = teams[leader] and leader or "brock"
 		local message = {vs = "vs|" .. leader .. "|8|" .. teams[leader] .. "|Squirtle,Oddish,Sunkern,Geodude",
 			win = "win|" .. leader .. "|1", revancha = "win|" .. leader .. "|0"}

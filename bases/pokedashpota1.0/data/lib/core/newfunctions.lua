@@ -446,6 +446,7 @@ hiveBadge = {
 			[1] = {
 				uid = 92009,				
 				items = {
+					[1] = {item = "cocoon stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
@@ -463,6 +464,7 @@ plainBadge = {
 			[1] = {
 				uid = 92010,				
 				items = {
+					[1] = {item = "heart stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
@@ -480,6 +482,7 @@ fogBadge = {
 			[1] = {
 				uid = 92011,				
 				items = {
+					[1] = {item = "darkness stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
@@ -497,6 +500,7 @@ stormBadge = {
 			[1] = {
 				uid = 92012,				
 				items = {
+					[1] = {item = "punch stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
@@ -514,6 +518,7 @@ mineralBadge = {
 			[1] = {
 				uid = 92013,				
 				items = {
+					[1] = {item = "rock stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
@@ -531,6 +536,7 @@ glacierBadge = {
 			[1] = {
 				uid = 92014,				
 				items = {
+					[1] = {item = "ice stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
@@ -548,6 +554,7 @@ risingBadge = {
 			[1] = {
 				uid = 92015,				
 				items = {
+					[1] = {item = "dragon stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
