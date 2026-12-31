@@ -15630,6 +15630,15 @@
 	<spawn centerx="720" centery="1193" centerz="7" radius="1">
 		<npc name="Professor Oak" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="2855" centery="1162" centerz="7" radius="1">
+		<npc name="Falkner" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="3229" centery="1293" centerz="7" radius="1">
+		<npc name="mark" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="2976" centery="1298" centerz="7" radius="1">
+		<npc name="mark" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="3222" centery="1295" centerz="7" radius="1">
 		<npc name="Professor Elm" x="0" y="0" z="7" spawntime="60" />
 	</spawn>

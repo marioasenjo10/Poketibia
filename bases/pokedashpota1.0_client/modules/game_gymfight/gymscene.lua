@@ -93,6 +93,18 @@ local LEADERS = {
     rematchWords = function() return tr('Good battle. You are still very strong.') end,
     badge = function() return tr('Earth Badge') end,
   },
+  -- Johto
+  falkner = {
+    name = 'Falkner',
+    art = 'images/falkner',
+    artWidth = 190, artHeight = 412,
+    color = '#2f5f96d0',
+    title = function() return tr('Violet City Gym Leader') end,
+    quote = function() return tr('My birds own this sky. Try to keep your feet on the ground!') end,
+    words = function() return tr('You flew right through my storm. The Zephyr Badge is yours!') end,
+    rematchWords = function() return tr('Good battle. You are still very strong.') end,
+    badge = function() return tr('Zephyr Badge') end,
+  },
   -- Alto Mando de la Liga: solo la presentacion (al ganar se pasa a la sala siguiente)
   lorelei = {
     name = 'Lorelei',

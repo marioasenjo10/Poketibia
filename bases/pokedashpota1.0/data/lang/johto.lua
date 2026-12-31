@@ -10,11 +10,14 @@ i18nAdd("johto.oak_story", "¡%s, Campeón de la Liga! Sabía que lo conseguirí
 i18nAdd("johto.travel_go", "¡Allá vas! Dale recuerdos a Elm.", "Lá vai você! Mande um abraço ao Elm.", "Off you go! Give Elm my regards.")
 i18nAdd("johto.not_yet", "Johto está muy lejos. Todavía no es el momento.", "Johto fica muito longe. Ainda não é a hora.",
 	"Johto is far away. It's not the time yet.")
-i18nAdd("johto.elm_greet", "Hola, %s. Estoy preparando tus próximas misiones por Johto. Si quieres volver a {kanto}, dímelo.",
-	"Olá, %s. Estou preparando suas próximas missões em Johto. Se quiser voltar para {kanto}, é só dizer.",
-	"Hello, %s. I am getting your next Johto missions ready. If you want to go back to {kanto}, just say so.")
-i18nAdd("johto.elm_story", "¡Tú debes de ser %s! Oak me ha hablado mucho de ti.\n\nBienvenido a Pueblo Primavera. En Johto hay ocho gimnasios y Pokémon que no has visto en Kanto. Desde hoy te mandaré yo las misiones; estoy preparando la primera.\n\nPara volver a Kanto, salúdame y di kanto.",
-	"Você deve ser %s! Oak falou muito de você.\n\nBem-vindo a New Bark Town. Em Johto há oito ginásios e Pokémon que você não viu em Kanto. A partir de hoje eu vou dar as missões; estou preparando a primeira.\n\nPara voltar a Kanto, fale comigo e diga kanto.",
-	"You must be %s! Oak has told me a lot about you.\n\nWelcome to New Bark Town. Johto has eight gyms and Pokémon you haven't seen in Kanto. From today I will give you your missions; I am getting the first one ready.\n\nTo go back to Kanto, greet me and say kanto.")
+i18nAdd("johto.elm_greet", "Hola, %s. ¡Gran trabajo! Todavía estoy ordenando lo que han grabado los aparatos; en cuanto lo entienda, te daré la siguiente misión. Si quieres volver a {kanto}, dímelo.",
+	"Olá, %s. Ótimo trabalho! Ainda estou organizando o que os aparelhos gravaram; assim que entender, darei a próxima missão. Se quiser voltar para {kanto}, é só dizer.",
+	"Hello, %s. Great work! I am still sorting out what the devices recorded; as soon as I understand it, I will give you the next mission. If you want to go back to {kanto}, just say so.")
+i18nAdd("johto.elm_story", "¡Tú debes de ser %s! Oak me ha hablado mucho de ti.\n\nBienvenido a Pueblo Primavera. En Johto hay ocho gimnasios y Pokémon que no has visto en Kanto. He repartido aparatos por toda la región para escuchar a los Pokémon de noche, y algo raro está pasando. ¿Me ayudas? Tu primera misión ya está en el panel.\n\nPara volver a Kanto, salúdame y di kanto.",
+	"Você deve ser %s! Oak falou muito de você.\n\nBem-vindo a New Bark Town. Em Johto há oito ginásios e Pokémon que você não viu em Kanto. Espalhei aparelhos por toda a região para escutar os Pokémon à noite, e algo estranho está acontecendo. Você me ajuda? Sua primeira missão já está no painel.\n\nPara voltar a Kanto, fale comigo e diga kanto.",
+	"You must be %s! Oak has told me a lot about you.\n\nWelcome to New Bark Town. Johto has eight gyms and Pokémon you haven't seen in Kanto. I have set up devices all over the region to listen to Pokémon at night, and something strange is going on. Will you help me? Your first mission is already in the panel.\n\nTo go back to Kanto, greet me and say kanto.")
+i18nAdd("johto.elm_task", "Hola, %s. Ahora toca: %s. %s Si quieres volver a {kanto}, dímelo.",
+	"Olá, %s. Agora é a vez de: %s. %s Se quiser voltar para {kanto}, é só dizer.",
+	"Hello, %s. Next up: %s. %s If you want to go back to {kanto}, just say so.")
 i18nAdd("johto.travel_back", "Saluda a Oak de mi parte.", "Mande um abraço ao Oak por mim.", "Say hello to Oak for me.")
 i18nAdd("johto.elm_bye", "¡Hasta pronto!", "Até logo!", "See you soon!")

@@ -234,3 +234,28 @@ i18nPhrase("Hielo", "Gelo", "Ice")
 i18nPhrase("Dragon", "Dragão", "Dragon")
 i18nPhrase("Siniestro", "Sombrio", "Dark")
 i18nPhrase("Hada", "Fada", "Fairy")
+
+-- ===================== Johto: las escuchas de Elm y Falkner =====================
+i18nTask("elm_noise",
+	{"Barulho demais", "Elm espalhou aparelhos por Johto para escutar os Pokémon à noite, mas o de New Bark Town só capta zumbidos. Eles vêm das quatro ilhas elétricas no mar, a noroeste da cidade. Vá surfando ou voando e derrote 40 entre Magneton, Magnemite e Luxio para o silêncio voltar."},
+	{"Too much noise", "Elm has set up devices all over Johto to listen to Pokemon at night, but the one in New Bark Town only picks up buzzing. It comes from the four electric islands in the sea, northwest of town. Surf or fly there and defeat 40 Magneton, Magnemite and Luxio to bring back the silence."})
+i18nTask("go_cherrygrove",
+	{"Rumo a Cherrygrove City", "Já dá para ouvir algo! O sinal mais claro vem do segundo aparelho, em Cherrygrove City. Siga o caminho para oeste desde New Bark Town até chegar lá."},
+	{"On to Cherrygrove City", "Now we can hear something! The clearest signal comes from the second device, in Cherrygrove City. Follow the road west from New Bark Town until you get there."})
+i18nTask("elm_voice",
+	{"A voz da noite", "O aparelho de Cherrygrove City gravou um canto que se repete todas as noites na mesma hora. Elm acha que é de um Hoothoot e quer comparar. Capture um no caminho entre New Bark Town e Cherrygrove City."},
+	{"The voice in the night", "The device in Cherrygrove City has recorded a song that repeats every night at the same time. Elm thinks it is a Hoothoot and wants to compare it. Catch one on the road between New Bark Town and Cherrygrove City."})
+i18nTask("go_violet",
+	{"Rumo a Violet City", "Não era só um canto: as aves de toda Johto respondem ao mesmo tempo, olhando para Violet City. Quem mais entende de aves lá é Falkner, o Líder de Ginásio. Vá para noroeste desde Cherrygrove City e pergunte a ele."},
+	{"On to Violet City", "It was not just a song: birds all over Johto answer at once, facing Violet City. Nobody there knows more about birds than Falkner, the Gym Leader. Head northwest from Cherrygrove City and ask him."})
+i18nTask("violet_electric",
+	{"Um raio contra o vento", "Minhas aves não temem quase ninguém, mas respeitam o raio. Se quiser chegar preparado, capture um Pokémon do tipo Elétrico ao norte de Violet City: há muitos Electabuzz e Manectric. (Se você se acha forte, pode desafiar o Falkner diretamente.)"},
+	{"Lightning against the wind", "My birds fear almost no one, but they respect lightning. If you want to come prepared, catch an Electric Pokemon north of Violet City: there are plenty of Electabuzz and Manectric. (If you feel strong, you can challenge Falkner right away.)"})
+i18nTask("falkner",
+	{"A Insígnia do Zéfiro", "Falkner só vai contar o que sabe a quem o vencer. Desafie-o no Ginásio de Violet City, no leste da cidade. Os Pokémon dele são Noctowl, Xatu, Fearow, Skarmory e Shiny Pidgeot. Recomendado: nível 120 e Pokémon do tipo Elétrico, Pedra ou Gelo.",
+		"Insígnia do Zéfiro, 1 pacote de cartas, 1 pedra da pena e +5% de dano e defesa para seus Pokémon do tipo Voador"},
+	{"The Zephyr Badge", "Falkner will only share what he knows with someone who beats him. Challenge him at the Violet City Gym, on the east side of town. His Pokemon are Noctowl, Xatu, Fearow, Skarmory and Shiny Pidgeot. Recommended: level 120 and Electric, Rock or Ice Pokemon.",
+		"Zephyr Badge, 1 card pack, 1 feather stone and +5% damage and defense for your Flying Pokemon"})
+i18nPhrase("Falkner, Lider de Gimnasio", "Falkner, Líder de Ginásio", "Falkner, Gym Leader")
+i18nPhrase("Falkner, Gimnasio de Ciudad Malva", "Falkner, Ginásio de Violet City", "Falkner, Violet City Gym")
+i18nPhrase("Islas electricas, al noroeste de Pueblo Primavera", "Ilhas elétricas, a noroeste de New Bark Town", "Electric islands, northwest of New Bark Town")

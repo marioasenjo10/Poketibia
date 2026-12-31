@@ -31,6 +31,7 @@ progressionGiverOutfits = {
 	{prefix = "Koga", look = {2595}},
 	{prefix = "Blaine", look = {2591}},
 	{prefix = "Giovanni", look = {2600}},
+	{prefix = "Falkner", look = {2592}},
 }
 OPCODE_INTRO = 91 -- escena de Oak en el cliente (modules/game_intro)
 
@@ -78,6 +79,8 @@ progressionGyms = {
 	{badge = "earthBadge", npc = "Giovanni", leader = "Giovanni", city = "Ciudad Verde", medal = "Medalla Tierra", type = "Tierra"},
 	-- con las 8 medallas, la marca del mapa senala la entrada de la Liga
 	{badge = "indigoLeague", npc = "League Doorman", leader = "Liga Pokemon", city = "Meseta Anil", medal = "Alto Mando y campeon", type = ""},
+	-- Johto: despues de la Liga
+	{badge = "zephyrBadge", npc = "Falkner", leader = "Falkner", city = "Ciudad Malva", medal = "Medalla Cefiro", type = "Volador"},
 }
 
 -- Tareas de historia, en orden. kind: talk | reach | catch | defeat | badge
@@ -414,6 +417,47 @@ progressionTasks = {
 		title = "Las guaridas",
 		text = "Como Campeon ya puedes entrar en las guaridas de los Pokemon mas fuertes. Abre el mapa (Ctrl+Tab): la cara de cada Pokemon marca donde esta la suya. Entra en cualquiera y derrota 30 Pokemon dentro.",
 		reward = {money = 50000, items = {{id = 26688, count = 50}}},
+	},
+	-- ===== Johto, primera parte: las escuchas de Elm y el gimnasio de Ciudad Malva. Van al final por los indices =====
+	{
+		id = "elm_noise", kind = "defeat", species = {"Magneton", "Magnemite", "Luxio"}, count = 40, giver = "Profesor Elm",
+		title = "Demasiado ruido",
+		text = "Elm ha repartido aparatos por Johto para escuchar de noche a los Pokemon, pero el de Pueblo Primavera solo capta zumbidos. Vienen de las cuatro islas electricas que hay en el mar, al noroeste del pueblo. Ve surfeando o volando y derrota 40 entre Magneton, Magnemite y Luxio para que vuelva el silencio.",
+		reward = {exp = 700000, money = 40000, items = {{id = 26688, count = 30}}},
+		map = {{3112, 1190, 7, "Islas electricas, al noroeste de Pueblo Primavera", "Magneton"}},
+	},
+	{
+		id = "go_cherrygrove", kind = "reach", town = "cherrygrove", giver = "Profesor Elm",
+		title = "Rumbo a Ciudad Cerezo",
+		text = "Ya se oye algo! La senal mas clara llega del segundo aparato, en Ciudad Cerezo. Sigue el camino hacia el oeste desde Pueblo Primavera hasta llegar alli.",
+		reward = {exp = 350000, money = 20000, items = {{id = 27641, count = 25}, {id = 27645, count = 10}}},
+	},
+	{
+		id = "elm_voice", kind = "catch", species = {"Hoothoot"}, count = 1, giver = "Profesor Elm",
+		title = "La voz de la noche",
+		text = "El aparato de Ciudad Cerezo ha grabado un canto que se repite todas las noches a la misma hora. Elm cree que es de un Hoothoot y quiere compararlo. Captura uno en el camino entre Pueblo Primavera y Ciudad Cerezo.",
+		reward = {exp = 350000, money = 20000, items = {{id = 26688, count = 30}}},
+	},
+	{
+		id = "go_violet", kind = "reach", town = "violet", giver = "Profesor Elm",
+		title = "Rumbo a Ciudad Malva",
+		text = "No era solo un canto: las aves de todo Johto contestan a la vez, mirando hacia Ciudad Malva. Quien mas sabe de aves alli es Falkner, el Lider de Gimnasio. Ve hacia el noroeste desde Ciudad Cerezo y preguntale.",
+		reward = {exp = 400000, money = 25000, items = {{id = 27641, count = 25}, {id = 27645, count = 10}}},
+	},
+	{
+		id = "violet_electric", optional = true, kind = "catch", types = {"electric"}, species = {"Electabuzz", "Manectric", "Electrike", "Flaaffy"}, count = 1,
+		giver = "Falkner, Lider de Gimnasio",
+		title = "Un rayo contra el viento",
+		text = "Mis aves no temen a casi nadie, pero respetan al rayo. Si quieres llegar preparado, captura un Pokemon de tipo Electrico al norte de Ciudad Malva: hay muchos Electabuzz y Manectric. (Si te ves fuerte, puedes retar a Falkner directamente.)",
+		reward = {exp = 500000, money = 25000},
+	},
+	{
+		id = "falkner", kind = "badge", badge = "zephyrBadge", giver = "Falkner, Lider de Gimnasio",
+		title = "La Medalla Cefiro",
+		text = "Falkner solo contara lo que sabe a quien le venza. Desafiale en el Gimnasio de Ciudad Malva, al este de la ciudad. Sus Pokemon son Noctowl, Xatu, Fearow, Skarmory y Shiny Pidgeot. Recomendado: nivel 120 y Pokemon de tipo Electrico, Roca o Hielo.",
+		reward = {exp = 0, money = 60000},
+		rewardText = "Medalla Cefiro, 1 sobre de cartas, 1 piedra pluma y +5% de dano y defensa a tus Pokemon de tipo Volador",
+		map = {{2855, 1162, 7, "Falkner, Gimnasio de Ciudad Malva"}},
 	},
 }
 
@@ -1324,6 +1368,18 @@ end
 
 function progressionOnElmGreet(player)
 	return professorMeet(player, JOHTO_TASK, "Profesor Elm", "johto.elm_story", MODAL_ELM)
+end
+
+-- lo que dice Elm al saludarle con una mision de Johto en marcha (nil si no hay ninguna)
+function progressionElmText(player)
+	if not player:isOnProgression() then
+		return nil
+	end
+	local index, task = progressionGetActiveTask(player)
+	if index and not task.optional and index > taskIndexById(JOHTO_TASK) then
+		return T(player, "johto.elm_task", player:getName(), TTask(player, task, "title"), TTask(player, task, "text"))
+	end
+	return nil
 end
 
 -- al entrar: quien gano la Liga antes de existir el capitulo 2 recibe la primera mision

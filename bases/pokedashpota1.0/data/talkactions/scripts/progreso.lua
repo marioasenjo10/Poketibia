@@ -83,7 +83,8 @@ function onSay(player, words, param)
 			(player:getLevel() < level and " (lo limita el tope de nivel de la historia)" or ""))
 	elseif param:match("^escena%s+%a+%s*%a*$") then
 		local which, leader = param:match("^escena%s+(%a+)%s*(%a*)$")
-		local teams = {brock = "Geodude,Onix", misty = "Shiny Staryu,Golduck,Quagsire,Starmie"}
+		local teams = {brock = "Geodude,Onix", misty = "Shiny Staryu,Golduck,Quagsire,Starmie",
+			falkner = "Noctowl,Xatu,Fearow,Skarmory,Shiny Pidgeot"}
 		leader = teams[leader] and leader or "brock"
 		local message = {vs = "vs|" .. leader .. "|8|" .. teams[leader] .. "|Squirtle,Oddish,Sunkern,Geodude",
 			win = "win|" .. leader .. "|1", revancha = "win|" .. leader .. "|0"}

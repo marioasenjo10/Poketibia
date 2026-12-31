@@ -1,4 +1,4 @@
--- Profesor Elm (Pueblo Primavera, Johto): amigo de Oak. Dara las misiones de Johto (capitulo 2).
+-- Profesor Elm (Pueblo Primavera, Johto): amigo de Oak. Da las misiones de Johto (capitulo 2).
 -- Con "kanto" devuelve al jugador a Pueblo Paleta (lib/core/progression.lua).
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
@@ -34,7 +34,7 @@ local function creatureGreetCallback(cid, message)
 		return false
 	end
 	if player then
-		npcHandler:setMessage(MESSAGE_GREET, T(player, "johto.elm_greet", player:getName()))
+		npcHandler:setMessage(MESSAGE_GREET, progressionElmText(player) or T(player, "johto.elm_greet", player:getName()))
 		npcHandler:setMessage(MESSAGE_FAREWELL, T(player, "johto.elm_bye"))
 		npcHandler:setMessage(MESSAGE_WALKAWAY, T(player, "johto.elm_bye"))
 	end

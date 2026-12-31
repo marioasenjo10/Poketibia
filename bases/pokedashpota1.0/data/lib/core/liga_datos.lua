@@ -1,4 +1,4 @@
--- Adornos de las cinco salas de la Liga (Alto Mando y campeon). Mismo formato que salas_datos.lua:
+-- Adornos de las cinco salas de la Liga (Alto Mando y campeon) y gimnasios de Johto. Mismo formato que salas_datos.lua:
 -- los coloca decorateGymRooms() en globalevents/scripts/startup.lua al arrancar; el mapa no se toca.
 -- Solo van pegados a las paredes: el centro, el lider y la casilla de llegada quedan libres.
 for _, room in ipairs({
@@ -21,6 +21,11 @@ for _, room in ipairs({
 	{ -- Blue
 		margin = 0, x = 185, y = 1067, z = 7, w = 11, h = 10, grounds = {}, remove = {}, fill = {},
 		items = {{12175, 185, 1067}, {12175, 195, 1067}, {12175, 185, 1076}, {12175, 195, 1076}, {14791, 189, 1067}, {14791, 191, 1067}, {12173, 187, 1067}, {12173, 193, 1067}},
+	},
+	-- Gimnasios de Johto
+	{ -- Falkner (Ciudad Malva): el suelo 8048 es un dibujo de una pieza (tools/visual/salas.zip)
+		margin = 0, floor = 8048, x = 2851, y = 1158, z = 7, w = 9, h = 18, grounds = {471}, remove = {3188, 3189, 3218, 3766}, fill = {},
+		items = {{8634, 2851, 1163}, {8634, 2859, 1163}, {8633, 2851, 1167}, {8633, 2859, 1167}, {14791, 2853, 1158}, {14791, 2857, 1158}},
 	},
 }) do
 	GYM_ROOMS[#GYM_ROOMS + 1] = room

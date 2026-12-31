@@ -259,3 +259,19 @@ i18nAdd("julie.problem", "Ha habido un problema y ya se ha avisado a los GMs.", 
 i18nAdd("julie.help", "No te he entendido. ¿Quieres ayudarme con una {task}?", "Não entendi. Gostaria de me ajudar com uma {task}?", "I didn't get that. Would you like to help me with a {task}?")
 i18nAdd("julie.help_choose", "No te he entendido. ¿Quieres una misión {facil}, {media} o {dificil}?", "Não entendi. Gostaria de uma missão {facil}, {media} ou {dificil}?",
 	"I didn't get that. Would you like an {easy}, {medium} or {hard} mission?")
+
+-- ===================== Johto: Falkner =====================
+i18nAdd("gym.falkner.greet", "Hola, |PLAYERNAME|. Soy Falkner, el Líder del Gimnasio de Ciudad Malva. Me crié mirando al cielo y mis aves conocen cada corriente de aire de Johto. ¿Quieres desafiarme? {si} / {no}",
+	"Olá, |PLAYERNAME|. Sou o Falkner, Líder do Ginásio de Violet City. Cresci olhando para o céu e minhas aves conhecem cada corrente de ar de Johto. Quer me desafiar? {sim} / {não}",
+	"Hi, |PLAYERNAME|. I'm Falkner, Leader of the Violet City Gym. I grew up watching the sky, and my birds know every air current in Johto. Do you want to challenge me? {yes} / {no}")
+i18nAdd("gym.falkner.decline", "El cielo no se va a ninguna parte. Vuelve cuando quieras.", "O céu não vai a lugar nenhum. Volte quando quiser.", "The sky isn't going anywhere. Come back any time.")
+i18nAdd("gym.falkner.accept", "¡Entonces, arriba! Veamos si aguantas el viento.", "Então, para o alto! Vamos ver se você aguenta o vento.", "Up we go, then! Let's see if you can stand the wind.")
+i18nAdd("gym.falkner.beaten", "Ya me venciste. Si quieres volar otra vez, te doy una {revancha} amistosa, sin premio.",
+	"Você já me venceu. Se quiser voar de novo, dou uma {revanche} amistosa, sem prêmio.",
+	"You already beat me. If you want to fly again, I'll give you a friendly {rematch}, no prize.")
+i18nAdd("gym.falkner.win", "Has cruzado mi tormenta, %s. La Medalla Céfiro es tuya. Y dile a Elm que mis aves no cantan: avisan. Algo las llama desde el sur.",
+	"Você atravessou a minha tempestade, %s. A Insígnia do Zéfiro é sua. E diga ao Elm que minhas aves não cantam: avisam. Algo as chama do sul.",
+	"You flew right through my storm, %s. The Zephyr Badge is yours. And tell Elm my birds aren't singing: they're warning us. Something is calling them from the south.")
+i18nAdd("gym.falkner.lose", "Has caído, %s, pero todos caen antes de volar. Prueba con Pokémon de tipo Eléctrico, Roca o Hielo.",
+	"Você caiu, %s, mas todos caem antes de voar. Tente Pokémon do tipo Elétrico, Pedra ou Gelo.",
+	"You fell, %s, but everyone falls before they fly. Try Electric, Rock or Ice Pokémon.")

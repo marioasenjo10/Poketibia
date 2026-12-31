@@ -114,3 +114,20 @@ i18nPhraseEs("Sabrina, Lider de Gimnasio", "Sabrina, Líder de Gimnasio")
 i18nPhraseEs("Simon, entrada de la Calle Victoria", "Simón, entrada de la Calle Victoria")
 i18nPhraseEs("Teniente Surge, Gimnasio de Ciudad Carmin", "Teniente Surge, Gimnasio de Ciudad Carmín")
 i18nPhraseEs("Teniente Surge, Lider de Gimnasio", "Teniente Surge, Líder de Gimnasio")
+
+-- Johto
+i18nTaskEs("elm_noise", "Demasiado ruido",
+	"Elm ha repartido aparatos por Johto para escuchar de noche a los Pokémon, pero el de Pueblo Primavera solo capta zumbidos. Vienen de las cuatro islas eléctricas que hay en el mar, al noroeste del pueblo. Ve surfeando o volando y derrota 40 entre Magneton, Magnemite y Luxio para que vuelva el silencio.")
+i18nTaskEs("go_cherrygrove", "Rumbo a Ciudad Cerezo",
+	"¡Ya se oye algo! La señal más clara llega del segundo aparato, en Ciudad Cerezo. Sigue el camino hacia el oeste desde Pueblo Primavera hasta llegar allí.")
+i18nTaskEs("elm_voice", "La voz de la noche",
+	"El aparato de Ciudad Cerezo ha grabado un canto que se repite todas las noches a la misma hora. Elm cree que es de un Hoothoot y quiere compararlo. Captura uno en el camino entre Pueblo Primavera y Ciudad Cerezo.")
+i18nTaskEs("go_violet", "Rumbo a Ciudad Malva",
+	"No era solo un canto: las aves de todo Johto contestan a la vez, mirando hacia Ciudad Malva. Quien más sabe de aves allí es Falkner, el Líder de Gimnasio. Ve hacia el noroeste desde Ciudad Cerezo y pregúntale.")
+i18nTaskEs("violet_electric", "Un rayo contra el viento",
+	"Mis aves no temen a casi nadie, pero respetan al rayo. Si quieres llegar preparado, captura un Pokémon de tipo Eléctrico al norte de Ciudad Malva: hay muchos Electabuzz y Manectric. (Si te ves fuerte, puedes retar a Falkner directamente.)")
+i18nTaskEs("falkner", "La Medalla Céfiro",
+	"Falkner solo contará lo que sabe a quien le venza. Desafíale en el Gimnasio de Ciudad Malva, al este de la ciudad. Sus Pokémon son Noctowl, Xatu, Fearow, Skarmory y Shiny Pidgeot. Recomendado: nivel 120 y Pokémon de tipo Eléctrico, Roca o Hielo.",
+	"Medalla Céfiro, 1 sobre de cartas, 1 piedra pluma y +5% de daño y defensa a tus Pokémon de tipo Volador")
+i18nPhraseEs("Falkner, Lider de Gimnasio", "Falkner, Líder de Gimnasio")
+i18nPhraseEs("Islas electricas, al noroeste de Pueblo Primavera", "Islas eléctricas, al noroeste de Pueblo Primavera")

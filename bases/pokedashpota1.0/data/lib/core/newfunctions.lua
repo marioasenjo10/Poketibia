@@ -429,6 +429,7 @@ zephyrBadge = {
 			[1] = {
 				uid = 92008,				
 				items = {
+					[1] = {item = "feather stone", count = 1}, -- piedra de su tipo al ganar al lider
 				},
 				pokes = {
 				},
