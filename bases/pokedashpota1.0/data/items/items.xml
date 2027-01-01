@@ -17340,7 +17340,6 @@
 	<item fromid="4596" toid="4607" name="sand" />
 	<item fromid="4608" toid="4616" name="shallow water">
 		<attribute key="description" value="You see the silvery movement of fish." />
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
@@ -17348,7 +17347,6 @@
 	<item id="4617" name="shallow water">
 		<attribute key="decayTo" value="4608" />
 		<attribute key="duration" value="1200" />
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
@@ -17356,7 +17354,6 @@
 	<item id="4618" name="shallow water">
 		<attribute key="decayTo" value="4609" />
 		<attribute key="duration" value="1200" />
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
@@ -17364,13 +17361,11 @@
 	<item id="4619" name="shallow water">
 		<attribute key="decayTo" value="4610" />
 		<attribute key="duration" value="1200" />
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
 	</item>
 	<item fromid="4620" toid="4625" name="shallow water">
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
@@ -17383,7 +17378,6 @@
 		<attribute key="fluidSource" value="water" />
 	</item>
 	<item fromid="4664" toid="4666" name="shallow water">
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
@@ -17405,14 +17399,12 @@
 	<item fromid="4784" toid="4795" name="grass" />
 	<item fromid="4796" toid="4819" name="dirt" />
 	<item fromid="4820" toid="4825" name="shallow water">
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
 	</item>
 	<item fromid="4826" toid="4827" article="a" name="mountain" />
 	<item fromid="4828" toid="4831" name="shallow water">
-		<attribute key="type" value="trashholder" />
 		<attribute key="effect" value="bluebubble" />
 		<attribute key="allowpickupable" value="1" />
 		<attribute key="fluidSource" value="water" />
