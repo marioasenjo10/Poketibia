@@ -154,21 +154,21 @@ i18nTask("neighbour_azalea",
 i18nTaskEs("neighbour_azalea", "¡Achís!",
 	"Las pelusas de los Jumpluff cubren Pueblo Azalea y Jacinto lleva un mes estornudando. Derrota 25 Jumpluff al sureste del pueblo antes de que pierda el bigote.")
 
-i18nAdd("neighbour.goldenrod_start", "Soy Olga, la del tercero. En esta ciudad hay un millón de personas y ninguna sube a tomar café. He pensado en un gato. Uno con carácter, que me mire mal. ¿Me traes alguno a ver qué tal?",
-	"Sou a Olga, do terceiro andar. Nesta cidade há um milhão de pessoas e nenhuma sobe para tomar café. Pensei num gato. Um com personalidade, que me olhe feio. Você me traz algum para ver como é?",
-	"I am Olga, from the third floor. There are a million people in this city and not one comes up for coffee. I thought of a cat. One with character, that gives me dirty looks. Could you bring me one, to see how it goes?")
-i18nAdd("neighbour.goldenrod_doing", "Andan al noreste, donde acaban las casas. Si te ignora, es buena señal.",
-	"Ficam a nordeste, onde acabam as casas. Se ele ignorar você, é bom sinal.",
-	"They roam to the northeast, where the houses end. If it ignores you, that is a good sign.")
+i18nAdd("neighbour.goldenrod_start", "Soy Olga, la del tercero. En esta ciudad hay un millón de personas y ninguna sube a tomar café. He pensado en un Buneary. Dicen que tienen carácter y que, si no les caes bien, te lo dicen con la oreja. ¿Me traes uno a ver qué tal?",
+	"Sou a Olga, do terceiro andar. Nesta cidade há um milhão de pessoas e nenhuma sobe para tomar café. Pensei num Buneary. Dizem que têm personalidade e que, se não gostam de você, avisam com a orelha. Você me traz um para ver como é?",
+	"I am Olga, from the third floor. There are a million people in this city and not one comes up for coffee. I thought of a Buneary. They say they have character, and that if they do not like you, they tell you with an ear. Could you bring me one, to see how it goes?")
+i18nAdd("neighbour.goldenrod_doing", "Andan al noreste, donde empieza la hierba. Cuidado con las orejas: pegan más de lo que parece.",
+	"Ficam a nordeste, onde começa a grama. Cuidado com as orelhas: batem mais forte do que parece.",
+	"They roam to the northeast, where the grass begins. Mind the ears: they hit harder than they look.")
 i18nAdd("neighbour.goldenrod_done", "Estuvo una hora en el sofá, tiró un jarrón y se durmió encima de la factura de la luz. Ha sido la mejor tarde del año. Vuelve cuando quieras, y tráelo.",
 	"Ficou uma hora no sofá, derrubou um vaso e dormiu em cima da conta de luz. Foi a melhor tarde do ano. Volte quando quiser, e traga-o.",
 	"It spent an hour on the sofa, knocked over a vase and fell asleep on the electricity bill. Best afternoon of the year. Come back any time, and bring it along.")
 i18nPhrase("Olga, la del tercer piso", "Olga, a do terceiro andar", "Olga, from the third floor")
 i18nTask("neighbour_goldenrod",
-	{"Procura-se companhia", "Olga mora sozinha num terceiro andar em Goldenrod City e quer saber se um gato se acostumaria à cidade. Capture um Glameow, um Purugly ou um Delcatty a nordeste e leve-o para uma visita."},
-	{"Company wanted", "Olga lives alone on a third floor in Goldenrod City and wonders whether a cat could get used to the city. Catch a Glameow, a Purugly or a Delcatty to the northeast and bring it for a visit."})
+	{"Procura-se companhia", "Olga mora sozinha num terceiro andar em Goldenrod City e quer saber se um Buneary se acostumaria à cidade. Capture um a nordeste e leve-o para uma visita."},
+	{"Company wanted", "Olga lives alone on a third floor in Goldenrod City and wonders whether a Buneary could get used to the city. Catch one to the northeast and bring it for a visit."})
 i18nTaskEs("neighbour_goldenrod", "Se busca compañía",
-	"Olga vive sola en un tercer piso de Ciudad Trigal y quiere saber si un gato se acostumbraría a la ciudad. Captura un Glameow, un Purugly o un Delcatty al noreste y llévalo de visita.")
+	"Olga vive sola en un tercer piso de Ciudad Trigal y quiere saber si un Buneary se acostumbraría a la ciudad. Captura uno al noreste y llévalo de visita.")
 
 i18nAdd("neighbour.ecruteak_start", "Arno, jardinero. Cuido arces de trescientos años, y este otoño se me secan. Fui a ver el arroyo: no hay arroyo. Hay una presa con tres pisos y balcón. Los Bibarel trabajan bien, eso hay que reconocerlo.",
 	"Arno, jardineiro. Cuido de bordos de trezentos anos, e neste outono estão secando. Fui ver o riacho: não há riacho. Há uma represa de três andares com sacada. Os Bibarel trabalham bem, isso é preciso reconhecer.",

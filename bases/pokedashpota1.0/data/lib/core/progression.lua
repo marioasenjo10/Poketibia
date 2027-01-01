@@ -814,11 +814,11 @@ progressionTasks = {
 		onComplete = function(player) progressionOnNeighbour(player) end,
 	},
 	{
-		id = "neighbour_goldenrod", optional = true, opensAfter = "neighbour_talk", kind = "catch", species = {"Glameow", "Purugly", "Delcatty"}, count = 1, giver = "Olga, la del tercer piso",
+		id = "neighbour_goldenrod", optional = true, opensAfter = "neighbour_talk", kind = "catch", species = {"Buneary"}, count = 1, giver = "Olga, la del tercer piso",
 		title = "Se busca compania",
-		text = "Olga vive sola en un tercer piso de Ciudad Trigal y quiere saber si un gato se acostumbraria a la ciudad. Captura un Glameow, un Purugly o un Delcatty al noreste y llevalo de visita.",
+		text = "Olga vive sola en un tercer piso de Ciudad Trigal y quiere saber si un Buneary se acostumbraria a la ciudad. Captura uno al noreste y llevalo de visita.",
 		reward = {exp = 440000, money = 27500, items = {{id = 26688, count = 20}}},
-		map = {{2470, 1177, 7, nil, "Glameow"}},
+		map = {{2472, 1180, 7, nil, "Buneary"}},
 		onComplete = function(player) progressionOnNeighbour(player) end,
 	},
 	{
@@ -835,7 +835,7 @@ progressionTasks = {
 		title = "Alguien que no se ve",
 		text = "En la botica de Lidia desaparecen las pastillas de menta y nunca hay nadie. Solo una raya roja que se mueve por la pared. Captura un Kecleon al este de Ciudad Orquidea para demostrar que no son imaginaciones.",
 		reward = {exp = 480000, money = 30000, items = {{id = 26688, count = 25}}},
-		map = {{2292, 1174, 7, nil, "Kecleon"}},
+		map = {{2264, 1196, 7, nil, "Kecleon"}},
 		onComplete = function(player) progressionOnNeighbour(player) end,
 	},
 	{
