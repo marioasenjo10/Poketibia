@@ -132,8 +132,8 @@ i18nTask("oak_league",
 	{"Volte ao Professor Oak", "Você é o Campeão da Liga. O Professor Oak quer ver você no laboratório dele em Pallet Town. Vá falar com ele (diga hi)."},
 	{"Back to Professor Oak", "You are the League Champion. Professor Oak wants to see you in his lab in Pallet Town. Go and talk to him (say hi)."})
 i18nTask("elm_meet",
-	{"O Professor Elm", "Elm, um amigo de Oak, pesquisa em New Bark Town, em Johto. Fale com Oak (diga hi e depois johto) para ele mandar você, e procure o Elm no Centro Pokémon."},
-	{"Professor Elm", "Elm, a friend of Oak's, does research in New Bark Town, in Johto. Talk to Oak (say hi, then johto) so he sends you there, and look for Elm at the Pokemon Center."})
+	{"O Professor Elm", "Elm, um amigo de Oak, pesquisa em New Bark Town, em Johto. Fale com Oak (diga hi e depois johto) para ele mandar você, e procure o Elm no laboratório dele, a oeste do Centro Pokémon."},
+	{"Professor Elm", "Elm, a friend of Oak's, does research in New Bark Town, in Johto. Talk to Oak (say hi, then johto) so he sends you there, and look for Elm in his lab, west of the Pokemon Center."})
 
 -- ===================== Quien da la mision =====================
 i18nTask("first_duel",

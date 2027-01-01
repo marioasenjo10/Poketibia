@@ -42,7 +42,7 @@ progressionGiverOutfits = {
 	{prefix = "Telmo", look = {3223}},
 	{prefix = "Nela", look = {679}},
 	{prefix = "Aurora", look = {490}},
-	{prefix = "Yago", look = {2011, 88, 88, 87, 114}},
+	{prefix = "Yago", look = {2011, 114, 88, 114, 114}},
 	{prefix = "Fermin", look = {591}},
 	{prefix = "Anselmo", look = {562}},
 	{prefix = "Ramiro", look = {408}},
@@ -436,9 +436,9 @@ progressionTasks = {
 	{
 		id = "elm_meet", kind = "talk", npc = "Professor Elm", giver = "Profesor Oak",
 		title = "El Profesor Elm",
-		text = "Elm, un amigo de Oak, investiga en Pueblo Primavera, en Johto. Habla con Oak (di hola y despues johto) para que te mande alli, y busca a Elm en el Centro Pokemon.",
+		text = "Elm, un amigo de Oak, investiga en Pueblo Primavera, en Johto. Habla con Oak (di hola y despues johto) para que te mande alli, y busca a Elm en su laboratorio, al oeste del Centro Pokemon.",
 		reward = {exp = 100000, money = 100000},
-		map = {{720, 1193, 7, "Profesor Oak"}, {3222, 1295, 7, "Profesor Elm"}},
+		map = {{720, 1193, 7, "Profesor Oak"}, {3208, 1294, 7, "Profesor Elm"}},
 	},
 	-- ===== Cartas: se abre al conocer a Julie, junto con "Primeras capturas" =====
 	{
@@ -744,11 +744,11 @@ progressionTasks = {
 		onComplete = function(player) progressionOnNeighbour(player) end,
 	},
 	{
-		id = "neighbour_lunna", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Skarmory"}, count = 30, giver = "Fermin, tejador",
+		id = "neighbour_lunna", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Skarmory"}, count = 20, giver = "Fermin, tejador",
 		area = {fromX = 207, toX = 547, fromY = 1494, toY = 1834, fromZ = 7, toZ = 10},
 		title = "Nidos de clavos",
-		text = "Cada noche desaparecen clavos de los tejados de Lunna. Fermin ha seguido el rastro hasta la cripta del norte, donde los Skarmory hacen sus nidos. Derrota 30 Skarmory.",
-		reward = {exp = 300000, money = 15000, items = {{id = 26688, count = 15}}},
+		text = "Cada noche desaparecen clavos de los tejados de Lunna. Fermin ha seguido el rastro hasta la cripta del norte, donde los Skarmory hacen sus nidos. Derrota 20 Skarmory.",
+		reward = {exp = 450000, money = 25000, items = {{id = 26688, count = 25}}},
 		map = {{382, 1612, 7, nil, "Skarmory"}},
 		onComplete = function(player) progressionOnNeighbour(player) end,
 	},

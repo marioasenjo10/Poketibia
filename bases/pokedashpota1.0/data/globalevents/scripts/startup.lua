@@ -413,6 +413,7 @@ function onStartup()
 	retoBuild() -- retos de grupo (lib/core/retos.lua)
 	hondasBuild() -- las cuevas de debajo de la Liga (lib/core/hondas.lua)
 	decorateTowns() -- adornos de las ciudades vacias (lib/core/ciudades_datos.lua)
+	villageBuild() -- laboratorio y casas de Pueblo Primavera (lib/core/pueblo_primavera.lua); despues de decorateTowns
 	neighboursBuild() -- vecinos con un encargo en las ciudades fuera de la historia
 	vetaBuild() -- el pueblo minero de debajo del mar (lib/core/veta.lua)
 	johtoLeagueBuild() -- Liga de Johto (lib/core/liga_johto.lua)

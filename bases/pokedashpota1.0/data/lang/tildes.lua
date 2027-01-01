@@ -83,7 +83,7 @@ i18nTaskEs("league", "La Liga Pokémon",
 i18nTaskEs("oak_league", "Vuelve con el Profesor Oak",
 	"Eres el Campeón de la Liga. El Profesor Oak quiere verte en su laboratorio de Pueblo Paleta. Ve a hablar con él (di hola).")
 i18nTaskEs("elm_meet", "El Profesor Elm",
-	"Elm, un amigo de Oak, investiga en Pueblo Primavera, en Johto. Habla con Oak (di hola y después johto) para que te mande allí, y busca a Elm en el Centro Pokémon.")
+	"Elm, un amigo de Oak, investiga en Pueblo Primavera, en Johto. Habla con Oak (di hola y después johto) para que te mande allí, y busca a Elm en su laboratorio, al oeste del Centro Pokémon.")
 i18nTaskEs("first_duel", "Tu primer duelo de cartas",
 	"Cada especie de Kanto que captures por primera vez te da su carta. Para aprender a jugar no te hace falta ninguna: abre el archivador (icono de cartas de arriba), entra en Barajas y pulsa Practicar. Te prestamos la baraja.")
 i18nPhraseEs("Alto Mando y campeon", "Alto Mando y campeón")

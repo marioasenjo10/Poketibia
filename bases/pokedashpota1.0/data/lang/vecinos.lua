@@ -53,19 +53,19 @@ i18nTaskEs("neighbour_snow", "Paquetes sin remite",
 i18nAdd("neighbour.lunna_start", "Fermín, tejador. En esta ciudad pongo los clavos de día y me los quitan de noche. Encontré uno en la entrada de la cripta del norte: los Skarmory hacen los nidos con ellos. Yo ahí no bajo. ¿Y tú?",
 	"Fermín, telhadista. Nesta cidade eu ponho os pregos de dia e me tiram de noite. Achei um na entrada da cripta do norte: os Skarmory fazem ninhos com eles. Eu não desço lá. E você?",
 	"Fermín, roofer. In this town I drive nails by day and lose them by night. I found one at the entrance of the crypt up north: the Skarmory build nests with them. I am not going down there. Are you?")
-i18nAdd("neighbour.lunna_doing", "Son de acero y vuelan: el fuego y la electricidad les hacen daño. Las piedras, menos de lo que crees.",
-	"São de aço e voam: o fogo e a eletricidade os machucam. As pedras, menos do que você pensa.",
-	"They are steel and they fly: fire and electricity hurt them. Rocks, less than you would think.")
+i18nAdd("neighbour.lunna_doing", "Van en grupo y pegan fuerte: atrae a pocos cada vez. Son de acero y vuelan: el fuego y la electricidad les hacen daño. Las piedras, menos de lo que crees.",
+	"Andam em grupo e batem forte: atraia poucos de cada vez. São de aço e voam: o fogo e a eletricidade os machucam. As pedras, menos do que você pensa.",
+	"They come in groups and hit hard: draw a few at a time. They are steel and they fly: fire and electricity hurt them. Rocks, less than you would think.")
 i18nAdd("neighbour.lunna_done", "Tres noches sin perder un clavo. Ya puedo dormir... si no fuera por lo bien que se oye ahora la lluvia.",
 	"Três noites sem perder um prego. Já posso dormir... se não fosse pelo barulho da chuva.",
 	"Three nights without losing a nail. I can finally sleep... if only the rain were not so loud now.")
 i18nPhrase("Fermin, tejador", "Fermín, telhadista", "Fermín, the roofer")
 i18nPhraseEs("Fermin, tejador", "Fermín, tejador")
 i18nTask("neighbour_lunna",
-	{"Ninhos de pregos", "Toda noite somem pregos dos telhados de Lunna. Fermín seguiu o rastro até a cripta do norte, onde os Skarmory fazem ninhos. Derrote 30 Skarmory."},
-	{"Nests of nails", "Every night nails vanish from the roofs of Lunna. Fermín followed the trail to the crypt up north, where Skarmory build their nests. Defeat 30 Skarmory."})
+	{"Ninhos de pregos", "Toda noite somem pregos dos telhados de Lunna. Fermín seguiu o rastro até a cripta do norte, onde os Skarmory fazem ninhos. Derrote 20 Skarmory."},
+	{"Nests of nails", "Every night nails vanish from the roofs of Lunna. Fermín followed the trail to the crypt up north, where Skarmory build their nests. Defeat 20 Skarmory."})
 i18nTaskEs("neighbour_lunna", "Nidos de clavos",
-	"Cada noche desaparecen clavos de los tejados de Lunna. Fermín ha seguido el rastro hasta la cripta del norte, donde los Skarmory hacen sus nidos. Derrota 30 Skarmory.")
+	"Cada noche desaparecen clavos de los tejados de Lunna. Fermín ha seguido el rastro hasta la cripta del norte, donde los Skarmory hacen sus nidos. Derrota 20 Skarmory.")
 
 i18nAdd("neighbour.eternia_start", "Anselmo, para servirte. Cincuenta años haciendo miel, y este es el primero sin un solo tarro. Los Fearow del sur han descubierto que mis abejas son dulces. ¿Podrías explicarles que no son un aperitivo?",
 	"Anselmo, às ordens. Cinquenta anos fazendo mel, e este é o primeiro sem um único pote. Os Fearow do sul descobriram que as minhas abelhas são doces. Poderia explicar a eles que não são um petisco?",
