@@ -230,6 +230,14 @@ function displayMessage(mode, text)
   -- "Using the last ..."): se usa y punto
   if mode == MessageModes.HotkeyUse or text:find('^Using one of ') or text:find('^Using the last ') then return end
 
+  -- "Loot of a rattata: nothing" lo escribe el .exe del servidor: sin botin no se avisa
+  local corpse, items = text:match('^Loot of (.-): (.*)$')
+  if corpse then
+    if items:find('^nothing') then return end
+    corpse = corpse:gsub('^[Aa]n? ', ''):gsub("(%a)([%w']*)", function(first, rest) return first:upper() .. rest end)
+    text = tr('Loot from %s: %s', corpse, items)
+  end
+
   text = translateEngineText(text)
 
   if msgtype.consoleTab ~= nil and (msgtype.consoleOption == nil or modules.client_options.getOption(msgtype.consoleOption)) then

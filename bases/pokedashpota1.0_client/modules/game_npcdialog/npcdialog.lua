@@ -109,6 +109,14 @@ function onTalk(name, level, mode, text, channelId, pos)
   end
   if not showsText(name, text) then return end
 
+  -- el "no" siempre el ultimo: unos NPC preguntan "si / no" y otros "no / si"
+  for i = #words - 1, 1, -1 do
+    local word = words[i]:lower()
+    if word == 'no' or word == 'n\227o' or word == 'nao' then
+      table.insert(words, (table.remove(words, i)))
+    end
+  end
+
   npcName, npcPos = name, pos
   child('nameLabel'):setText(tr(name))
   -- "... desafiarme? {si} / {no}": esas respuestas ya son los botones
