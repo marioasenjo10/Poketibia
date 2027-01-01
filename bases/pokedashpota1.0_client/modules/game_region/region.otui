@@ -1,0 +1,40 @@
+RegionTitle < UIWidget
+  size: 760 190
+  phantom: true
+  focusable: false
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 130
+  image-source: /game_region/images/band
+
+  UIWidget
+    id: new
+    phantom: true
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 18
+    margin-top: 20
+    font: poppins-semibold-13px
+    color: #8ff0ff
+    text-align: center
+
+  UIWidget
+    id: name
+    phantom: true
+    size: 620 86
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 42
+
+  UIWidget
+    id: info
+    phantom: true
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 18
+    margin-top: 140
+    font: poppins-semibold-13px
+    color: #e6e2d3
+    text-align: center

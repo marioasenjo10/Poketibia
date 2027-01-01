@@ -1445,7 +1445,7 @@ ceruleanCave = {
 				uid = 10245,
 				items = {
 					[1] = {item = "crystal coin", count = 10},
-					[2] = {item = "crystal stone", count = 100},
+					[2] = {item = "crystal stone", count = 10},
 					[3] = {item = "mewtwo bag", count = 1}
 				},
 				pokes = {
@@ -1457,7 +1457,7 @@ ceruleanCave = {
 				uid = 10246,
 				items = {
 					[1] = {item = "crystal coin", count = 10},
-					[2] = {item = "darkness stone", count = 100},
+					[2] = {item = "darkness stone", count = 10},
 					[3] = {item = "mewtwo bag", count = 1}
 				},
 				pokes = {
@@ -1469,7 +1469,7 @@ ceruleanCave = {
 				uid = 10247,
 				items = {
 					[1] = {item = "crystal coin", count = 10},
-					[2] = {item = "heart stone", count = 100},
+					[2] = {item = "heart stone", count = 10},
 					[3] = {item = "mewtwo bag", count = 1}
 				},
 				pokes = {
@@ -3555,7 +3555,8 @@ function Player:giveQuestPrize(uid, ignore)
 				if ignore then
 					firstTime = true
 				end
-				if weekly and not firstTime then
+				local once = weekly and isOnceQuest(value)
+				if weekly and not once and not firstTime then
 					local wait = weeklyQuestWait(self, value)
 					if wait > 0 then
 						self:sendTextMessage(MESSAGE_INFO_DESCR, T(self, "quest.empty_wait", formatWait(wait, self)))
@@ -3603,7 +3604,7 @@ function Player:giveQuestPrize(uid, ignore)
 				end
 
 				if weekly then
-					giveWeeklyReward(self, value.level, T(self, "weekly.quest_title", value.level))
+					giveWeeklyReward(self, value.level, T(self, "weekly.quest_title", value.level), nil, once)
 				end
 				-- semanal: se guarda la fecha; normal: 1. En los dos casos cuenta como hecha (> 0)
 				local mark = weekly and os.time() or 1

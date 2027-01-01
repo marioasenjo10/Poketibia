@@ -293,6 +293,16 @@ local function week()
 	return math.floor((os.time() + 3 * 86400) / (7 * 86400)) -- cambia los lunes
 end
 
+-- true si ha ganado alguna vez ese reto (la sala de los cristales: movements/scripts/legendary_tile.lua)
+function retoHasWon(player, id)
+	for _, reto in ipairs(retoList) do
+		if reto.id == id then
+			return player:getStorageValue(STORAGE_WEEK + reto.index) > 0
+		end
+	end
+	return false
+end
+
 local function reward(reto, player)
 	local storage = STORAGE_WEEK + reto.index
 	if player:getStorageValue(storage) == week() then

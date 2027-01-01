@@ -1,0 +1,10 @@
+Module
+  name: game_region
+  description: Cartel con el nombre de la region al llegar
+  author: Poketibia
+  autoload: true
+  autoload-priority: 1000
+  scripts: [ region ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

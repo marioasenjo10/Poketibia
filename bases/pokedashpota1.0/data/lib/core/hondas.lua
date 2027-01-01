@@ -3,10 +3,14 @@
 -- Textos: data/lang/hondas.lua. Misiones: las "hondas_" de lib/core/progression.lua.
 
 HONDAS_ACTION_ID = 47162
+OPCODE_REGION = 119 -- cartel con el nombre de la region (cliente: game_region)
+local STORAGE_SEEN = 5200040 -- 1 = ya ha estado
 
 hondas = {
 	minLevel = 120,
 	entrance = Position(323, 1094, 9),
+	entranceFloor = 34329, -- el suelo del refugio azul, alrededor de la grieta
+	entranceColumn = 20668, -- columnas con llama violeta
 	entranceGuide = Position(326, 1093, 9),
 	-- refugios: llegada y guia. Los teletransportes que los unen, la enfermera y las tiendas ya estaban en el mapa
 	shelters = {
@@ -14,7 +18,7 @@ hondas = {
 		{key = "gold", arrival = Position(592, 696, 12), guide = Position(595, 695, 12)},
 		{key = "green", arrival = Position(235, 476, 12), guide = Position(238, 475, 12)},
 	},
-	-- cofres (uid del premio, en `quests`): son semanales, pero para la mision cuenta abrirlos una vez
+	-- cofres (uid del premio, en `quests`): una sola vez por jugador (isOnceQuest, en weeklyquests.lua)
 	chests = {
 		[10224] = Position(605, 533, 14), [10227] = Position(533, 469, 12), [10228] = Position(312, 580, 13),
 		[10229] = Position(423, 373, 12), [10230] = Position(120, 568, 12), [10231] = Position(585, 696, 11),
@@ -26,6 +30,14 @@ hondas = {
 
 local function isChampion(player)
 	return player:getGroup():getAccess() or player:getStorageValue(quests.indigoLeague.prizes[1].uid) > 0
+end
+
+-- cartel grande al llegar. La primera vez dice ademas que es una region nueva
+function hondasShowTitle(player)
+	local first = player:getStorageValue(STORAGE_SEEN) ~= 1
+	player:setStorageValue(STORAGE_SEEN, 1)
+	player:sendExtendedOpcode(OPCODE_REGION, table.concat({"hondas", player:getLanguage(),
+		first and T(player, "hondas.title_new") or "", T(player, "hondas.title_info")}, "|"))
 end
 
 -- la grieta: true si ha bajado
@@ -42,8 +54,15 @@ function hondasEnter(player)
 		return false
 	end
 	hondas.shelters[1].arrival:sendMagicEffect(CONST_ME_TELEPORT)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "hondas.arrived"))
-	progressionOnPlace(player, "hondas")
+	hondasShowTitle(player)
+	-- el aviso y la ventana de la mision salen cuando se ha ido el cartel
+	addEvent(function(id)
+		local visitor = Player(id)
+		if visitor then
+			visitor:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(visitor, "hondas.arrived"))
+			progressionOnPlace(visitor, "hondas")
+		end
+	end, 6500, player:getId())
 	return true
 end
 
@@ -116,7 +135,26 @@ local function placeNpc(name, position)
 	return 1
 end
 
+-- suelo y columnas alrededor de la grieta, para que se vea que ahi empieza otra region
+local function buildEntrance()
+	local center = hondas.entrance
+	for dx = -1, 1 do
+		for dy = -1, 1 do
+			local position = Position(center.x + dx, center.y + dy, center.z)
+			local tile = Tile(position)
+			local ground = tile and tile:getGround()
+			if ground then
+				ground:transform(hondas.entranceFloor)
+			end
+		end
+	end
+	for _, offset in ipairs({{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) do
+		Game.createItem(hondas.entranceColumn, 1, Position(center.x + offset[1], center.y + offset[2], center.z))
+	end
+end
+
 function hondasBuild()
+	buildEntrance()
 	local portal = Game.createItem(1387, 1, hondas.entrance)
 	if portal then
 		portal:setActionId(HONDAS_ACTION_ID)

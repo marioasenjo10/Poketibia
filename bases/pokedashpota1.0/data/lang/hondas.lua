@@ -26,9 +26,19 @@ i18nAdd("hondas.guide_green", "Este es el refugio verde. Los jardines de Venusau
 i18nAdd("hondas.chest_hint", "Has abierto %d de los %d cofres. El más cercano que te falta está hacia el %s, a unas %d casillas en línea recta.",
 	"Você abriu %d dos %d baús. O mais próximo que falta fica para o %s, a cerca de %d casas em linha reta.",
 	"You have opened %d of the %d chests. The nearest one left is to the %s, about %d tiles away as the crow flies.")
-i18nAdd("hondas.chests_all", "Ya has abierto los %d cofres. Cada uno se vuelve a llenar a la semana de abrirlo.",
-	"Você já abriu os %d baús. Cada um volta a encher uma semana depois de aberto.",
-	"You have opened all %d chests. Each one fills up again a week after you open it.")
+i18nAdd("hondas.chests_all", "Ya has abierto los %d cofres. ¡No queda ninguno por encontrar!",
+	"Você já abriu os %d baús. Não falta nenhum!",
+	"You have opened all %d chests. There are none left to find!")
+i18nAdd("hondas.title_new", "NUEVA REGIÓN", "NOVA REGIÃO", "NEW REGION")
+i18nAdd("hondas.title_info", "Tres refugios, catorce cofres y nadie que recuerde el camino", "Três refúgios, catorze baús e ninguém que lembre o caminho", "Three shelters, fourteen chests and nobody who remembers the way")
+i18nAdd("once.reward", "[Cofre] %s: $%s al banco, %s de experiencia, %d fragmentos rúnicos y %d %s.",
+	"[Baú] %s: $%s no banco, %s de experiência, %d fragmentos rúnicos e %d %s.",
+	"[Chest] %s: $%s to the bank, %s experience, %d rune fragments and %d %s.")
+i18nItem("mewtwo bag", "mochila de Mewtwo", "mochila do Mewtwo")
+i18nItem("mew bag", "mochila de Mew", "mochila do Mew")
+i18nAdd("tile.mewtwo", "Una fuerza invisible te detiene. Solo pasa quien haya vencido a Mewtwo en su reto.",
+	"Uma força invisível te detém. Só passa quem tiver vencido Mewtwo no desafio.",
+	"An unseen force stops you. Only those who have beaten Mewtwo in its challenge may pass.")
 i18nAdd("hondas.guide_bye", "¡Que no se te apague la luz!", "Que sua luz não se apague!", "Keep your light burning!")
 i18nAdd("hondas.dir.n", "norte", "norte", "north")
 i18nAdd("hondas.dir.s", "sur", "sul", "south")

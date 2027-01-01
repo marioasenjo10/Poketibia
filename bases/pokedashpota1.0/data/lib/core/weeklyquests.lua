@@ -27,6 +27,12 @@ disabledQuests = {
 -- quests de cofre que NO se repiten (son parte de la historia)
 weeklyQuestExclude = {ceruleanCave = true, mewDungeon = true}
 
+-- cofres de una sola vez, pero con el premio medido de las semanales: los de las Hondas (lib/core/hondas.lua)
+function isOnceQuest(quest)
+	local prize = quest.prizes and quest.prizes[1]
+	return prize ~= nil and hondas ~= nil and hondas.chests[prize.uid] ~= nil
+end
+
 local COIN_NAMES = {["gold coin"] = true, ["platinum coin"] = true, ["crystal coin"] = true}
 
 function isWeeklyQuest(key, quest)
@@ -87,7 +93,7 @@ function weeklyFilterItems(items, firstTime)
 end
 
 -- runes: materiales para esas runas (la Liga); sin ello, lo que toque por nivel
-function giveWeeklyReward(player, level, title, runes)
+function giveWeeklyReward(player, level, title, runes, once)
 	level = math.max(1, level)
 	local money = math.floor(weeklyReward.moneyPerLevel * level)
 	local exp = math.floor(getNeededExp(level + weeklyReward.expLevels) - getNeededExp(level))
@@ -100,5 +106,5 @@ function giveWeeklyReward(player, level, title, runes)
 	player:addItem(RUNE_FRAGMENT_ID, fragments)
 	player:addItem(RUNE_BLANK_ID, blanks)
 	player:addExperience(exp, true)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "weekly.reward", title, formatNumber(money), formatNumber(exp), fragments, blanks, T(player, blanks == 1 and "weekly.blank_one" or "weekly.blank_many")))
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, once and "once.reward" or "weekly.reward", title, formatNumber(money), formatNumber(exp), fragments, blanks, T(player, blanks == 1 and "weekly.blank_one" or "weekly.blank_many")))
 end
