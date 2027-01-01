@@ -313,6 +313,9 @@ local function decorateFacades()
 end
 
 -- Retoques sueltos del mapa (lista en data/lib/core/retoques_datos.lua). Solo al arrancar: el mapa no se toca.
+local MAP_FIX_BLOCK = 31425 -- objeto sin dibujo que no deja pasar
+local MAP_FIX_RAMPS = {1398, 1400, 1402, 1404, 6754, 9746}
+
 local function applyMapFixes()
 	local fixes = MAP_FIXES
 	if not fixes then
@@ -347,6 +350,35 @@ local function applyMapFixes()
 			if item then
 				item:transform(group[2])
 			end
+		end
+	end
+	for _, group in ipairs(fixes.block) do
+		for x, y in group[2]:gmatch("(%d+) (%d+)") do
+			x, y = tonumber(x), tonumber(y)
+			local hole = find(459, x, y, group[1])
+			if hole then
+				hole:remove() -- sin suelo no se puede pisar y se sigue viendo el piso de abajo
+			else
+				-- una rampa o un agujero manda al otro piso lo que se pone encima: se quita, se tapa y se vuelve a poner
+				for _, id in ipairs(MAP_FIX_RAMPS) do
+					local ramp = find(id, x, y, group[1])
+					if ramp then
+						local pos = Position(x, y, group[1])
+						ramp:remove()
+						Game.createItem(MAP_FIX_BLOCK, 1, pos)
+						Game.createItem(id, 1, pos)
+					end
+				end
+			end
+		end
+	end
+	for _, entry in ipairs(fixes.teleports) do
+		local item = find(1387, entry[1], entry[2], entry[3])
+		local teleport = item and Teleport(item.uid)
+		if teleport then
+			teleport:setDestination(Position(entry[4], entry[5], entry[6]))
+		else
+			print("[Warning - applyMapFixes] No hay teletransporte en " .. table.concat(entry, ", "))
 		end
 	end
 	for _, door in ipairs(fixes.doors) do

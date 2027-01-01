@@ -321,7 +321,7 @@ progressionTasks = {
 		title = "Entrenamiento en el Safari",
 		text = "El siguiente Lider, Koga, es un maestro ninja del tipo Veneno. Antes de retarle, entrena en los alrededores de Ciudad Fucsia: derrota 50 Pokemon entre Doduo, Dodrio, Tauros, Scyther, Scizor, Hitmonlee, Hitmonchan, Hitmontop y Tyrogue. Pulsa Ver en el mapa para saber donde estan.",
 		reward = {exp = 157000, money = 5000, items = {{id = 26659, count = 25}}},
-		map = {{1142, 1313, 7, "Zona Safari: Doduo, Dodrio y Tauros"}, {1130, 1430, 6, "Scyther y Scizor"},
+		map = {{1142, 1313, 7, "Zona Safari: Doduo, Dodrio y Tauros"}, {1130, 1415, 6, "Scyther y Scizor"},
 			{1195, 1450, 8, "Cueva: Hitmonlee, Hitmonchan, Hitmontop y Tyrogue"}},
 	},
 	{
@@ -356,8 +356,7 @@ progressionTasks = {
 		reward = {exp = 212000, money = 6000, items = {{id = 26688, count = 25}}},
 		map = {{774, 1437, 6, "Rapidash y Houndoom", "Rapidash"},
 			{811, 1440, 4, "Arcanine y Ninetales", "Arcanine"},
-			{844, 1556, 6, "Charizard, Arcanine y Ninetales", "Charizard"},
-			{662, 1547, 7, "Charizard y Arcanine", "Charizard"}},
+			{844, 1556, 6, "Charizard, Arcanine y Ninetales", "Charizard"}},
 	},
 	{
 		id = "go_cinnabar", kind = "reach", town = "cinnabar", giver = "Profesor Oak",
@@ -406,7 +405,7 @@ progressionTasks = {
 		id = "victory_road", kind = "defeat", species = {"Graveler", "Machoke", "Golbat", "Onix", "Rhyhorn", "Arbok"}, count = 25,
 		giver = "Profesor Oak",
 		title = "La Calle Victoria",
-		text = "Tienes las 8 medallas! Al oeste de Ciudad Verde, Simon el guardia te dejara pasar a la Calle Victoria (nivel 90). Lleva una cuerda, un Pokemon que sepa surfear y otro de tipo Roca o Lucha que rompa rocas. Derrota 25 de sus Pokemon (Graveler, Machoke, Golbat, Onix, Rhyhorn, Arbok) y llega a nivel 100: lo piden en la Liga.",
+		text = "Tienes las 8 medallas! Al oeste de Ciudad Verde, Simon el guardia te dejara pasar a la Calle Victoria (nivel 90). Lleva una cuerda, un Pokemon que sepa surfear, otro de tipo Roca o Lucha que rompa rocas y otro de tipo Planta que corte los arbustos del final. Derrota 25 de sus Pokemon (Graveler, Machoke, Golbat, Onix, Rhyhorn, Arbok) y llega a nivel 100: lo piden en la Liga.",
 		reward = {exp = 1082000, money = 10000, items = {{id = 27647, count = 30}, {id = 27645, count = 15}}},
 		map = {{538, 1094, 7, "Simon, entrada de la Calle Victoria"}, {478, 1087, 8, "Calle Victoria (subterraneo -1)"}, {430, 1117, 9, "Calle Victoria (subterraneo -2)"}},
 	},
@@ -455,7 +454,7 @@ progressionTasks = {
 		title = "Demasiado ruido",
 		text = "Elm ha repartido aparatos por Johto para escuchar de noche a los Pokemon, pero el de Pueblo Primavera solo capta zumbidos. Vienen de las cuatro islas electricas que hay en el mar, al noroeste del pueblo. Ve surfeando o volando y derrota 40 entre Magneton, Magnemite y Luxio para que vuelva el silencio.",
 		reward = {exp = 700000, money = 40000, items = {{id = 26688, count = 30}}},
-		map = {{3112, 1190, 7, "Islas electricas, al noroeste de Pueblo Primavera", "Magneton"}},
+		map = {{3112, 1197, 7, "Islas electricas, al noroeste de Pueblo Primavera", "Magneton"}},
 	},
 	{
 		id = "go_cherrygrove", kind = "reach", town = "cherrygrove", giver = "Profesor Elm",

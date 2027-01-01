@@ -8,7 +8,7 @@ function onStepIn(creature, item, position, fromPosition)
 		local destination = teleport:getDestination()
 		local tileDestination = Tile(destination)
 		if not tileDestination then return false end
-		local itemsDestination = tileDestination:getItems()
+		local itemsDestination = tileDestination:getItems() or {}
 
 		for i = 1, #itemsDestination do
 			local itemDestination = itemsDestination[i]
