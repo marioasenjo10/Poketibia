@@ -3,8 +3,6 @@
 -- Textos: data/lang/hondas.lua. Misiones: las "hondas_" de lib/core/progression.lua.
 
 HONDAS_ACTION_ID = 47162
-OPCODE_REGION = 119 -- cartel con el nombre de la region (cliente: game_region)
-local STORAGE_SEEN = 5200040 -- 1 = ya ha estado
 
 hondas = {
 	minLevel = 120,
@@ -32,14 +30,6 @@ local function isChampion(player)
 	return player:getGroup():getAccess() or player:getStorageValue(quests.indigoLeague.prizes[1].uid) > 0
 end
 
--- cartel grande al llegar. La primera vez dice ademas que es una region nueva
-function hondasShowTitle(player)
-	local first = player:getStorageValue(STORAGE_SEEN) ~= 1
-	player:setStorageValue(STORAGE_SEEN, 1)
-	player:sendExtendedOpcode(OPCODE_REGION, table.concat({"hondas", player:getLanguage(),
-		first and T(player, "hondas.title_new") or "", T(player, "hondas.title_info")}, "|"))
-end
-
 -- la grieta: true si ha bajado
 function hondasEnter(player)
 	if not isChampion(player) then
@@ -54,7 +44,7 @@ function hondasEnter(player)
 		return false
 	end
 	hondas.shelters[1].arrival:sendMagicEffect(CONST_ME_TELEPORT)
-	hondasShowTitle(player)
+	regionShow(player, "hondas")
 	-- el aviso y la ventana de la mision salen cuando se ha ido el cartel
 	addEvent(function(id)
 		local visitor = Player(id)

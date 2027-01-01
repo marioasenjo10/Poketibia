@@ -270,7 +270,7 @@ local TOWN_LIFT = 20 -- pixeles que sube la pastilla respecto al punto de la ciu
 -- el nombre del servidor ("viridian") se usa para teletransportarse; este es el que se ensena
 local function townLabel(name)
   local key = name:lower():gsub(' city$', ''):gsub(' town$', ''):gsub(' island$', '')
-  local known = {outland = tr('The Deeps'), pallet = tr('Pallet Town'), viridian = tr('Viridian City'), pewter = tr('Pewter City'), cerulean = tr('Cerulean City'),
+  local known = {outland = tr('The Deeps'), ["r'lyeh"] = tr('Old Seam'), pallet = tr('Pallet Town'), viridian = tr('Viridian City'), pewter = tr('Pewter City'), cerulean = tr('Cerulean City'),
     vermilion = tr('Vermilion City'), celadon = tr('Celadon City'), lavender = tr('Lavender Town'), saffron = tr('Saffron City'),
     fuchsia = tr('Fuchsia City'), cinnabar = tr('Cinnabar Island'), ['indigo plateau'] = tr('Indigo Plateau'),
     ['new bark'] = tr('New Bark Town'), ['cherrygrove'] = tr('Cherrygrove City'), ['violet'] = tr('Violet City'), ['azalea'] = tr('Azalea Town'), ['goldenrod'] = tr('Goldenrod City'),

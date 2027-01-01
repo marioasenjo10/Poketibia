@@ -412,6 +412,7 @@ function onStartup()
 	guaridaBuild() -- entradas de las guaridas (lib/core/guaridas.lua)
 	retoBuild() -- retos de grupo (lib/core/retos.lua)
 	hondasBuild() -- las cuevas de debajo de la Liga (lib/core/hondas.lua)
+	vetaBuild() -- el pueblo minero de debajo del mar (lib/core/veta.lua)
 	johtoLeagueBuild() -- Liga de Johto (lib/core/liga_johto.lua)
 	startDayLight() -- color del dia y de la noche (lib/core/luzdia.lua)
 

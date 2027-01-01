@@ -685,6 +685,30 @@ progressionTasks = {
 		reward = {exp = 1500000, money = 250000, packs = 5},
 		map = {{247, 856, 12, "Refugio azul de las Hondas"}, {235, 476, 12, "Refugio verde de las Hondas"}, {592, 696, 12, "Refugio dorado de las Hondas"}},
 	},
+	-- ===== Veta Vieja (lib/core/veta.lua): el pueblo minero de debajo del mar, al norte de Ciudad Fucsia =====
+	{
+		id = "veta_enter", optional = true, opensAfter = "go_fuchsia", kind = "explore", place = "veta", count = 1, giver = "Nilo, el ultimo minero",
+		title = "La boca de la mina",
+		text = "Al norte de Ciudad Fucsia, al final del camino de tierra, hay una mina cerrada desde hace anos. Baja por ella, sigue las vias hacia el norte y el este y encuentra Veta Vieja, el pueblo de los mineros.",
+		reward = {exp = 120000, money = 5000, items = {{id = 27643, count = 20}}},
+		map = {{1199, 1268, 7, "Boca de la mina"}, {1219, 1243, 8, "Veta Vieja"}},
+	},
+	{
+		id = "veta_echo", optional = true, opensAfter = "veta_enter", kind = "defeat", species = {"Whismur", "Loudred", "Exploud"}, count = 30, giver = "Nilo, el ultimo minero",
+		area = {fromX = 1124, toX = 1308, fromY = 1169, toY = 1310, fromZ = 8, toZ = 9},
+		title = "El eco de la mina",
+		text = "Los mineros se fueron porque el tunel les repetia la voz, cada vez mas fuerte. Nilo cree que el eco tiene orejas. Derrota 30 entre Whismur, Loudred y Exploud en los tuneles de Veta Vieja.",
+		reward = {exp = 160000, money = 6000, items = {{id = 26659, count = 20}}},
+		map = {{1150, 1216, 8, "Tuneles de Veta Vieja", "Loudred"}},
+	},
+	{
+		id = "veta_ghosts", optional = true, opensAfter = "veta_echo", kind = "defeat", species = {"Shuppet", "Banette", "Haunter", "Duskull", "Dusclops"}, count = 30, giver = "Nilo, el ultimo minero",
+		area = {fromX = 1124, toX = 1308, fromY = 1169, toY = 1310, fromZ = 8, toZ = 9},
+		title = "Los que se quedaron",
+		text = "Cuando se fue la gente, llegaron otros vecinos. Estan por toda la mina y sobre todo en la galeria de abajo, por la escalera del tunel del sur. Derrota 30 entre Shuppet, Banette, Haunter, Duskull y Dusclops en Veta Vieja.",
+		reward = {exp = 180000, money = 7000, items = {{id = 26688, count = 20}}},
+		map = {{1203, 1271, 8, "Escalera a la galeria de abajo", "Banette"}},
+	},
 }
 
 -- ===================== Bono de las medallas =====================
@@ -1625,6 +1649,7 @@ function progressionTravel(player, region)
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	player:teleportTo(destination)
 	destination:sendMagicEffect(CONST_ME_TELEPORT)
+	regionShow(player, region)
 	return true
 end
 
@@ -1672,6 +1697,12 @@ end
 
 -- al entrar: quien gano la Liga antes de existir el capitulo 2 recibe la primera mision
 function progressionContinueStory(player)
+	-- quien ya habia llegado a Ciudad Fucsia antes de abrirse Veta Vieja
+	if player:isOnProgression() and taskState(player, taskIndexById("go_fuchsia")) == 2
+			and taskState(player, taskIndexById("veta_enter")) < 1 then
+		progressionOpenAfter(player, "go_fuchsia")
+		player:sendTasks()
+	end
 	local league, first = taskIndexById("league"), taskIndexById("oak_league")
 	if not league or not first or taskState(player, league) ~= 2 then
 		return

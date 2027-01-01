@@ -177,14 +177,12 @@ local function loadSpawns()
 			cz = tonumber(attrs:match('centerz="(%-?%d+)"')) or 7
 		elseif tag == "monster" then
 			local mName = attrs:match('name="([^"]+)"')
-			if mName then
+			local x = cx + (tonumber(attrs:match('x="(%-?%d+)"')) or 0)
+			local y = cy + (tonumber(attrs:match('y="(%-?%d+)"')) or 0)
+			if mName and not isClosedZone(x, y, cz) then
 				local key = mName:lower()
 				spawnPoints[key] = spawnPoints[key] or {}
-				table.insert(spawnPoints[key], {
-					x = cx + (tonumber(attrs:match('x="(%-?%d+)"')) or 0),
-					y = cy + (tonumber(attrs:match('y="(%-?%d+)"')) or 0),
-					z = cz,
-				})
+				table.insert(spawnPoints[key], {x = x, y = y, z = cz})
 			end
 		end
 	end
@@ -630,7 +628,7 @@ end
 -- Ciudades descubiertas: solo te puedes teletransportar a las que ya has visitado
 TOWN_DISCOVERED_STORAGE = 72000 -- + id de la ciudad
 local TOWN_DISCOVER_RANGE = 35
-local TOWN_RANGES = {["viridian"] = 22} -- mas cerca: con 35 se descubria aun en la Ruta 1
+local TOWN_RANGES = {["viridian"] = 22, ["r"] = 14} -- mas cerca: con 35 se descubria aun en la Ruta 1. "r": R'lyeh (Veta Vieja)
 local townCache
 
 -- destinos que no son ciudades del mapa (el .otbm no los tiene). El id no puede chocar con una ciudad.
@@ -686,7 +684,8 @@ function Player.checkTownDiscovery(self)
 	for _, t in ipairs(townsWithTemple()) do
 		local range = t.range or TOWN_RANGES[t.name:lower():match("^%a+") or ""] or TOWN_DISCOVER_RANGE
 		local distance = math.max(math.abs(t.pos.x - pos.x), math.abs(t.pos.y - pos.y))
-		if math.abs(t.pos.z - pos.z) <= (t.floor and 0 or 1) and distance <= range then
+		-- las que estan bajo tierra, solo desde su piso: pasando por encima se descubrian y se reaparecia alli
+		if math.abs(t.pos.z - pos.z) <= ((t.floor or t.pos.z > 7) and 0 or 1) and distance <= range then
 			-- las de EXTRA_TOWNS (floor) no son ciudades del mapa: ahi no se puede reaparecer
 			if not t.floor and (not nearest or distance < nearestDistance) then
 				nearest, nearestDistance = t, distance
@@ -703,6 +702,7 @@ function Player.checkTownDiscovery(self)
 	end
 	if nearest then
 		self:setRespawnTown(nearest.id)
+		vetaOnTown(self, nearest.id) -- mision de llegar a Veta Vieja (veta.lua)
 	end
 end
 

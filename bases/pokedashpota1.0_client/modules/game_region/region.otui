@@ -2,10 +2,10 @@ RegionTitle < UIWidget
   size: 760 190
   phantom: true
   focusable: false
-  anchors.top: parent.top
+  anchors.verticalCenter: parent.verticalCenter
   anchors.horizontalCenter: parent.horizontalCenter
-  margin-top: 130
-  image-source: /game_region/images/band
+  margin-top: 160
+  image-source: /game_region/images/band_hondas
 
   UIWidget
     id: new

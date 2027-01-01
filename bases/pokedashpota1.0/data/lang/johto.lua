@@ -1,6 +1,9 @@
 -- Capitulo 2: Johto (lib/core/progression.lua, professor_oak.lua, professor_elm.lua)
 i18nAdd("johto.locked", "Todavía no puedes ir a Johto: antes tiene que mandarte el Profesor Oak.",
 	"Você ainda não pode ir a Johto: antes o Professor Oak precisa mandar você.", "You can't go to Johto yet: Professor Oak has to send you first.")
+i18nAdd("region.johto", "Ocho gimnasios, una Liga y un canto que nadie sabe de dónde viene", "Oito ginásios, uma Liga e um canto que ninguém sabe de onde vem",
+	"Eight gyms, a League and a song nobody can place")
+i18nAdd("region.kanto", "De vuelta a casa", "De volta para casa", "Home again")
 i18nAdd("johto.oak_greet", "Hola, %s, Campeón. Si quieres ir a ver a Elm a {johto}, dímelo. Si buscas a los Pokémon más fuertes, pregúntame por las {guaridas}. También puedo ayudarte a {catalogar} Pokémon o con un {problema}.",
 	"Olá, %s, Campeão. Se quiser ir ver o Elm em {johto}, é só dizer. Se procura os Pokémon mais fortes, pergunte pelas {tocas}. Também posso ajudar a {catalogar} Pokémon ou com um {problema}.",
 	"Hello, %s, Champion. If you want to go and see Elm in {johto}, just say so. If you want the strongest Pokémon, ask me about the {dens}. I can also help you {catch} Pokémon or with a {problem}.")

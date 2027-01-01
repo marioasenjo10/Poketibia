@@ -80,10 +80,9 @@ function onSay(player, words, param)
 	end
 
 	player:say(summonName .. ", bring me to " .. town:getName() .. "!", TALKTYPE_SAY)
+	local from = player:getPosition()
 	player:teleportTo(town:getTemplePosition())
-	if town:getName():lower() == "outland" then
-		hondasShowTitle(player)
-	end
+	regionArrive(player, from)
 	player:setStorageValue(storageDelayTeleport, os.time())
 	return false
 end

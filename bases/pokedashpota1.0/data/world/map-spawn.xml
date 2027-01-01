@@ -38352,10 +38352,8 @@
 	</spawn>
 	<spawn centerx="1290" centery="1190" centerz="8" radius="12">
 		<monster name="Dusclops" x="-1" y="-6" z="8" spawntime="60" />
-		<monster name="Zangoose" x="1" y="-6" z="8" spawntime="60" />
 		<monster name="Zangoose" x="5" y="-6" z="8" spawntime="60" />
 		<monster name="Zangoose" x="-4" y="-5" z="8" spawntime="60" />
-		<monster name="Dusclops" x="5" y="-3" z="8" spawntime="60" />
 		<monster name="Zangoose" x="-5" y="-1" z="8" spawntime="60" />
 		<monster name="Zangoose" x="3" y="-1" z="8" spawntime="60" />
 	</spawn>
@@ -38555,7 +38553,6 @@
 		<monster name="Dusclops" x="-11" y="-5" z="8" spawntime="60" />
 		<monster name="Duskull" x="-4" y="-3" z="8" spawntime="60" />
 		<monster name="Exploud" x="-10" y="-2" z="8" spawntime="60" />
-		<monster name="Dusclops" x="-9" y="-1" z="8" spawntime="60" />
 		<monster name="Exploud" x="-11" y="3" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2281" centery="1199" centerz="8" radius="1">
@@ -39091,16 +39088,11 @@
 	</spawn>
 	<spawn centerx="1291" centery="1214" centerz="8" radius="12">
 		<monster name="Shedinja" x="-3" y="-6" z="8" spawntime="60" />
-		<monster name="Shedinja" x="2" y="-5" z="8" spawntime="60" />
-		<monster name="Dusclops" x="0" y="-4" z="8" spawntime="60" />
 		<monster name="Shedinja" x="4" y="-3" z="8" spawntime="60" />
 		<monster name="Dusclops" x="-4" y="-2" z="8" spawntime="60" />
-		<monster name="Shedinja" x="-1" y="-2" z="8" spawntime="60" />
 		<monster name="Shedinja" x="-6" y="0" z="8" spawntime="60" />
 		<monster name="Shedinja" x="-4" y="1" z="8" spawntime="60" />
 		<monster name="Dusclops" x="2" y="2" z="8" spawntime="60" />
-		<monster name="Dusclops" x="-4" y="4" z="8" spawntime="60" />
-		<monster name="Shedinja" x="-2" y="4" z="8" spawntime="60" />
 		<monster name="Shedinja" x="2" y="5" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2134" centery="1214" centerz="8" radius="1">
@@ -39731,7 +39723,6 @@
 	</spawn>
 	<spawn centerx="1157" centery="1244" centerz="8" radius="12">
 		<monster name="Loudred" x="-1" y="-9" z="8" spawntime="60" />
-		<monster name="Loudred" x="-1" y="-8" z="8" spawntime="60" />
 		<monster name="Whismur" x="-4" y="-7" z="8" spawntime="60" />
 		<monster name="Loudred" x="-5" y="-4" z="8" spawntime="60" />
 		<monster name="Whismur" x="-6" y="2" z="8" spawntime="60" />
@@ -39952,12 +39943,8 @@
 		<monster name="Shedinja" x="4" y="0" z="8" spawntime="60" />
 		<monster name="Shedinja" x="-7" y="3" z="8" spawntime="60" />
 		<monster name="Dusclops" x="3" y="3" z="8" spawntime="60" />
-		<monster name="Ninjask" x="-4" y="4" z="8" spawntime="60" />
 		<monster name="Ninjask" x="4" y="6" z="8" spawntime="60" />
 		<monster name="Ninjask" x="-9" y="7" z="8" spawntime="60" />
-		<monster name="Dusclops" x="-6" y="7" z="8" spawntime="60" />
-		<monster name="Shedinja" x="4" y="9" z="8" spawntime="60" />
-		<monster name="Ninjask" x="4" y="12" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2306" centery="1263" centerz="8" radius="1">
 		<monster name="Starmie" x="0" y="0" z="8" spawntime="60" />
@@ -40033,22 +40020,13 @@
 		<monster name="Dusclops" x="0" y="-3" z="8" spawntime="60" />
 		<monster name="Duskull" x="2" y="-3" z="8" spawntime="60" />
 		<monster name="Duskull" x="3" y="-3" z="8" spawntime="60" />
-		<monster name="Duskull" x="9" y="-2" z="8" spawntime="60" />
-		<monster name="Dusclops" x="3" y="-1" z="8" spawntime="60" />
-		<monster name="Whismur" x="8" y="-1" z="8" spawntime="60" />
-		<monster name="Dusclops" x="12" y="0" z="8" spawntime="60" />
 		<monster name="Whismur" x="-7" y="3" z="8" spawntime="60" />
-		<monster name="Duskull" x="-9" y="6" z="8" spawntime="60" />
-		<monster name="Duskull" x="-8" y="6" z="8" spawntime="60" />
 		<monster name="Loudred" x="-6" y="7" z="8" spawntime="60" />
 		<monster name="Loudred" x="-4" y="9" z="8" spawntime="60" />
 		<monster name="Loudred" x="-3" y="11" z="8" spawntime="60" />
 		<monster name="Loudred" x="1" y="11" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="1201" centery="1271" centerz="8" radius="12">
-		<monster name="Duskull" x="1" y="-2" z="8" spawntime="60" />
-		<monster name="Duskull" x="6" y="0" z="8" spawntime="60" />
-		<monster name="Duskull" x="0" y="1" z="8" spawntime="60" />
 		<monster name="Zangoose" x="7" y="10" z="8" spawntime="60" />
 		<monster name="Duskull" x="10" y="10" z="8" spawntime="60" />
 		<monster name="Zangoose" x="3" y="12" z="8" spawntime="60" />
@@ -40095,13 +40073,10 @@
 		<monster name="Zangoose" x="-3" y="-6" z="8" spawntime="60" />
 		<monster name="Zangoose" x="6" y="-2" z="8" spawntime="60" />
 		<monster name="Ninjask" x="10" y="-1" z="8" spawntime="60" />
-		<monster name="Ninjask" x="10" y="0" z="8" spawntime="60" />
-		<monster name="Ninjask" x="11" y="0" z="8" spawntime="60" />
 		<monster name="Dusclops" x="-9" y="1" z="8" spawntime="60" />
 		<monster name="Dusclops" x="5" y="2" z="8" spawntime="60" />
 		<monster name="Zangoose" x="-10" y="3" z="8" spawntime="60" />
 		<monster name="Dusclops" x="-9" y="3" z="8" spawntime="60" />
-		<monster name="Dusclops" x="-6" y="7" z="8" spawntime="60" />
 		<monster name="Dusclops" x="3" y="7" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2306" centery="1275" centerz="8" radius="1">
@@ -40127,10 +40102,8 @@
 		<monster name="Whismur" x="8" y="-2" z="8" spawntime="60" />
 		<monster name="Loudred" x="-7" y="0" z="8" spawntime="60" />
 		<monster name="Loudred" x="8" y="1" z="8" spawntime="60" />
-		<monster name="Dusclops" x="9" y="4" z="8" spawntime="60" />
 		<monster name="Whismur" x="-3" y="5" z="8" spawntime="60" />
 		<monster name="Loudred" x="-1" y="6" z="8" spawntime="60" />
-		<monster name="Dusclops" x="3" y="7" z="8" spawntime="60" />
 		<monster name="Whismur" x="6" y="7" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="2304" centery="1278" centerz="8" radius="1">
@@ -40141,8 +40114,6 @@
 	</spawn>
 	<spawn centerx="1147" centery="1279" centerz="8" radius="10" />
 	<spawn centerx="2307" centery="1280" centerz="8" radius="1">
-		<monster name="Metagross" x="0" y="-1" z="8" spawntime="60" />
-		<monster name="Metagross" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="560" centery="1281" centerz="8" radius="1">
 		<monster name="Flareon" x="0" y="0" z="8" spawntime="60" />
@@ -52306,15 +52277,11 @@
 	<spawn centerx="1125" centery="1253" centerz="9" radius="12">
 		<monster name="Haunter" x="4" y="-6" z="9" spawntime="60" />
 		<monster name="Haunter" x="-4" y="-4" z="9" spawntime="60" />
-		<monster name="Dusclops" x="2" y="-4" z="9" spawntime="60" />
 		<monster name="Shuppet" x="-3" y="-2" z="9" spawntime="60" />
-		<monster name="Haunter" x="6" y="-2" z="9" spawntime="60" />
 		<monster name="Shuppet" x="-3" y="-1" z="9" spawntime="60" />
-		<monster name="Dusclops" x="-6" y="0" z="9" spawntime="60" />
 		<monster name="Haunter" x="5" y="0" z="9" spawntime="60" />
 		<monster name="Dusclops" x="6" y="2" z="9" spawntime="60" />
 		<monster name="Shuppet" x="-2" y="3" z="9" spawntime="60" />
-		<monster name="Dusclops" x="0" y="4" z="9" spawntime="60" />
 		<monster name="Haunter" x="-6" y="6" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="2231" centery="1253" centerz="9" radius="1">
@@ -52607,10 +52574,8 @@
 	<spawn centerx="1201" centery="1274" centerz="9" radius="12">
 		<monster name="Haunter" x="-7" y="-6" z="9" spawntime="60" />
 		<monster name="Shuppet" x="-6" y="-6" z="9" spawntime="60" />
-		<monster name="Dusclops" x="-2" y="-6" z="9" spawntime="60" />
 		<monster name="Dusclops" x="6" y="-6" z="9" spawntime="60" />
 		<monster name="Dusclops" x="-6" y="-4" z="9" spawntime="60" />
-		<monster name="Dusclops" x="-1" y="-1" z="9" spawntime="60" />
 		<monster name="Dusclops" x="7" y="-1" z="9" spawntime="60" />
 		<monster name="Sableye" x="-8" y="11" z="9" spawntime="60" />
 		<monster name="Banette" x="-10" y="12" z="9" spawntime="60" />

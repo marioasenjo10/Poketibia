@@ -1,8 +1,9 @@
--- Cartel con el nombre de una region al llegar a ella (data/lib/core/hondas.lua). El servidor manda por el opcode 119:
+-- Cartel con el nombre de una region al llegar a ella (data/lib/core/regiones.lua). El servidor manda por el opcode 119:
 --   region|idioma|linea de arriba|linea de abajo
--- El nombre es una imagen por idioma: images/<region>_<es|pt|en>.png. El cartel no estorba: los clics lo atraviesan.
+-- Cada region tiene su franja (images/band_<region>.png) y su nombre en imagen: images/<region>_<es|pt|en>.png. El cartel no estorba: los clics lo atraviesan.
 local OPCODE_REGION = 119
 local SHOW_TIME = 5000
+local COLORS = { hondas = '#8ff0ff', johto = '#ffe08a', kanto = '#a9e6a0' }
 
 local title = nil
 local hideEvent = nil
@@ -26,6 +27,8 @@ local function onRegion(protocol, opcode, buffer)
   title = g_ui.createWidget('RegionTitle', rootWidget)
   if language ~= 'pt' and language ~= 'en' then language = 'es' end
   title:getChildById('name'):setImageSource('/game_region/images/' .. region .. '_' .. language)
+  title:setImageSource('/game_region/images/band_' .. region)
+  title:getChildById('new'):setColor(COLORS[region] or '#8ff0ff')
   title:getChildById('new'):setText(top)
   title:getChildById('info'):setText(bottom)
   title:raise()
