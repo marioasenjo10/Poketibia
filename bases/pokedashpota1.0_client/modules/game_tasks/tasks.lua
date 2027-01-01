@@ -14,6 +14,8 @@ local KINDS = {
   defeat = {text = tr('Defeat'), color = '#6d4c41'},
   badge = {text = tr('Gym'), color = '#f9a825'},
   duel = {text = tr('Cards'), color = '#00897b'},
+  explore = {text = tr('Explore'), color = '#5e35b1'},
+  chests = {text = tr('Explore'), color = '#5e35b1'},
 }
 
 window = nil

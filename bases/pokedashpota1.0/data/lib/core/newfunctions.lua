@@ -3610,6 +3610,7 @@ function Player:giveQuestPrize(uid, ignore)
 				for k = 1, #value.prizes do
 					self:setStorageValue(value.prizes[k].uid, mark)
 				end
+				progressionOnChest(self)
 				return true
 			end
 		end

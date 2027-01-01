@@ -47,6 +47,7 @@
 	<movevent event="StepIn" actionid="47139" script="guarida.lua" />
 	<movevent event="StepIn" actionid="47140" script="guarida.lua" />
 	<movevent event="StepIn" actionid="47141" script="guarida.lua" />
+	<movevent event="StepIn" actionid="47162" script="hondas.lua" />
 	<!-- Escaleras de mano: se suben tambien al pisarlas -->
 	<movevent event="StepIn" itemid="1386" script="escalera.lua" />
 	<movevent event="StepIn" itemid="3678" script="escalera.lua" />

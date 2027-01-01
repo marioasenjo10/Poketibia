@@ -39,6 +39,7 @@ progressionGiverOutfits = {
 	{prefix = "Jasmine", look = {2604}},
 	{prefix = "Pryce", look = {2605}},
 	{prefix = "Clair", look = {2606}},
+	{prefix = "Telmo", look = {3223}},
 }
 OPCODE_INTRO = 91 -- escena de Oak en el cliente (modules/game_intro)
 
@@ -645,6 +646,45 @@ progressionTasks = {
 		rewardText = "800.000 de gold, 3 piedras dragon, el premio semanal y tu nombre como Campeon de Johto",
 		map = {{3130, 925, 7, "Puerta de la Liga de Johto"}},
 	},
+	-- ===== Las Hondas (lib/core/hondas.lua): despues de la mision de las guaridas. opensAfter = se abre al acabar esa =====
+	{
+		id = "hondas_enter", optional = true, opensAfter = "den_first", kind = "explore", place = "hondas", count = 1, giver = "Telmo, guia de las Hondas",
+		title = "La grieta",
+		text = "Un guia llamado Telmo ha encontrado una grieta en la Calle Victoria, cerca de la salida a la Liga. Baja a las Hondas, unas cuevas que nadie pisa desde hace anos. Habla con el y baja. Hace falta nivel 120.",
+		reward = {exp = 500000, money = 40000, items = {{id = 27641, count = 25}, {id = 27645, count = 10}}},
+		map = {{323, 1094, 9, "Grieta de las Hondas, en la Calle Victoria"}},
+	},
+	{
+		id = "hondas_blue", optional = true, opensAfter = "hondas_enter", kind = "defeat", species = {"Sealeo", "Charmeleon", "Growlithe"}, count = 80, giver = "Telmo, guia de las Hondas",
+		area = {fromX = 0, toX = 716, fromY = 288, toY = 1081, fromZ = 10, toZ = 14},
+		title = "Hielo y brasas",
+		text = "Alrededor del refugio azul, el hielo y el fuego se disputan las galerias. Derrota 80 entre Sealeo, Charmeleon y Growlithe en las Hondas para que Telmo pueda trazar un camino seguro.",
+		reward = {exp = 900000, money = 60000, items = {{id = 26688, count = 30}}},
+		map = {{247, 856, 12, "Refugio azul de las Hondas", "Sealeo"}},
+	},
+	{
+		id = "hondas_green", optional = true, opensAfter = "hondas_blue", kind = "defeat", species = {"Venusaur", "Victreebel", "Hypno"}, count = 80, giver = "Telmo, guia de las Hondas",
+		area = {fromX = 0, toX = 716, fromY = 288, toY = 1081, fromZ = 10, toZ = 14},
+		title = "El jardin sin sol",
+		text = "En el refugio verde crecen plantas enormes sin una gota de sol. Telmo quiere saber de que se alimentan. Derrota 80 entre Venusaur, Victreebel e Hypno en las Hondas.",
+		reward = {exp = 1000000, money = 65000, items = {{id = 26688, count = 30}}},
+		map = {{235, 476, 12, "Refugio verde de las Hondas", "Venusaur"}},
+	},
+	{
+		id = "hondas_gold", optional = true, opensAfter = "hondas_green", kind = "defeat", species = {"Hariyama", "Hitmonchan", "Gengar"}, count = 80, giver = "Telmo, guia de las Hondas",
+		area = {fromX = 0, toX = 716, fromY = 288, toY = 1081, fromZ = 10, toZ = 14},
+		title = "Golpes en la oscuridad",
+		text = "Desde el refugio dorado se oyen golpes toda la noche: son los luchadores, que entrenan contra las sombras. Derrota 80 entre Hariyama, Hitmonchan y Gengar en las Hondas.",
+		reward = {exp = 1100000, money = 70000, items = {{id = 26688, count = 30}}},
+		map = {{592, 696, 12, "Refugio dorado de las Hondas", "Hariyama"}},
+	},
+	{
+		id = "hondas_chests", optional = true, opensAfter = "hondas_enter", kind = "chests", count = 14, giver = "Telmo, guia de las Hondas",
+		title = "Los catorce cofres",
+		text = "Quien excavo las Hondas dejo catorce cofres escondidos. Encuentralos y abrelos todos. Telmo, en cada refugio, te dice hacia donde esta el mas cercano que te falta.",
+		reward = {exp = 1500000, money = 250000, packs = 5},
+		map = {{247, 856, 12, "Refugio azul de las Hondas"}, {235, 476, 12, "Refugio verde de las Hondas"}, {592, 696, 12, "Refugio dorado de las Hondas"}},
+	},
 }
 
 -- ===================== Bono de las medallas =====================
@@ -806,7 +846,7 @@ local function nextMainTask(index)
 	while progressionTasks[nextIndex] do
 		local task = progressionTasks[nextIndex]
 		if not task.disabled then
-			if task.optional and task.opensWith then
+			if task.optional and (task.opensWith or task.opensAfter) then
 				-- se abre con la principal anterior: no se anuncia otra vez
 			elseif task.optional then
 				optionalTask = optionalTask or task
@@ -953,9 +993,12 @@ function Player.sendTasks(self)
 				lastDone = index
 			end
 		end
-		if lastDone > 0 and lastDone < #progressionTasks then
-			progressionActivateNext(self, lastDone)
-			return
+		-- (las de opensAfter no cuentan: las abre completeTask)
+		for index = lastDone + 1, lastDone > 0 and #progressionTasks or 0 do
+			if not progressionTasks[index].opensAfter and not progressionTasks[index].disabled then
+				progressionActivateNext(self, lastDone)
+				return
+			end
 		end
 	end
 	local lines = {}
@@ -1007,7 +1050,15 @@ end
 
 function progressionSendTaskDone(player, task, index)
 	local nextIndex, nextTask, optionalTask
-	if task.optional then
+	for otherIndex, other in ipairs(progressionTasks) do
+		if other.opensAfter == task.id and not other.disabled then
+			nextIndex, nextTask = otherIndex, other
+			break
+		end
+	end
+	if nextIndex then
+		-- la que se abre al acabar esta
+	elseif task.optional then
 		-- al acabar una opcional, la siguiente es la principal que ya estaba activa
 		for _, entry in ipairs(progressionGetActiveTasks(player)) do
 			if not entry.task.optional and entry.index ~= index then
@@ -1085,6 +1136,20 @@ local function activateTask(player, index)
 	end
 end
 
+-- abre las opcionales que van despues de esa (opensAfter), sin tocar las que ya se abrieron
+function progressionOpenAfter(player, id)
+	for index, task in ipairs(progressionTasks) do
+		if task.opensAfter == id and not task.disabled and taskState(player, index) ~= 1 and taskState(player, index) ~= 2 then
+			player:setStorageValue(PROGRESSION_TASK_STATE + index, 1)
+			player:setStorageValue(PROGRESSION_TASK_PROGRESS + index, 0)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.optional_task", TTask(player, task, "title")))
+			if task.kind == "chests" then
+				progressionOnChest(player) -- puede que ya haya abierto alguno
+			end
+		end
+	end
+end
+
 local function completeTask(player, index)
 	local task = progressionTasks[index]
 	if not task or taskState(player, index) ~= 1 then
@@ -1111,6 +1176,7 @@ local function completeTask(player, index)
 	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 	-- el aviso va antes de activar la siguiente: si esa se completa sola, su aviso llega despues (en orden)
 	progressionSendTaskDone(player, task, index)
+	progressionOpenAfter(player, task.id)
 	if task.optional then
 		-- la principal ya estaba activa
 		player:sendTasks()
@@ -1126,7 +1192,7 @@ function progressionActivateNext(player, index)
 		local task = progressionTasks[nextIndex]
 		if task.disabled then
 			player:setStorageValue(PROGRESSION_TASK_STATE + nextIndex, 2)
-		elseif not (task.opensWith and (taskState(player, nextIndex) == 1 or taskState(player, nextIndex) == 2)) then
+		elseif not task.opensAfter and not (task.opensWith and (taskState(player, nextIndex) == 1 or taskState(player, nextIndex) == 2)) then
 			break
 		end
 		-- (una opcional que ya se abrio con la principal anterior se queda como esta)
@@ -1371,6 +1437,39 @@ function progressionOnDefeat(player, name, position)
 	end
 end
 
+-- al llegar a un sitio (tareas "explore")
+function progressionOnPlace(player, place)
+	if not player:isOnProgression() then
+		return
+	end
+	for _, entry in ipairs(progressionGetActiveTasks(player)) do
+		if entry.task.kind == "explore" and entry.task.place == place then
+			progressionForceComplete(player, entry.index)
+		end
+	end
+end
+
+-- al abrir un cofre de mision (Player:giveQuestPrize): cuenta los de las Hondas
+function progressionOnChest(player)
+	if not player:isOnProgression() then
+		return
+	end
+	for _, entry in ipairs(progressionGetActiveTasks(player)) do
+		if entry.task.kind == "chests" then
+			local opened, total = hondasChestsOpened(player)
+			if opened > taskProgress(player, entry.index) then
+				player:setStorageValue(PROGRESSION_TASK_PROGRESS + entry.index, opened)
+				if opened >= total then
+					progressionForceComplete(player, entry.index)
+				else
+					player:sendTextMessage(MESSAGE_EVENT_ADVANCE, TTask(player, entry.task, "title") .. ": " .. opened .. "/" .. total)
+					player:sendTasks()
+				end
+			end
+		end
+	end
+end
+
 -- al terminar un duelo de cartas de practica (tcgduelnet.lua)
 function progressionOnPracticeDuel(player)
 	if not player:isOnProgression() then
@@ -1588,6 +1687,10 @@ function progressionContinueStory(player)
 		player:setStorageValue(PROGRESSION_TASK_STATE + dens, 1)
 		player:setStorageValue(PROGRESSION_TASK_PROGRESS + dens, 0)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.optional_task", TTask(player, progressionTasks[dens], "title")))
+		player:sendTasks()
+	elseif state == 2 then
+		-- y quien ya la habia hecho antes de abrirse las Hondas
+		progressionOpenAfter(player, "den_first")
 		player:sendTasks()
 	end
 end

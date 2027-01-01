@@ -361,12 +361,18 @@ local function applyMapFixes()
 			else
 				-- una rampa o un agujero manda al otro piso lo que se pone encima: se quita, se tapa y se vuelve a poner
 				for _, id in ipairs(MAP_FIX_RAMPS) do
+					local pos, count = Position(x, y, group[1]), 0
 					local ramp = find(id, x, y, group[1])
-					if ramp then
-						local pos = Position(x, y, group[1])
+					while ramp and count < 5 do -- algunas estan puestas dos veces
 						ramp:remove()
+						count = count + 1
+						ramp = find(id, x, y, group[1])
+					end
+					if count > 0 then
 						Game.createItem(MAP_FIX_BLOCK, 1, pos)
-						Game.createItem(id, 1, pos)
+						for _ = 1, count do
+							Game.createItem(id, 1, pos)
+						end
 					end
 				end
 			end
@@ -405,6 +411,7 @@ function onStartup()
 	placeTrainStaff() -- revisores de las estaciones (lib/core/trenes.lua)
 	guaridaBuild() -- entradas de las guaridas (lib/core/guaridas.lua)
 	retoBuild() -- retos de grupo (lib/core/retos.lua)
+	hondasBuild() -- las cuevas de debajo de la Liga (lib/core/hondas.lua)
 	johtoLeagueBuild() -- Liga de Johto (lib/core/liga_johto.lua)
 	startDayLight() -- color del dia y de la noche (lib/core/luzdia.lua)
 
