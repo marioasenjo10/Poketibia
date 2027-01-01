@@ -120,3 +120,140 @@ i18nTask("neighbours_all",
 	{"Seven good neighbours", "Seven towns never make it into any brochure, and in each one somebody needs a hand. Help the neighbours of Eirian, Natturu, Snow, Lunna, Eternia, Nostrus and Arcania. You will find them in their Pokémon Centers."})
 i18nTaskEs("neighbours_all", "Siete buenos vecinos",
 	"Hay siete ciudades que no salen en ningún folleto, y en todas alguien necesita una mano. Ayuda a los vecinos de Eirian, Natturu, Snow, Lunna, Eternia, Nostrus y Arcania. Los encontrarás en sus Centros Pokémon.")
+
+-- Johto
+i18nAdd("neighbour.cherrygrove_start", "Soy Marisol, la joyera. Vendo perlas, o eso ponía en el cartel: hoy solo me quedan los estuches. Y fuera hay unos Grumpig muy elegantes. ¿Coincidencia? No lo creo.",
+	"Sou a Marisol, a joalheira. Vendo pérolas, ou era isso que dizia a placa: hoje só me restam os estojos. E lá fora há uns Grumpig muito elegantes. Coincidência? Não acredito.",
+	"I am Marisol, the jeweller. I sell pearls, or so the sign said: all I have left today are the boxes. And outside there are some very elegant Grumpig. Coincidence? I think not.")
+i18nAdd("neighbour.cherrygrove_doing", "Bailan para marearte. No les mires los pies: mírales la frente.",
+	"Eles dançam para deixar você tonto. Não olhe para os pés: olhe para a testa.",
+	"They dance to make you dizzy. Do not watch their feet: watch their foreheads.")
+i18nAdd("neighbour.cherrygrove_done", "Recuperadas todas menos una. Esa se la he dejado al más pequeño, que no paraba de llorar. Le queda mejor que a mí.",
+	"Recuperei todas menos uma. Essa eu deixei com o menorzinho, que não parava de chorar. Fica melhor nele do que em mim.",
+	"I got them all back but one. I let the smallest keep it: he would not stop crying. It suits him better than me.")
+i18nPhrase("Marisol, joyera", "Marisol, joalheira", "Marisol, the jeweller")
+i18nTask("neighbour_cherrygrove",
+	{"Pérolas emprestadas", "Os Grumpig usam pérolas negras na testa, e em Cherrygrove City toda semana falta uma na vitrine da Marisol. Derrote 15 Grumpig ao redor da cidade."},
+	{"Borrowed pearls", "Grumpig wear black pearls on their foreheads, and every week one goes missing from the window of Marisol's shop in Cherrygrove City. Defeat 15 Grumpig around town."})
+i18nTaskEs("neighbour_cherrygrove", "Perlas prestadas",
+	"Los Grumpig llevan perlas negras en la frente, y en Ciudad Cerezo cada semana falta una del escaparate de Marisol. Derrota 15 Grumpig alrededor de la ciudad.")
+
+i18nAdd("neighbour.azalea_start", "Me llamo Ja... ja... ¡JACINTO! Perdona. Son las pelusas de los Jumpluff. Entran por la ventana, por la puerta y por la taza del café. Haz algo, te lo pido por mi na... na... ¡nariz!",
+	"Eu me chamo Ja... Ja... JACINTO! Desculpe. É a penugem dos Jumpluff. Entra pela janela, pela porta e pela xícara de café. Faça alguma coisa, eu peço pelo meu na... na... nariz!",
+	"My name is Ja... ja... JACINTO! Sorry. It is the Jumpluff fluff. It comes in through the window, the door and my coffee cup. Do something, I beg you, for my no... no... nose!")
+i18nAdd("neighbour.azalea_doing", "Ve con el viento de cara, que si no te las tragas. El fuego va de maravilla, pero lejos de mi casa.",
+	"Vá contra o vento, senão você engole tudo. O fogo funciona muito bem, mas longe da minha casa.",
+	"Keep the wind in your face or you will swallow them. Fire works wonders, but keep it away from my house.")
+i18nAdd("neighbour.azalea_done", "¡Respiro! Huele a hierba, a lluvia... y a café quemado, que me lo he dejado en el fuego.",
+	"Respiro! Cheira a grama, a chuva... e a café queimado, que deixei no fogo.",
+	"I can breathe! It smells of grass, of rain... and of burnt coffee. I left it on the stove.")
+i18nPhrase("Jacinto, cartero jubilado", "Jacinto, carteiro aposentado", "Jacinto, the retired postman")
+i18nTask("neighbour_azalea",
+	{"Atchim!", "A penugem dos Jumpluff cobre Azalea Town e Jacinto espirra há um mês. Derrote 25 Jumpluff a sudeste da cidade antes que ele perca o bigode."},
+	{"Achoo!", "Jumpluff fluff is covering Azalea Town and Jacinto has been sneezing for a month. Defeat 25 Jumpluff southeast of town before he loses his moustache."})
+i18nTaskEs("neighbour_azalea", "¡Achís!",
+	"Las pelusas de los Jumpluff cubren Pueblo Azalea y Jacinto lleva un mes estornudando. Derrota 25 Jumpluff al sureste del pueblo antes de que pierda el bigote.")
+
+i18nAdd("neighbour.goldenrod_start", "Soy Olga, la del tercero. En esta ciudad hay un millón de personas y ninguna sube a tomar café. He pensado en un gato. Uno con carácter, que me mire mal. ¿Me traes alguno a ver qué tal?",
+	"Sou a Olga, do terceiro andar. Nesta cidade há um milhão de pessoas e nenhuma sobe para tomar café. Pensei num gato. Um com personalidade, que me olhe feio. Você me traz algum para ver como é?",
+	"I am Olga, from the third floor. There are a million people in this city and not one comes up for coffee. I thought of a cat. One with character, that gives me dirty looks. Could you bring me one, to see how it goes?")
+i18nAdd("neighbour.goldenrod_doing", "Andan al noreste, donde acaban las casas. Si te ignora, es buena señal.",
+	"Ficam a nordeste, onde acabam as casas. Se ele ignorar você, é bom sinal.",
+	"They roam to the northeast, where the houses end. If it ignores you, that is a good sign.")
+i18nAdd("neighbour.goldenrod_done", "Estuvo una hora en el sofá, tiró un jarrón y se durmió encima de la factura de la luz. Ha sido la mejor tarde del año. Vuelve cuando quieras, y tráelo.",
+	"Ficou uma hora no sofá, derrubou um vaso e dormiu em cima da conta de luz. Foi a melhor tarde do ano. Volte quando quiser, e traga-o.",
+	"It spent an hour on the sofa, knocked over a vase and fell asleep on the electricity bill. Best afternoon of the year. Come back any time, and bring it along.")
+i18nPhrase("Olga, la del tercer piso", "Olga, a do terceiro andar", "Olga, from the third floor")
+i18nTask("neighbour_goldenrod",
+	{"Procura-se companhia", "Olga mora sozinha num terceiro andar em Goldenrod City e quer saber se um gato se acostumaria à cidade. Capture um Glameow, um Purugly ou um Delcatty a nordeste e leve-o para uma visita."},
+	{"Company wanted", "Olga lives alone on a third floor in Goldenrod City and wonders whether a cat could get used to the city. Catch a Glameow, a Purugly or a Delcatty to the northeast and bring it for a visit."})
+i18nTaskEs("neighbour_goldenrod", "Se busca compañía",
+	"Olga vive sola en un tercer piso de Ciudad Trigal y quiere saber si un gato se acostumbraría a la ciudad. Captura un Glameow, un Purugly o un Delcatty al noreste y llévalo de visita.")
+
+i18nAdd("neighbour.ecruteak_start", "Arno, jardinero. Cuido arces de trescientos años, y este otoño se me secan. Fui a ver el arroyo: no hay arroyo. Hay una presa con tres pisos y balcón. Los Bibarel trabajan bien, eso hay que reconocerlo.",
+	"Arno, jardineiro. Cuido de bordos de trezentos anos, e neste outono estão secando. Fui ver o riacho: não há riacho. Há uma represa de três andares com sacada. Os Bibarel trabalham bem, isso é preciso reconhecer.",
+	"Arno, gardener. I look after maples three hundred years old, and this autumn they are drying out. I went to see the stream: there is no stream. There is a dam, three storeys tall, with a balcony. The Bibarel do good work, I will give them that.")
+i18nAdd("neighbour.ecruteak_doing", "Están al este, por el agua. La planta y la electricidad se les dan fatal.",
+	"Ficam a leste, perto da água. Planta e eletricidade são péssimas para eles.",
+	"They are to the east, by the water. Grass and electricity are bad news for them.")
+i18nAdd("neighbour.ecruteak_done", "El estanque está lleno y los arces, rojos. He dejado la planta baja de la presa: les ha quedado muy bonita.",
+	"O lago está cheio e os bordos, vermelhos. Deixei o térreo da represa: ficou muito bonito.",
+	"The pond is full and the maples are red. I left the ground floor of the dam standing: it turned out lovely.")
+i18nPhrase("Arno, jardinero", "Arno, jardineiro", "Arno, the gardener")
+i18nTask("neighbour_ecruteak",
+	{"O lago seco", "O lago de Ecruteak City baixa um palmo toda noite. Rio acima, os Bibarel estão construindo a represa da vida deles. Derrote 25 Bibarel a leste da cidade."},
+	{"The dry pond", "The pond in Ecruteak City drops a hand every night. Upstream, the Bibarel are building the dam of a lifetime. Defeat 25 Bibarel east of town."})
+i18nTaskEs("neighbour_ecruteak", "El estanque seco",
+	"El estanque de Ciudad Iris baja un palmo cada noche. Río arriba, los Bibarel están construyendo la presa de su vida. Derrota 25 Bibarel al este de la ciudad.")
+
+i18nAdd("neighbour.cianwood_start", "Lidia, la boticaria. No estoy loca, pero ayer le dije buenos días a la pared y la pared me devolvió el saludo. Tiene una raya roja y le gusta la menta. Si me traes uno, me quedo más tranquila.",
+	"Lidia, a boticária. Não estou louca, mas ontem eu disse bom dia para a parede e a parede me respondeu. Tem uma listra vermelha e gosta de menta. Se me trouxer um, fico mais tranquila.",
+	"Lidia, the apothecary. I am not mad, but yesterday I said good morning to the wall and the wall said it back. It has a red stripe and it likes mint. If you bring me one, I will rest easier.")
+i18nAdd("neighbour.cianwood_doing", "Cruza el mar hacia el este. Y no busques un Pokémon: busca una raya.",
+	"Atravesse o mar para o leste. E não procure um Pokémon: procure uma listra.",
+	"Cross the sea to the east. And do not look for a Pokémon: look for a stripe.")
+i18nAdd("neighbour.cianwood_done", "¡Lo sabía! Le he puesto un platito con mentas junto a la puerta. Ahora desaparecen las mentas, pero me deja conchas a cambio.",
+	"Eu sabia! Coloquei um pratinho com mentas perto da porta. Agora as mentas somem, mas ele me deixa conchas em troca.",
+	"I knew it! I put out a little dish of mints by the door. Now the mints vanish, but it leaves me seashells in return.")
+i18nPhrase("Lidia, boticaria", "Lidia, boticária", "Lidia, the apothecary")
+i18nTask("neighbour_cianwood",
+	{"Alguém que não se vê", "Na botica da Lidia somem as pastilhas de menta e nunca há ninguém. Só uma listra vermelha que se move pela parede. Capture um Kecleon a leste de Cianwood City para provar que não é imaginação."},
+	{"Someone unseen", "Mint pastilles vanish from Lidia's shop and there is never anyone there. Just a red stripe moving along the wall. Catch a Kecleon east of Cianwood City to prove she is not imagining it."})
+i18nTaskEs("neighbour_cianwood", "Alguien que no se ve",
+	"En la botica de Lidia desaparecen las pastillas de menta y nunca hay nadie. Solo una raya roja que se mueve por la pared. Captura un Kecleon al este de Ciudad Orquídea para demostrar que no son imaginaciones.")
+
+i18nAdd("neighbour.olivine_start", "Noa, pescadora. Me levanto a las cuatro, y no es que madrugue: es que no me he dormido. Ayer pesqué una bota y le di las buenas noches. ¿Hablas tú con esas ranas? Lleva un Pokémon psíquico, que son venenosas.",
+	"Noa, pescadora. Levanto às quatro, e não é que eu madrugue: é que não dormi. Ontem pesquei uma bota e dei boa-noite a ela. Você fala com essas rãs? Leve um Pokémon psíquico, que elas são venenosas.",
+	"Noa, fisherwoman. I get up at four, and it is not that I rise early: I never fell asleep. Yesterday I caught a boot and wished it good night. Will you talk to those frogs? Take a Psychic type: they are poisonous.")
+i18nAdd("neighbour.olivine_doing", "Se oyen desde aquí, al noreste. Un psíquico las calla enseguida.",
+	"Dá para ouvir daqui, a nordeste. Um psíquico cala todas na hora.",
+	"You can hear them from here, to the northeast. A Psychic type shuts them up at once.")
+i18nAdd("neighbour.olivine_done", "He dormido nueve horas y he pescado un pez de verdad. Creo que se llama Noa también. Lo he devuelto al agua.",
+	"Dormi nove horas e pesquei um peixe de verdade. Acho que também se chama Noa. Eu o devolvi à água.",
+	"I slept nine hours and caught an actual fish. I think its name is Noa too. I put it back.")
+i18nPhrase("Noa, pescadora", "Noa, pescadora", "Noa, the fisherwoman")
+i18nTask("neighbour_olivine",
+	{"Concerto de rãs", "Toda noite os Toxicroak coaxam até o amanhecer a nordeste de Olivine City. Os pescadores saem para o mar dormindo. Derrote 25 Toxicroak para que o porto possa descansar."},
+	{"Frog concert", "Every night the Toxicroak croak until dawn northeast of Olivine City. The fishermen sail out asleep. Defeat 25 Toxicroak so the harbour can get some rest."})
+i18nTaskEs("neighbour_olivine", "Concierto de ranas",
+	"Cada noche los Toxicroak croan hasta el amanecer al noreste de Ciudad Olivo. Los pescadores salen al mar dormidos. Derrota 25 Toxicroak para que el puerto pueda descansar.")
+
+i18nAdd("neighbour.mahogany_start", "Elías, lo arreglo todo. O lo arreglaba. Hoy me han traído una nevera que canta, un horno que da la hora y una lavadora que solo lava calcetines izquierdos. No están rotos: están habitados.",
+	"Elías, conserto de tudo. Ou consertava. Hoje me trouxeram uma geladeira que canta, um forno que dá as horas e uma máquina que só lava meias do pé esquerdo. Não estão quebrados: estão habitados.",
+	"Elías, I fix everything. Or I used to. Today they brought me a fridge that sings, an oven that tells the time and a washing machine that only washes left socks. They are not broken: they are inhabited.")
+i18nAdd("neighbour.mahogany_doing", "Salen del sur, donde la hierba chisporrotea. Un Pokémon de tierra no les sirve: flotan. Prueba con uno siniestro o fantasma.",
+	"Vêm do sul, onde a grama faísca. Um Pokémon de terra não adianta: eles flutuam. Tente um sombrio ou fantasma.",
+	"They come from the south, where the grass crackles. A Ground type is no use: they float. Try a Dark or Ghost type.")
+i18nAdd("neighbour.mahogany_done", "Todo vuelve a funcionar. La nevera sigue cantando, pero ahora afina. Su dueña no quiere que la toque.",
+	"Tudo voltou a funcionar. A geladeira continua cantando, mas agora afina. A dona não quer que eu mexa nela.",
+	"Everything works again. The fridge still sings, but in tune now. Its owner will not let me touch it.")
+i18nPhrase("Elias, reparatodo", "Elías, faz-tudo", "Elías, the repairman")
+i18nPhraseEs("Elias, reparatodo", "Elías, reparatodo")
+i18nTask("neighbour_mahogany",
+	{"A geladeira canta", "Em Mahogany Town os eletrodomésticos fazem o que querem: são os Rotom, que entram neles. Derrote 15 Rotom ao sul da cidade para que Elías possa fechar a oficina na hora certa."},
+	{"The fridge sings", "In Mahogany Town the appliances do as they please: it is the Rotom, climbing inside. Defeat 15 Rotom south of town so Elías can close his workshop on time."})
+i18nTaskEs("neighbour_mahogany", "La nevera canta",
+	"En Ciudad Caoba los electrodomésticos hacen lo que quieren: son los Rotom, que se meten dentro. Derrota 15 Rotom al sur de la ciudad para que Elías pueda cerrar el taller a su hora.")
+
+i18nAdd("neighbour.blackthorn_start", "Bastián, pintor de fachadas. Once veces he pintado la misma pared. Once. Y cada mañana, huellas verdes. Lo peor es que quedan bien. Tráeme al culpable, que no le voy a reñir: quiero contratarlo.",
+	"Bastián, pintor de fachadas. Onze vezes pintei a mesma parede. Onze. E toda manhã, pegadas verdes. O pior é que ficam boas. Traga o culpado, não vou brigar com ele: quero contratá-lo.",
+	"Bastián, house painter. Eleven times I have painted the same wall. Eleven. And every morning, green paw prints. The worst part is that they look good. Bring me the culprit. I will not scold him: I want to hire him.")
+i18nAdd("neighbour.blackthorn_doing", "Está al este, entre rocas. Si te pinta la espalda, es que le caes bien.",
+	"Está a leste, entre as rochas. Se pintar as suas costas, é porque gostou de você.",
+	"He is to the east, among the rocks. If he paints your back, it means he likes you.")
+i18nAdd("neighbour.blackthorn_done", "Socios. Yo pongo el blanco y él, las ideas. Ya tenemos lista de espera.",
+	"Sócios. Eu entro com o branco e ele, com as ideias. Já temos lista de espera.",
+	"Partners. I bring the white and he brings the ideas. We already have a waiting list.")
+i18nPhrase("Bastian, pintor de fachadas", "Bastián, pintor de fachadas", "Bastián, the house painter")
+i18nPhraseEs("Bastian, pintor de fachadas", "Bastián, pintor de fachadas")
+i18nTask("neighbour_blackthorn",
+	{"Pichações", "Bastián pinta de branco uma fachada de Blackthorn City e no dia seguinte ela amanhece cheia de pegadas verdes. Capture um Smeargle a leste da cidade: ele quer conhecer o artista."},
+	{"Graffiti", "Bastián paints a wall white in Blackthorn City and by morning it is covered in green paw prints. Catch a Smeargle east of town: he wants to meet the artist."})
+i18nTaskEs("neighbour_blackthorn", "Pintadas",
+	"Bastián pinta de blanco una fachada de Ciudad Endrino y al día siguiente amanece llena de huellas verdes. Captura un Smeargle al este de la ciudad: quiere conocer al artista.")
+
+i18nTask("neighbours_johto",
+	{"A volta a Johto em oito favores", "Elm diz que Johto não se conhece pelos ginásios, e sim pelas pessoas. Ajude os vizinhos de Cherrygrove, Azalea, Goldenrod, Ecruteak, Cianwood, Olivine, Mahogany e Blackthorn. Estão nos Centros Pokémon."},
+	{"Around Johto in eight favours", "Elm says you get to know Johto not through its gyms, but through its people. Help the neighbours of Cherrygrove, Azalea, Goldenrod, Ecruteak, Cianwood, Olivine, Mahogany and Blackthorn. You will find them in their Pokémon Centers."})
+i18nTaskEs("neighbours_johto", "La vuelta a Johto en ocho favores",
+	"Elm dice que Johto no se conoce por sus gimnasios, sino por su gente. Ayuda a los vecinos de Ciudad Cerezo, Pueblo Azalea, Ciudad Trigal, Ciudad Iris, Ciudad Orquídea, Ciudad Olivo, Ciudad Caoba y Ciudad Endrino. Los encontrarás en sus Centros Pokémon.")

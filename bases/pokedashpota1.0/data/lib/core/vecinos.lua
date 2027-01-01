@@ -1,5 +1,5 @@
--- Vecinos de las siete ciudades que no salen en la historia: uno en cada Centro Pokemon, con un encargo.
--- El encargo se abre al hablar con el. Al acabar los siete, premio extra (neighbours_all). Textos:
+-- Vecinos con un encargo, uno en cada Centro Pokemon: siete en las ciudades de Kanto fuera de la historia y ocho en Johto.
+-- El encargo se abre al hablar con el. Al acabar los de una region, premio extra (neighbours_all, neighbours_johto). Textos:
 -- data/lang/vecinos.lua. Misiones: las "neighbour_" de lib/core/progression.lua.
 neighbours = {
 	{key = "eirian", name = "Nela", pos = Position(308, 1307, 7)},
@@ -9,12 +9,21 @@ neighbours = {
 	{key = "eternia", name = "Anselmo", pos = Position(379, 922, 7)},
 	{key = "nostrus", name = "Ramiro", pos = Position(1859, 2156, 7)},
 	{key = "arcania", name = "Irene", pos = Position(1496, 946, 7)},
+	-- Johto
+	{key = "cherrygrove", name = "Marisol", pos = Position(2973, 1301, 7), johto = true},
+	{key = "azalea", name = "Jacinto", pos = Position(2592, 1433, 7), johto = true},
+	{key = "goldenrod", name = "Olga", pos = Position(2422, 1214, 7), johto = true},
+	{key = "ecruteak", name = "Arno", pos = Position(2740, 1018, 7), johto = true},
+	{key = "cianwood", name = "Lidia", pos = Position(2186, 1197, 7), johto = true},
+	{key = "olivine", name = "Noa", pos = Position(2338, 1144, 7), johto = true},
+	{key = "mahogany", name = "Elias", pos = Position(2951, 1009, 7), johto = true},
+	{key = "blackthorn", name = "Bastian", pos = Position(3173, 955, 7), johto = true},
 }
 
-function neighboursDone(player)
+function neighboursDone(player, johto)
 	local done = 0
 	for _, neighbour in ipairs(neighbours) do
-		if progressionIsTaskDone(player, "neighbour_" .. neighbour.key) then
+		if (neighbour.johto or false) == (johto or false) and progressionIsTaskDone(player, "neighbour_" .. neighbour.key) then
 			done = done + 1
 		end
 	end
@@ -30,7 +39,7 @@ function neighbourText(player, npcName)
 				return T(player, "neighbour." .. neighbour.key .. "_done")
 			end
 			local first = progressionOpenTask(player, id)
-			progressionOpenTask(player, "neighbours_all")
+			progressionOpenTask(player, neighbour.johto and "neighbours_johto" or "neighbours_all")
 			player:sendTasks()
 			return T(player, "neighbour." .. neighbour.key .. (first and "_start" or "_doing"))
 		end

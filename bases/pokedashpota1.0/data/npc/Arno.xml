@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Arno" script="vecino.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="1982" head="78" body="120" legs="121" feet="114" addons="0" />
+</npc>

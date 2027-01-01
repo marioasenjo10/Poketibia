@@ -46,6 +46,14 @@ progressionGiverOutfits = {
 	{prefix = "Fermin", look = {591}},
 	{prefix = "Anselmo", look = {562}},
 	{prefix = "Ramiro", look = {408}},
+	{prefix = "Marisol", look = {1971, 95, 113, 114, 95}},
+	{prefix = "Jacinto", look = {562}},
+	{prefix = "Olga", look = {679}},
+	{prefix = "Arno", look = {1982, 78, 120, 121, 114}},
+	{prefix = "Lidia", look = {490}},
+	{prefix = "Noa", look = {1978, 78, 86, 86, 115}},
+	{prefix = "Elias", look = {591}},
+	{prefix = "Bastian", look = {1977, 79, 0, 86, 114}},
 	{prefix = "Irene", look = {1984, 78, 79, 114, 115}},
 }
 OPCODE_INTRO = 91 -- escena de Oak en el cliente (modules/game_intro)
@@ -786,6 +794,83 @@ progressionTasks = {
 		reward = {exp = 800000, money = 100000, packs = 5},
 		map = {{308, 1307, 7, "Nela, la del quiosco"}, {701, 2009, 7, "Aurora, pintora"}, {1433, 1602, 6, "Yago, el cartero"}, {381, 1661, 7, "Fermin, tejador"}, {379, 922, 7, "Anselmo, apicultor"}, {1859, 2156, 7, "Ramiro, electricista"}, {1496, 946, 7, "Irene, farolera"}},
 	},
+	-- ===== Vecinos de Johto (lib/core/vecinos.lua) =====
+	{
+		id = "neighbour_cherrygrove", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Grumpig"}, count = 15, giver = "Marisol, joyera",
+		area = {fromX = 2797, toX = 3137, fromY = 1131, toY = 1471, fromZ = 5, toZ = 9},
+		title = "Perlas prestadas",
+		text = "Los Grumpig llevan perlas negras en la frente, y en Ciudad Cerezo cada semana falta una del escaparate de Marisol. Derrota 15 Grumpig alrededor de la ciudad.",
+		reward = {exp = 400000, money = 25000, items = {{id = 26688, count = 20}}},
+		map = {{2941, 1271, 7, nil, "Grumpig"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_azalea", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Jumpluff"}, count = 25, giver = "Jacinto, cartero jubilado",
+		area = {fromX = 2425, toX = 2765, fromY = 1261, toY = 1601, fromZ = 5, toZ = 9},
+		title = "Achis!",
+		text = "Las pelusas de los Jumpluff cubren Pueblo Azalea y Jacinto lleva un mes estornudando. Derrota 25 Jumpluff al sureste del pueblo antes de que pierda el bigote.",
+		reward = {exp = 420000, money = 25000, items = {{id = 26688, count = 20}}},
+		map = {{2615, 1474, 7, nil, "Jumpluff"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_goldenrod", optional = true, opensAfter = "neighbour_talk", kind = "catch", species = {"Glameow", "Purugly", "Delcatty"}, count = 1, giver = "Olga, la del tercer piso",
+		title = "Se busca compania",
+		text = "Olga vive sola en un tercer piso de Ciudad Trigal y quiere saber si un gato se acostumbraria a la ciudad. Captura un Glameow, un Purugly o un Delcatty al noreste y llevalo de visita.",
+		reward = {exp = 440000, money = 27500, items = {{id = 26688, count = 20}}},
+		map = {{2470, 1177, 7, nil, "Glameow"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_ecruteak", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Bibarel"}, count = 25, giver = "Arno, jardinero",
+		area = {fromX = 2565, toX = 2905, fromY = 846, toY = 1186, fromZ = 5, toZ = 9},
+		title = "El estanque seco",
+		text = "El estanque de Ciudad Iris baja un palmo cada noche. Rio arriba, los Bibarel estan construyendo la presa de su vida. Derrota 25 Bibarel al este de la ciudad.",
+		reward = {exp = 460000, money = 27500, items = {{id = 26688, count = 25}}},
+		map = {{2791, 1025, 7, nil, "Bibarel"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_cianwood", optional = true, opensAfter = "neighbour_talk", kind = "catch", species = {"Kecleon"}, count = 1, giver = "Lidia, boticaria",
+		title = "Alguien que no se ve",
+		text = "En la botica de Lidia desaparecen las pastillas de menta y nunca hay nadie. Solo una raya roja que se mueve por la pared. Captura un Kecleon al este de Ciudad Orquidea para demostrar que no son imaginaciones.",
+		reward = {exp = 480000, money = 30000, items = {{id = 26688, count = 25}}},
+		map = {{2292, 1174, 7, nil, "Kecleon"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_olivine", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Toxicroak"}, count = 25, giver = "Noa, pescadora",
+		area = {fromX = 2172, toX = 2512, fromY = 973, toY = 1313, fromZ = 5, toZ = 9},
+		title = "Concierto de ranas",
+		text = "Cada noche los Toxicroak croan hasta el amanecer al noreste de Ciudad Olivo. Los pescadores salen al mar dormidos. Derrota 25 Toxicroak para que el puerto pueda descansar.",
+		reward = {exp = 500000, money = 30000, items = {{id = 26688, count = 25}}},
+		map = {{2375, 1109, 7, nil, "Toxicroak"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_mahogany", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Rotom"}, count = 15, giver = "Elias, reparatodo",
+		area = {fromX = 2776, toX = 3116, fromY = 838, toY = 1178, fromZ = 5, toZ = 9},
+		title = "La nevera canta",
+		text = "En Ciudad Caoba los electrodomesticos hacen lo que quieren: son los Rotom, que se meten dentro. Derrota 15 Rotom al sur de la ciudad para que Elias pueda cerrar el taller a su hora.",
+		reward = {exp = 530000, money = 32500, items = {{id = 26688, count = 30}}},
+		map = {{2900, 1084, 7, nil, "Rotom"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_blackthorn", optional = true, opensAfter = "neighbour_talk", kind = "catch", species = {"Smeargle"}, count = 1, giver = "Bastian, pintor de fachadas",
+		title = "Pintadas",
+		text = "Bastian pinta de blanco una fachada de Ciudad Endrino y al dia siguiente amanece llena de huellas verdes. Captura un Smeargle al este de la ciudad: quiere conocer al artista.",
+		reward = {exp = 570000, money = 35000, items = {{id = 26688, count = 30}}},
+		map = {{3210, 935, 7, nil, "Smeargle"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbours_johto", optional = true, opensAfter = "neighbour_talk", kind = "explore", place = "neighbours", johto = true, count = 8, giver = "Profesor Elm",
+		title = "La vuelta a Johto en ocho favores",
+		text = "Elm dice que Johto no se conoce por sus gimnasios, sino por su gente. Ayuda a los vecinos de Ciudad Cerezo, Pueblo Azalea, Ciudad Trigal, Ciudad Iris, Ciudad Orquidea, Ciudad Olivo, Ciudad Caoba y Ciudad Endrino. Los encontraras en sus Centros Pokemon.",
+		reward = {exp = 1500000, money = 200000, packs = 5},
+		map = {{2973, 1301, 7, "Marisol, joyera"}, {2592, 1433, 7, "Jacinto, cartero jubilado"}, {2422, 1214, 7, "Olga, la del tercer piso"}, {2740, 1018, 7, "Arno, jardinero"}, {2186, 1197, 7, "Lidia, boticaria"}, {2338, 1144, 7, "Noa, pescadora"}, {2951, 1009, 7, "Elias, reparatodo"}, {3173, 955, 7, "Bastian, pintor de fachadas"}},
+	},
 }
 
 -- ===================== Bono de las medallas =====================
@@ -1133,6 +1218,17 @@ function Player.sendTasks(self)
 			message = table.concat(lines, "\n")
 		else
 			oldest = oldest + 1
+		end
+	end
+	-- con muchas opcionales abiertas aun puede pasarse: a las ultimas se les quita la descripcion (no el titulo ni el mapa)
+	for index = #lines, 2, -1 do
+		if #message <= EXTENDED_OPCODE_MAX_LENGTH then
+			break
+		end
+		local head, tail = lines[index]:match("^(%d+|1|[^|]*|[^|]*|[^|]*|)[^|]*(|.*|1)$")
+		if head then
+			lines[index] = head .. tail
+			message = table.concat(lines, "\n")
 		end
 	end
 	self:sendExtendedOpcode(OPCODE_TASKS, message)
@@ -1566,11 +1662,11 @@ function progressionOnPlace(player, place)
 	end
 end
 
--- al acabar el encargo de un vecino: cuenta para "Siete buenos vecinos"
+-- al acabar el encargo de un vecino: cuenta para el premio de su region
 function progressionOnNeighbour(player)
-	local done = neighboursDone(player)
 	for _, entry in ipairs(progressionGetActiveTasks(player)) do
 		if entry.task.place == "neighbours" then
+			local done = neighboursDone(player, entry.task.johto)
 			player:setStorageValue(PROGRESSION_TASK_PROGRESS + entry.index, done)
 			if done >= entry.task.count then
 				progressionForceComplete(player, entry.index)
