@@ -1,15 +1,37 @@
 deathWindow = nil
 
+-- El servidor suelta a quien ha caido y el cliente, unos segundos despues, termina la partida (a veces con el
+-- aviso "se ha perdido la conexion"). Eso quitaba esta ventana y dejaba la lista de personajes. Ahora solo se
+-- cierra con sus botones, que valen igual con la partida ya terminada.
+
+-- lo pregunta onGameConnectionError (client_entergame/characterlist.lua) para no sacar el aviso
+function isOpen()
+  return deathWindow ~= nil
+end
+
+local function onGameEnd()
+  if not deathWindow then return end
+  scheduleEvent(function()
+    if deathWindow then
+      CharacterList.hide()
+      deathWindow:raise()
+      deathWindow:focus()
+    end
+  end, 50)
+end
+
 function init()
   g_ui.importStyle('deathwindow')
 
   connect(g_game, { onDeath = display,
-                    onGameEnd = reset })
+                    onGameStart = reset,
+                    onGameEnd = onGameEnd })
 end
 
 function terminate()
   disconnect(g_game, { onDeath = display,
-                       onGameEnd = reset })
+                       onGameStart = reset,
+                       onGameEnd = onGameEnd })
 
   reset()
 end
@@ -51,8 +73,8 @@ function openWindow(deathType, penalty)
   -- el servidor no contesta al "cerrar sesion" de quien ha muerto: con safeLogout el cliente esperaba
   -- diez segundos y salia "se ha perdido la conexion". Se corta aqui y se vuelve a entrar (reset cierra la ventana)
   local okFunc = function()
-    g_game.forceLogout()
     reset()
+    g_game.forceLogout()
     scheduleEvent(function()
       if not g_game.isOnline() then
         CharacterList.doLogin()
@@ -60,8 +82,11 @@ function openWindow(deathType, penalty)
     end, 300)
   end
   local cancelFunc = function()
-    g_game.forceLogout()
     reset()
+    g_game.forceLogout()
+    if not g_game.isOnline() then
+      CharacterList.showAgain()
+    end
   end
 
   deathWindow.onEnter = okFunc

@@ -37,9 +37,9 @@ i18nTaskEs("neighbour_natturu", "Alas para un cuadro",
 i18nAdd("neighbour.snow_start", "Yago, correos. Los Delibird me han cambiado la saca por la suya. Ayer entregué tres bayas congeladas y una piedra. ¡Y la gente me dio las gracias! Ayúdame antes de que se acostumbren.",
 	"Yago, correios. Os Delibird trocaram a minha sacola pela deles. Ontem entreguei três frutas congeladas e uma pedra. E as pessoas agradeceram! Me ajude antes que se acostumem.",
 	"Yago, postal service. The Delibird swapped my bag for theirs. Yesterday I delivered three frozen berries and a rock. And people thanked me! Help me before they get used to it.")
-i18nAdd("neighbour.snow_doing", "Suelen andar por el hielo del sur. Abrígate: aquí hasta los sellos se congelan.",
-	"Costumam andar pelo gelo do sul. Agasalhe-se: aqui até os selos congelam.",
-	"They roam the ice to the south. Wrap up: even the stamps freeze here.")
+i18nAdd("neighbour.snow_doing", "Hay una bandada en el hielo del sur, al pie de la montaña. Abrígate: aquí hasta los sellos se congelan.",
+	"Há um bando no gelo do sul, ao pé da montanha. Agasalhe-se: aqui até os selos congelam.",
+	"There is a flock on the ice to the south, at the foot of the mountain. Wrap up: even the stamps freeze here.")
 i18nAdd("neighbour.snow_done", "Todo entregado. Menos la piedra: esa la reclama la señora del final de la calle. Dice que es suya.",
 	"Tudo entregue. Menos a pedra: a senhora do fim da rua diz que é dela.",
 	"Everything delivered. Except the rock: the lady at the end of the street says it is hers.")
@@ -70,9 +70,9 @@ i18nTaskEs("neighbour_lunna", "Nidos de clavos",
 i18nAdd("neighbour.eternia_start", "Anselmo, para servirte. Cincuenta años haciendo miel, y este es el primero sin un solo tarro. Los Fearow del sur han descubierto que mis abejas son dulces. ¿Podrías explicarles que no son un aperitivo?",
 	"Anselmo, às ordens. Cinquenta anos fazendo mel, e este é o primeiro sem um único pote. Os Fearow do sul descobriram que as minhas abelhas são doces. Poderia explicar a eles que não são um petisco?",
 	"Anselmo, at your service. Fifty years making honey, and this is the first without a single jar. The Fearow down south found out my bees are sweet. Could you explain to them they are not a snack?")
-i18nAdd("neighbour.eternia_doing", "Vuelan alto, pero bajan en cuanto ven algo pequeño. La electricidad y las rocas les quitan las ganas.",
-	"Voam alto, mas descem assim que veem algo pequeno. A eletricidade e as pedras tiram a vontade deles.",
-	"They fly high, but swoop at anything small. Electricity and rocks make them think twice.")
+i18nAdd("neighbour.eternia_doing", "Vuelan alto, pero bajan en cuanto ven algo pequeño. La electricidad y las rocas les quitan las ganas. Cuidado al este: van con Victreebel, y esos no avisan.",
+	"Voam alto, mas descem assim que veem algo pequeno. A eletricidade e as pedras tiram a vontade deles. Cuidado a leste: andam com Victreebel, e esses não avisam.",
+	"They fly high, but swoop at anything small. Electricity and rocks make them think twice. Careful to the east: they fly with Victreebel, and those give no warning.")
 i18nAdd("neighbour.eternia_done", "¡Escucha! ¿Lo oyes? Es el zumbido. Hacía un año que no dormía tan bien.",
 	"Escute! Está ouvindo? É o zumbido. Fazia um ano que eu não dormia tão bem.",
 	"Listen! Do you hear it? That is the buzzing. I had not slept this well in a year.")
@@ -86,9 +86,9 @@ i18nTaskEs("neighbour_eternia", "Miel para todos",
 i18nAdd("neighbour.nostrus_start", "Soy Ramiro, el electricista. Cada noche la ciudad se apaga a la misma hora. Busqué un cortocircuito una semana entera. ¿Sabes qué era? Doscientos Slowpoke echándose la siesta encima del cable. ¿Me los despiertas?",
 	"Sou o Ramiro, o eletricista. Toda noite a cidade se apaga na mesma hora. Procurei um curto-circuito por uma semana inteira. Sabe o que era? Duzentos Slowpoke tirando uma soneca em cima do cabo. Você os acorda para mim?",
 	"I am Ramiro, the electrician. Every night the city goes dark at the same time. I looked for a short circuit for a whole week. Know what it was? Two hundred Slowpoke napping on the cable. Will you wake them up for me?")
-i18nAdd("neighbour.nostrus_doing", "Están en la playa, al sur, bajo el acantilado. No corras: ellos tampoco lo harán. Con la electricidad se espabilan enseguida.",
-	"Estão na praia, ao sul, embaixo do penhasco. Não corra: eles também não vão correr. Com eletricidade despertam na hora.",
-	"They are on the beach to the south, below the cliff. No need to run: neither will they. Electricity wakes them right up.")
+i18nAdd("neighbour.nostrus_doing", "Están en la playa, al sur, bajo el acantilado. No corras: ellos tampoco lo harán. Con la electricidad se espabilan enseguida. Y si te quedas sin ellos, en la costa del norte hay muchos más.",
+	"Estão na praia, ao sul, embaixo do penhasco. Não corra: eles também não vão correr. Com eletricidade despertam na hora. E se acabarem, na costa do norte há muitos mais.",
+	"They are on the beach to the south, below the cliff. No need to run: neither will they. Electricity wakes them right up. If you run out, there are many more on the northern coast.")
 i18nAdd("neighbour.nostrus_done", "Luz toda la noche. He puesto un cable viejo en la playa, conectado a nada, para que duerman. Están encantados.",
 	"Luz a noite toda. Coloquei um cabo velho na praia, ligado a nada, para eles dormirem. Estão encantados.",
 	"Lights all night long. I left an old cable on the beach, connected to nothing, for them to sleep on. They love it.")

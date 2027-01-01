@@ -127,6 +127,11 @@ end
 
 function onGameConnectionError(message, code)
   CharacterList.destroyLoadBox()
+  -- con la ventana de "has caido" abierta, el corte es normal: no se avisa (game_playerdeath)
+  local death = modules.game_playerdeath
+  if death and death.isOpen and death.isOpen() then
+    return
+  end
   local text = translateNetworkError(code, g_game.getProtocolGame() and g_game.getProtocolGame():isConnecting(), message)
   errorBox = displayErrorBox(tr("Connection Error"), text)
   errorBox.onOk = function()

@@ -20680,6 +20680,14 @@
 		<monster name="Shellder" x="-8" y="-12" z="7" spawntime="60" />
 		<monster name="Seel" x="4" y="-6" z="7" spawntime="60" />
 		<monster name="Delibird" x="-4" y="-2" z="7" spawntime="60" />
+		<monster name="Delibird" x="-11" y="-4" z="7" spawntime="60" />
+		<monster name="Delibird" x="-4" y="5" z="7" spawntime="60" />
+		<monster name="Delibird" x="5" y="-7" z="7" spawntime="60" />
+		<monster name="Delibird" x="9" y="-5" z="7" spawntime="60" />
+		<monster name="Delibird" x="15" y="-1" z="7" spawntime="60" />
+		<monster name="Delibird" x="23" y="0" z="7" spawntime="60" />
+		<monster name="Delibird" x="-17" y="4" z="7" spawntime="60" />
+		<monster name="Delibird" x="-8" y="11" z="7" spawntime="60" />
 		<monster name="Seel" x="-12" y="0" z="7" spawntime="60" />
 		<monster name="Shellder" x="26" y="3" z="7" spawntime="60" />
 		<monster name="Shellder" x="-24" y="7" z="7" spawntime="60" />
