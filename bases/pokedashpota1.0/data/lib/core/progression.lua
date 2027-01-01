@@ -40,6 +40,13 @@ progressionGiverOutfits = {
 	{prefix = "Pryce", look = {2605}},
 	{prefix = "Clair", look = {2606}},
 	{prefix = "Telmo", look = {3223}},
+	{prefix = "Nela", look = {679}},
+	{prefix = "Aurora", look = {490}},
+	{prefix = "Yago", look = {2011, 88, 88, 87, 114}},
+	{prefix = "Fermin", look = {591}},
+	{prefix = "Anselmo", look = {562}},
+	{prefix = "Ramiro", look = {408}},
+	{prefix = "Irene", look = {1984, 78, 79, 114, 115}},
 }
 OPCODE_INTRO = 91 -- escena de Oak en el cliente (modules/game_intro)
 
@@ -709,6 +716,76 @@ progressionTasks = {
 		reward = {exp = 180000, money = 7000, items = {{id = 26688, count = 20}}},
 		map = {{1203, 1271, 8, "Escalera a la galeria de abajo", "Banette"}},
 	},
+	-- ===== Vecinos (lib/core/vecinos.lua): un encargo en cada ciudad fuera de la historia. Se abren al hablar con ellos =====
+	{
+		id = "neighbour_eirian", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Wingull", "Pelipper"}, count = 30, giver = "Nela, la del quiosco",
+		area = {fromX = 134, toX = 474, fromY = 1138, toY = 1478, fromZ = 5, toZ = 7},
+		title = "Ladrones de bocadillos",
+		text = "Nela abre su quiosco junto a las fuentes de Eirian y los Wingull se lo vacian antes de mediodia. Derrota 30 entre Wingull y Pelipper en la costa de la isla.",
+		reward = {exp = 150000, money = 8000, items = {{id = 27643, count = 20}}},
+		map = {{277, 1351, 7, nil, "Wingull"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_natturu", optional = true, opensAfter = "neighbour_talk", kind = "catch", species = {"Beautifly", "Dustox"}, count = 2, giver = "Aurora, pintora",
+		title = "Alas para un cuadro",
+		text = "Aurora pinta lo que ve, pero las mariposas de Natturu no posan. Captura 2 entre Beautifly y Dustox al este de la ciudad para que pueda dibujar sus alas con calma.",
+		reward = {exp = 150000, money = 8000, items = {{id = 26659, count = 25}}},
+		map = {{758, 1963, 7, nil, "Beautifly"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_snow", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Delibird"}, count = 10, giver = "Yago, el cartero",
+		area = {fromX = 1260, toX = 1600, fromY = 1432, toY = 1772, fromZ = 5, toZ = 8},
+		title = "Paquetes sin remite",
+		text = "En la isla de la nieve los Delibird se llevan los paquetes del correo y reparten otros que nadie ha pedido. Derrota 10 Delibird para que Yago recupere su saca.",
+		reward = {exp = 200000, money = 10000, items = {{id = 27643, count = 25}}},
+		map = {{1437, 1666, 7, nil, "Delibird"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_lunna", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Skarmory"}, count = 30, giver = "Fermin, tejador",
+		area = {fromX = 207, toX = 547, fromY = 1494, toY = 1834, fromZ = 7, toZ = 10},
+		title = "Nidos de clavos",
+		text = "Cada noche desaparecen clavos de los tejados de Lunna. Fermin ha seguido el rastro hasta la cripta del norte, donde los Skarmory hacen sus nidos. Derrota 30 Skarmory.",
+		reward = {exp = 300000, money = 15000, items = {{id = 26688, count = 15}}},
+		map = {{382, 1612, 7, nil, "Skarmory"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_eternia", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Fearow"}, count = 20, giver = "Anselmo, apicultor",
+		area = {fromX = 207, toX = 547, fromY = 756, toY = 1096, fromZ = 6, toZ = 7},
+		title = "Miel para todos",
+		text = "Las abejas de Anselmo ya no salen de la colmena: en cuanto asoman, los Fearow se las comen. Sin abejas no hay miel en Eternia. Derrota 20 Fearow en los campos del sur.",
+		reward = {exp = 300000, money = 15000, items = {{id = 26688, count = 15}}},
+		map = {{421, 1029, 7, nil, "Fearow"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_nostrus", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Slowpoke", "Slowbro"}, count = 30, giver = "Ramiro, electricista",
+		area = {fromX = 1688, toX = 2028, fromY = 1984, toY = 2324, fromZ = 7, toZ = 7},
+		title = "El apagon",
+		text = "La luz de Nostrus llega por un cable que cruza el mar. Es calido y blando, y los Slowpoke han decidido que es el mejor sitio para dormir. Derrota 30 entre Slowpoke y Slowbro en la costa del sur.",
+		reward = {exp = 350000, money = 20000, items = {{id = 26688, count = 20}}},
+		map = {{1857, 2209, 7, nil, "Slowpoke"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbour_arcania", optional = true, opensAfter = "neighbour_talk", kind = "defeat", species = {"Lotad", "Lombre"}, count = 25, giver = "Irene, farolera",
+		area = {fromX = 1322, toX = 1662, fromY = 776, toY = 1116, fromZ = 6, toZ = 7},
+		title = "Quien apaga las farolas",
+		text = "Irene enciende las farolas de Arcania al anochecer y alguien las apaga detras de ella. Por la manana solo encuentra charcos. Derrota 25 entre Lotad y Lombre en el bosque del oeste.",
+		reward = {exp = 350000, money = 20000, items = {{id = 26688, count = 20}}},
+		map = {{1426, 933, 7, nil, "Lombre"}},
+		onComplete = function(player) progressionOnNeighbour(player) end,
+	},
+	{
+		id = "neighbours_all", optional = true, opensAfter = "neighbour_talk", kind = "explore", place = "neighbours", count = 7, giver = "Profesor Oak",
+		title = "Siete buenos vecinos",
+		text = "Hay siete ciudades que no salen en ningun folleto, y en todas alguien necesita una mano. Ayuda a los vecinos de Eirian, Natturu, Snow, Lunna, Eternia, Nostrus y Arcania. Los encontraras en sus Centros Pokemon.",
+		reward = {exp = 800000, money = 100000, packs = 5},
+		map = {{308, 1307, 7, "Nela, la del quiosco"}, {701, 2009, 7, "Aurora, pintora"}, {1433, 1602, 6, "Yago, el cartero"}, {381, 1661, 7, "Fermin, tejador"}, {379, 922, 7, "Anselmo, apicultor"}, {1859, 2156, 7, "Ramiro, electricista"}, {1496, 946, 7, "Irene, farolera"}},
+	},
 }
 
 -- ===================== Bono de las medallas =====================
@@ -1174,6 +1251,22 @@ function progressionOpenAfter(player, id)
 	end
 end
 
+-- abre una opcional suelta (las de los vecinos, al hablar con ellos). true si no la tenia
+function progressionOpenTask(player, id)
+	for index, task in ipairs(progressionTasks) do
+		if task.id == id then
+			if task.disabled or taskState(player, index) == 1 or taskState(player, index) == 2 then
+				return false
+			end
+			player:setStorageValue(PROGRESSION_TASK_STATE + index, 1)
+			player:setStorageValue(PROGRESSION_TASK_PROGRESS + index, 0)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "story.optional_task", TTask(player, task, "title")))
+			return true
+		end
+	end
+	return false
+end
+
 local function completeTask(player, index)
 	local task = progressionTasks[index]
 	if not task or taskState(player, index) ~= 1 then
@@ -1469,6 +1562,19 @@ function progressionOnPlace(player, place)
 	for _, entry in ipairs(progressionGetActiveTasks(player)) do
 		if entry.task.kind == "explore" and entry.task.place == place then
 			progressionForceComplete(player, entry.index)
+		end
+	end
+end
+
+-- al acabar el encargo de un vecino: cuenta para "Siete buenos vecinos"
+function progressionOnNeighbour(player)
+	local done = neighboursDone(player)
+	for _, entry in ipairs(progressionGetActiveTasks(player)) do
+		if entry.task.place == "neighbours" then
+			player:setStorageValue(PROGRESSION_TASK_PROGRESS + entry.index, done)
+			if done >= entry.task.count then
+				progressionForceComplete(player, entry.index)
+			end
 		end
 	end
 end

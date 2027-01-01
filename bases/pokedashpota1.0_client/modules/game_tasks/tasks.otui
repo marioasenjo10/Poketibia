@@ -615,7 +615,7 @@ UIWindow
     margin-top: 14
     margin-bottom: 10
     margin-right: 12
-    step: 30
+    step: 90
     pixels-scroll: true
 
   Label

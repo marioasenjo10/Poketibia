@@ -694,6 +694,7 @@ function Player.checkTownDiscovery(self)
 				self:setStorageValue(TOWN_DISCOVERED_STORAGE + t.id, 1)
 				self:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(self, "town.discovered", TTown(self, t.name)))
 				self:sendTownList()
+				neighboursOnTown(self, t.name) -- alguien busca ayuda alli (vecinos.lua)
 				if progressionOnTownDiscovered then
 					progressionOnTownDiscovered(self)
 				end
