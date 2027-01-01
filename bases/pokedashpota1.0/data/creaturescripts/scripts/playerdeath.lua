@@ -9,6 +9,25 @@ function onDeath(player, corpse, killer, mostDamageKiller, unjustified, mostDama
 
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, T(player, "death.dead"))
 
+	-- el entrenador despierta en el Centro Pokemon: no se deja un cuerpo tirado (va siempre vacio)
+	if corpse then
+		local corpseId, corpsePos = corpse:getId(), player:getPosition()
+		addEvent(function()
+			local tile = Tile(corpsePos)
+			local body = tile and tile:getItemById(corpseId)
+			if body then
+				body:remove()
+				corpsePos:sendMagicEffect(CONST_ME_POFF)
+			end
+			for _, splashId in ipairs({2016, 2019}) do -- ni manchas de sangre
+				local splash = tile and tile:getItemById(splashId)
+				if splash then
+					splash:remove()
+				end
+			end
+		end, 100)
+	end
+
 	-- al morir volando, montado o surfeando se baja del Pokemon: si no, al reaparecer en el templo
 	-- seguia volando (con el aspecto del Pokemon) y la Pokeball se quedaba "en uso" sin Pokemon fuera
 	if player:isOnFly() or player:isOnRide() or player:isOnSurf() then

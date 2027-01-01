@@ -1107,7 +1107,9 @@ function onTalk(name, level, mode, message, channelId, creaturePos)
   if (mode == MessageModes.Say or mode == MessageModes.Whisper or mode == MessageModes.Yell or
       mode == MessageModes.Spell or mode == MessageModes.MonsterSay or mode == MessageModes.MonsterYell or
       mode == MessageModes.NpcFrom or mode == MessageModes.BarkLow or mode == MessageModes.BarkLoud or
-      mode == MessageModes.NpcFromStartBlock) and creaturePos then
+      mode == MessageModes.NpcFromStartBlock) and creaturePos
+      -- lo que ya sale en la ventana de conversacion no se repite flotando encima del NPC
+      and not (isNpcMode and modules.game_npcdialog and modules.game_npcdialog.showsText(name, message)) then
     local staticText = StaticText.create()
     -- Remove curly braces from screen message
     local staticMessage = message

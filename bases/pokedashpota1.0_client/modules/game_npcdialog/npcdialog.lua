@@ -90,6 +90,12 @@ local function layout()
   dialog:setHeight(math.max(108, 38 + height + buttons + 16))
 end
 
+-- las frases cortas sin preguntas (en pleno combate, por ejemplo) no abren la ventana
+function showsText(name, text)
+  if not dialog then return false end
+  return (dialog:isVisible() and npcName == name) or #text >= LONG_TEXT or text:find('{.-}') ~= nil
+end
+
 function onTalk(name, level, mode, text, channelId, pos)
   if mode ~= MessageModes.NpcFrom and mode ~= MessageModes.NpcFromStartBlock then return end
   if not pos or not dialog then return end
@@ -101,12 +107,10 @@ function onTalk(name, level, mode, text, channelId, pos)
       words[#words + 1] = word
     end
   end
-  -- las frases cortas sin preguntas (en pleno combate, por ejemplo) no abren la ventana
-  local open = dialog:isVisible() and npcName == name
-  if #words == 0 and not open and #text < LONG_TEXT then return end
+  if not showsText(name, text) then return end
 
   npcName, npcPos = name, pos
-  child('nameLabel'):setText(name)
+  child('nameLabel'):setText(tr(name))
   -- "... desafiarme? {si} / {no}": esas respuestas ya son los botones
   local shown = text:gsub('%s*{[^}]*}%s*/%s*{[^}]*}%s*$', '')
   child('message'):setText((shown:gsub('[{}]', '')))

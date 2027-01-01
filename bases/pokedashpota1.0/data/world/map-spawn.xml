@@ -38551,7 +38551,6 @@
 	<spawn centerx="1150" centery="1199" centerz="8" radius="12">
 		<monster name="Duskull" x="-4" y="-10" z="8" spawntime="60" />
 		<monster name="Dusclops" x="-11" y="-5" z="8" spawntime="60" />
-		<monster name="Duskull" x="-4" y="-3" z="8" spawntime="60" />
 		<monster name="Exploud" x="-10" y="-2" z="8" spawntime="60" />
 		<monster name="Exploud" x="-11" y="3" z="8" spawntime="60" />
 	</spawn>
@@ -39840,7 +39839,6 @@
 		<monster name="Whismur" x="-3" y="3" z="8" spawntime="60" />
 		<monster name="Whismur" x="2" y="3" z="8" spawntime="60" />
 		<monster name="Loudred" x="5" y="4" z="8" spawntime="60" />
-		<monster name="Duskull" x="9" y="8" z="8" spawntime="60" />
 		<monster name="Whismur" x="-10" y="10" z="8" spawntime="60" />
 		<monster name="Whismur" x="9" y="10" z="8" spawntime="60" />
 	</spawn>
@@ -52193,7 +52191,6 @@
 	</spawn>
 	<spawn centerx="1198" centery="1247" centerz="9" radius="12">
 		<monster name="Haunter" x="-5" y="-1" z="9" spawntime="60" />
-		<monster name="Haunter" x="2" y="-1" z="9" spawntime="60" />
 		<monster name="Shuppet" x="8" y="-1" z="9" spawntime="60" />
 		<monster name="Haunter" x="11" y="1" z="9" spawntime="60" />
 	</spawn>
@@ -52219,16 +52216,12 @@
 		<monster name="Ancient Muk" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1149" centery="1250" centerz="9" radius="12">
-		<monster name="Haunter" x="12" y="-6" z="9" spawntime="60" />
 		<monster name="Banette" x="-5" y="1" z="9" spawntime="60" />
 		<monster name="Banette" x="4" y="1" z="9" spawntime="60" />
 		<monster name="Shuppet" x="6" y="1" z="9" spawntime="60" />
 		<monster name="Banette" x="-12" y="2" z="9" spawntime="60" />
-		<monster name="Haunter" x="12" y="2" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1216" centery="1250" centerz="9" radius="12">
-		<monster name="Haunter" x="1" y="-1" z="9" spawntime="60" />
-		<monster name="Haunter" x="6" y="0" z="9" spawntime="60" />
 		<monster name="Banette" x="9" y="2" z="9" spawntime="60" />
 		<monster name="Banette" x="12" y="8" z="9" spawntime="60" />
 	</spawn>
@@ -52275,14 +52268,9 @@
 		<monster name="Ancient Muk" x="1" y="0" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1125" centery="1253" centerz="9" radius="12">
-		<monster name="Haunter" x="4" y="-6" z="9" spawntime="60" />
-		<monster name="Haunter" x="-4" y="-4" z="9" spawntime="60" />
 		<monster name="Shuppet" x="-3" y="-2" z="9" spawntime="60" />
 		<monster name="Shuppet" x="-3" y="-1" z="9" spawntime="60" />
-		<monster name="Haunter" x="5" y="0" z="9" spawntime="60" />
 		<monster name="Dusclops" x="6" y="2" z="9" spawntime="60" />
-		<monster name="Shuppet" x="-2" y="3" z="9" spawntime="60" />
-		<monster name="Haunter" x="-6" y="6" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="2231" centery="1253" centerz="9" radius="1">
 		<monster name="Ancient Mr. Mime" x="0" y="0" z="9" spawntime="60" />
@@ -52394,7 +52382,6 @@
 	</spawn>
 	<spawn centerx="1228" centery="1261" centerz="9" radius="12">
 		<monster name="Banette" x="0" y="3" z="9" spawntime="60" />
-		<monster name="Banette" x="0" y="4" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="2264" centery="1261" centerz="9" radius="1">
 		<monster name="Ancient Muk" x="0" y="0" z="9" spawntime="60" />
@@ -52572,10 +52559,8 @@
 		<monster name="Ancient Vileplume" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1201" centery="1274" centerz="9" radius="12">
-		<monster name="Haunter" x="-7" y="-6" z="9" spawntime="60" />
 		<monster name="Shuppet" x="-6" y="-6" z="9" spawntime="60" />
 		<monster name="Dusclops" x="6" y="-6" z="9" spawntime="60" />
-		<monster name="Dusclops" x="-6" y="-4" z="9" spawntime="60" />
 		<monster name="Dusclops" x="7" y="-1" z="9" spawntime="60" />
 		<monster name="Sableye" x="-8" y="11" z="9" spawntime="60" />
 		<monster name="Banette" x="-10" y="12" z="9" spawntime="60" />
@@ -52585,16 +52570,13 @@
 	</spawn>
 	<spawn centerx="1124" centery="1275" centerz="9" radius="12">
 		<monster name="Haunter" x="1" y="4" z="9" spawntime="60" />
-		<monster name="Haunter" x="5" y="6" z="9" spawntime="60" />
 		<monster name="Shuppet" x="7" y="7" z="9" spawntime="60" />
 		<monster name="Haunter" x="10" y="8" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1229" centery="1276" centerz="9" radius="12">
 		<monster name="Banette" x="0" y="-2" z="9" spawntime="60" />
-		<monster name="Banette" x="-2" y="3" z="9" spawntime="60" />
 		<monster name="Banette" x="-3" y="6" z="9" spawntime="60" />
 		<monster name="Banette" x="-5" y="9" z="9" spawntime="60" />
-		<monster name="Sableye" x="-7" y="10" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="3197" centery="1278" centerz="9" radius="5" />
 	<spawn centerx="3215" centery="1278" centerz="9" radius="30">
@@ -52699,7 +52681,6 @@
 		<monster name="Dusclops" x="-1" y="4" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1128" centery="1281" centerz="9" radius="12">
-		<monster name="Haunter" x="10" y="4" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="3185" centery="1281" centerz="9" radius="5" />
 	<spawn centerx="2314" centery="1282" centerz="9" radius="1">
@@ -52718,11 +52699,9 @@
 	</spawn>
 	<spawn centerx="1142" centery="1286" centerz="9" radius="12">
 		<monster name="Shuppet" x="4" y="1" z="9" spawntime="60" />
-		<monster name="Haunter" x="7" y="2" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="1220" centery="1286" centerz="9" radius="12">
 		<monster name="Banette" x="-6" y="1" z="9" spawntime="60" />
-		<monster name="Sableye" x="-7" y="2" z="9" spawntime="60" />
 		<monster name="Banette" x="-10" y="3" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="2335" centery="1286" centerz="9" radius="1">
