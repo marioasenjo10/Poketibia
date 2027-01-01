@@ -901,7 +901,7 @@ local function rewardText(task, player)
 		parts[#parts + 1] = item.count .. "x " .. name
 	end
 	if reward.packs then
-		parts[#parts + 1] = T(player, "packs.reward", reward.packs)
+		parts[#parts + 1] = T(player, reward.packs == 1 and "packs.reward" or "packs.rewards", reward.packs)
 	end
 	return table.concat(parts, ", ")
 end

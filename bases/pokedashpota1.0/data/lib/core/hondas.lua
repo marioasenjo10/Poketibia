@@ -6,6 +6,7 @@ HONDAS_ACTION_ID = 47162
 
 hondas = {
 	minLevel = 120,
+	town = 49, -- "Outland" en el mapa: su punto de llegada es el refugio verde
 	entrance = Position(323, 1094, 9),
 	entranceFloor = 34329, -- el suelo del refugio azul, alrededor de la grieta
 	entranceColumn = 20668, -- columnas con llama violeta
@@ -45,6 +46,8 @@ function hondasEnter(player)
 	end
 	hondas.shelters[1].arrival:sendMagicEffect(CONST_ME_TELEPORT)
 	regionShow(player, "hondas")
+	-- quien caiga ahi abajo despierta en el refugio verde y no en Kanto (hasta que vuelva a pisar otra ciudad)
+	player:setRespawnTown(hondas.town)
 	-- el aviso y la ventana de la mision salen cuando se ha ido el cartel
 	addEvent(function(id)
 		local visitor = Player(id)

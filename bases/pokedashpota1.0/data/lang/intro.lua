@@ -13,4 +13,5 @@ i18nAdd("catch.failed", "¡Casi! %s se ha escapado de la Poké Ball.", "Quase! %
 i18nAdd("catch.no_target", "Lanza la Poké Ball sobre un Pokémon salvaje debilitado.", "Jogue a Poké Ball em um Pokémon selvagem derrotado.", "Throw the Poké Ball at a fainted wild Pokémon.")
 i18nAdd("potion.in_gym", "En los combates contra un Líder no se pueden usar pociones.", "Nas batalhas contra Líderes não dá para usar poções.", "Potions can't be used in battles against Leaders.")
 i18nAdd("packs.reward", "%d sobre de cartas", "%d pacote de cartas", "%d card pack")
+i18nAdd("packs.rewards", "%d sobres de cartas", "%d pacotes de cartas", "%d card packs")
 i18nAdd("loot.auto", "Botín:", "Loot:", "Loot:")

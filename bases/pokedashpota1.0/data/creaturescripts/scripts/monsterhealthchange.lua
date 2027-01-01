@@ -63,6 +63,12 @@ function getTypeEffectiveness(attackerRace, defenderRace, defenderRace2)
 	return multiplier
 end
 
+-- casillas que se ven desde el entrenador: 10 a los lados y 5 arriba y abajo
+local SIGHT_X, SIGHT_Y = 10, 5
+local function isOutOfSight(from, to)
+	return math.abs(from.x - to.x) > SIGHT_X or math.abs(from.y - to.y) > SIGHT_Y
+end
+
 function onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	-- mientras evoluciona (unos 4 segundos) no recibe dano: si moria a mitad, la evolucion se quedaba colgada
 	if creature:isMonster() and creature:getMaster() and creature:isEvolving() and primaryType ~= COMBAT_HEALING then
@@ -71,6 +77,11 @@ function onHealthChange(creature, attacker, primaryDamage, primaryType, secondar
 	-- entrada de una guarida: los salvajes de alrededor no hacen dano a quien esta hablando con el guarda ni a su Pokemon
 	if guaridaSafe and attacker and primaryType ~= COMBAT_HEALING and attacker:isMonster() and not attacker:getMaster()
 		and guaridaSafe(creature:getPosition()) and (creature:isPlayer() or creature:getMaster()) then
+		return 0, primaryType, 0, secondaryType
+	end
+	-- un salvaje que no cabe en la pantalla no hace dano al entrenador: caia sin ver quien le atacaba
+	if attacker and primaryType ~= COMBAT_HEALING and creature:isPlayer() and attacker:isMonster() and not attacker:getMaster()
+		and isOutOfSight(creature:getPosition(), attacker:getPosition()) then
 		return 0, primaryType, 0, secondaryType
 	end
 	-- runas de profesion (lib/core/profrunes.lua): la invulnerabilidad del Knight y el golpe del Hunter,
