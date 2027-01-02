@@ -80,6 +80,12 @@ function onHealthChange(creature, attacker, primaryDamage, primaryType, secondar
 		and (guaridaSafe(creature:getPosition()) or villageSafe(creature:getPosition())) and (creature:isPlayer() or creature:getMaster()) then
 		return 0, primaryType, 0, secondaryType
 	end
+	-- surfeando el entrenador no tiene Pokemon fuera con que defenderse: los salvajes no le hacen dano.
+	-- Para pelear en el agua, desde la orilla o en el fondo (lib/core/atlan.lua)
+	if attacker and primaryType ~= COMBAT_HEALING and creature:isPlayer() and attacker:isMonster() and not attacker:getMaster()
+		and (creature:isOnSurf() or atlanSafe(creature:getPosition())) then
+		return 0, primaryType, 0, secondaryType
+	end
 	-- un salvaje que no cabe en la pantalla no hace dano al entrenador: caia sin ver quien le atacaba
 	if attacker and primaryType ~= COMBAT_HEALING and creature:isPlayer() and attacker:isMonster() and not attacker:getMaster()
 		and isOutOfSight(creature:getPosition(), attacker:getPosition()) then

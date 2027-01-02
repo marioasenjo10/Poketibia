@@ -20107,7 +20107,8 @@
 	</item>
 	<item id="6267" name="metal trash" />
 	<item fromid="6268" toid="6270" name="tendrils" />
-	<item fromid="6271" toid="6274" name="some leaves" />
+	<item fromid="6271" toid="6273" article="a" name="small coral" />
+	<item id="6274" article="a" name="buoy chain" />
 	<item id="6275" article="a" name="tree archway" />
 	<item id="6276" article="an" name="archway" />
 	<item id="6277" article="a" name="lump of cake dough">
@@ -21322,7 +21323,7 @@
 	<item id="7106" article="an" name="inactive geyser" />
 	<item id="7107" name="ice" />
 	<item fromid="7108" toid="7109" article="a" name="geyser" />
-	<item fromid="7110" toid="7120" name="ice" />
+	<item fromid="7110" toid="7120" name="sand" />
 	<item fromid="7121" toid="7130" name="rails" />
 	<item fromid="7131" toid="7132" article="an" name="ore wagon" />
 	<item fromid="7133" toid="7136" article="a" name="buffer stop" />
@@ -21386,7 +21387,7 @@
 	</item>
 	<item fromid="7190" toid="7199" article="a" name="raft" />
 	<item id="7200" article="a" name="fragile ice" />
-	<item fromid="7201" toid="7212" article="a" name="raft" />
+	<item fromid="7201" toid="7212" name="sand" />
 	<item fromid="7213" toid="7214" article="a" name="raft rudder" />
 	<item fromid="7215" toid="7218" article="a" name="ship rudder" />
 	<item id="7219" article="a" name="ship rudder hole" />
@@ -21531,7 +21532,8 @@
 	<item fromid="7297" toid="7298" article="a" name="frozen behemoth" />
 	<item fromid="7299" toid="7300" article="a" name="frozen plaguesmith" />
 	<item fromid="7301" toid="7302" article="a" name="frozen claw" />
-	<item fromid="7303" toid="7312" article="a" name="frozen human" />
+	<item fromid="7303" toid="7309" article="a" name="ruined wall" />
+	<item fromid="7310" toid="7312" article="a" name="marble column" />
 	<item id="7313" name="" />
 	<item id="7314" article="a" name="scale from a frozen dragon">
 		<attribute key="description" value="This is the proof that there were once dragon lords on Okolnir which mutated into frost dragons." />
@@ -24593,7 +24595,8 @@
 	</item>
 	<item id="8379" article="a" name="ramp" />
 	<item fromid="8380" toid="8385" article="a" name="tunnel entrance" />
-	<item fromid="8386" toid="8387" article="a" name="tibia bone" />
+	<item id="8386" article="a" name="fallen column" />
+	<item id="8387" article="a" name="tibia bone" />
 	<item id="8388" article="a" name="skull" />
 	<item fromid="8389" toid="8392" article="a" name="tibia bone" />
 	<item id="8393" article="a" name="skull" />
@@ -24606,7 +24609,8 @@
 	<item fromid="8404" toid="8405" article="a" name="skull" />
 	<item fromid="8406" toid="8415" name="bones" />
 	<item fromid="8416" toid="8417" article="a" name="heap of sand" />
-	<item fromid="8418" toid="8421" article="a" name="hydra statue" />
+	<item fromid="8418" toid="8420" article="a" name="coral" />
+	<item id="8421" name="" />
 	<item id="8422" article="a" name="druid statue" />
 	<item id="8423" name="brown pavement" />
 	<item id="8424" name="earth" />
@@ -38028,7 +38032,11 @@
 	<item fromid="20850" toid="20874" article="a" name="root" />
 	<item fromid="20875" toid="20876" name="twisted roots" />
 	<item fromid="20877" toid="20894" name="teal leaves" />
-	<item fromid="20895" toid="20907" article="an" name="enormous tree" />
+	<item fromid="20895" toid="20899" article="an" name="enormous tree" />
+	<item id="20900" article="a" name="giant clam" />
+	<item id="20901" article="a" name="glowing coral" />
+	<item id="20902" article="a" name="pearl monument" />
+	<item fromid="20903" toid="20907" article="an" name="enormous tree" />
 	<item fromid="20908" toid="20909" article="a" name="mould" />
 	<item fromid="20910" toid="20919" name="warm blood" />
 	<item fromid="20920" toid="20925" article="a" name="blood trickle" />

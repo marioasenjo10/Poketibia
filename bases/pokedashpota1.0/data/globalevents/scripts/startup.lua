@@ -51,7 +51,8 @@ local function decorateWallFeet()
 			for x = runs[i + 1], runs[i + 1] + runs[i + 2] - 1 do
 				local pos = Position(x, runs[i], z)
 				local tile = Tile(pos)
-				if tile and tile:getGround() and not tile:getHouse() then
+				-- en una escalera no: lo que se pone ahi cae a otro piso
+				if tile and tile:getGround() and not tile:getHouse() and not tile:hasFlag(TILESTATE_FLOORCHANGE) then
 					Game.createItem(itemId, 1, pos)
 				end
 			end
@@ -280,6 +281,10 @@ local function decorateShadows()
 			Game.createItem(id, 1, pos)
 		end
 	end)
+	SHADOW_IDS = {} -- lo que no hay que quitar al rehacer un suelo despues (lib/core/caminos_datos.lua)
+	for _, group in ipairs(SHADOW_TILES or {}) do
+		SHADOW_IDS[group[1]] = true
+	end
 	ROOF_TILES, SHADOW_TILES = nil, nil
 end
 
@@ -414,8 +419,10 @@ function onStartup()
 	hondasBuild() -- las cuevas de debajo de la Liga (lib/core/hondas.lua)
 	decorateTowns() -- adornos de las ciudades vacias (lib/core/ciudades_datos.lua)
 	pathsBuild() -- caminos unidos (lib/core/caminos_datos.lua); despues de decorateTowns
+	bordersBuild() -- rocas y bordes que faltaban en el mapa (lib/core/bordes_datos.lua)
 	villageBuild() -- laboratorio y casas de Pueblo Primavera (lib/core/pueblo_primavera.lua); despues de decorateTowns
 	neighboursBuild() -- vecinos con un encargo en las ciudades fuera de la historia
+	atlanBuild() -- la ciudad sumergida (lib/core/atlan.lua)
 	vetaBuild() -- el pueblo minero de debajo del mar (lib/core/veta.lua)
 	johtoLeagueBuild() -- Liga de Johto (lib/core/liga_johto.lua)
 	startDayLight() -- color del dia y de la noche (lib/core/luzdia.lua)

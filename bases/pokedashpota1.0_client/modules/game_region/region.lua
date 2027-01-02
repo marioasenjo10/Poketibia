@@ -3,7 +3,7 @@
 -- Cada region tiene su franja (images/band_<region>.png) y su nombre en imagen: images/<region>_<es|pt|en>.png. El cartel no estorba: los clics lo atraviesan.
 local OPCODE_REGION = 119
 local SHOW_TIME = 5000
-local COLORS = { hondas = '#8ff0ff', johto = '#ffe08a', kanto = '#a9e6a0' }
+local COLORS = { hondas = '#8ff0ff', johto = '#ffe08a', kanto = '#a9e6a0', atlan = '#9ffbe6' }
 
 local title = nil
 local hideEvent = nil

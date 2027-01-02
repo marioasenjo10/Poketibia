@@ -114,7 +114,7 @@ function onLogin(player)
 			player:teleportTo(player:getTown():getTemplePosition())
 		end
 	elseif player:isOnDive() then -- Check dive
-		doChangeOutfit(player:getId(), {lookType = 267})
+		atlanOnDive(player)
 	end
 
 	-- Check evo

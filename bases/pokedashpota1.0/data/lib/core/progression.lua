@@ -39,6 +39,7 @@ progressionGiverOutfits = {
 	{prefix = "Jasmine", look = {2604}},
 	{prefix = "Pryce", look = {2605}},
 	{prefix = "Clair", look = {2606}},
+	{prefix = "Coralia", look = {1971, 95, 86, 86, 95}},
 	{prefix = "Telmo", look = {3223}},
 	{prefix = "Nela", look = {679}},
 	{prefix = "Aurora", look = {490}},
@@ -870,6 +871,29 @@ progressionTasks = {
 		text = "Elm dice que Johto no se conoce por sus gimnasios, sino por su gente. Ayuda a los vecinos de Ciudad Cerezo, Pueblo Azalea, Ciudad Trigal, Ciudad Iris, Ciudad Orquidea, Ciudad Olivo, Ciudad Caoba y Ciudad Endrino. Los encontraras en sus Centros Pokemon.",
 		reward = {exp = 1500000, money = 200000, packs = 5},
 		map = {{2973, 1301, 7, "Marisol, joyera"}, {2592, 1433, 7, "Jacinto, cartero jubilado"}, {2422, 1214, 7, "Olga, la del tercer piso"}, {2740, 1018, 7, "Arno, jardinero"}, {2186, 1197, 7, "Lidia, boticaria"}, {2338, 1144, 7, "Noa, pescadora"}, {2951, 1009, 7, "Elias, reparatodo"}, {3173, 955, 7, "Bastian, pintor de fachadas"}},
+	},
+	-- ===== Nacara (lib/core/atlan.lua): la ciudad sumergida entre Ciudad Azulona y Ciudad Azafran ===== (al final: el progreso se guarda por posicion en esta lista)
+	{
+		id = "atlan_enter", optional = true, opensAfter = "go_fuchsia", kind = "explore", place = "atlan", count = 1, giver = "Coralia, la buceadora",
+		title = "Luces bajo las boyas",
+		text = "En la costa oeste de Ciudad Azafran, Coralia ha visto luces en el fondo del mar. Surfea hasta una boya roja, usala para bajar y encuentra la plaza de Nacara, la ciudad sumergida.",
+		reward = {exp = 120000, money = 5000, items = {{id = 27643, count = 20}}},
+		map = {{1003, 1014, 7, "Coralia"}, {949, 1006, 7, "Boya de Nacara"}},
+	},
+	{
+		id = "atlan_calm", optional = true, opensAfter = "atlan_enter", kind = "defeat", species = {"Gyarados", "Blastoise", "Qwilfish", "Golduck"}, count = 30, giver = "Coralia, la buceadora",
+		area = {fromX = 888, toX = 1015, fromY = 969, toY = 1050, fromZ = 8, toZ = 8},
+		title = "Aguas revueltas",
+		text = "Los Pokemon que se mudaron a Nacara no quieren visitas. Derrota 30 entre Gyarados, Blastoise, Qwilfish y Golduck en el fondo del mar.",
+		reward = {exp = 160000, money = 6000, items = {{id = 26659, count = 20}}},
+		map = {{949, 1006, 8, "Nacara", "Gyarados"}},
+	},
+	{
+		id = "atlan_pearl", optional = true, opensAfter = "atlan_calm", kind = "explore", place = "atlan_pearl", count = 1, giver = "Coralia, la buceadora",
+		title = "La perla del templo",
+		text = "Al norte de la plaza de Nacara sigue en pie un templo. Dicen que dentro hay una almeja gigante con la perla que iluminaba la ciudad. Encuentrala.",
+		reward = {exp = 180000, money = 7000, items = {{id = 26688, count = 20}}},
+		map = {{949, 983, 8, "Templo de Nacara"}},
 	},
 }
 
@@ -1899,9 +1923,9 @@ end
 
 -- al entrar: quien gano la Liga antes de existir el capitulo 2 recibe la primera mision
 function progressionContinueStory(player)
-	-- quien ya habia llegado a Ciudad Fucsia antes de abrirse Veta Vieja
+	-- quien ya habia llegado a Ciudad Fucsia antes de abrirse Veta Vieja o Nacara
 	if player:isOnProgression() and taskState(player, taskIndexById("go_fuchsia")) == 2
-			and taskState(player, taskIndexById("veta_enter")) < 1 then
+			and (taskState(player, taskIndexById("veta_enter")) < 1 or taskState(player, taskIndexById("atlan_enter")) < 1) then
 		progressionOpenAfter(player, "go_fuchsia")
 		player:sendTasks()
 	end

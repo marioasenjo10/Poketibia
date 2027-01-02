@@ -1,7 +1,4 @@
-local condition = Condition(CONDITION_OUTFIT)
-condition:setOutfit({lookType = 267})
-condition:setTicks(-1)
-
+-- boya roja: baja al fondo del mar. Se sube por la cadena (lib/core/atlan.lua) o con !up
 function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local position = item:getPosition()
 	local newPosition = Position(position.x, position.y, position.z + 1)
@@ -17,15 +14,8 @@ function onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	player:addCondition(condition)
 	player:setStorageValue(storageDive, 1)
 	player:teleportTo(newPosition, false)
-
+	atlanOnDive(player, true)
 	return true
 end
-
-
-
-
-
-

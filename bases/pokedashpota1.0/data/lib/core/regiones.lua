@@ -8,6 +8,7 @@ local regions = {
 	kanto = {info = "region.kanto"},
 	johto = {info = "region.johto", seen = 5200041},
 	hondas = {info = "hondas.title_info", seen = 5200040},
+	atlan = {info = "atlan.title_info", seen = 5200042, new = "atlan.title_new"}, -- la ciudad sumergida (atlan.lua)
 }
 
 function regionShow(player, name)
@@ -20,7 +21,16 @@ function regionShow(player, name)
 		player:setStorageValue(region.seen, 1)
 	end
 	player:sendExtendedOpcode(OPCODE_REGION, table.concat({name, player:getLanguage(),
-		first and T(player, "hondas.title_new") or "", T(player, region.info)}, "|"))
+		first and T(player, region.new or "hondas.title_new") or "", T(player, region.info)}, "|"))
+end
+
+-- solo la primera vez que llega. true si lo ha ensenado
+function regionShowFirst(player, name)
+	if player:getStorageValue(regions[name].seen) ~= 1 then
+		regionShow(player, name)
+		return true
+	end
+	return false
 end
 
 -- region de una ciudad. Solo las que tienen cartel; las demas (Outland aparte) cuentan como Kanto si estan en

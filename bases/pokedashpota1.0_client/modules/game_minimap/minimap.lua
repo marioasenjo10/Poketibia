@@ -375,6 +375,7 @@ end
 local POI_INFO = {
   c = { icon = '/images/map/poi_center', name = tr('Pokemon Center') },
   s = { icon = '/images/map/poi_shop', name = tr('Shop') },
+  b = { icon = '/images/map/poi_dive', name = tr('Dive spot') }, -- boya: se baja al fondo del mar
 }
 
 function clearMapPois()

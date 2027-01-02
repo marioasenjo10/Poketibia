@@ -48,6 +48,8 @@ dofile('data/lib/core/ciudades_datos.lua')
 dofile('data/lib/core/vecinos.lua')
 dofile('data/lib/core/pueblo_primavera.lua')
 dofile('data/lib/core/caminos_datos.lua')
+dofile('data/lib/core/bordes_datos.lua') -- se genera
+dofile('data/lib/core/atlan.lua')
 dofile('data/lib/core/profrunes.lua')
 dofile('data/lib/core/gymfight.lua')
 dofile('data/lib/core/tcgcards.lua')

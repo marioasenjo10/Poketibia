@@ -2,6 +2,7 @@
 -- Se leen una vez de las posiciones de los NPC en el archivo de spawns del mapa y se mandan al
 -- entrar (opcode 74): "tipo:x:y:z;..." con tipo c = Centro Pokemon, s = tienda.
 -- Las entradas de las guaridas van detras: "d:x:y:z:nombre:nivel:precio" (guaridaMapPois, en guaridas.lua),
+-- las boyas para bucear: "b:x:y:z" (atlanMapPois, en atlan.lua),
 -- y los altares de los legendarios: "l:x:y:z:nombre:nivel:equipo" (retoMapPois, en retos.lua).
 
 local OPCODE_MAP_POIS = 74
@@ -57,5 +58,5 @@ function Player.sendMapPois(self)
 	if not mapPoisData then
 		mapPoisData = loadMapPois()
 	end
-	self:sendExtendedOpcode(OPCODE_MAP_POIS, mapPoisData .. ";" .. guaridaMapPois() .. ";" .. retoMapPois())
+	self:sendExtendedOpcode(OPCODE_MAP_POIS, mapPoisData .. ";" .. guaridaMapPois() .. ";" .. retoMapPois() .. ";" .. atlanMapPois())
 end

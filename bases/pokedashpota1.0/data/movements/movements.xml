@@ -383,6 +383,7 @@
 	<movevent event="AddItem" itemid="7360" function="onAddField" />
 
 	<!-- Swimming -->
+	<movevent event="StepIn" itemid="6274" script="buoychain.lua" />
 	<movevent event="StepIn" fromid="4608" toid="4625" script="swimming.lua" />
 	<movevent event="StepOut" fromid="4608" toid="4625" script="swimming.lua" />
 	<movevent event="StepIn" fromid="4664" toid="4666" script="swimming.lua" />
